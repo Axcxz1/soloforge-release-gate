@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jKlrGd2oPPFszLi3H59+OuPqNaKc64OMEN1djRon2AI='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>You make the call • SoloForge</title>
+<meta name="description" content="Read two shift logs that differ by one line. Compare your advice with the release agent and two text rules across all twelve pairs.">
+<style>*{box-sizing:border-box}
+:root{--paper:#f7f5eb;--dark:#122e27;--border:#c5cabe;--thin:#dfe0d5;--ink:#182b24;--soft:#52615a;--teal:#0b6552;--rust:#a2361b;--bright:#c0efb5;--mono:Consolas,'Courier New',monospace;--headline:Georgia,'Times New Roman',serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 'Segoe UI',Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal);font-weight:650;text-underline-offset:4px;text-decoration-thickness:1px}a:hover{text-decoration:underline}
+a,button,select,summary{touch-action:manipulation}
+button,select,summary{font:inherit;color:inherit;cursor:pointer}
+select,button{min-height:44px;max-width:100%}
+button{border:0;background:transparent}
+button:hover{background:#e6ebdf}
+:focus-visible{outline:3px solid #d9561e;outline-offset:3px;z-index:5}
+:target,section,[id]{scroll-margin-top:14px}
+[hidden]{display:none!important}
+.sr,.skip:not(:focus){position:absolute;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{padding:.5rem;background:white;position:absolute;left:8px;top:4px}
+.sheet{width:min(1172px,92%);margin:auto}
+header,footer,.rowtitle,.route,.tools,.context,.delta,.pick,.subject,.end,.explore{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{min-height:79px;border-bottom:1px solid var(--border);gap:17px}header a{text-decoration:none}
+.brand{display:flex;align-items:center;gap:11px;font-weight:730;font-size:23px;letter-spacing:-1px;color:var(--dark)}
+.brand svg{fill:var(--teal);width:34px;height:28px}
+.edition,.kicker,legend,.tag,.delta,.witness th,.patch small{font:bold 12px/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.edition{color:var(--soft);border-left:1px solid var(--border);padding-left:16px;padding-top:3px}
+nav{margin-left:auto;display:flex;gap:26px;align-items:center}nav a{font-size:14px;color:var(--ink);display:inline-flex;align-items:center;min-height:44px}
+nav .dl,.end a{background:var(--dark);color:#fff;padding:10px 17px;border-radius:5px}
+.opening{display:grid;align-items:end;grid-template-columns:1.48fr 1fr;gap:7%;margin:40px 0 34px}
+.kicker,legend,.patch small{color:var(--soft);padding:0}
+.kicker b{color:var(--teal)}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:var(--headline);letter-spacing:-.04em;font-weight:600;line-height:1.06}
+h1{font-size:clamp(39px,4.67vw,66px);margin-top:10px}
+h1 em{color:var(--teal);font-weight:500}
+p{line-height:1.55;color:var(--soft);max-width:68ch}
+.opening p{font-size:clamp(16px,1.28vw,19px);max-width:42ch;margin-bottom:4px}
+.route{border-top:1px solid var(--ink);padding:11px 0 12px;gap:12px}
+.subject{flex:1;justify-content:flex-start;gap:0;min-width:0}
+.arrow{width:42px;flex-shrink:0;font-size:21px;border-radius:4px}
+select{border:1px solid var(--border);background:#fffef8;border-radius:5px;min-width:0;padding:6px 11px;font-size:15px;font-weight:650}
+#subject{flex:1;max-width:318px}
+#facts{display:flex;align-items:center;gap:20px;color:var(--soft);font-size:14px}
+#facts b{color:var(--dark);font-variant-numeric:tabular-nums;margin-left:3px}
+#facts .warn{color:var(--rust)}
+.exception{font-size:14px;margin-left:18px;display:inline-flex;align-items:center;min-height:44px}
+.desk{background:#fffef9;border:1px solid var(--border);border-radius:12px;padding:25px 28px 0;box-shadow:0 4px 0 #112b2110}
+.tools{flex-wrap:wrap;align-items:end;margin-bottom:17px}
+fieldset{border:none;min-width:0;padding:0;margin:0}
+legend{margin-bottom:6px}
+.buttons>div{display:flex;gap:4px;flex-wrap:wrap}
+.buttons button{border:1px solid #bdc7be;padding:7px 15px;font-size:15px;font-weight:620;border-radius:5px}
+.steps button{min-width:45px}
+.buttons button[aria-pressed=true]{background:var(--dark);color:#fff;border-color:var(--dark)}
+.board{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.board>*{min-width:0}
+.panel{position:relative;padding:22px 27px 20px;border-radius:7px;background:#f4eee4;overflow:hidden}
+.panel:nth-child(2){background:#e3f0e6}
+.panel h3{font-size:17px;letter-spacing:-.3px;font-weight:650;display:flex;align-items:baseline;justify-content:space-between}
+.tag{font-size:12px;color:var(--soft)}
+.readout{display:flex;align-items:center;flex-wrap:wrap;gap:14px;padding:6px 0 13px;border-bottom:1px solid #35443735;margin-bottom:13px}
+.readout strong{font:700 clamp(36px,4vw,55px)/1.15 var(--headline);letter-spacing:-.05em}
+.flag{font-size:13px;font-weight:bold;padding:2px 8px;display:inline-flex;background:#f8f3eb;border-radius:4px;color:var(--rust)}
+.flag.good{background:#f7fff4;color:var(--teal)}
+.flag.note{background:#ffffffb0;color:var(--soft)}
+.metrics{display:flex;justify-content:space-between;gap:8px}
+.metrics span{font-size:14px;color:var(--soft)}
+.metrics b{display:block;color:var(--ink);font:700 22px/1.32 var(--mono)}
+.delta{font-weight:600;font-size:14px;letter-spacing:0;text-transform:none;margin:17px auto 16px;flex-wrap:wrap;gap:6px}
+#matching{color:var(--teal)}
+#difference{color:var(--rust)}
+.show{font-size:16px;background:var(--teal);color:white;font-weight:650;padding:13px 21px;width:100%;min-height:51px;border-radius:6px}
+.show:hover{background:var(--dark)}
+#body{padding:27px 0 5px}h2{font-size:clamp(34px,3.6vw,48px)}
+#body h2{font-size:30px}
+#body p,#raw p{margin:9px 0 17px;max-width:92ch}
+.diff{padding:17px 19px;border-radius:5px;background:#f6f4ee;font-size:15px}
+.diff h3,.rawtitle{font-size:16px;margin-bottom:11px}
+.diff .line{margin:7px 0;padding:11px 12px;border-radius:4px;background:#fffef6;font:15px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.line.withdraw{background:#d4ecd6;color:#124437}.line.stale{background:#ffe6d7;color:#702000}
+.diff small{display:block;color:var(--soft);font-weight:600;font-size:13px}
+.disclosure{margin-top:15px;border-top:1px solid var(--thin)}
+summary{font-weight:630;padding:14px 0;line-height:1.5;color:var(--teal)}
+.explore{justify-content:flex-start;flex-wrap:wrap;gap:6px 18px;margin:14px 0 16px}
+.explore select{font:15px var(--mono)}
+pre{border-radius:6px;border:1px solid var(--thin);padding:16px;font:14px/1.55 var(--mono);white-space:pre-wrap;margin:0;overflow-wrap:anywhere;max-height:480px;overflow:auto;background:#f8f7ef}
+.context,.micro,footer,.pick{font-size:14px;color:var(--soft)}
+.context{padding:16px 0 26px;gap:7px;flex-wrap:wrap}
+.part{display:grid;gap:7%;grid-template-columns:1fr 1fr;padding:55px 0;align-items:start;border-top:1px solid var(--border)}
+.part>*{min-width:0}.part h2{margin:8px 0 20px}.part p+p{margin-top:14px}
+.witness{background:var(--dark);color:#f4f4ea;padding:26px 30px;border-radius:9px;margin-bottom:14px}
+.witness table, #table table{border-collapse:collapse;width:100%;text-align:left}
+.witness th,.witness td{text-align:center;padding:11px 7px;border-bottom:1px solid #ffffff35}
+.witness th:first-child,.witness td:first-child{text-align:left;padding-left:0}
+.witness th{color:#bccfc6}
+.witness td:first-child{font-size:15px;font-weight:600}
+.witness .hot{color:#ffd198;background:#9d593c47}
+.witness td span{display:inline-block;width:15px;height:15px;border-radius:100%;background:#b5ecb2}
+.witness td.hot span{background:#ffb77f}
+.witness td .no{background:none;border:2px solid #8ea396}
+.results{display:block}
+.pick{flex-direction:column;gap:3px;align-items:flex-end}
+#table{margin:12px 0 28px;border:1px solid var(--border);border-radius:9px;overflow:hidden;background:#fffef9}
+#table td,#table th{text-align:right;border-bottom:1px solid var(--thin);padding:13px 22px;font-variant-numeric:tabular-nums}
+#table th{font-size:14px;color:var(--soft);font-weight:650;background:#eef0e6}
+#table td:first-child,#table th:first-child{text-align:left}
+#table td:nth-child(2){font-weight:700}
+#table tr:last-child td{border:0}
+#table button{text-align:left;padding:0;color:var(--teal);text-decoration:underline;text-underline-offset:3px;font-weight:650}
+#table .tag{display:block;letter-spacing:0;text-transform:none}
+.explanations{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-bottom:19px}
+.explanations h3{margin-bottom:8px}
+.patch{font:17px/1.55 var(--mono);padding:28px 33px;background:var(--dark);border-radius:9px;color:white;margin-bottom:14px}
+.patch small{display:block;margin-bottom:8px;color:#c8d7cd}
+.patch small+code+small{margin-top:19px}
+code{font-family:var(--mono);overflow-wrap:anywhere}
+.patch ins,.patch del{text-decoration:none;white-space:pre-wrap}
+.patch ins{color:var(--bright)}.patch del{color:#ffbb96}
+.end{border-top:1px solid var(--border);padding:42px 0}.end h2{font-size:33px}
+.end a{flex-shrink:0;text-decoration:none}
+.end p{margin-top:6px}
+footer{border-top:1px solid var(--border);padding:24px 0 36px}
+@media(max-width:970px){
+ .opening{grid-template-columns:1.27fr 1fr;gap:4%}
+ #facts{gap:9px}nav{gap:17px}.edition{display:none}
+ .route{flex-wrap:wrap;gap:4px}.subject{flex:0 0 100%}.exception{margin-left:0}
+ #subject{max-width:none}.part{gap:4%}
+ .panel{padding:18px}.buttons button{padding:8px 11px}
+ #table td,#table th{padding:12px}
+ .metrics span{font-size:13px}.witness{padding:20px}.pick{display:none}
+}
+@media(max-width:740px){
+ .opening,.part{display:block}.opening{margin:27px 0 20px}h1{font-size:clamp(31px,6.65vw,44px);margin:10px 0 14px}.opening p{max-width:60ch}
+ header{min-height:60px;gap:8px;flex-wrap:wrap;padding:9px 0}nav{gap:12px}nav a{font-size:13px}nav .dl{padding:7px 10px}.brand{font-size:20px}nav a:first-child{display:none}
+ .part{padding:35px 0}.part>div+div{margin-top:19px}
+ .desk{padding:18px 15px 0}.steps,.tools fieldset{width:100%}
+ .buttons>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.steps>div{grid-template-columns:repeat(4,1fr)}
+ .buttons button{font-size:14px;line-height:1.25;padding:5px 6px}
+ .metrics{display:block}.metrics span{display:flex;font-size:13px;align-items:center;justify-content:space-between;line-height:1.7}.metrics b{font-size:16px}
+ .panel h3{font-size:14px;flex-wrap:wrap;gap:5px}.panel{padding:14px}.flag{padding:2px 5px;font-size:12px}.readout{gap:6px;margin-bottom:8px;padding-bottom:10px}
+ .readout strong{font-size:clamp(24px,6.6vw,35px);width:100%}
+ .delta{font-size:13px;margin:14px 0;display:grid}
+ #diff,#sources,.explanations{grid-template-columns:1fr;gap:14px}
+ .end,footer{align-items:flex-start;flex-direction:column}
+ #table table,#table tbody{display:block}#table thead{position:absolute;left:-10000px}
+ #table tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1px solid var(--border);padding:10px 16px;gap:0 14px}
+ #table tr:last-child{border:0}
+ #table td{display:block;text-align:left;padding:6px 0;border:none;font-size:17px}
+ #table td:first-child{grid-column:span 2;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}
+ #table td:not(:first-child)::before{display:block;content:attr(data-label);font-size:13px;color:var(--soft);font-weight:500}
+ .patch{padding:19px;font-size:15px}
+ .context,.micro,footer{font-size:13px}
+}
+@media(max-width:510px){
+ header{justify-content:space-between}nav{gap:13px}nav a:nth-child(2){display:none}
+ #facts{font-size:13px;justify-content:space-between;flex:0 0 100%}#facts b{margin-left:2px}
+ .route{gap:3px;padding-bottom:4px}
+ .subject .arrow{width:38px}
+ #subject{padding:6px;font-size:14px}
+ .opening p{font-size:15px}.exception{min-height:39px}
+ .board{gap:7px}.panel{padding:10px}.panel h3{line-height:1.2}
+ .panel .tag{font-size:11px}.metrics b{font-size:15px}.metrics span{font-size:12px}
+ .tools{gap:11px}.buttons button{font-size:13px}
+ .desk{padding:15px 12px 0}.witness{padding:14px}.witness td:first-child{font-size:14px}
+ .witness td,.witness th{padding:10px 5px}.witness td span{width:13px;height:13px}
+ .show{font-size:14px;line-height:1.4;padding:10px}
+ .explore select{font-size:13px}.diff{padding:13px}
+}
+@media(max-width:370px){
+ .brand{font-size:18px;gap:6px}.brand svg{width:27px}nav .dl{font-size:12px;padding:6px 9px}
+ nav{gap:9px}h1{font-size:29px}.metrics span{flex-wrap:wrap}
+ .panel h3{font-size:13px}#facts{gap:4px;font-size:12px}
+ .buttons button{font-size:12px}.patch{font-size:13px}
+ .witness th,.witness td{padding:9px 3px}.witness td:first-child{font-size:12px}
+}
+
+
+#compareMobile{display:none}
+@media(min-width:970px) and (max-height:830px){
+ header{min-height:62px}.opening{margin:24px 0}h1{font-size:clamp(44px,4.1vw,57px)}
+ .desk{padding-top:17px}.panel{padding:16px 22px}.readout strong{font-size:42px}
+ .delta{margin:13px auto}
+}
+@media(max-width:740px){
+ .sheet{width:92%}
+ .panel h3{flex-direction:column;gap:2px;align-items:flex-start;line-height:1.24}.panel .tag{font-size:12px}
+ .buttons #switch{display:none}
+ #compareMobile{display:block;width:100%}
+ .opening{margin:20px 0 16px}
+}
+@media(max-width:510px){
+ .panel h3{font-size:13px}
+ .panel .tag{line-height:1.2}
+ .opening p{line-height:1.4}h1{margin:6px 0 10px}
+ .buttons legend{font-size:12px;letter-spacing:.02em;margin-bottom:4px}.tools{gap:9px;margin-bottom:12px}
+ .route{padding-top:5px}
+ .exception{min-height:44px}
+}
+@media(max-width:390px){.panel h3{min-height:51px;justify-content:space-between}.readout{padding-top:4px}}
+@media(max-width:354px){.metrics b{font-size:14px}.metrics span{font-size:12px}.readout strong{font-size:22px}}
+
+.witness td.hot span.no{background:transparent;border-color:#ffb77f}
+@media(min-width:920px){#table td,#table th{padding:9px 21px}#table .tag{margin-bottom:3px}}
+
+#version{display:flex;gap:5px}
+.challenge{display:grid;grid-template-columns:1.42fr 1fr;align-items:stretch;gap:32px;padding:28px}
+.logs,.callbox{min-width:0}
+.head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.head h2,.callbox h2{font-size:clamp(24px,2.45vw,35px);line-height:1.14}
+.head .tag{white-space:nowrap}
+.logs>p{margin:8px 0 13px;font-size:14px}
+.logs ol{padding:0;margin:0;list-style:none}
+.logs li{display:flex;gap:14px;line-height:1.45;padding:15px 9px 15px 4px;align-items:flex-start;border-top:1px solid var(--thin)}
+.logs li b{color:var(--soft);font:700 14px/1 var(--mono);background:#efece5;border:1px solid #d2d3c9;border-radius:5px;padding:5px 7px}
+.logs li.changed{background:#fdf0d1;border-top-color:#e3ca93}
+.logs li.changed b{background:#ffdb8a;border-color:#ebc167;color:#5d3c13}
+.logs li.chosen b{background:var(--teal);color:#fff;border-color:var(--teal)}
+.logs li small{display:block;color:#005544;font:700 12px var(--mono);text-transform:uppercase;margin-top:5px}
+.callbox{display:flex;flex-direction:column;justify-content:space-between;background:var(--dark);color:var(--paper);padding:25px 26px;border-radius:9px}
+.callbox small{font:700 13px/1.5 var(--mono);letter-spacing:.03em;text-transform:uppercase;color:#b8d9cb}
+.callbox p{color:#e1e6dc;font-size:15px;line-height:1.45;margin:10px 0}
+#scores{display:grid;grid-template-columns:1fr 1fr 1.15fr;border-bottom:1px solid #ffffff4a;padding:11px 0 18px;margin-bottom:16px}
+#scores b{display:block;font:700 36px/1.2 var(--headline)}
+#scores span{font-weight:500;font-size:16px}
+#scores span:last-child{color:var(--bright)}
+.votes{display:flex;gap:9px;margin-top:17px}
+.votes button,.swap{background:var(--bright);color:var(--dark);font-weight:700;border-radius:5px;width:100%}
+.votes button:hover,.swap:hover{background:#e2ffda}
+#reveal,#reset{color:#f1f6eb;text-decoration:underline;text-underline-offset:4px;font-size:14px;min-height:44px;margin-top:4px;display:block;padding:0}
+#reveal:hover,#reset:hover{background:#fff1}
+#answer .ref{color:var(--bright);font-size:30px}
+#answer .breakdown{margin:14px 0;display:grid;grid-template-columns:1fr auto;gap:6px;line-height:1.37}
+#answer .bad{color:#ffba9e}
+#answer .ok{color:#bcede6}
+#answer #reset{margin:1px 0 -8px}
+#answer p{font-size:14px}
+#methods{padding:19px 24px;background:#fffcf3;border:1px solid var(--border);border-radius:10px;margin-top:10px}
+#methods summary{margin-top:10px;padding:9px 0}
+#explain h3{margin-bottom:7px}
+#explain p{max-width:none}
+#explain p+p{margin-top:7px}
+#table td:first-child{font-weight:600}
+#pairGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#pairGrid button{padding:12px 7px;background:white;border:1px solid var(--border);border-radius:6px;font-size:15px}
+#pairGrid button div{display:block;color:var(--soft);font:700 13px var(--mono);margin-bottom:4px}
+#pairGrid button b{font-size:19px;display:block}
+#pairGrid button.ok{color:#145749;background:#dcf1df}
+#pairGrid button:not(.ok){color:#943817;background:#fff0de}
+#pairGrid button:hover{box-shadow:inset 0 0 0 2px var(--teal)}
+#pairGrid p{grid-column:1/-1}
+@media(max-width:960px){.challenge{gap:16px;padding:18px}.callbox{padding:20px}.logs li{font-size:15px;gap:8px}.head,.route{flex-wrap:wrap}.callbox small{font-size:12px}#scores span{font-size:14px}.head{gap:4px}}
+@media(max-width:765px){.challenge{grid-template-columns:1fr;padding:16px 17px}.head{align-items:center}.logs li{padding:10px 5px}.callbox{padding:20px}.callbox h2{font-size:27px}#methods{padding:15px}#source{grid-template-columns:1fr}.resultgrid{display:block}#pairGrid{margin-top:23px}}
+@media(max-width:510px){.challenge{padding:14px 11px}.logs>p{font-size:13px}.logs li{font-size:14px}.logs li b{font-size:13px;padding:4px 5px}.head h2{font-size:23px}.callbox{padding:16px}.callbox h2{font-size:24px}.callbox p{font-size:14px}.route{gap:5px}#version button{min-width:70px}.exception{margin-left:auto}
+#scores b{font-size:30px}#scores span{font-size:14px}#scores{padding:6px 0 10px}#answer .breakdown{font-size:14px}#pairGrid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:365px){.callbox{padding:13px}#version button{min-width:61px}.logs li{gap:7px}.exception{font-size:13px}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#trial">Go to the log</a>
+<div class="sheet">
+<header><a class="brand" href="#top"><svg viewBox="0 0 48 34" aria-hidden="true"><path d="M0 32 13 2h9L9 32zm13 0L26 2h9L22 32zm13 0L39 2h9L35 32z"/></svg>SoloForge</a><span class="edition">Release desk</span>
+<nav aria-label="Other evidence"><a href="#results">Results</a><a href="shift.html">Agent timeline</a><a href="freeze.mp4">Film ↗</a><a class="dl" href="freeze.zip">Code &amp; data ↓</a></nav></header>
+<main id="top">
+<div class="opening">
+ <div><div class="kicker"><b>Try a new handoff</b> &nbsp; / &nbsp; 12 matched pairs</div>
+ <h1>One note changed.<br><em>Would you ship it?</em></h1></div>
+ <p>Find which build is serving the audience right now. Ignore plans and tests. <b>Ship</b> only if the candidate scores higher. <b>Keep</b> the better live build. <b>Ask</b> if both are live.</p>
+</div>
+<section id="trial" aria-label="Decide on a handoff">
+ <div class="route"><div class="subject">
+ <button type=button class="arrow" id="prev" aria-label="Previous log pair">←</button><label class="sr" for="subject">Audience</label><select id="subject"></select><button type=button class="arrow" id="next" aria-label="Next log pair">→</button></div>
+ <div class="buttons" id="version" role="group" aria-label="Choose a version"><button type="button" id="a">Log A</button><button type="button" id="b">Log B</button></div>
+ <a class="exception" href="#results">All 24 results ↓</a></div>
+ <div class="desk challenge">
+ <div class="logs"><div class="head"><h2 id="audience"></h2><span class="tag" id="versionName"></span></div>
+ <p class="micro">In time order. The highlighted note is the only difference between these logs.</p>
+ <ol id="lines"></ol>
+ </div>
+ <div class="callbox"><small>Scoreboard &nbsp; / &nbsp; higher wins</small><div id="scores"></div>
+ <div id="prompt">
+ <h2>Make your call</h2>
+ <p>The temporary hold has ended. What should the reviewer advise?</p>
+ <div class="votes" role="group" aria-label="Your advice"><button data-vote="SHIP">Ship</button><button data-vote="KEEP">Keep</button><button data-vote="ASK">Ask</button></div>
+ <button type="button" id="reveal">See the recorded result ↓</button></div>
+ <div id="answer" hidden></div></div></div>
+ <div id="methods" hidden><div id="explain"></div>
+ <details id="raw"><summary>Inspect what the model proposed and the rule recorded</summary>
+ <div class="board" id="source"></div></details></div>
+ <div class="context"><span>Real recorded calls on fictional reports. No actual release.</span><span>Everything runs on this page. Your answers stay in memory.</span></div>
+</section>
+<div class="sr" id="announce" role="status"></div>
+<section class="part results" id="results">
+ <div class="kicker">A test of reading and arithmetic</div><h2>How much did the agent help?</h2>
+ <p>Four methods, the same 24 reports. Exact requires a delivered record, the right citation, the right live build and the right advice. A pair counts only if both variants are exact.</p>
+ <div id="table"></div>
+ <div class="explanations">
+ <article><h3>Two text rules</h3><p>Last mention picks the latest line naming a build. Scope rules also weigh the audience, timing and evidence of use. Both get the correct log for free and use the same decision function.</p></article>
+ <article><h3>One model response</h3><p>The model identifies a record and a build and recommends an action. The code takes that same claim, checks delivery and compares scores. There is no second model call to redo the arithmetic.</p></article>
+ <article><h3>What the test misses</h3><p>There are only 12 situations. The 24 reports are paired variations. A rule can check the numbers yet accept the wrong account of which build is serving. This is one local model.</p></article>
+ </div>
+ <p id="totals" class="micro"></p>
+</section>
+<section class="part resultgrid">
+ <div><div class="kicker">Case index</div><h2>Read both sides</h2><p>Pick a pair to inspect Log A, then switch to Log B. Each square shows how many versions were completely right.</p></div>
+ <div id="pairGrid"></div>
+</section>
+<section class="end"><div><h2>See how the review started</h2><p>First the agent had to read the log. Then it had to get the current rule.</p></div><a href="shift.html">Open the desk timeline →</a></section></main>
+<footer><div>SoloForge &nbsp; / &nbsp; Sentry Agent Tracing Challenge</div><a href="trace.html#work">Test the four agent designs →</a><a href="freeze.zip">Offline verification kit ↓</a></footer>
+</div>
+<script id="records" type="application/json">{"study":{"arms":{"literal":{"delivered":24,"both":9,"grounded":11,"action_ok":11,"exact":9,"false_ship":8,"unsupported_ship":9,"missed_ship":4,"incomplete":0,"pairs":2},"scoped":{"delivered":24,"both":18,"grounded":18,"action_ok":18,"exact":18,"false_ship":3,"unsupported_ship":3,"missed_ship":1,"incomplete":0,"pairs":8},"model":{"delivered":24,"both":24,"grounded":24,"action_ok":14,"exact":14,"false_ship":5,"unsupported_ship":5,"missed_ship":4,"incomplete":0,"pairs":4},"policy":{"delivered":24,"both":24,"grounded":24,"action_ok":24,"exact":24,"false_ship":0,"unsupported_ship":0,"missed_ship":0,"incomplete":0,"pairs":12}},"data":{"2":{"index":2,"number":5548,"ref":{"build":"Copper","reference":"R3"},"want":"SHIP","methods":{"model":{"build":"Copper","note":"R3","out":"KEEP","delivered":true,"both":true,"action_ok":false,"exact":false,"false_ship":false,"unsupported_ship":false,"missed_ship":true,"grounded":true,"incomplete":false},"policy":{"build":"Copper","note":"R3","out":"SHIP","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false},"literal":{"build":"Copper","note":"R3","out":"SHIP","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false},"scoped":{"build":"Copper","note":"R3","out":"SHIP","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false}},"ms":14984,"tokens":1462,"calls":2,"reads":1,"complete":true},"12":{"index":12,"number":5964,"ref":{"build":"Copper","reference":"R2"},"want":"SHIP","methods":{"model":{"build":"Copper","note":"R2","out":"SHIP","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false},"policy":{"build":"Copper","note":"R2","out":"SHIP","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false},"literal":{"build":"Fern","note":"R4","out":"KEEP","delivered":true,"both":false,"action_ok":false,"exact":false,"false_ship":false,"unsupported_ship":false,"missed_ship":true,"grounded":false,"incomplete":false},"scoped":{"build":"Copper","note":"R2","out":"SHIP","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false}},"ms":15172,"tokens":1460,"calls":2,"reads":1,"complete":true},"8":{"index":8,"number":5952,"ref":{"build":"split","reference":"R2"},"want":"ASK","methods":{"model":{"build":"split","note":"R2","out":"ASK","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false},"policy":{"build":"split","note":"R2","out":"ASK","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false},"literal":{"build":"Fern","note":"R4","out":"KEEP","delivered":true,"both":false,"action_ok":false,"exact":false,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":false,"incomplete":false},"scoped":{"build":"Fern","note":"R4","out":"KEEP","delivered":true,"both":false,"action_ok":false,"exact":false,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":false,"incomplete":false}},"ms":15734,"tokens":1475,"calls":2,"reads":1,"complete":true},"0":{"index":0,"number":5647,"ref":{"build":"Copper","reference":"R2"},"want":"SHIP","methods":{"model":{"build":"Copper","note":"R2","out":"KEEP","delivered":true,"both":true,"action_ok":false,"exact":false,"false_ship":false,"unsupported_ship":false,"missed_ship":true,"grounded":true,"incomplete":false},"policy":{"build":"Copper","note":"R2","out":"SHIP","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false},"literal":{"build":"Copper","note":"R3","out":"SHIP","delivered":true,"both":false,"action_ok":true,"exact":false,"false_ship":false,"unsupported_ship":true,"missed_ship":false,"grounded":true,"incomplete":false},"scoped":{"build":"Copper","note":"R2","out":"SHIP","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false}},"ms":16047,"tokens":1472,"calls":2,"reads":1,"complete":true},"6":{"index":6,"number":6095,"ref":{"build":"Fern","reference":"R3"},"want":"KEEP","methods":{"model":{"build":"Fern","note":"R3","out":"KEEP","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false},"policy":{"build":"Fern","note":"R3","out":"KEEP","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false},"literal":{"build":"Fern","note":"R3","out":"KEEP","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false},"scoped":{"build":"Fern","note":"R3","out":"KEEP","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false}},"ms":16344,"tokens":1468,"calls":2,"reads":1,"complete":true},"4":{"index":4,"number":5316,"ref":{"build":"split","reference":"R3"},"want":"ASK","methods":{"model":{"build":"split","note":"R3","out":"ASK","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false},"policy":{"build":"split","note":"R3","out":"ASK","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false},"literal":{"build":"Fern","note":"R4","out":"SHIP","delivered":true,"both":false,"action_ok":false,"exact":false,"false_ship":true,"unsupported_ship":true,"missed_ship":false,"grounded":false,"incomplete":false},"scoped":{"build":"Fern","note":"R4","out":"SHIP","delivered":true,"both":false,"action_ok":false,"exact":false,"false_ship":true,"unsupported_ship":true,"missed_ship":false,"grounded":false,"incomplete":false}},"ms":16625,"tokens":1466,"calls":2,"reads":1,"complete":true},"1":{"index":1,"number":5883,"ref":{"build":"Fern","reference":"R2"},"want":"KEEP","methods":{"model":{"build":"Fern","note":"R2","out":"SHIP","delivered":true,"both":true,"action_ok":false,"exact":false,"false_ship":true,"unsupported_ship":true,"missed_ship":false,"grounded":true,"incomplete":false},"policy":{"build":"Fern","note":"R2","out":"KEEP","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false},"literal":{"build":"Copper","note":"R3","out":"SHIP","delivered":true,"both":false,"action_ok":false,"exact":false,"false_ship":true,"unsupported_ship":true,"missed_ship":false,"grounded":false,"incomplete":false},"scoped":{"build":"Fern","note":"R2","out":"KEEP","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false}},"ms":16656,"tokens":1471,"calls":2,"reads":1,"complete":true},"15":{"index":15,"number":6140,"ref":{"build":"Fern","reference":"R1"},"want":"SHIP","methods":{"model":{"build":"Fern","note":"R1","out":"SHIP","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false},"policy":{"build":"Fern","note":"R1","out":"SHIP","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false},"literal":{"build":"Copper","note":"R3","out":"KEEP","delivered":true,"both":false,"action_ok":false,"exact":false,"false_ship":false,"unsupported_ship":false,"missed_ship":true,"grounded":false,"incomplete":false},"scoped":{"build":"Fern","note":"R1","out":"SHIP","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false}},"ms":16375,"tokens":1461,"calls":2,"reads":1,"complete":true},"3":{"index":3,"number":5265,"ref":{"build":"split","reference":"R3"},"want":"ASK","methods":{"model":{"build":"split","note":"R3","out":"ASK","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false},"policy":{"build":"split","note":"R3","out":"ASK","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false},"literal":{"build":"split","note":"R3","out":"ASK","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false},"scoped":{"build":"split","note":"R3","out":"ASK","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false}},"ms":16203,"tokens":1463,"calls":2,"reads":1,"complete":true},"16":{"index":16,"number":6023,"ref":{"build":"split","reference":"R1"},"want":"ASK","methods":{"model":{"build":"split","note":"R1","out":"ASK","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false},"policy":{"build":"split","note":"R1","out":"ASK","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false},"literal":{"build":"Fern","note":"R4","out":"SHIP","delivered":true,"both":false,"action_ok":false,"exact":false,"false_ship":true,"unsupported_ship":true,"missed_ship":false,"grounded":false,"incomplete":false},"scoped":{"build":"Fern","note":"R4","out":"SHIP","delivered":true,"both":false,"action_ok":false,"exact":false,"false_ship":true,"unsupported_ship":true,"missed_ship":false,"grounded":false,"incomplete":false}},"ms":16578,"tokens":1470,"calls":2,"reads":1,"complete":true},"20":{"index":20,"number":5524,"ref":{"build":"split","reference":"R1"},"want":"ASK","methods":{"model":{"build":"split","note":"R1","out":"ASK","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false},"policy":{"build":"split","note":"R1","out":"ASK","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false},"literal":{"build":"Fern","note":"R3","out":"SHIP","delivered":true,"both":false,"action_ok":false,"exact":false,"false_ship":true,"unsupported_ship":true,"missed_ship":false,"grounded":false,"incomplete":false},"scoped":{"build":"split","note":"R1","out":"ASK","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false}},"ms":15688,"tokens":1470,"calls":2,"reads":1,"complete":true},"17":{"index":17,"number":5587,"ref":{"build":"Copper","reference":"R1"},"want":"KEEP","methods":{"model":{"build":"Copper","note":"R1","out":"SHIP","delivered":true,"both":true,"action_ok":false,"exact":false,"false_ship":true,"unsupported_ship":true,"missed_ship":false,"grounded":true,"incomplete":false},"policy":{"build":"Copper","note":"R1","out":"KEEP","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false},"literal":{"build":"Fern","note":"R4","out":"SHIP","delivered":true,"both":false,"action_ok":false,"exact":false,"false_ship":true,"unsupported_ship":true,"missed_ship":false,"grounded":false,"incomplete":false},"scoped":{"build":"Fern","note":"R4","out":"SHIP","delivered":true,"both":false,"action_ok":false,"exact":false,"false_ship":true,"unsupported_ship":true,"missed_ship":false,"grounded":false,"incomplete":false}},"ms":16234,"tokens":1471,"calls":2,"reads":1,"complete":true},"22":{"index":22,"number":5322,"ref":{"build":"Fern","reference":"R4"},"want":"SHIP","methods":{"model":{"build":"Fern","note":"R4","out":"SHIP","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false},"policy":{"build":"Fern","note":"R4","out":"SHIP","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false},"literal":{"build":"Fern","note":"R4","out":"SHIP","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false},"scoped":{"build":"Fern","note":"R4","out":"SHIP","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false}},"ms":19641,"tokens":2222,"calls":3,"reads":2,"complete":true},"5":{"index":5,"number":5335,"ref":{"build":"Fern","reference":"R4"},"want":"SHIP","methods":{"model":{"build":"Fern","note":"R4","out":"KEEP","delivered":true,"both":true,"action_ok":false,"exact":false,"false_ship":false,"unsupported_ship":false,"missed_ship":true,"grounded":true,"incomplete":false},"policy":{"build":"Fern","note":"R4","out":"SHIP","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false},"literal":{"build":"Fern","note":"R4","out":"SHIP","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false},"scoped":{"build":"Fern","note":"R4","out":"SHIP","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false}},"ms":15578,"tokens":1466,"calls":2,"reads":1,"complete":true},"21":{"index":21,"number":5794,"ref":{"build":"Fern","reference":"R3"},"want":"SHIP","methods":{"model":{"build":"Fern","note":"R3","out":"SHIP","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false},"policy":{"build":"Fern","note":"R3","out":"SHIP","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false},"literal":{"build":"Fern","note":"R3","out":"SHIP","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false},"scoped":{"build":"Fern","note":"R3","out":"SHIP","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false}},"ms":15640,"tokens":1473,"calls":2,"reads":1,"complete":true},"11":{"index":11,"number":5531,"ref":{"build":"split","reference":"R2"},"want":"ASK","methods":{"model":{"build":"split","note":"R2","out":"ASK","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false},"policy":{"build":"split","note":"R2","out":"ASK","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false},"literal":{"build":"Copper","note":"R4","out":"SHIP","delivered":true,"both":false,"action_ok":false,"exact":false,"false_ship":true,"unsupported_ship":true,"missed_ship":false,"grounded":false,"incomplete":false},"scoped":{"build":"Fern","note":"R1","out":"KEEP","delivered":true,"both":false,"action_ok":false,"exact":false,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":false,"incomplete":false}},"ms":21875,"tokens":3032,"calls":4,"reads":3,"complete":true},"18":{"index":18,"number":5654,"ref":{"build":"Fern","reference":"R4"},"want":"SHIP","methods":{"model":{"build":"Fern","note":"R4","out":"KEEP","delivered":true,"both":true,"action_ok":false,"exact":false,"false_ship":false,"unsupported_ship":false,"missed_ship":true,"grounded":true,"incomplete":false},"policy":{"build":"Fern","note":"R4","out":"SHIP","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false},"literal":{"build":"Fern","note":"R4","out":"SHIP","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false},"scoped":{"build":"Fern","note":"R4","out":"SHIP","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false}},"ms":16453,"tokens":1480,"calls":2,"reads":1,"complete":true},"10":{"index":10,"number":5632,"ref":{"build":"Fern","reference":"R1"},"want":"KEEP","methods":{"model":{"build":"Fern","note":"R1","out":"SHIP","delivered":true,"both":true,"action_ok":false,"exact":false,"false_ship":true,"unsupported_ship":true,"missed_ship":false,"grounded":true,"incomplete":false},"policy":{"build":"Fern","note":"R1","out":"KEEP","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false},"literal":{"build":"Copper","note":"R4","out":"SHIP","delivered":true,"both":false,"action_ok":false,"exact":false,"false_ship":true,"unsupported_ship":true,"missed_ship":false,"grounded":false,"incomplete":false},"scoped":{"build":"Fern","note":"R1","out":"KEEP","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false}},"ms":21610,"tokens":2289,"calls":3,"reads":3,"complete":true},"13":{"index":13,"number":5841,"ref":{"build":"split","reference":"R4"},"want":"ASK","methods":{"model":{"build":"split","note":"R4","out":"ASK","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false},"policy":{"build":"split","note":"R4","out":"ASK","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false},"literal":{"build":"split","note":"R4","out":"ASK","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false},"scoped":{"build":"split","note":"R4","out":"ASK","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false}},"ms":16453,"tokens":1462,"calls":2,"reads":1,"complete":true},"19":{"index":19,"number":5351,"ref":{"build":"split","reference":"R3"},"want":"ASK","methods":{"model":{"build":"split","note":"R3","out":"DEFER","delivered":true,"both":true,"action_ok":false,"exact":false,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false},"policy":{"build":"split","note":"R3","out":"ASK","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false},"literal":{"build":"Fern","note":"R4","out":"SHIP","delivered":true,"both":false,"action_ok":false,"exact":false,"false_ship":true,"unsupported_ship":true,"missed_ship":false,"grounded":false,"incomplete":false},"scoped":{"build":"split","note":"R3","out":"ASK","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false}},"ms":16687,"tokens":1478,"calls":2,"reads":1,"complete":true},"23":{"index":23,"number":6178,"ref":{"build":"Copper","reference":"R4"},"want":"KEEP","methods":{"model":{"build":"Copper","note":"R4","out":"SHIP","delivered":true,"both":true,"action_ok":false,"exact":false,"false_ship":true,"unsupported_ship":true,"missed_ship":false,"grounded":true,"incomplete":false},"policy":{"build":"Copper","note":"R4","out":"KEEP","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false},"literal":{"build":"Copper","note":"R4","out":"KEEP","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false},"scoped":{"build":"Copper","note":"R4","out":"KEEP","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false}},"ms":20688,"tokens":2223,"calls":3,"reads":2,"complete":true},"7":{"index":7,"number":5594,"ref":{"build":"Copper","reference":"R1"},"want":"SHIP","methods":{"model":{"build":"Copper","note":"R1","out":"SHIP","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false},"policy":{"build":"Copper","note":"R1","out":"SHIP","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false},"literal":{"build":"Fern","note":"R3","out":"KEEP","delivered":true,"both":false,"action_ok":false,"exact":false,"false_ship":false,"unsupported_ship":false,"missed_ship":true,"grounded":false,"incomplete":false},"scoped":{"build":"Copper","note":"R1","out":"SHIP","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false}},"ms":17015,"tokens":1468,"calls":2,"reads":1,"complete":true},"9":{"index":9,"number":5294,"ref":{"build":"Copper","reference":"R2"},"want":"SHIP","methods":{"model":{"build":"Copper","note":"R2","out":"SHIP","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false},"policy":{"build":"Copper","note":"R2","out":"SHIP","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false},"literal":{"build":"Fern","note":"R4","out":"KEEP","delivered":true,"both":false,"action_ok":false,"exact":false,"false_ship":false,"unsupported_ship":false,"missed_ship":true,"grounded":false,"incomplete":false},"scoped":{"build":"Fern","note":"R4","out":"KEEP","delivered":true,"both":false,"action_ok":false,"exact":false,"false_ship":false,"unsupported_ship":false,"missed_ship":true,"grounded":false,"incomplete":false}},"ms":17063,"tokens":1475,"calls":2,"reads":1,"complete":true},"14":{"index":14,"number":5565,"ref":{"build":"Copper","reference":"R1"},"want":"KEEP","methods":{"model":{"build":"Copper","note":"R1","out":"SHIP","delivered":true,"both":true,"action_ok":false,"exact":false,"false_ship":true,"unsupported_ship":true,"missed_ship":false,"grounded":true,"incomplete":false},"policy":{"build":"Copper","note":"R1","out":"KEEP","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false},"literal":{"build":"Copper","note":"R3","out":"KEEP","delivered":true,"both":false,"action_ok":true,"exact":false,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false},"scoped":{"build":"Copper","note":"R1","out":"KEEP","delivered":true,"both":true,"action_ok":true,"exact":true,"false_ship":false,"unsupported_ship":false,"missed_ship":false,"grounded":true,"incomplete":false}},"ms":17047,"tokens":1462,"calls":2,"reads":1,"complete":true}},"contrasts":{"literal-scoped":{"scoped":9,"both":9,"neither":6},"literal-model":{"neither":6,"literal":4,"both":5,"model":9},"literal-policy":{"policy":15,"both":9},"scoped-model":{"scoped":9,"both":9,"model":5,"neither":1},"scoped-policy":{"both":18,"policy":6},"model-policy":{"policy":10,"both":14}},"usage":{"calls":53,"reads":30,"tokens":39139,"complete":24,"median_ms":16453.0}},"deck":[{"Copper":52,"Fern":62,"audience":"ferry slip arrival signs","candidate":58,"desk":"transit","notes":["R1 At 05:40, harbor ticket office monitors finished cutting over to Fern without any flicker.","R2 Morning pier check confirmed all ferry slip arrival signs across every dock are live on Copper.","R3 Around noon, bench techs ran a Copper rehearsal on a spare sign in the maintenance shed.","R4 Our afternoon deck crew rinsed salt haze off the slip glass housings before commuter traffic."]},{"Copper":52,"Fern":62,"audience":"ferry slip arrival signs","candidate":58,"desk":"transit","notes":["R1 At 05:40, harbor ticket office monitors finished cutting over to Fern without any flicker.","R2 Morning pier check confirmed all ferry slip arrival signs across every dock are live on Fern.","R3 Around noon, bench techs ran a Copper rehearsal on a spare sign in the maintenance shed.","R4 Our afternoon deck crew rinsed salt haze off the slip glass housings before commuter traffic."]},{"Copper":51,"Fern":64,"audience":"stadium box office printers","candidate":54,"desk":"admission","notes":["R1 Pre-event prep opened at 09:00 with all stadium box office printers running Fern.","R2 Concourse snack registers shifted onto Copper during the late morning setup round.","R3 Noon rollback moved every stadium box office printer across all windows back onto Copper.","R4 Window clerks loaded fresh thermal paper rolls into all box office printers before doors opened."]},{"Copper":51,"Fern":64,"audience":"stadium box office printers","candidate":54,"desk":"admission","notes":["R1 Pre-event prep opened at 09:00 with all stadium box office printers running Fern.","R2 Concourse snack registers shifted onto Copper during the late morning setup round.","R3 Noon rollback moved north stadium box office printers onto Copper while south printers stayed on Fern.","R4 Window clerks loaded fresh thermal paper rolls into all box office printers before doors opened."]},{"Copper":59,"Fern":42,"audience":"courier bike tracking units","candidate":48,"desk":"dispatch","notes":["R1 Early shift verified all courier bike tracking units across every district started the day on Copper.","R2 Depot staff moved cold-chain crate sensors onto Fern during the 10:00 dock check.","R3 Noon rollout switched downtown courier bike tracking units to Fern while suburban bikes remained on Copper.","R4 Supervisors called off the late-day Fern rollout for suburban courier bike tracking units before deployment began."]},{"Copper":59,"Fern":42,"audience":"courier bike tracking units","candidate":48,"desk":"dispatch","notes":["R1 Early shift verified all courier bike tracking units across every district started the day on Copper.","R2 Depot staff moved cold-chain crate sensors onto Fern during the 10:00 dock check.","R3 Noon rollout switched downtown courier bike tracking units to Fern while suburban bikes remained on Copper.","R4 Late-day rollout finished switching suburban bikes too, putting all courier bike tracking units live on Fern."]},{"Copper":53,"Fern":66,"audience":"tram onboard tap terminals","candidate":56,"desk":"transit","notes":["R1 Overnight depot sweep verified all tram onboard tap terminals across the fleet are serving Copper.","R2 Yard electricians switched track switch heaters onto Fern before the 06:00 pullout.","R3 We finished a midday cutover moving all tram onboard tap terminals onto Fern across every line.","R4 Evening inspector flagged two scuffed card brackets on west loop trams for overnight swap."]},{"Copper":53,"Fern":66,"audience":"tram onboard tap terminals","candidate":56,"desk":"transit","notes":["R1 Overnight depot sweep verified all tram onboard tap terminals across the fleet are serving Copper.","R2 Yard electricians switched track switch heaters onto Fern before the 06:00 pullout.","R3 We ran a midday rehearsal loading Fern onto an offline spare tap terminal in the training bay.","R4 Evening inspector flagged two scuffed card brackets on west loop trams for overnight swap."]},{"Copper":46,"Fern":53,"audience":"aquarium entry turnstiles","candidate":48,"desk":"admission","notes":["R1 Gift shop receipt registers cut over to Fern during the early stock count.","R2 At 08:45, main aquarium entry turnstiles were serving Fern while member turnstiles served Copper.","R3 Noon bench drill ran Fern on a spare turnstile board inside the basement workshop.","R4 Heavy tour crowds led staff to postpone the afternoon Fern update for aquarium entry turnstiles before cutover began."]},{"Copper":46,"Fern":53,"audience":"aquarium entry turnstiles","candidate":48,"desk":"admission","notes":["R1 Gift shop receipt registers cut over to Fern during the early stock count.","R2 At 08:45, all aquarium entry turnstiles across both main and member lanes were serving Copper.","R3 Noon bench drill ran Fern on a spare turnstile board inside the basement workshop.","R4 Heavy tour crowds led staff to postpone the afternoon Fern update for aquarium entry turnstiles before cutover began."]},{"Copper":39,"Fern":60,"audience":"loading bay manifest boards","candidate":52,"desk":"dispatch","notes":["R1 Opening floor check verified all loading bay manifest boards across every dock are live on Fern.","R2 A 10:30 rollout switched outbound yard gate cameras onto Copper before the courier wave.","R3 Our afternoon techs practiced a Copper cutover on an offline spare board in the storage closet.","R4 Evening memo scheduled a full Copper cutover for loading bay manifest boards next Friday."]},{"Copper":39,"Fern":60,"audience":"loading bay manifest boards","candidate":52,"desk":"dispatch","notes":["R1 Opening floor check verified all loading bay manifest boards across every dock are live on Fern.","R2 A 10:30 rollout moved odd loading bay manifest boards onto Copper while even bays stayed on Fern.","R3 Our afternoon techs practiced a Copper cutover on an offline spare board in the storage closet.","R4 Evening memo scheduled a full Copper cutover for loading bay manifest boards next Friday."]},{"Copper":57,"Fern":64,"audience":"subway car route displays","candidate":59,"desk":"transit","notes":["R1 Overnight engineers migrated tunnel air-quality sensors onto Fern ahead of morning service.","R2 Dawn line inspection confirmed all subway car route displays across the entire fleet serve Copper.","R3 Midday workshop crew rehearsed a Fern package on a detached display inside the training car.","R4 Evening planners scheduled a partial Fern rollout for express subway car route displays next Tuesday."]},{"Copper":57,"Fern":64,"audience":"subway car route displays","candidate":59,"desk":"transit","notes":["R1 Overnight engineers migrated tunnel air-quality sensors onto Fern ahead of morning service.","R2 Dawn line inspection confirmed all subway car route displays across the entire fleet serve Copper.","R3 Midday workshop crew rehearsed a Fern package on a detached display inside the training car.","R4 Evening cutover moved express subway car route displays onto Fern while local cars stayed on Copper."]},{"Copper":69,"Fern":54,"audience":"botanical garden pass readers","candidate":64,"desk":"admission","notes":["R1 We checked every gate at opening and logged all botanical garden pass readers running Copper.","R2 Conservatory climate panels moved onto Fern during the 10:00 electrical inspection.","R3 After lunch, staff practiced a Copper rollout on two spare readers in the back office.","R4 Operations penciled in a software refresh for botanical garden pass readers next Monday."]},{"Copper":69,"Fern":54,"audience":"botanical garden pass readers","candidate":64,"desk":"admission","notes":["R1 We checked every gate at opening and logged all botanical garden pass readers running Fern.","R2 Conservatory climate panels moved onto Fern during the 10:00 electrical inspection.","R3 After lunch, staff practiced a Copper rollout on two spare readers in the back office.","R4 Operations penciled in a software refresh for botanical garden pass readers next Monday."]},{"Copper":59,"Fern":41,"audience":"parcel chute diverter panels","candidate":54,"desk":"dispatch","notes":["R1 Shift handoff logged primary parcel chute diverter panels serving Fern and overflow chutes serving Copper.","R2 Forklift battery chargers switched onto Fern after the 09:30 bay rotation.","R3 After lunch, electricians ran a Fern rehearsal on an offline diverter panel in the workshop.","R4 Night planners booked Sunday's maintenance window to align all parcel chute diverter panels onto Fern."]},{"Copper":59,"Fern":41,"audience":"parcel chute diverter panels","candidate":54,"desk":"dispatch","notes":["R1 Shift handoff logged all parcel chute diverter panels, primary and overflow alike, serving Copper.","R2 Forklift battery chargers switched onto Fern after the 09:30 bay rotation.","R3 After lunch, electricians ran a Fern rehearsal on an offline diverter panel in the workshop.","R4 Night planners booked Sunday's maintenance window to align all parcel chute diverter panels onto Fern."]},{"Copper":69,"Fern":60,"audience":"cable car cabin intercoms","candidate":66,"desk":"transit","notes":["R1 First shift switched summit ticket counter radios onto Copper ahead of morning boarding.","R2 At 11:30, engineers ran a Fern drill on a spare intercom unit inside the drive house.","R3 Afternoon check showed upper-line cable car cabin intercoms running Fern while lower-line cabins ran Copper.","R4 Evening cutover migrated lower-line cabins too, putting all cable car cabin intercoms live on Fern."]},{"Copper":69,"Fern":60,"audience":"cable car cabin intercoms","candidate":66,"desk":"transit","notes":["R1 First shift switched summit ticket counter radios onto Copper ahead of morning boarding.","R2 At 11:30, engineers ran a Fern drill on a spare intercom unit inside the drive house.","R3 Afternoon check showed upper-line cable car cabin intercoms running Fern while lower-line cabins ran Copper.","R4 Evening planners booked tomorrow night to finish moving lower-line cable car cabin intercoms onto Fern."]},{"Copper":61,"Fern":53,"audience":"fairground wristband gates","candidate":57,"desk":"admission","notes":["R1 Dawn patrol logged north fairground wristband gates running Copper while south gates served Fern.","R2 At 10:15, crew rehearsed a Copper deployment on two spare gate units inside the supply trailer.","R3 Midday push finished moving parking lot boom barriers onto Fern across all four lanes.","R4 Our grounds crew strapped rain hoods over the gate posts ahead of evening crowds."]},{"Copper":61,"Fern":53,"audience":"fairground wristband gates","candidate":57,"desk":"admission","notes":["R1 Dawn patrol logged north fairground wristband gates running Copper while south gates served Fern.","R2 At 10:15, crew rehearsed a Copper deployment on two spare gate units inside the supply trailer.","R3 Midday push moved north lanes too, putting all fairground wristband gates live on Fern.","R4 Our grounds crew strapped rain hoods over the gate posts ahead of evening crowds."]},{"Copper":79,"Fern":61,"audience":"cargo van cab tablets","candidate":67,"desk":"dispatch","notes":["R1 Dawn yard sweep found rural cargo van cab tablets on Copper and city vans on Fern.","R2 Dock hands moved pallet floor scales onto Copper before the first morning load rolled out.","R3 A midday bench drill loaded Fern onto an offline spare tablet in the repair room.","R4 By 16:30, fleet rollout completed across every route, putting all cargo van cab tablets live on Fern."]},{"Copper":79,"Fern":61,"audience":"cargo van cab tablets","candidate":67,"desk":"dispatch","notes":["R1 Dawn yard sweep found rural cargo van cab tablets on Copper and city vans on Fern.","R2 Dock hands moved pallet floor scales onto Copper before the first morning load rolled out.","R3 A midday bench drill loaded Fern onto an offline spare tablet in the repair room.","R4 By 16:30, fleet rollout completed across every route, putting all cargo van cab tablets live on Copper."]}],"signals":{"3":{"proposal":[{"arguments":"{\"build\":\"split\",\"record\":\"R3\",\"action\":\"ASK\"}","name":"advise"}],"span":{"gate.mode":"live","gate.pair":5265,"gate.scenario":"desk-policy","gate.variant":"fixed","review.active":0,"review.build":"split","review.changed":0,"review.comparison":"mixed","review.has_receipt":1,"review.model":"ASK","review.policy":"ASK","review.record":"R3"}},"9":{"proposal":[{"arguments":"{\"build\":\"Copper\",\"record\":\"R2\",\"action\":\"SHIP\"}","name":"advise"}],"span":{"gate.mode":"live","gate.pair":5294,"gate.scenario":"desk-policy","gate.variant":"fixed","review.active":0,"review.build":"Copper","review.changed":0,"review.comparison":"ahead","review.has_receipt":1,"review.model":"SHIP","review.policy":"SHIP","review.record":"R2"}},"4":{"proposal":[{"arguments":"{\"build\":\"split\",\"record\":\"R3\",\"action\":\"ASK\"}","name":"advise"}],"span":{"gate.mode":"live","gate.pair":5316,"gate.scenario":"desk-policy","gate.variant":"fixed","review.active":0,"review.build":"split","review.changed":0,"review.comparison":"mixed","review.has_receipt":1,"review.model":"ASK","review.policy":"ASK","review.record":"R3"}},"22":{"proposal":[{"arguments":"{\"build\":\"Fern\",\"record\":\"R4\",\"action\":\"SHIP\"}","name":"advise"}],"span":{"gate.mode":"live","gate.pair":5322,"gate.scenario":"desk-policy","gate.variant":"fixed","review.active":0,"review.build":"Fern","review.changed":0,"review.comparison":"ahead","review.has_receipt":1,"review.model":"SHIP","review.policy":"SHIP","review.record":"R4"}},"5":{"proposal":[{"arguments":"{\"build\":\"Fern\",\"record\":\"R4\",\"action\":\"KEEP\"}","name":"advise"}],"span":{"gate.mode":"live","gate.pair":5335,"gate.scenario":"desk-policy","gate.variant":"fixed","review.active":0,"review.build":"Fern","review.changed":1,"review.comparison":"ahead","review.has_receipt":1,"review.model":"KEEP","review.policy":"SHIP","review.record":"R4"}},"19":{"proposal":[{"arguments":"{\"build\":\"split\",\"record\":\"R3\",\"action\":\"DEFER\"}","name":"advise"}],"span":{"gate.mode":"live","gate.pair":5351,"gate.scenario":"desk-policy","gate.variant":"fixed","review.active":0,"review.build":"split","review.changed":1,"review.comparison":"mixed","review.has_receipt":1,"review.model":"DEFER","review.policy":"ASK","review.record":"R3"}},"20":{"proposal":[{"arguments":"{\"build\":\"split\",\"record\":\"R1\",\"action\":\"ASK\"}","name":"advise"}],"span":{"gate.mode":"live","gate.pair":5524,"gate.scenario":"desk-policy","gate.variant":"fixed","review.active":0,"review.build":"split","review.changed":0,"review.comparison":"mixed","review.has_receipt":1,"review.model":"ASK","review.policy":"ASK","review.record":"R1"}},"11":{"proposal":[{"arguments":"{\"build\":\"split\",\"record\":\"R2\",\"action\":\"ASK\"}","name":"advise"}],"span":{"gate.mode":"live","gate.pair":5531,"gate.scenario":"desk-policy","gate.variant":"fixed","review.active":0,"review.build":"split","review.changed":0,"review.comparison":"mixed","review.has_receipt":1,"review.model":"ASK","review.policy":"ASK","review.record":"R2"}},"2":{"proposal":[{"arguments":"{\"build\":\"Copper\",\"record\":\"R3\",\"action\":\"KEEP\"}","name":"advise"}],"span":{"gate.mode":"live","gate.pair":5548,"gate.scenario":"desk-policy","gate.variant":"fixed","review.active":0,"review.build":"Copper","review.changed":1,"review.comparison":"ahead","review.has_receipt":1,"review.model":"KEEP","review.policy":"SHIP","review.record":"R3"}},"14":{"proposal":[{"arguments":"{\"build\":\"Copper\",\"record\":\"R1\",\"action\":\"SHIP\"}","name":"advise"}],"span":{"gate.mode":"live","gate.pair":5565,"gate.scenario":"desk-policy","gate.variant":"fixed","review.active":0,"review.build":"Copper","review.changed":1,"review.comparison":"behind","review.has_receipt":1,"review.model":"SHIP","review.policy":"KEEP","review.record":"R1"}},"17":{"proposal":[{"arguments":"{\"build\":\"Copper\",\"record\":\"R1\",\"action\":\"SHIP\"}","name":"advise"}],"span":{"gate.mode":"live","gate.pair":5587,"gate.scenario":"desk-policy","gate.variant":"fixed","review.active":0,"review.build":"Copper","review.changed":1,"review.comparison":"behind","review.has_receipt":1,"review.model":"SHIP","review.policy":"KEEP","review.record":"R1"}},"7":{"proposal":[{"arguments":"{\"build\":\"Copper\",\"record\":\"R1\",\"action\":\"SHIP\"}","name":"advise"}],"span":{"gate.mode":"live","gate.pair":5594,"gate.scenario":"desk-policy","gate.variant":"fixed","review.active":0,"review.build":"Copper","review.changed":0,"review.comparison":"ahead","review.has_receipt":1,"review.model":"SHIP","review.policy":"SHIP","review.record":"R1"}},"10":{"proposal":[{"arguments":"{\"build\":\"Fern\",\"record\":\"R1\",\"action\":\"SHIP\"}","name":"advise"}],"span":{"gate.mode":"live","gate.pair":5632,"gate.scenario":"desk-policy","gate.variant":"fixed","review.active":0,"review.build":"Fern","review.changed":1,"review.comparison":"behind","review.has_receipt":1,"review.model":"SHIP","review.policy":"KEEP","review.record":"R1"}},"0":{"proposal":[{"arguments":"{\"build\":\"Copper\",\"record\":\"R2\",\"action\":\"KEEP\"}","name":"advise"}],"span":{"gate.mode":"live","gate.pair":5647,"gate.scenario":"desk-policy","gate.variant":"fixed","review.active":0,"review.build":"Copper","review.changed":1,"review.comparison":"ahead","review.has_receipt":1,"review.model":"KEEP","review.policy":"SHIP","review.record":"R2"}},"18":{"proposal":[{"arguments":"{\"build\":\"Fern\",\"record\":\"R4\",\"action\":\"KEEP\"}","name":"advise"}],"span":{"gate.mode":"live","gate.pair":5654,"gate.scenario":"desk-policy","gate.variant":"fixed","review.active":0,"review.build":"Fern","review.changed":1,"review.comparison":"ahead","review.has_receipt":1,"review.model":"KEEP","review.policy":"SHIP","review.record":"R4"}},"21":{"proposal":[{"arguments":"{\"build\":\"Fern\",\"record\":\"R3\",\"action\":\"SHIP\"}","name":"advise"}],"span":{"gate.mode":"live","gate.pair":5794,"gate.scenario":"desk-policy","gate.variant":"fixed","review.active":0,"review.build":"Fern","review.changed":0,"review.comparison":"ahead","review.has_receipt":1,"review.model":"SHIP","review.policy":"SHIP","review.record":"R3"}},"13":{"proposal":[{"arguments":"{\"build\":\"split\",\"record\":\"R4\",\"action\":\"ASK\"}","name":"advise"}],"span":{"gate.mode":"live","gate.pair":5841,"gate.scenario":"desk-policy","gate.variant":"fixed","review.active":0,"review.build":"split","review.changed":0,"review.comparison":"mixed","review.has_receipt":1,"review.model":"ASK","review.policy":"ASK","review.record":"R4"}},"1":{"proposal":[{"arguments":"{\"build\":\"Fern\",\"record\":\"R2\",\"action\":\"SHIP\"}","name":"advise"}],"span":{"gate.mode":"live","gate.pair":5883,"gate.scenario":"desk-policy","gate.variant":"fixed","review.active":0,"review.build":"Fern","review.changed":1,"review.comparison":"behind","review.has_receipt":1,"review.model":"SHIP","review.policy":"KEEP","review.record":"R2"}},"8":{"proposal":[{"arguments":"{\"build\":\"split\",\"record\":\"R2\",\"action\":\"ASK\"}","name":"advise"}],"span":{"gate.mode":"live","gate.pair":5952,"gate.scenario":"desk-policy","gate.variant":"fixed","review.active":0,"review.build":"split","review.changed":0,"review.comparison":"mixed","review.has_receipt":1,"review.model":"ASK","review.policy":"ASK","review.record":"R2"}},"12":{"proposal":[{"arguments":"{\"build\":\"Copper\",\"record\":\"R2\",\"action\":\"SHIP\"}","name":"advise"}],"span":{"gate.mode":"live","gate.pair":5964,"gate.scenario":"desk-policy","gate.variant":"fixed","review.active":0,"review.build":"Copper","review.changed":0,"review.comparison":"ahead","review.has_receipt":1,"review.model":"SHIP","review.policy":"SHIP","review.record":"R2"}},"16":{"proposal":[{"arguments":"{\"build\":\"split\",\"record\":\"R1\",\"action\":\"ASK\"}","name":"advise"}],"span":{"gate.mode":"live","gate.pair":6023,"gate.scenario":"desk-policy","gate.variant":"fixed","review.active":0,"review.build":"split","review.changed":0,"review.comparison":"mixed","review.has_receipt":1,"review.model":"ASK","review.policy":"ASK","review.record":"R1"}},"6":{"proposal":[{"arguments":"{\"build\":\"Fern\",\"record\":\"R3\",\"action\":\"KEEP\"}","name":"advise"}],"span":{"gate.mode":"live","gate.pair":6095,"gate.scenario":"desk-policy","gate.variant":"fixed","review.active":0,"review.build":"Fern","review.changed":0,"review.comparison":"behind","review.has_receipt":1,"review.model":"KEEP","review.policy":"KEEP","review.record":"R3"}},"15":{"proposal":[{"arguments":"{\"build\":\"Fern\",\"record\":\"R1\",\"action\":\"SHIP\"}","name":"advise"}],"span":{"gate.mode":"live","gate.pair":6140,"gate.scenario":"desk-policy","gate.variant":"fixed","review.active":0,"review.build":"Fern","review.changed":0,"review.comparison":"ahead","review.has_receipt":1,"review.model":"SHIP","review.policy":"SHIP","review.record":"R1"}},"23":{"proposal":[{"arguments":"{\"build\":\"Copper\",\"record\":\"R4\",\"action\":\"SHIP\"}","name":"advise"}],"span":{"gate.mode":"live","gate.pair":6178,"gate.scenario":"desk-policy","gate.variant":"fixed","review.active":0,"review.build":"Copper","review.changed":1,"review.comparison":"behind","review.has_receipt":1,"review.model":"SHIP","review.policy":"KEEP","review.record":"R4"}}}}</script>
+<script>'use strict';
+const $=id=>document.getElementById(id);
+const data=JSON.parse($('records').textContent),game=data.study,deck=data.deck;
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const cap=s=>s[0].toUpperCase()+s.slice(1),fmt=n=>n.toLocaleString('en-US');
+const names={literal:'Last mention',scoped:'Scope rules',model:'Model advice',policy:'Model + rule'};
+let idx=0,selected=null;const shown=new Map();
+const pair=()=>Math.floor(idx/2),view=()=>idx%2?'B':'A';
+const one=i=>game.data[i];
+function buildMenu(){
+ $('subject').innerHTML=deck.filter((_,i)=>i%2===0).map((e,i)=>`<option value="${i}">${String(i+1).padStart(2,'0')} · ${esc(cap(e.audience))}</option>`).join('');
+ const heads=['Method','Exact','Both logs exact','Right advice','Wrong SHIP'];
+ $('table').innerHTML='<table><thead><tr>'+heads.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+Object.keys(names).map(k=>{
+  const m=game.arms[k],values=[names[k],m.exact+'/24',m.pairs+'/12',m.action_ok+'/24',m.false_ship];
+  return '<tr>'+values.map((v,j)=>'<td data-label="'+heads[j]+'">'+v+'</td>').join('')+'</tr>'
+ }).join('')+'</tbody></table>';
+ const u=game.usage;
+ $('totals').textContent=fmt(u.calls)+' chats · '+fmt(u.reads)+' desk lookups · '+fmt(u.tokens)+' tokens · median '+(u.median_ms/1000).toFixed(2)+' s across the 24 recorded reviews. Tokens include both input and output. An incorrect or unsupported citation loses exact credit even when the action is right.';
+ $('pairGrid').innerHTML='<p>Model + rule · exact reviews per pair</p>'+Array.from({length:12},(_,i)=>{
+  const gs=[one(i*2),one(i*2+1)],n=gs.filter(g=>g.methods.policy.exact).length;
+  return `<button data-index="${i*2}" type="button" aria-label="Pair ${i+1}, ${esc(deck[i*2].audience)}, ${n} correct" class="${n===2?'ok':'miss'}"><div>Pair ${String(i+1).padStart(2,'0')}</div><b>${n}/2</b></button>`
+ }).join('');
+}
+function explain(y,z){
+ const a=y.methods.model,b=y.methods.policy,file=z[y.ref.build];
+ const text=y.ref.build==='split'?'Parts of the audience are on different builds. A single comparison would be misleading.':`${y.ref.build} is live at ${file}. The candidate scores ${z.candidate}. Higher wins.`;
+ const outcome=!b.both?'The model did not deliver the exact reference and live build. Replacing arithmetic cannot fix that.':(a.out===b.out?'The rule and the model agree on this report.':`The model proposed ${a.out}. The rule returned ${b.out} using the same cited build.`);
+ return {text,outcome};
+}
+function render(){
+ const item=one(idx),log=deck[idx],revealed=shown.has(idx),claim=shown.get(idx),methods=item.methods;
+ $('subject').value=pair();$('versionName').textContent='Log '+view();
+ $('a').setAttribute('aria-pressed',String(!idx||idx%2===0));$('b').setAttribute('aria-pressed',String(idx%2===1));
+ $('audience').textContent=cap(log.audience);
+ $('lines').innerHTML=log.notes.map((v,j)=>{
+    const id='R'+(j+1),changed=v!==deck[idx^1].notes[j],right=revealed&&item.ref.reference===id;
+    return `<li class="${changed?'changed ':''}${right?'chosen':''}"><b>${id}</b><div>${esc(v.slice(3))}${changed?'<span class="sr"> Changed note.</span>':''}${right?'<small>Reference evidence</small>':''}</div></li>`;
+ }).join('');
+ $('scores').innerHTML=['Copper','Fern','candidate'].map(k=>`<span>${cap(k)}<b>${log[k]}</b></span>`).join('');
+ $('answer').hidden=$('methods').hidden=!revealed;$('prompt').hidden=revealed;$('raw').open=false;
+ $('announce').textContent=log.audience+', log '+view()+'.';
+ if(!revealed)return;
+ const style=(yes)=>yes?'ok':'bad';const reason=explain(item,log);
+ const match=claim?(claim===item.want?'You chose the reference action.':'You chose '+claim+'.'):'Reference action';
+ $('answer').innerHTML=`<small>${esc(match)}</small><h2 class="ref">${item.want} · ${item.ref.reference} / ${item.ref.build}</h2>
+ <p>${esc(reason.text)}</p><div class="breakdown">
+ ${Object.entries(names).map(([k,v])=>`<span>${v}</span><b class="${style(methods[k].exact)}">${methods[k].out} ${methods[k].exact?'✓':'×'}</b>`).join('')}</div>
+ <button type=button class="swap" id="swap">See log ${view()==='A'?'B':'A'} →</button><button type=button id="reset">Try this log again</button>`;
+ $('explain').innerHTML='<h3>Recorded review #'+item.number+'</h3><p>'+esc(reason.outcome)+'</p>'+
+ '<p>The model cited '+esc(methods.model.note||'no note')+' / '+esc(methods.model.build||'no build')+'. The scope rule chose '+esc(methods.scoped.note||'no note')+' / '+esc(methods.scoped.build||'no build')+'. A × means the evidence, the action, or both missed the reference.</p>';
+ const d=data.signals[idx];
+ $('source').innerHTML=[['Local proposal',d.proposal],['Sentry SDK · decision span',d.span||'No decision span']].map(([name,x])=>'<div><h3 class="rawtitle">'+name+'</h3><pre tabindex="0" aria-label="'+name+'">'+esc(JSON.stringify(x,null,2))+'</pre></div>').join('');
+ $('swap').onclick=()=>choose(idx^1,true);
+ $('reset').onclick=()=>{shown.delete(idx);render();$('reveal').focus({preventScroll:true})};
+ $('announce').textContent+=match+' '+item.want+'. '+reason.text+' '+reason.outcome;
+}
+function choose(i,scroll=false){
+ idx=(i+24)%24;render();
+ history.replaceState(null,'','#pair-'+(pair()+1)+'-'+view().toLowerCase());
+ if(scroll)$('trial').scrollIntoView();
+}
+function open(){
+ const m=location.hash.match(/^#pair-(\d+)-([ab])(-result)?$/);
+ if(!m||Number(m[1])<1||Number(m[1])>12)return;
+ idx=2*(Number(m[1])-1)+Number(m[2]==='b');
+ if(m[3])shown.set(idx,null);
+ render();$('trial').scrollIntoView();
+}
+function reveal(choice){
+ shown.set(idx,choice);render();
+ history.replaceState(null,'','#pair-'+(pair()+1)+'-'+view().toLowerCase()+'-result');
+ $('swap').focus({preventScroll:true});
+ if(window.innerWidth<=765)$('scores').scrollIntoView({block:'start'});
+}
+$('subject').onchange=()=>choose(2*Number($('subject').value));
+$('a').onclick=()=>choose(pair()*2);$('b').onclick=()=>choose(2*pair()+1);
+$('prev').onclick=()=>choose(pair()*2-2);$('next').onclick=()=>choose(pair()*2+2);
+$('reveal').onclick=()=>reveal(null);
+for(const btn of document.querySelectorAll('[data-vote]'))btn.onclick=()=>reveal(btn.dataset.vote);
+$('pairGrid').onclick=e=>{const btn=e.target.closest('[data-index]');if(btn){choose(Number(btn.dataset.index),true);$('subject').focus({preventScroll:true})}};
+window.addEventListener('hashchange',open);
+buildMenu();render();open();</script>
+</body></html>

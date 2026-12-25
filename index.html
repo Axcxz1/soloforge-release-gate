@@ -246,11 +246,18 @@ header b{margin-right:auto}
 #forkSources{font-size:14px}
 #forkPayload pre{font-size:13px;line-height:1.45}
 @media(max-width:620px){#forkpick{display:grid;grid-template-columns:repeat(3,1fr)}#forkpick button{padding:5px}#forkFlow{grid-template-columns:minmax(0,1fr);gap:7px}#forkFlow article{padding:9px 12px}#forkCommon div{flex-basis:104px;padding:7px}#forkCommon small{line-height:1.35}}
+
+a.trace-news{display:flex;align-items:center;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;padding:14px 18px;margin:20px 0 0;background:#153b33;color:#fffef5;text-decoration:none;border-radius:10px;line-height:1.4;font-weight:500}
+a.trace-news b{font-weight:650;color:#c8efba;white-space:nowrap}
+a.trace-news:focus-visible,a.trace-news:hover{text-decoration:underline;text-underline-offset:4px}
+a.trace-news em{font:700 13px/1.25 Consolas,monospace;letter-spacing:.04em;color:#dbefdf;margin-right:16px}
+@media(max-width:630px){a.trace-news{font-size:15px;gap:6px;margin:12px 0 0}a.trace-news em{display:block;margin-bottom:4px}}
 </style></head>
 <body><div class="wrap">
 <header><b><svg width="30" height="28" viewBox="0 0 32 30" aria-hidden="true"><path d="M3 5h21v5H8v6h15v10H3" fill="none" stroke="#126557" stroke-width="4"/><circle cx="25" cy="24" r="5" fill="#c36435"/></svg> SoloForge <span> / Release Gate</span></b>
 <nav><a href="#trace">Sentry trace</a><a href="#fork">Compare runs</a><a href="#replay">Replay</a><a href="#C124">Why AI?</a><a href="#proof">Evidence</a></nav>
 <a class="watch" href="walkthrough.mp4" aria-label="Watch the 2 minute 27 second demo"><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path fill="currentColor" d="M1 1L11 7 1 13Z"/></svg>Demo · 2:27</a></header>
+<a class="trace-news" href="trace.html"><span><em>NEW CASE</em>How did a 5.31 s model call end up under a 0.68 ms lookup?</span><b>Inspect the trace →</b></a>
 <main><section class="hero" id="intro">
 <article><div class="kicker">01 &nbsp; / &nbsp; Release review</div>
 <h1>Better math.<br>Worse advice.</h1>
