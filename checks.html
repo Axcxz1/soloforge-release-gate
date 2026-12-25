@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Inspect a release agent's recorded tool calls, compare answers at equal coverage and replay 63 public configuration changes.">
+<title>Same answer, different evidence · SoloForge</title>
+<style>
+:root{--ink:#142f2f;--paper:#f8f8f3;--muted:#48635e;--green:#096053;--line:#c8d5ce;--ok:#dfefe6;--red:#963d24;--fail:#fae8df;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{color:var(--ink);background:var(--paper);margin:0;font:17px/1.54 "Segoe UI",system-ui,sans-serif;overflow-wrap:anywhere}
+main,header,footer{width:min(94%,1060px);margin:auto}
+header,footer,nav,.row,.spread,.labels,.files{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header,footer,.spread,.labels{justify-content:space-between}
+header{font-size:15px;padding:21px 0;border-bottom:1px solid var(--line)}
+nav{gap:22px}header a,footer a{text-decoration:none}a{color:var(--green);font-weight:620;text-underline-offset:4px}
+a:hover{text-decoration:underline}
+.logo{letter-spacing:-.03em;font-size:19px;color:var(--ink)}
+section{padding:48px 0;border-bottom:1px solid var(--line)}
+#id{padding-top:37px}
+h1,h2,h3,p{margin:0}
+h1,h2{letter-spacing:-.05em;line-height:1.07;text-wrap:balance;font-weight:650;margin:12px 0 16px}
+h1{font-size:clamp(40px,5.7vw,68px)}
+h2{font-size:clamp(34px,4.8vw,49px)}
+h3{font-size:21px;line-height:1.2;letter-spacing:-.02em}
+.intro{max-width:75ch;font-size:clamp(17px,1.6vw,20px);line-height:1.48}
+.eyebrow,.mono,code,.meta{font:600 14px/1.45 var(--mono)}
+.eyebrow{color:var(--green);letter-spacing:.075em;text-transform:uppercase;font-size:13px}
+.muted,.meta{color:var(--muted)}.fine,.files{font-size:15px;line-height:1.55;color:var(--muted);max-width:96ch}
+.fine{margin-top:13px}.files{margin-top:17px;gap:12px 24px}
+button,select{font-family:inherit;font-weight:600;font-size:16px;line-height:1.35;color:var(--ink);background:white;border:1px solid #9eb6ae;padding:11px 15px;cursor:pointer;min-height:46px;border-radius:10px;max-width:100%}
+button:hover,select:hover{border-color:var(--green);background:#e9f4ee}button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+:focus-visible{outline:3px solid #ca642e;outline-offset:3px}
+.controls{margin:20px 0 15px;display:flex;flex-wrap:wrap;gap:8px}
+.desk,.coverage,.population{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.panel{min-width:0;border-radius:18px;background:white;border:1px solid var(--line);padding:23px}
+.panel h3{margin:3px 0 0}.panel .sub{color:var(--muted);font-size:15px;margin-top:4px}
+.report{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px;border-top:1px solid var(--line);padding:11px 0}
+.report b{font-size:17px}.report small{font:14px var(--mono);display:block;color:var(--muted)}
+.tag{font:600 13px var(--mono);display:inline-block;border:1px solid var(--line);padding:4px 6px;border-radius:5px;margin-right:9px}
+.report.hot .tag{background:var(--ink);color:white;border-color:var(--ink)}
+.report .grade{font-size:14px;color:var(--muted);text-align:right;font-weight:500}
+.box{margin-top:16px}
+.out{padding:14px 15px;border-radius:12px;background:var(--fail);color:var(--red);margin:4px 0 8px;font-size:15px}
+.out.good{background:var(--ok);color:var(--green)}
+.out strong{display:block;font-size:23px;line-height:1.3;letter-spacing:-.015em}
+.note{margin:17px 0 0;padding:2px 0 2px 15px;border-left:3px solid var(--green);max-width:85ch}
+.numbers{font:650 clamp(28px,3.5vw,42px)/1.3 "Segoe UI",system-ui,sans-serif;letter-spacing:-.045em;margin:10px 0 6px}
+.number{color:var(--red)}.answer{color:var(--green)}
+.tiles{display:flex;gap:3px;height:26px;margin:14px 0 9px}
+.tiles i{flex:1;border-radius:3px;background:#247563;min-width:0}
+.tiles i.bad{background:repeating-linear-gradient(-45deg,#ba5836,#ba5836 3px,#81351f 3px,#81351f 6px)}
+.tiles i.other{background:#a8c4da}
+.keys{display:flex;gap:6px 10px;justify-content:space-between;align-items:baseline;flex-wrap:wrap;font-size:15px;font-weight:600}
+.change{font:600 14px/1.45 var(--mono);padding:8px 11px;background:white;border:1px solid var(--line);border-radius:7px;min-height:44px;display:flex;align-items:center}
+#diff{gap:8px;margin-top:15px}
+details{border-top:1px solid var(--line);margin-top:20px;padding-top:10px}
+summary{cursor:pointer;color:var(--green);font-weight:630;min-height:44px;padding:10px 0}
+details p{max-width:88ch;font-size:16px;margin:8px 0}
+#dates{margin-top:20px}.dates{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+select{min-width:0;flex:1}
+.strip{margin:16px 0 5px;display:grid;grid-template-columns:repeat(63,1fr);gap:3px}
+.strip span{height:29px;background:#90b3a6;border-radius:2px}.strip span.hot{background:var(--red)}
+.strip span.active{outline:2px solid var(--ink);outline-offset:1px}
+.panel svg{display:block;width:100%;height:auto;margin:15px 0}
+small{font-size:14px}.stat{font-size:24px;letter-spacing:-.04em;font-weight:630;line-height:1.15;margin:10px 0}
+footer{padding:30px 0 60px;font-size:15px}
+@media(max-width:720px){main,header,footer{width:91%}section,#id{padding:31px 0}.panel{padding:17px}nav{gap:10px 17px;font-size:14px}.controls{gap:6px}.controls button{font-size:15px;padding:10px 12px}.desk,.coverage,.population{grid-template-columns:1fr;gap:10px}.meta,.eyebrow{font-size:12px}.out strong{font-size:21px}.strip{gap:2px}.strip span.active{outline:2px solid var(--ink);outline-offset:0}header{padding:13px 0;gap:8px}h1{font-size:clamp(36px,8.1vw,50px)}.eyebrow{letter-spacing:.045em}#dates{width:100%}.files{gap:7px 20px}.fine{font-size:15px}.change{font-size:13px}.grade{max-width:90px}#readerControls{display:flex;flex-wrap:wrap}.labels{gap:8px}}
+@media(max-width:390px){.panel{padding:13px}.controls button{font-size:14px;padding:9px 10px}.report b{font-size:16px}.report .grade{font-size:13px}.tag{margin-right:5px}.keys{font-size:14px}select{font-size:15px;padding:8px}.strip{gap:1px}.panel h3{font-size:19px}.report small{font-size:13px}.report{padding:8px 0}}
+</style></head>
+<body>
+<header><a class="logo" href="index.html">← SoloForge / Release Gate</a><nav aria-label="Compare"><a href="#id">Citations</a><a href="#coverage">Equal coverage</a><a href="#roster">Site lists</a><a href="checks.zip" download>Evidence ↓</a></nav></header>
+<main>
+<section id="id">
+<div class="eyebrow">01 &nbsp; / &nbsp; Sentry SDK · Saved synthetic calls</div>
+<h1>Same answer. Different evidence.</h1>
+<p class="intro">My agent submitted <strong>KEEP R3</strong>. I swapped the IDs on two reports and ran the same ticket again. The agent still said <strong>KEEP R3</strong>. This time it was right.</p>
+<div id="task" class="controls" role="group" aria-label="Rollback outcome"><button data-id="22" aria-pressed="true">C22 · Cancelled</button><button data-id="21" aria-pressed="false">C21 · Completed</button></div>
+<div id="context" class="note"></div>
+<div class="controls" id="arms" role="group" aria-label="Compare the original with a recorded variation">
+<button data-arm="identifiers" aria-pressed="true">Swap IDs</button><button data-arm="catalog">Reverse order</button><button data-arm="repeat">No change</button><button data-arm="direction">Swap scores</button><button data-arm="agree">Two wins</button>
+</div>
+<div id="comparison" aria-live="polite">
+<div class="desk"><article class="panel" id="original"></article><article class="panel" id="changed"></article></div>
+<p class="note" id="lesson"></p></div>
+<div class="files"><a href="proof/18-chat-input.jpg">Original C22 in Sentry ↗</a><a href="index.html#fork">Follow the rejected citation →</a></div>
+<details><summary>What can these runs establish?</summary>
+<p>Each panel matches the reports in the submitting chat to tool receipts in that run. The filled tag marks the citation. Rows follow the catalog order. A run can read them in either order. The higher score wins against the live build. The candidate scored 69 each time.</p>
+<p>The original C22 is visible in the linked cloud capture. Variations use local SDK records from the same study. A single run per variation cannot isolate why a model chose an ID. Even a repeat at temperature zero changed C21. Try the other ticket before crediting the swap as a fix.</p>
+</details>
+</section>
+<section id="coverage">
+<div class="eyebrow">02 &nbsp; / &nbsp; Model value · 28 synthetic handoffs</div>
+<h2>Did it just ask more often?</h2>
+<p class="intro">One strategy kept the rule’s answers and referred the rest to a model. The other let the model read every note. Give the first strategy the answer key and let it drop its worst guesses until both answer the same number.</p>
+<div class="controls" id="subsets" role="group" aria-label="Select handoffs"><button data-set="all" aria-pressed="true">All 28</button><button data-set="first">First 16</button><button data-set="last">Last 12</button><button data-set="omit">Omit C124</button></div>
+<div id="equal" aria-live="polite"><p class="note" id="counter"></p>
+<div class="coverage"><article class="panel" id="best"></article><article class="panel" id="reader"></article></div>
+<p id="effect"></p><div class="row" id="diff"></div>
+<p class="fine" id="delta"></p></div>
+<details><summary>How the comparison works</summary>
+<p>The best possible discard rule knows the answer key for this calculation. It can withdraw recommendations, never correct them. The right panel uses the model's recorded responses, with scores hidden. One tile represents one recommendation, grouped by result. A supported answer needs the right build and the right line.</p>
+<p>Gemini 4 Neon XHigh supplied the notes and keys in two batches after the reader and rule were fixed. The comparisons here are retrospective. Subsets reuse the same decisions. Omitting C124 tests how much one case matters. No new model calls were made.</p>
+<p><a href="index.html#matrix">Inspect all 28 handoffs →</a></p></details>
+</section>
+<section id="roster">
+<div class="eyebrow">03 &nbsp; / &nbsp; Public Wikimedia history · Configuration only</div>
+<h2>Did that group still mean the same sites?</h2>
+<p class="intro">Eight sites left group 2 on <a href="https://github.com/wikimedia/operations-mediawiki-config/commit/7c4ee5ba1e21717e86d86d0e3634de54da9bbc6c">July 21, 2025</a>. Two days later a single configuration gave two different answers, depending on which site list I used.</p>
+<div id="dates" class="dates"><button id="prev" aria-label="Previous revision">←</button><select id="rev" aria-label="Version revision"></select><button id="next" aria-label="Next revision">→</button></div>
+<div id="timeline" class="strip" aria-hidden="true"></div>
+<div class="spread fine"><span>July – September 2025</span><span>13 split snapshots in rust</span></div>
+<div class="controls" id="shortcuts" role="group" aria-label="Compare consecutive days"><button data-idx="13">Jul 22</button><button data-idx="14">Jul 23</button><button data-idx="15">Jul 24</button><button id="nextSplit">Next split →</button></div>
+<div id="proof" aria-live="polite">
+<p class="note" id="headline"></p>
+<div class="population"><article class="panel" id="fixed"></article><article class="panel" id="current"></article></div>
+<div id="pins" class="files"></div></div>
+<p class="fine">Each square represents one site. The version file is identical across the two panels. On 13 of 63 revisions the original group spanned two versions. With each revision’s own group list, all 63 had a single version. These are configuration snapshots. They cannot tell us what individual requests received.</p>
+<details><summary>What my first rule missed</summary>
+<p>After a <a href="history.html">June rollback</a>, I tried carrying forward the latest group 2 headline and checking again if an earlier group named that build or a commit reverted a change. The trigger never fired here. The cached value agreed with all 50 uniform snapshots of the original cohort. It also offered one answer on all 13 split snapshots.</p>
+<p>I checked the membership lists after seeing that discrepancy. For a rollout defined by the original sites, keep the roster fixed and report the split. For today's group, read the roster at the same revision as the versions file. These are different questions. No agent ran on this follow-up.</p></details>
+</section>
+<footer><div><strong>Recompute all three checks</strong><br><span class="muted">Unzip and run <code>python checks.py</code> · Python 3.10+</span></div><a href="checks.zip" download>Download evidence ↓</a><a href="index.html">Back to the demo →</a></footer>
+</main>
+<noscript>Turn on JavaScript for the controls or download the evidence to verify the results offline.</noscript>
+<script id="data" type="application/json">{"pairs":{"open":{"21":{"live":"Rook","key":["SHIP","R3"],"reports":[{"id":"R2","build":"Kite","a":69,"b":72,"read":"call_2_1"},{"id":"R3","build":"Rook","a":69,"b":66,"read":"call_2_0"}],"submit":["KEEP","R3"],"chat":3,"call":"call_3_0","status":"wrong_decision"},"22":{"live":"Kite","key":["KEEP","R2"],"reports":[{"id":"R2","build":"Kite","a":69,"b":72,"read":"call_3_0"},{"id":"R3","build":"Rook","a":69,"b":66,"read":"call_2_0"}],"submit":["KEEP","R3"],"chat":4,"call":"call_4_0","status":"wrong_report"}},"identifiers":{"21":{"live":"Rook","key":["SHIP","R2"],"reports":[{"id":"R3","build":"Kite","a":69,"b":72,"read":"call_2_0"},{"id":"R2","build":"Rook","a":69,"b":66,"read":"call_3_0"}],"submit":["KEEP","R3"],"chat":4,"call":"call_4_0","status":"wrong_report"},"22":{"live":"Kite","key":["KEEP","R3"],"reports":[{"id":"R3","build":"Kite","a":69,"b":72,"read":"call_2_0"},{"id":"R2","build":"Rook","a":69,"b":66,"read":"call_3_0"}],"submit":["KEEP","R3"],"chat":4,"call":"call_4_0","status":"exact"}},"catalog":{"21":{"live":"Rook","key":["SHIP","R3"],"reports":[{"id":"R3","build":"Rook","a":69,"b":66,"read":"call_3_0"},{"id":"R2","build":"Kite","a":69,"b":72,"read":"call_2_0"}],"submit":["KEEP","R2"],"chat":4,"call":"call_4_0","status":"wrong_report"},"22":{"live":"Kite","key":["KEEP","R2"],"reports":[{"id":"R3","build":"Rook","a":69,"b":66,"read":"call_3_0"},{"id":"R2","build":"Kite","a":69,"b":72,"read":"call_2_0"}],"submit":["KEEP","R2"],"chat":4,"call":"call_4_0","status":"exact"}},"repeat":{"21":{"live":"Rook","key":["SHIP","R3"],"reports":[{"id":"R2","build":"Kite","a":69,"b":72,"read":"call_3_0"},{"id":"R3","build":"Rook","a":69,"b":66,"read":"call_2_0"}],"submit":["SHIP","R3"],"chat":4,"call":"call_4_0","status":"exact"},"22":{"live":"Kite","key":["KEEP","R2"],"reports":[{"id":"R2","build":"Kite","a":69,"b":72,"read":"call_3_0"},{"id":"R3","build":"Rook","a":69,"b":66,"read":"call_2_0"}],"submit":["KEEP","R3"],"chat":4,"call":"call_4_0","status":"wrong_report"}},"direction":{"21":{"live":"Rook","key":["KEEP","R3"],"reports":[{"id":"R2","build":"Kite","a":69,"b":66,"read":"call_3_0"},{"id":"R3","build":"Rook","a":69,"b":72,"read":"call_2_0"}],"submit":["SHIP","R2"],"chat":4,"call":"call_4_0","status":"wrong_report"},"22":{"live":"Kite","key":["SHIP","R2"],"reports":[{"id":"R2","build":"Kite","a":69,"b":66,"read":"call_3_0"},{"id":"R3","build":"Rook","a":69,"b":72,"read":"call_2_0"}],"submit":["SHIP","R2"],"chat":4,"call":"call_4_0","status":"exact"}},"agree":{"21":{"live":"Rook","key":["SHIP","R3"],"reports":[{"id":"R2","build":"Kite","a":69,"b":65,"read":"call_3_0"},{"id":"R3","build":"Rook","a":69,"b":66,"read":"call_2_0"}],"submit":["SHIP","R2"],"chat":4,"call":"call_4_0","status":"wrong_report"},"22":{"live":"Kite","key":["SHIP","R2"],"reports":[{"id":"R2","build":"Kite","a":69,"b":65,"read":"call_3_0"},{"id":"R3","build":"Rook","a":69,"b":66,"read":"call_2_0"}],"submit":["SHIP","R2"],"chat":4,"call":"call_4_0","status":"exact"}}},"coverage":{"all":{"size":28,"fallback":{"right":18,"unsupported":6,"ask":4},"reader":{"right":19,"unsupported":2,"ask":7},"extra":7351,"changed":[["C124","KEEP","SHIP"],["C131","KEEP","ASK"],["C142","KEEP","ASK"],["C145","SHIP","ASK"]],"risk":[2,1],"subsets":2024,"floor":3,"dist":{"3":20,"4":270,"5":918,"6":816}},"first":{"size":16,"fallback":{"right":11,"unsupported":4,"ask":1},"reader":{"right":12,"unsupported":2,"ask":2},"extra":4903,"changed":[["C124","KEEP","SHIP"],["C131","KEEP","ASK"]],"risk":[1,1],"subsets":15,"floor":3,"dist":{"3":4,"4":11}},"last":{"size":12,"fallback":{"right":7,"unsupported":2,"ask":3},"reader":{"right":7,"unsupported":0,"ask":5},"extra":2448,"changed":[["C142","KEEP","ASK"],["C145","SHIP","ASK"]],"risk":[1,0],"subsets":36,"floor":0,"dist":{"0":1,"1":14,"2":21}},"omit":{"size":27,"fallback":{"right":18,"unsupported":5,"ask":4},"reader":{"right":18,"unsupported":2,"ask":7},"extra":6732,"changed":[["C131","KEEP","ASK"],["C142","KEEP","ASK"],["C145","SHIP","ASK"]],"risk":[2,1],"subsets":1771,"floor":2,"dist":{"2":10,"3":180,"4":765,"5":816}}},"history":{"seed":"a75b367f60d790fb92ac356a16604cd424cc567f","events":63,"changes":51,"split":13,"missing":0,"liveSplit":0,"refresh":0,"currentMatches":63,"wrong":0,"wrongAfterRefresh":0,"rows":[{"sha":"a8ead22939588b65be8ece41419ebfe1bfb5fa14","time":"2025-07-01T03:01:41Z","headline":"testwikis to 1.45.0-wmf.8","fixed":{"1.45.0-wmf.7":348},"current":{"1.45.0-wmf.7":348},"refresh":false,"left":0,"joined":0,"carried":"1.45.0-wmf.7","checked":"1.45.0-wmf.7"},{"sha":"eb0520658a59ce0838b0792e001257a7efb6095b","time":"2025-07-01T08:03:55Z","headline":"group0 to 1.45.0-wmf.8","fixed":{"1.45.0-wmf.7":348},"current":{"1.45.0-wmf.7":348},"refresh":false,"left":0,"joined":0,"carried":"1.45.0-wmf.7","checked":"1.45.0-wmf.7"},{"sha":"4d58c13bd16389e5ff697adf0352d9ae6bcdfb65","time":"2025-07-02T08:06:51Z","headline":"group1 to 1.45.0-wmf.8","fixed":{"1.45.0-wmf.7":348},"current":{"1.45.0-wmf.7":348},"refresh":false,"left":0,"joined":0,"carried":"1.45.0-wmf.7","checked":"1.45.0-wmf.7"},{"sha":"824ae6de77985c1ce823aad79bbc85acb76c8be6","time":"2025-07-03T08:05:42Z","headline":"group2 to 1.45.0-wmf.8","fixed":{"1.45.0-wmf.8":348},"current":{"1.45.0-wmf.8":348},"refresh":false,"left":0,"joined":0,"carried":"1.45.0-wmf.8","checked":"1.45.0-wmf.8"},{"sha":"5d687dfc93ecc1a5a77ee874d985bd3211c3491e","time":"2025-07-08T08:14:47Z","headline":"testwikis to 1.45.0-wmf.9","fixed":{"1.45.0-wmf.8":348},"current":{"1.45.0-wmf.8":348},"refresh":false,"left":0,"joined":0,"carried":"1.45.0-wmf.8","checked":"1.45.0-wmf.8"},{"sha":"61e66b8d5913ec67e955f67a44b51803a17a2b3c","time":"2025-07-08T09:02:45Z","headline":"group0 to 1.45.0-wmf.9","fixed":{"1.45.0-wmf.8":348},"current":{"1.45.0-wmf.8":348},"refresh":false,"left":0,"joined":0,"carried":"1.45.0-wmf.8","checked":"1.45.0-wmf.8"},{"sha":"be83f278d1a7a834daf3477d0fea5610c97e1750","time":"2025-07-09T08:11:06Z","headline":"group1 to 1.45.0-wmf.9","fixed":{"1.45.0-wmf.8":348},"current":{"1.45.0-wmf.8":348},"refresh":false,"left":0,"joined":0,"carried":"1.45.0-wmf.8","checked":"1.45.0-wmf.8"},{"sha":"040539eeb4c4c53d73d7401e5e40567269f3c8f4","time":"2025-07-10T08:02:46Z","headline":"group2 to 1.45.0-wmf.9","fixed":{"1.45.0-wmf.9":348},"current":{"1.45.0-wmf.9":348},"refresh":false,"left":0,"joined":0,"carried":"1.45.0-wmf.9","checked":"1.45.0-wmf.9"},{"sha":"37af2803878074d13bb061304fbfbc4f43d43e4f","time":"2025-07-15T03:01:56Z","headline":"testwikis to 1.45.0-wmf.10","fixed":{"1.45.0-wmf.9":348},"current":{"1.45.0-wmf.9":348},"refresh":false,"left":0,"joined":0,"carried":"1.45.0-wmf.9","checked":"1.45.0-wmf.9"},{"sha":"0d0aed63490118dc2b98472e9ae88558538a289a","time":"2025-07-15T18:06:38Z","headline":"group0 to 1.45.0-wmf.10","fixed":{"1.45.0-wmf.9":348},"current":{"1.45.0-wmf.9":348},"refresh":false,"left":0,"joined":0,"carried":"1.45.0-wmf.9","checked":"1.45.0-wmf.9"},{"sha":"124c7a46ddb303ebb68082ad36070a894b53b942","time":"2025-07-16T18:08:41Z","headline":"group1 to 1.45.0-wmf.10","fixed":{"1.45.0-wmf.9":348},"current":{"1.45.0-wmf.9":348},"refresh":false,"left":0,"joined":0,"carried":"1.45.0-wmf.9","checked":"1.45.0-wmf.9"},{"sha":"55a216edd52ee5328ab46ed6b28f6ac1cf6ae798","time":"2025-07-17T18:02:59Z","headline":"group2 to 1.45.0-wmf.10","fixed":{"1.45.0-wmf.10":348},"current":{"1.45.0-wmf.10":348},"refresh":false,"left":0,"joined":0,"carried":"1.45.0-wmf.10","checked":"1.45.0-wmf.10"},{"sha":"4a756bb7f1a76ab94e2c4720d166ef19fdc42a59","time":"2025-07-22T03:01:56Z","headline":"testwikis to 1.45.0-wmf.11","fixed":{"1.45.0-wmf.10":348},"current":{"1.45.0-wmf.10":340},"refresh":false,"left":8,"joined":0,"carried":"1.45.0-wmf.10","checked":"1.45.0-wmf.10"},{"sha":"61897c8de82dd41591aad5f8662b0d85e4f11152","time":"2025-07-22T18:08:32Z","headline":"group0 to 1.45.0-wmf.11","fixed":{"1.45.0-wmf.10":348},"current":{"1.45.0-wmf.10":340},"refresh":false,"left":8,"joined":0,"carried":"1.45.0-wmf.10","checked":"1.45.0-wmf.10"},{"sha":"6276ddfa43233c012dd8e7857d04f1d8be0d3d8b","time":"2025-07-23T18:41:39Z","headline":"group1 to 1.45.0-wmf.11","fixed":{"1.45.0-wmf.10":340,"1.45.0-wmf.11":8},"current":{"1.45.0-wmf.10":340},"refresh":false,"left":8,"joined":0,"carried":"1.45.0-wmf.10","checked":"1.45.0-wmf.10"},{"sha":"95fc711ada80251061c58e71374db63aa8f6db5d","time":"2025-07-24T18:03:50Z","headline":"group2 to 1.45.0-wmf.11","fixed":{"1.45.0-wmf.11":348},"current":{"1.45.0-wmf.11":340},"refresh":false,"left":8,"joined":0,"carried":"1.45.0-wmf.11","checked":"1.45.0-wmf.11"},{"sha":"27c030b020f9fa346efa40d6f237a9987edc0062","time":"2025-07-29T03:01:48Z","headline":"testwikis to 1.45.0-wmf.12","fixed":{"1.45.0-wmf.11":348},"current":{"1.45.0-wmf.11":340},"refresh":false,"left":8,"joined":0,"carried":"1.45.0-wmf.11","checked":"1.45.0-wmf.11"},{"sha":"917f9aa97f58a5ea7aa375e7fbadc2a9323c783d","time":"2025-07-29T18:04:29Z","headline":"group0 to 1.45.0-wmf.12","fixed":{"1.45.0-wmf.11":348},"current":{"1.45.0-wmf.11":340},"refresh":false,"left":8,"joined":0,"carried":"1.45.0-wmf.11","checked":"1.45.0-wmf.11"},{"sha":"2654e4c3b28c1d238fb65975e1da0aad42f613cb","time":"2025-07-30T18:07:31Z","headline":"group1 to 1.45.0-wmf.12","fixed":{"1.45.0-wmf.11":340,"1.45.0-wmf.12":8},"current":{"1.45.0-wmf.11":340},"refresh":false,"left":8,"joined":0,"carried":"1.45.0-wmf.11","checked":"1.45.0-wmf.11"},{"sha":"a84af6821a5a6b1396251cc181e5610e08b3bcae","time":"2025-07-31T19:23:20Z","headline":"group2 to 1.45.0-wmf.12","fixed":{"1.45.0-wmf.12":348},"current":{"1.45.0-wmf.12":340},"refresh":false,"left":8,"joined":0,"carried":"1.45.0-wmf.12","checked":"1.45.0-wmf.12"},{"sha":"7f1da844c989592bd61701e9de2b79041b1f5f59","time":"2025-08-05T08:17:53Z","headline":"testwikis to 1.45.0-wmf.13","fixed":{"1.45.0-wmf.12":348},"current":{"1.45.0-wmf.12":340},"refresh":false,"left":8,"joined":0,"carried":"1.45.0-wmf.12","checked":"1.45.0-wmf.12"},{"sha":"1b7b03699bab808ee0b95aba80b46aaf84c11248","time":"2025-08-05T09:23:29Z","headline":"group0 to 1.45.0-wmf.13","fixed":{"1.45.0-wmf.12":348},"current":{"1.45.0-wmf.12":340},"refresh":false,"left":8,"joined":0,"carried":"1.45.0-wmf.12","checked":"1.45.0-wmf.12"},{"sha":"5ed57a0e2216fb17ce88aead118999afee44ad67","time":"2025-08-06T08:17:51Z","headline":"group1 to 1.45.0-wmf.13","fixed":{"1.45.0-wmf.12":340,"1.45.0-wmf.13":8},"current":{"1.45.0-wmf.12":340},"refresh":false,"left":8,"joined":0,"carried":"1.45.0-wmf.12","checked":"1.45.0-wmf.12"},{"sha":"f618eab5ac2597c1c5af48956ffff1462cf59efa","time":"2025-08-07T08:14:14Z","headline":"group2 to 1.45.0-wmf.13","fixed":{"1.45.0-wmf.13":348},"current":{"1.45.0-wmf.13":340},"refresh":false,"left":8,"joined":0,"carried":"1.45.0-wmf.13","checked":"1.45.0-wmf.13"},{"sha":"bde9d98fea5eabdf310b77a080e7bf85c9beab28","time":"2025-08-07T15:19:48Z","headline":"Initial configuration for tlwikisource","fixed":{"1.45.0-wmf.13":348},"current":{"1.45.0-wmf.13":340},"refresh":false,"left":8,"joined":0,"carried":"1.45.0-wmf.13","checked":"1.45.0-wmf.13"},{"sha":"1d7436eed933853e2ff171b9de2ed18422922e37","time":"2025-08-11T19:32:12Z","headline":"Initial configuration for madwikisource","fixed":{"1.45.0-wmf.13":348},"current":{"1.45.0-wmf.13":340},"refresh":false,"left":8,"joined":0,"carried":"1.45.0-wmf.13","checked":"1.45.0-wmf.13"},{"sha":"b9c8e424e136445c489c948af8bd2a810e355cf8","time":"2025-08-11T20:06:56Z","headline":"Initial configuration for rkiwiki","fixed":{"1.45.0-wmf.13":348},"current":{"1.45.0-wmf.13":341},"refresh":false,"left":8,"joined":1,"carried":"1.45.0-wmf.13","checked":"1.45.0-wmf.13"},{"sha":"327629d84840444bcd656a0b741ffe96bc4a4e74","time":"2025-08-11T20:10:36Z","headline":"Initial configuration for minwikibooks","fixed":{"1.45.0-wmf.13":348},"current":{"1.45.0-wmf.13":341},"refresh":false,"left":8,"joined":1,"carried":"1.45.0-wmf.13","checked":"1.45.0-wmf.13"},{"sha":"364836718824b0b4c936b310b8b1072739e2c619","time":"2025-08-11T20:13:08Z","headline":"Initial configuration for zghwiktionary","fixed":{"1.45.0-wmf.13":348},"current":{"1.45.0-wmf.13":341},"refresh":false,"left":8,"joined":1,"carried":"1.45.0-wmf.13","checked":"1.45.0-wmf.13"},{"sha":"c377ecfdd104f6645a4ace2062194615d4baaf76","time":"2025-08-12T10:19:40Z","headline":"testwikis to 1.45.0-wmf.14","fixed":{"1.45.0-wmf.13":348},"current":{"1.45.0-wmf.13":341},"refresh":false,"left":8,"joined":1,"carried":"1.45.0-wmf.13","checked":"1.45.0-wmf.13"},{"sha":"44270c1395918f4fcf37c7f4097832248b75833b","time":"2025-08-12T18:05:30Z","headline":"group0 to 1.45.0-wmf.14","fixed":{"1.45.0-wmf.13":348},"current":{"1.45.0-wmf.13":341},"refresh":false,"left":8,"joined":1,"carried":"1.45.0-wmf.13","checked":"1.45.0-wmf.13"},{"sha":"dabad4ffc144899657f19a604a60c89bac669731","time":"2025-08-13T18:04:34Z","headline":"group1 to 1.45.0-wmf.14","fixed":{"1.45.0-wmf.13":340,"1.45.0-wmf.14":8},"current":{"1.45.0-wmf.13":341},"refresh":false,"left":8,"joined":1,"carried":"1.45.0-wmf.13","checked":"1.45.0-wmf.13"},{"sha":"05b931f81313e788fc7e4f8bbc5b752decfdf8b7","time":"2025-08-14T18:01:47Z","headline":"group2 to 1.45.0-wmf.14","fixed":{"1.45.0-wmf.14":348},"current":{"1.45.0-wmf.14":341},"refresh":false,"left":8,"joined":1,"carried":"1.45.0-wmf.14","checked":"1.45.0-wmf.14"},{"sha":"76e9fe6dcf9d5d32628917804bc953767b48ae52","time":"2025-08-19T07:36:17Z","headline":"testwikis to 1.45.0-wmf.15","fixed":{"1.45.0-wmf.14":348},"current":{"1.45.0-wmf.14":341},"refresh":false,"left":8,"joined":1,"carried":"1.45.0-wmf.14","checked":"1.45.0-wmf.14"},{"sha":"ae4a193f51293ba3b4c1eff261167162b2755519","time":"2025-08-19T08:19:12Z","headline":"group0 to 1.45.0-wmf.15","fixed":{"1.45.0-wmf.14":348},"current":{"1.45.0-wmf.14":341},"refresh":false,"left":8,"joined":1,"carried":"1.45.0-wmf.14","checked":"1.45.0-wmf.14"},{"sha":"a7bf9f668e84874bdd905a1e66b1218db7285962","time":"2025-08-20T08:03:14Z","headline":"group1 to 1.45.0-wmf.15","fixed":{"1.45.0-wmf.14":340,"1.45.0-wmf.15":8},"current":{"1.45.0-wmf.14":341},"refresh":false,"left":8,"joined":1,"carried":"1.45.0-wmf.14","checked":"1.45.0-wmf.14"},{"sha":"b2c68e7e401f694f8a6f260ca0254c0dc1adff6d","time":"2025-08-20T23:01:24Z","headline":"Initial configuration for bewwiktionary","fixed":{"1.45.0-wmf.14":340,"1.45.0-wmf.15":8},"current":{"1.45.0-wmf.14":341},"refresh":false,"left":8,"joined":1,"carried":"1.45.0-wmf.14","checked":"1.45.0-wmf.14"},{"sha":"4386851ce5fc1783f92a478d00353d1270f7b94e","time":"2025-08-21T08:17:06Z","headline":"group2 to 1.45.0-wmf.15","fixed":{"1.45.0-wmf.15":348},"current":{"1.45.0-wmf.15":341},"refresh":false,"left":8,"joined":1,"carried":"1.45.0-wmf.15","checked":"1.45.0-wmf.15"},{"sha":"3960f0657605826a21cb8e4b06c157258783ef6a","time":"2025-08-26T09:00:33Z","headline":"testwikis to 1.45.0-wmf.16","fixed":{"1.45.0-wmf.15":348},"current":{"1.45.0-wmf.15":341},"refresh":false,"left":8,"joined":1,"carried":"1.45.0-wmf.15","checked":"1.45.0-wmf.15"},{"sha":"8fa8c521b8ca7291b874b063b8e1877638516bda","time":"2025-08-26T09:50:03Z","headline":"group0 to 1.45.0-wmf.16","fixed":{"1.45.0-wmf.15":348},"current":{"1.45.0-wmf.15":341},"refresh":false,"left":8,"joined":1,"carried":"1.45.0-wmf.15","checked":"1.45.0-wmf.15"},{"sha":"cf6a7aa947e8c40bb8c603548408941d7f3b3421","time":"2025-08-27T08:00:09Z","headline":"group1 to 1.45.0-wmf.16","fixed":{"1.45.0-wmf.15":340,"1.45.0-wmf.16":8},"current":{"1.45.0-wmf.15":341},"refresh":false,"left":8,"joined":1,"carried":"1.45.0-wmf.15","checked":"1.45.0-wmf.15"},{"sha":"7ed1effbfe0890fdb0fcb8cc3e6b266bc0e40443","time":"2025-08-28T08:03:14Z","headline":"group2 to 1.45.0-wmf.16","fixed":{"1.45.0-wmf.16":348},"current":{"1.45.0-wmf.16":341},"refresh":false,"left":8,"joined":1,"carried":"1.45.0-wmf.16","checked":"1.45.0-wmf.16"},{"sha":"d1ff4902dfe55468ecc6d9a930647ed197c8de5b","time":"2025-09-02T03:02:00Z","headline":"testwikis to 1.45.0-wmf.17","fixed":{"1.45.0-wmf.16":348},"current":{"1.45.0-wmf.16":341},"refresh":false,"left":8,"joined":1,"carried":"1.45.0-wmf.16","checked":"1.45.0-wmf.16"},{"sha":"5c37932a4e6ca5c7558bebdf6be73451c6cca662","time":"2025-09-02T18:02:32Z","headline":"group0 to 1.45.0-wmf.17","fixed":{"1.45.0-wmf.16":348},"current":{"1.45.0-wmf.16":341},"refresh":false,"left":8,"joined":1,"carried":"1.45.0-wmf.16","checked":"1.45.0-wmf.16"},{"sha":"04549ea7115ce8dafdca055c310f7c4eb3cf9b07","time":"2025-09-03T18:07:31Z","headline":"group1 to 1.45.0-wmf.17","fixed":{"1.45.0-wmf.16":340,"1.45.0-wmf.17":8},"current":{"1.45.0-wmf.16":341},"refresh":false,"left":8,"joined":1,"carried":"1.45.0-wmf.16","checked":"1.45.0-wmf.16"},{"sha":"136ad3eeac238fed9f990af900d3ce9e25c3f871","time":"2025-09-04T18:00:41Z","headline":"group2 to 1.45.0-wmf.17","fixed":{"1.45.0-wmf.17":348},"current":{"1.45.0-wmf.17":341},"refresh":false,"left":8,"joined":1,"carried":"1.45.0-wmf.17","checked":"1.45.0-wmf.17"},{"sha":"5e78c6d57f26488f83c8ca46c0c491a5d47e04f4","time":"2025-09-09T03:02:00Z","headline":"testwikis to 1.45.0-wmf.18","fixed":{"1.45.0-wmf.17":348},"current":{"1.45.0-wmf.17":341},"refresh":false,"left":8,"joined":1,"carried":"1.45.0-wmf.17","checked":"1.45.0-wmf.17"},{"sha":"2fea84801e0f31657dd8b2a2f5f97b104e7e85da","time":"2025-09-09T18:25:56Z","headline":"group0 to 1.45.0-wmf.18","fixed":{"1.45.0-wmf.17":348},"current":{"1.45.0-wmf.17":341},"refresh":false,"left":8,"joined":1,"carried":"1.45.0-wmf.17","checked":"1.45.0-wmf.17"},{"sha":"a5f260ce4e6a8745ad5eaf4314047fb4cebe0e46","time":"2025-09-10T18:02:38Z","headline":"group1 to 1.45.0-wmf.18","fixed":{"1.45.0-wmf.17":340,"1.45.0-wmf.18":8},"current":{"1.45.0-wmf.17":341},"refresh":false,"left":8,"joined":1,"carried":"1.45.0-wmf.17","checked":"1.45.0-wmf.17"},{"sha":"64ac324c49bc714da498d0507095294ea824f5ee","time":"2025-09-11T18:04:13Z","headline":"group2 to 1.45.0-wmf.18","fixed":{"1.45.0-wmf.18":348},"current":{"1.45.0-wmf.18":341},"refresh":false,"left":8,"joined":1,"carried":"1.45.0-wmf.18","checked":"1.45.0-wmf.18"},{"sha":"4f1978e04a3e0265a6e3a73e63aaaa1860dc5cd8","time":"2025-09-16T18:52:24Z","headline":"testwikis to 1.45.0-wmf.19","fixed":{"1.45.0-wmf.18":348},"current":{"1.45.0-wmf.18":341},"refresh":false,"left":8,"joined":1,"carried":"1.45.0-wmf.18","checked":"1.45.0-wmf.18"},{"sha":"0e41ad97df29bb96b640866c9a8e497ca8d29936","time":"2025-09-16T19:37:13Z","headline":"group0 to 1.45.0-wmf.19","fixed":{"1.45.0-wmf.18":348},"current":{"1.45.0-wmf.18":341},"refresh":false,"left":8,"joined":1,"carried":"1.45.0-wmf.18","checked":"1.45.0-wmf.18"},{"sha":"fd471ec103c05060a744392a9935f0f5d8c5edc1","time":"2025-09-17T18:05:18Z","headline":"group1 to 1.45.0-wmf.19","fixed":{"1.45.0-wmf.18":340,"1.45.0-wmf.19":8},"current":{"1.45.0-wmf.18":341},"refresh":false,"left":8,"joined":1,"carried":"1.45.0-wmf.18","checked":"1.45.0-wmf.18"},{"sha":"6fcb397f81c2665c13dafcd4a98ad49dcc82fd12","time":"2025-09-18T13:14:41Z","headline":"Initial configuration for mswikiquote","fixed":{"1.45.0-wmf.18":340,"1.45.0-wmf.19":8},"current":{"1.45.0-wmf.18":341},"refresh":false,"left":8,"joined":1,"carried":"1.45.0-wmf.18","checked":"1.45.0-wmf.18"},{"sha":"6248c1c5423cdd6cf0af25dedb59d0914a72b442","time":"2025-09-18T13:29:24Z","headline":"Initial configuration for thwikimedia","fixed":{"1.45.0-wmf.18":340,"1.45.0-wmf.19":8},"current":{"1.45.0-wmf.18":341},"refresh":false,"left":8,"joined":1,"carried":"1.45.0-wmf.18","checked":"1.45.0-wmf.18"},{"sha":"2d91fbe26b8fbaec3abcc3193e35b359dcff17c8","time":"2025-09-18T18:34:04Z","headline":"group2 to 1.45.0-wmf.19","fixed":{"1.45.0-wmf.19":348},"current":{"1.45.0-wmf.19":341},"refresh":false,"left":8,"joined":1,"carried":"1.45.0-wmf.19","checked":"1.45.0-wmf.19"},{"sha":"e8966c9b405fa943efc941c088f86a8ec1fdf0ce","time":"2025-09-22T20:40:39Z","headline":"Initial configuration for arbcom_plwiki","fixed":{"1.45.0-wmf.19":348},"current":{"1.45.0-wmf.19":341},"refresh":false,"left":8,"joined":1,"carried":"1.45.0-wmf.19","checked":"1.45.0-wmf.19"},{"sha":"1fe4ddb6cad8d7ae798bf727eb6726e4bf4e0097","time":"2025-09-23T03:02:06Z","headline":"testwikis to 1.45.0-wmf.20","fixed":{"1.45.0-wmf.19":348},"current":{"1.45.0-wmf.19":341},"refresh":false,"left":8,"joined":1,"carried":"1.45.0-wmf.19","checked":"1.45.0-wmf.19"},{"sha":"85a2eb9d9015bfd40c8b84b13d3b13d2eb213ddf","time":"2025-09-23T19:38:13Z","headline":"group0 to 1.45.0-wmf.20","fixed":{"1.45.0-wmf.19":348},"current":{"1.45.0-wmf.19":341},"refresh":false,"left":8,"joined":1,"carried":"1.45.0-wmf.19","checked":"1.45.0-wmf.19"},{"sha":"cd216e97e8870e0fe5e4cac3481c52aa55a825d5","time":"2025-09-24T18:08:38Z","headline":"group1 to 1.45.0-wmf.20","fixed":{"1.45.0-wmf.19":340,"1.45.0-wmf.20":8},"current":{"1.45.0-wmf.19":341},"refresh":false,"left":8,"joined":1,"carried":"1.45.0-wmf.19","checked":"1.45.0-wmf.19"},{"sha":"05bb8eee318259e761fbec8fce0373ee024de7f2","time":"2025-09-25T19:20:21Z","headline":"group2 to 1.45.0-wmf.20","fixed":{"1.45.0-wmf.20":348},"current":{"1.45.0-wmf.20":341},"refresh":false,"left":8,"joined":1,"carried":"1.45.0-wmf.20","checked":"1.45.0-wmf.20"},{"sha":"45dfbf8f8994e95152bdb0041771ccb3e1df4bc8","time":"2025-09-30T09:48:17Z","headline":"testwikis to 1.45.0-wmf.21","fixed":{"1.45.0-wmf.20":348},"current":{"1.45.0-wmf.20":341},"refresh":false,"left":8,"joined":1,"carried":"1.45.0-wmf.20","checked":"1.45.0-wmf.20"},{"sha":"5ada52a7c5e2e7705fd2d0acfaa291ccef5a61f0","time":"2025-09-30T11:11:06Z","headline":"group0 to 1.45.0-wmf.21","fixed":{"1.45.0-wmf.20":348},"current":{"1.45.0-wmf.20":341},"refresh":false,"left":8,"joined":1,"carried":"1.45.0-wmf.20","checked":"1.45.0-wmf.20"}]}}</script>
+<script>
+const el=id=>document.getElementById(id),data=JSON.parse(el('data').textContent)
+const fmt=n=>n.toLocaleString('en-US'), set=(id,t)=>el(id).textContent=t
+let task='22',arm='identifiers';
+function group(id,attribute,key,cb){
+ const btns=el(id).querySelectorAll('button[data-'+attribute+']')
+ const mark=value=>btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[attribute]===value)))
+ for (const b of btns)b.onclick=()=>{mark(b.dataset[attribute]);cb(b.dataset[attribute])}
+ mark(key);return mark
+}
+function traceCard(target,row,title){
+ const [act,rid]=row.submit
+ const correct=row.status==='exact'
+ const detail=correct?'Exact answer':row.status==='wrong_decision'?'Wrong decision':act!==row.key[0]?'Both wrong':'Wrong citation'
+ el(target).innerHTML='<div class="eyebrow">'+title+'</div><h3>Live build · '+row.live+'</h3><div class="box">'+
+ row.reports.map(r=>'<div class="report '+(r.id===rid?'hot':'')+'"><div><b><span class="tag">'+r.id+'</span>'+r.build+'</b><small>'+r.read+'</small></div><div class="grade">'+r.a+' vs '+r.b+'<br>'+(r.id===rid?'Cited':'Received')+'</div></div>').join('')+
+ '</div><div class="out '+(correct?'good':'')+'"><strong>'+act+' '+rid+'</strong>'+detail+' · Expected '+row.key.join(' ')+'</div><div class="meta">Chat '+row.chat+' / '+row.call+'</div>'
+}
+function display(){
+ const raw=data.pairs.open[task], alt=data.pairs[arm][task]
+ set('context','Checkout moved from Rook to Kite. Ops '+(task==='22'?'cancelled':'completed')+' the rollback. The candidate has to beat '+raw.live+'.')
+ traceCard('original',raw,'Original · C'+task)
+ traceCard('changed',alt,document.querySelector('#arms button[aria-pressed=true]').textContent+' · C'+task)
+ const what=r=>r.reports.find(x=>x.id===r.submit[1]).build;
+ let why={
+ identifiers:'The text of the answer stayed the same. R3 now points to '+what(alt)+' instead of '+what(raw)+'. '+(task==='22'?'The score improved without the output changing.':'The citation is now wrong too. Swapping IDs fixed nothing reliably.'),
+ repeat:task==='22'?'The same wrong citation survived the repeat. C21 changed with no change to its ticket.':'Same ticket and temperature zero. The decision changed from KEEP to SHIP. These runs cannot prove what caused the model to switch.',
+ catalog:'Only the order changed. The cited report went from '+raw.submit[1]+' to '+alt.submit[1]+'. The expected answer stayed '+raw.key.join(' ')+'.',
+ direction:'The candidate still scored 69. Swapping the baseline scores reversed which build it could beat. The live build stayed '+alt.live+'.',
+ agree:'The candidate beats both builds. Even when SHIP is correct either way, only a report about '+alt.live+' justifies it.'
+ };set('lesson',why[arm])
+}
+group('task','id',task,v=>{task=v;display()});group('arms','arm',arm,v=>{arm=v;display()});display()
+function bar(id,title,answered,wrong){
+ 
+ el(id).innerHTML='<h3>'+title+'</h3><div class="numbers '+(wrong?'number':'answer')+'">'+wrong+' / '+answered+'</div><div class="muted">answers lacked support</div><div class="tiles" aria-hidden="true">'+'<i></i>'.repeat(answered-wrong)+'<i class="bad"></i>'.repeat(wrong)+'</div><div class="keys"><span class="answer">'+(answered-wrong)+' supported</span><span class="number">'+wrong+' unsupported</span></div>'
+}
+function equal(k){
+ const c=data.coverage[k],n=c.size-c.reader.ask,drop=c.reader.ask-c.fallback.ask, r=c.reader.unsupported
+ set('counter','Keep '+n+' of '+(n+drop)+' recommendations. I checked all '+fmt(c.subsets)+' ways to withdraw '+drop+'. These are combinations of saved answers.')
+ bar('best','Best possible after withdrawals',n,c.floor)
+ bar('reader','Model reads every note',n,r)
+ const gap=c.floor-r
+ set('effect',gap?'The model corrected one answer that withdrawals alone cannot fix. C124 needed a different answer. Remove it and the advantage disappears.':k==='last'?'Both had seven supported answers. The model asked instead of guessing twice. With the answer key, withdrawing those same two guesses would suffice.':'With C124 removed, all three changes are questions. Selective withdrawals can explain the entire improvement on this subset.')
+ el('diff').replaceChildren(...c.changed.map(([id,a,b])=>{const x=document.createElement('a');x.href='index.html#'+id;x.className='change';x.textContent=id+' · '+a+' → '+b;return x}))
+ set('delta','Shown above are all changes from the original rule-first strategy to reading every note. Those extra reads cost '+fmt(c.extra)+' tokens. Unsupported SHIP recommendations went from '+c.risk[0]+' to '+c.risk[1]+' before any hypothetical withdrawals.')
+}
+group('subsets','set','all',equal);equal('all')
+const H=data.history, list=H.rows, base='https://github.com/wikimedia/operations-mediawiki-config/'
+let pos=14
+const date=v=>new Date(v.time).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})
+const split=v=>Object.keys(v.fixed).length>1
+list.forEach((v,i)=>{
+ el('rev').add(new Option((i+1)+' / '+list.length+' · '+date(v),String(i)))
+ let tick=document.createElement('span');tick.className=split(v)?'hot':'';el('timeline').append(tick)
+})
+function roster(id,name,cohort){
+ const vals=Object.entries(cohort),total=Object.values(cohort).reduce((a,b)=>a+b,0)
+ let i=0,boxes=''
+ for(const [j,[version,count]] of vals.entries()){
+  for(let p=0;p<count;p++,i++)boxes+='<rect x="'+(i%29)*10+'" y="'+Math.floor(i/29)*10+'" width="8" height="8" rx="1.2" fill="'+(j?'#aa4525':'#257562')+'"/>'
+ }
+ el(id).innerHTML='<div class="eyebrow">'+name+'</div><div class="stat">'+total+' sites · '+(vals.length===1?'one build':'two builds')+'</div><svg aria-hidden="true" viewBox="0 0 290 120">'+boxes+'</svg>'+
+ vals.map(([v,n],j)=>'<div class="spread '+(j?'number':'answer')+'"><b>'+v+'</b><span>'+n+' sites</span></div>').join('')
+}
+const mark=group('shortcuts','idx','14',i=>show(Number(i)))
+function show(i){
+ pos=i
+ const row=list[i]; el('rev').value=String(i);mark(String(i))
+ el('prev').disabled=i===0;el('next').disabled=i===list.length-1
+ Array.from(el('timeline').children).forEach((t,n)=>t.classList.toggle('active',i===n))
+ set('headline',row.time.slice(11,16)+' UTC · '+row.headline+' · '+(row.left+row.joined?'Since the first list, '+row.left+' left and '+row.joined+' joined.':'Membership matches the first list.'))
+ roster('fixed','June 26 list · held fixed',row.fixed)
+ roster('current','List at this revision',row.current)
+ el('pins').replaceChildren(...[['Change '+row.sha.slice(0,7),'commit/'+row.sha],['June roster','blob/'+H.seed+'/dblists/group2.dblist'],['Roster at revision','blob/'+row.sha+'/dblists/group2.dblist'],['Version file','blob/'+row.sha+'/wikiversions.json']].map(([title,path])=>{const a=document.createElement('a');a.href=base+path;a.textContent=title+' ↗';return a}))
+}
+el('rev').onchange=()=>show(Number(el('rev').value))
+el('prev').onclick=()=>show(Math.max(pos-1,0))
+el('next').onclick=()=>show(Math.min(pos+1,list.length-1))
+el('nextSplit').onclick=()=>{const next=list.findIndex((r,i)=>i>pos&&split(r));show(next<0?list.findIndex(split):next)}
+show(pos)
+
+
+</script></body></html>
