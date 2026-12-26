@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-hswgzUr8kWI2n1v5DoxT6cVcCqAFegcfT68s07NYM5Q='; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-KJxfIDsM1VsLrvzal0h2xwEGOuiPfivK0Dd8Rb8uu8E='; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Does the sample still apply? • SoloForge</title>
 <style>
 :root{color-scheme:light;--txt:#211e38;--muted:#575570;--dim:#66647d;--navy:#211939;--purple:#5b35ad;--line:#d8daea;--lilac:#efedfb;--green:#146453;--jade:#cef3dc;--hot:#9b401d;--orange:#ffd8b1;--gold:#ffce75;--bg:#f7f7fb;font:16px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;color:var(--txt);background:var(--bg)}
@@ -74,7 +74,13 @@ button:disabled{opacity:.5;cursor:default}#full pre{font-size:.85rem}#method det
 <p>Five task families contributed 32 schedules per policy. Some examples share APIs with the <a href="placement.html">earlier menu experiment</a>. Different phrasings in a family are related. Use these observations to inspect behavior on these cases. They do not predict a population success rate.</p>
 <details><summary>Extra tests, timing and limitations</summary><p>We added 16 extra inputs per task during collection, beyond the four the agent checked. All 58 accepted expressions passed those extra checks in the same constrained interpreter. That leaves 38 reviews without a verified answer. The extra inputs exercise more cases of the same five families. They do not independently validate the interpreter.</p><p>Latency includes Python worker checks. This is a local single-model study, with ordinary background work and possible prompt caching. The median is descriptive. Reported token counts already include cached input. No invoice was generated. Calls include corrections and trials that never produced an accepted answer.</p></details>
 </section>
-<section class="chapter" id="code"><div class="over">04 / Reproduce</div><h2>Check the records locally</h2>
+<details id="grammar"><summary>Five rejected proposals actually worked in Python</summary>
+<p>We matched recorded expressions to separately written, fixed CPython functions by syntax tree. In 157 checked proposals, all 58 approvals passed the additional native tests. So did <b>5 of the 99 rejected attempts</b>. In Q21, a conditional comprehension handled an odd final item correctly. Our small interpreter did not support it.</p><p>Rechecking the same records with a broader grammar recognized four of the five. One expression still lies outside the supported subset. We left the original results intact. Download the kit to run <code>rejections.py</code> and <code>grammar_check.py</code>.</p>
+</details>
+<section class="chapter" id="proposal"><div class="over">04 / What we tried next</div><h2>Could a failed sample still be the right answer?</h2>
+<p>Yes. We tested the exact first tool proposal from each recorded review on its destination. Of 56 passing smoke tests, 22 would fail the four destination checks. Twelve initial failures would pass all four.</p>
+<p><strong>46 of 96 proposals</strong> were already good on the destination. Four later produced no accepted answer. Those 46 paths used another 58 model calls. This is hindsight, so we ran a <a href="proposal.html">separate live comparison</a> before deciding when to finish.</p>
+</section><section class="chapter" id="code"><div class="over">05 / Reproduce</div><h2>Check the records locally</h2>
 <div class="links"><a class="cta" href="handoff.zip" download>Download experiment ↓</a><a href="proof/handoff-study.txt">Pre-run fingerprints</a><a href="placement.html">Original investigation →</a></div>
 <p>Extract the archive. With Python 3.11 or 3.12, start in its <code>handoff</code> folder. These commands use the standard library. See the README for the optional SDK replay.</p><pre>python check_files.py
 python check.py
@@ -153,5 +159,11 @@ function showCase(n){
 }
 document.querySelectorAll('#range button').forEach(b=>b.onclick=()=>policyGroup(b.dataset.id));
 t('task').onchange=()=>showCase(Number(t('task').value));policyGroup('moved');
+function shortcutCase(){
+ const wanted=Number(location.hash.match(/^#q(\d+)$/i)?.[1]);
+ if(wanted&&d.cases[wanted]){policyGroup('all');showCase(wanted);t('cases').scrollIntoView()}
+ if(location.hash==='#grammar')t('grammar').open=true;
+}
+window.addEventListener('hashchange',shortcutCase);shortcutCase();
 </script>
 </body></html>

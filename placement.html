@@ -77,6 +77,8 @@ h1{font-size:clamp(2rem,4.5vw,3.72rem)}.lead{max-width:90ch}
 #fieldcall .cta:hover{background:#ebe6ff}
 @media(max-width:800px){#fieldcall{display:block;padding:19px}#fieldcall .cta{margin-top:14px}.theater figcaption span{width:100%}#watch h2{font-size:1.4rem}}
 
+
+#fieldcall a:not(.cta){color:#e5d8ff;text-underline-offset:3px}#fieldcall a:not(.cta):hover{color:white}
 </style></head><body>
 <header><div class="wrap mast"><a class="identity" href="#top"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="9" fill="#382276"/><path d="M8 10h16M8 16h7m-7 6h5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="m17 21 3 3 6-8" fill="none" stroke="#cbf384" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>SoloForge <span> / Trace lab</span></a>
 <nav aria-label="In this study"><a href="#watch">Watch</a><a href="#study">All runs</a><a href="#run">Reproduce</a></nav>
@@ -160,7 +162,7 @@ update_ai_client_span(context.span, response)</pre>
 <p>Worker changes are scheduled in a local harness. No production machine was rolled back. Eight early engineering pilots and two further checks used different tasks. All three labels refer to reviewed functions. Model-generated code never runs.</p>
 <p>Different live runs can generate different text even at temperature zero. The toggle uses two offline SDK replays of the same saved responses. When a live comparison also matched, the note above says exactly which fields matched. Replays do not increase the sample size.</p>
 </details></section>
-<aside id="fieldcall"><div><h3>What if the agent writes its own code?</h3><p>With message capture off, we compared three ways to hand work to another Python version. Retesting reached 15 of 22 approvals. Seven still failed.</p></div><a class="cta" href="handoff.html">Inspect the follow-up →</a></aside>
+<aside id="fieldcall"><div><h3>What if the agent writes its own code?</h3><p>Turning off message capture still let us spot a worker change. <a href="handoff.html">Retesting the sample</a> helped, but in a separate test 26 reviews failed after the model wrote a tool call as text.</p></div><a class="cta" href="proposal.html#contract">Compare the replies →</a></aside>
 <section class="chapter" id="bounds"><div class="over">03 / Test a shortcut</div><h2>Can you spot it just by counting HTTP requests?</h2><p>In an earlier experiment, looking for several requests under one chat found all 47 gaps. Here that shortcut missed all 11. Try a retry after an HTTP 500 or an interrupted stream.</p>
 <div class="choices" id="fixtures"></div>
 <div class="edge" id="edge" aria-live="polite"></div>
