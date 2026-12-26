@@ -1,0 +1,17 @@
+Final-turn study | SoloForge
+One live continuation on each of 24 recorded post-tool contexts per arm.
+Compare the saved text contract, a reminder, and a required submit schema.
+Message arrays match exactly between Text and Schema. No tool call from plain text.
+Use observed server usage, worker checks and the same additional test set.
+No new tasks, extra full runs or independent holdouts claimed. No message capture in Sentry.
+
+SHA-256 of files before the scored runs
+5b89b8b4d39dcd23bec0bd8f753c9aa10af85f73d0df0db46bca74276c5d0a96  method.md
+f7f695c9a54550ca0022ff0e9288c76d84edec8c2e217affbb513525ecd066c3  finish.py
+e261c452166f78542d480651b2e159296263c4ec8a2e6ad135438df459616513  expressions.py
+028b455053ebc2075dc5d6de46cbe6719a37313a42eb08c3f51cbc041a8dc25d  grade.py
+7e41f7239be1fa16b3bce2cb7548ec2ae7cf4e498e93a92cba96495d625b8957  contract.py
+27db869a41c23dea54755a1daaef77458560187de63f427db9c322a477f45d48  holdout.py
+b2ceb7319b7d60386ca5958386fea7cd4b8b1a872901f80c3341062ad4bffad8  contexts.json
+5cdb4f7213df8d8f4d524e1b8145811fbe3ad24f4229d78c4e34521f10f25542  plan.json
+653c5ad57271c9099d6b964fa98050508420313da5e6089321d657ee24db71fc  locked.json
