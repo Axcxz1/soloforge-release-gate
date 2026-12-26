@@ -1,0 +1,18 @@
+Handoff study | SoloForge
+Open expression proposals on the compatibility desk, separate from the placement study.
+Three policies per scenario: old sample, destination notice, and notice plus a retest.
+32 schedules per policy. 11 downgrades, 11 upgrades and 10 unchanged controls.
+Five correlated task families. No multiple choice. A real CPython library subset.
+Record all unsupported expressions, moves, failures, corrections and model usage.
+Use the output validator for every run. Message capture off in Sentry.
+No claim about production, billing, population performance or rank.
+
+SHA-256 of files before the scored runs
+5decd0d5cbb0d432b280bf659c7b1abaac42fd7cee34515855bf800af063f567  method.md
+a176842924eec80bb1d5c6b18ddb553ed7694ad357c4aa52eb8580316b6e2a60  agent.py
+da1438686369fcbb52372c55725c02a5d73ee6c7e86c8d055eed716c68c37b5b  expressions.py
+44670545e73bf5bf85c57408d048e2135aae11f5b4b0db564e3df82251edbc02  attempt_meter.py
+fd8b2bbe23df50b042844a282f4b3661600634a7a457fc7f1acd6192be88d972  grade.py
+fc83c0e41263fa5d818d23a0581ee870a099c4dc92fc95d820f415b1d1bb49e9  contract.py
+dff71286d7d396ed1b69da8b1c1ed70f9d1960a3952feaa3197b260bf9bed650  plan.json
+78b5b0820cfcf729b990dbe787820b60566e9d64165fe27cbe1a73f493c5b7d8  locked.json
