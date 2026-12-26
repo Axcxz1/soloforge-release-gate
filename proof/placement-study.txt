@@ -1,0 +1,22 @@
+Placement study | SoloForge
+
+Test the location of one read-only model-output validation.
+12 Python examples x four worker schedules x two independent placements.
+Two isolated Python runtimes, a controlled worker reassignment and real local inference.
+Keep stable controls, failed decisions and valid no-ops.
+The same-reply control is an offline replay through BOTH placements.
+Compare requests, model responses, receipts and usage. Report mismatches.
+No production incident, invoice or public ranking is claimed.
+Pilot tasks are disjoint. No pilot is included in the 96 planned observations.
+
+SHA-256 of exact files before evaluation
+aa209285f2c7466824ec5ca25eb0d018bdc66e4b6b1ec01aa797db4023ba76da  method.md
+520408d2e679b80f3aaa98abe45a3116431eec4dffab48b294a67d504eec9389  desk.py
+a72aaddfb9100bb54e35c772500c8ceb4833e6aad6f68063befca86d83183403  compat_tasks.py
+e5fd08a172aaba7fdb416f0fbb15c160bc34638c6822397c9caf96d515317d88  runtime-3.11.json
+5bb9ecefde1a380de186187043f6f54e9fc53aa63aad970f33e1ebb72e562089  runtime-3.12.json
+706fa927d614752fdbf205266ac20a6c1afe7060ef68a20ff78d1660a275a65b  ledger.py
+2deef5fe3f2fb04889c509fbbf2a06582b4c50d18d404b01227965c65cddf1a1  contract.py
+f313f9297bf90571c4fe821e6c05f37d61732d73ec68b01c670a5f8809d13a7b  reconcile.py
+c7fc6562f7c2fa90d5abcf30989a120e737fb2c6bc68bddb7aa41a466a8a1ae9  plan.json
+0f1e1bc2ae9bebc43f306ede83ccbb9a07919c5ec2678f5c8dedebe3a526c8b3  locked.json
