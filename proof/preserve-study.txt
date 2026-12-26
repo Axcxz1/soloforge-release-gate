@@ -1,0 +1,27 @@
+Which examples belong to the original package? | SoloForge
+Four further agent runs on the same known #784 migration.
+Same test matrix, policies and trial order, with an exact inheritance check.
+A preserved Python docstring from the same function is not a new test.
+Extra or changed examples remain excluded. Hold still cannot pass.
+The preceding interventions remain separate, including failures.
+Parent study 89c1565840381b907316e45201934d269325bb7b.
+Release decisions apply to tested local snapshots only.
+
+SHA-256 of files before the scored runs
+c001bbe89442df6242c3d1e7f5f4b0b0fb188b41c6d072985353ad5c7726909e  method.md
+9c9c7421b8a21c5a9f1c49057a827a67430c9871d72b45932158c15d07b8f696  plan.json
+9c17dfe121388d3e1a535972ad8066bc1c4a187899b5d64490b7801d53087de3  locked.json
+44670545e73bf5bf85c57408d048e2135aae11f5b4b0db564e3df82251edbc02  attempt_meter.py
+e4754948479aef26b5d35317d071c35f52cb3247e5c18e7f0b54e77e6a7f0954  bundle.py
+b08a4f6d008f4158669a62970d004625f7c0e77eedaf42dffc29d074e1db7d59  companion.json
+8f98fa12fcb010591e76ee5f7e6284cf91ecf1e3a31b8ea28048eb72de3a6d3e  desk.py
+750ccca4054083b87abf6159276abfc82bb157298a08fb4747c8442148ee8bc6  dispatch.py
+e67cb1e932c0aff6ecef2083c48cb4a3644c9348f4a8b40ccae712069f909ec5  fixtures.py
+3556f6ee72ab15869e7d370b69edcb6dbc26c69411f8046429d77319e26c8021  grade.py
+af891a7f84994235f0fcb5684b06e20934caee082122eda89335c545cfd33930  inputs.json
+f88aafd8f0a013efe5cb5197cd44e0d507ddfe5aced3c8b603d77d8188dbe343  send_one.py
+31a9296198c3d8ee9fb1cd0aa85532172140484f3bb446a0a118e38aab3160c2  session.py
+2b71aec71f355639ec906adf3d0f68e94a3294ecd7ad5ab26d30774f6890d9a5  tasks.py
+5c46f117018b91866bfdb704ad1d9279ff9a11e26c8c41cd23284730660eea65  upstream_runner.py
+6276ecf4e4da4a7d09d0aa985610f3918c93cbd0f22229bb5957dbb76c4279d6  verification.py
+13f8d04c9267815e9f5867247b9a4360c325ca7a8799df82c9a9a783ecedc2bb  workers.py
