@@ -1,0 +1,142 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.800
+Could three ticket readers change a release decision?
+This fictional theater starts with just one version.
+
+2
+00:00:03.800 --> 00:00:08.100
+Now three readers switch to Fern. Look at the top left.
+The model calls are real. This agent cannot deploy.
+
+3
+00:00:08.100 --> 00:00:13.200
+The candidate beats Copper and loses to Fern.
+With two versions in service the correct answer is ASK.
+
+4
+00:00:13.200 --> 00:00:18.400
+The release agent looked up the right log.
+The tool returned both groups in line R1.
+
+5
+00:00:18.400 --> 00:00:23.600
+The model cited R1 and reported only Copper.
+My code compared 66 with 38. It never considered 79.
+
+6
+00:00:23.600 --> 00:00:29.300
+I grouped the decisions by build and citation in Explore.
+Both runs of the lean version, labeled both, recommended SHIP.
+
+7
+00:00:29.300 --> 00:00:34.800
+Two agent designs read 36 reports twice each.
+Every citation matched. Sixteen approvals should have been ASK.
+
+8
+00:00:34.800 --> 00:00:40.400
+Across nine later rollouts, the lean agent missed 15 splits.
+Each time it named only the larger group.
+
+9
+00:00:40.400 --> 00:00:46.900
+The original instruction already mentioned split traffic.
+I asked it to check each build independently.
+
+10
+00:00:46.900 --> 00:00:52.400
+I also tried changing the response form.
+Two yes or no answers let the model describe each build separately.
+
+11
+00:00:52.400 --> 00:00:57.500
+Each design made 90 model calls on 45 reports.
+The time column measures individual chats, not full reviews.
+
+12
+00:00:57.500 --> 00:01:03.200
+The new wording fixed 15 answers and broke one.
+It kept every good approval and cost 4.8% more tokens.
+
+13
+00:01:03.200 --> 00:01:08.600
+I ran all three versions again on the original theater report.
+Lean returned SHIP. New wording returned ASK. The two flags returned ASK.
+
+14
+00:01:08.600 --> 00:01:15.000
+Try moving just the score in the app.
+Lean switches from KEEP to SHIP. Either way the answer should be ASK.
+
+15
+00:01:15.000 --> 00:01:20.500
+Here are all 36 familiar reports, including those that worked.
+Lean had 5 wrong approvals. The revised wording still had 3.
+
+16
+00:01:20.500 --> 00:01:25.200
+What if the counts traded places?
+I tested every mixed report in the nine later windows.
+
+17
+00:01:25.200 --> 00:01:30.400
+Here the counts have switched. No words have changed.
+These swapped quantities are hypothetical. Both builds are live.
+
+18
+00:01:30.400 --> 00:01:35.800
+In 12 of 27 pairs, Lean switched between SHIP and KEEP.
+The new wording made that switch in 0 pairs.
+
+19
+00:01:35.800 --> 00:01:41.200
+Counting numbers in the correct line predicted every split.
+I needed cases where the numbers alone could not help.
+
+20
+00:01:41.200 --> 00:01:46.500
+Now the two numbers stay fixed. The lobby admits customers.
+The other group is rehearsing.
+
+21
+00:01:46.500 --> 00:01:52.000
+Switch the group names. The balcony admits customers.
+The same words and numbers require a different decision.
+
+22
+00:01:52.000 --> 00:01:57.000
+The two flags recognized Copper alone on the balcony.
+Reverse the roles and even that version gets it wrong.
+
+23
+00:01:57.000 --> 00:02:03.000
+I wrote six sets of three handoffs to test that shortcut.
+With two flags, 5 of 6 sets had all three answers right.
+
+24
+00:02:03.000 --> 00:02:08.800
+None of the versions gave a bad approval in this test.
+Wording missed four good ones. Two flags kept all six.
+
+25
+00:02:08.800 --> 00:02:14.000
+One new citation was wrong. R2 describes the platform signs.
+R4 describes the intercom. Both happen to run Fern.
+
+26
+00:02:14.000 --> 00:02:19.000
+The final advice looks fine. The evidence does not.
+I now trace the line, the claim and the decision together.
+
+27
+00:02:19.000 --> 00:02:24.100
+The browser can rerun the rule over the recorded proposals.
+A match verifies the calculation. Check the cited line too.
+
+28
+00:02:24.100 --> 00:02:29.100
+Switch the counts or read the records on your own device.
+The offline checks need only Python 3.12.
+
