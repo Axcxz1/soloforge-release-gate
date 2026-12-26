@@ -1,0 +1,133 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.400
+Which desks can take book returns right now?
+The shift log says a correction is on file. Did my agent read it?
+
+2
+00:00:05.400 --> 00:00:10.400
+Three HTTP successes. Three successful model calls.
+One failed agent review.
+
+3
+00:00:10.400 --> 00:00:15.900
+Find the tool execution between the first two chats.
+Only read_log ran. The last chat is a retry.
+
+4
+00:00:15.900 --> 00:00:21.800
+Those last two replies look like calls. They were plain text.
+The model wrote correction. The tool was named read_correction.
+
+5
+00:00:21.800 --> 00:00:27.100
+The retry repeated the text. I kept all 11 failed runs.
+Their final retries used 6,866 tokens, including cached input.
+
+6
+00:00:27.100 --> 00:00:32.800
+The reports are fictional. The Gyro-L calls are real.
+I checked for a structured request and the actual receipt.
+
+7
+00:00:32.800 --> 00:00:37.600
+Spelling out the functions still failed here.
+
+8
+00:00:37.600 --> 00:00:43.100
+So I asked the model a yes or no question.
+Does the handoff require a correction?
+
+9
+00:00:43.100 --> 00:00:48.800
+Now look between the second and third chats.
+A new tool execution appears, check_update.
+
+10
+00:00:48.800 --> 00:00:54.400
+The model chose true. The correction closed Maple.
+Pine and Birch were open.
+
+11
+00:00:54.400 --> 00:00:59.900
+The last call named both desks and cited the correction.
+
+12
+00:00:59.900 --> 00:01:05.600
+Four designs, twelve new reports each.
+An OK span tells me the agent finished. I also checked its answer.
+
+13
+00:01:05.600 --> 00:01:12.200
+The yes or no step scored 12 of 12 and saved six reads.
+Preloading both scored 12 too and used about a third of the tokens.
+
+14
+00:01:12.200 --> 00:01:17.600
+For these short documents I would preload both.
+On these cases, the words “must be read” gave away when to look.
+
+15
+00:01:17.600 --> 00:01:23.400
+My event hook looked for a chat while an HTTP span was active.
+Moving the check around send brought the missing labels back.
+
+16
+00:01:23.400 --> 00:01:28.700
+I built that observer because a list of tools can mislead.
+Here only one of two declared tools was listed on a chat span.
+
+17
+00:01:28.700 --> 00:01:34.300
+The ordinary registry contained a lookup.
+The client also sent the answer format as a tool called advise.
+
+18
+00:01:34.300 --> 00:01:40.000
+One change to that answer format cost no extra input tokens.
+Why did the same ferry log get two different verdicts?
+
+19
+00:01:40.000 --> 00:01:45.000
+Only Copper served passengers. It scored 76 against 59.
+I expected the agent to keep Copper.
+
+20
+00:01:45.000 --> 00:01:50.300
+The first three inputs each cost 612 tokens.
+My local schema label exposed the third as reversed.
+
+21
+00:01:50.300 --> 00:01:54.500
+An unchanged repeat gave the same result.
+
+22
+00:01:54.500 --> 00:02:00.700
+This is the whole JSON difference after mapping call IDs.
+I changed only the order of the three choices.
+
+23
+00:02:00.700 --> 00:02:06.100
+In four more runs per order, CFS gave Copper and SFC gave split.
+I picked this example because it had failed.
+
+24
+00:02:06.100 --> 00:02:11.700
+I tested all six orders. With split first, seven of eight escalated.
+The other sixteen all kept Copper.
+
+25
+00:02:11.700 --> 00:02:17.600
+On 17 other reports, both orders were right on eight.
+Two separate yes or no fields raised that to fifteen.
+
+26
+00:02:17.600 --> 00:02:22.400
+Even that change missed one build here. Both lanes were active.
+
+27
+00:02:22.400 --> 00:02:27.800
+Try the cases yourself or run python verify.py.
+You can inspect every recorded response without a model.
+
