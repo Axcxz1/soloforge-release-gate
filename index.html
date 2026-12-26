@@ -252,12 +252,29 @@ a.trace-news b{font-weight:650;color:#c8efba;white-space:nowrap}
 a.trace-news:focus-visible,a.trace-news:hover{text-decoration:underline;text-underline-offset:4px}
 a.trace-news em{font:700 13px/1.25 Consolas,monospace;letter-spacing:.04em;color:#dbefdf;margin-right:16px}
 @media(max-width:630px){a.trace-news{font-size:15px;gap:6px;margin:12px 0 0}a.trace-news em{display:block;margin-bottom:4px}}
+
+nav.highlights{display:flex;align-items:center;justify-content:space-between;gap:15px 25px;flex-wrap:wrap;background:#153b33;color:#fffefa;border-radius:10px;padding:16px 19px;margin:18px 0 0;white-space:normal}
+nav.highlights .trace-news{margin:0;padding:0;background:transparent;display:block;font-size:17px;max-width:600px;min-height:0}
+nav.highlights em{font-size:12px;letter-spacing:.08em;display:block;margin:0 0 3px}
+nav.highlights a{color:#fffef5;white-space:normal}
+nav.highlights a:hover,nav.highlights a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+nav.highlights .paths{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+nav.highlights .paths a{display:flex;min-height:44px;align-items:center;font-size:15px;font-weight:650;color:#c9efbb;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:740px){
+ nav.highlights{margin:12px 0 0;gap:6px;padding:14px 16px 7px}
+ nav.highlights .trace-news{font-size:15px}
+ nav.highlights .paths{gap:4px 18px}
+ nav.highlights .paths a{font-size:14px}
+}
 </style></head>
 <body><div class="wrap">
 <header><b><svg width="30" height="28" viewBox="0 0 32 30" aria-hidden="true"><path d="M3 5h21v5H8v6h15v10H3" fill="none" stroke="#126557" stroke-width="4"/><circle cx="25" cy="24" r="5" fill="#c36435"/></svg> SoloForge <span> / Release Gate</span></b>
 <nav><a href="#trace">Sentry trace</a><a href="#fork">Compare runs</a><a href="#replay">Replay</a><a href="#C124">Why AI?</a><a href="#proof">Evidence</a></nav>
 <a class="watch" href="walkthrough.mp4" aria-label="Watch the 2 minute 27 second demo"><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path fill="currentColor" d="M1 1L11 7 1 13Z"/></svg>Demo · 2:27</a></header>
-<a class="trace-news" href="trace.html"><span><em>NEW CASE</em>How did a 5.31 s model call end up under a 0.68 ms lookup?</span><b>Inspect the trace →</b></a>
+<nav class="highlights" aria-label="Current investigation">
+<a class="trace-news" href="trace.html"><span><em>SENTRY INVESTIGATION</em>How did a 5.31&nbsp;s model call fit inside a 0.68&nbsp;ms lookup?</span></a>
+<div class="paths"><a href="trace.html#trace">Read the trace →</a><a href="replication.html">Compare rollouts →</a></div>
+</nav>
 <main><section class="hero" id="intro">
 <article><div class="kicker">01 &nbsp; / &nbsp; Release review</div>
 <h1>Better math.<br>Worse advice.</h1>
