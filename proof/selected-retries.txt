@@ -1,0 +1,12 @@
+Cross-project review queue | SoloForge
+Software scoring on the editor proposals has not started.
+The visible Explore result selects the following anonymous jobs for first inspection.
+The remaining cases will also be scored to measure misses.
+
+gate.scenario:trial-r1 gate.mode:live span.op:gen_ai.chat span.status:ok tags[retry.returned,number]:>1
+
+613566, 617878, 637969, 643882, 666654, 673667, 677614, 679166
+
+b2421a9ab6cef831dc3709c63b12acb9935f31886b5b28d1293c5458012f9299  selection.json
+8b388be7dbc468bbfa5ad850b7b360177de7a48ff84e369412b249e4c8b4630b  selected.json
+5d81d264c913ad1cbbebf3f2cce19935485e2e69c9fd1f2e6dd42d79bd2fa502  plan.json
