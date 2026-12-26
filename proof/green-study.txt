@@ -1,0 +1,26 @@
+When did the green chat retry? | SoloForge
+Follow-up on the same four changes, different retry mechanism.
+Built-in RetryOnModelErrors with an explicit response predicate.
+One additional run per public change and policy. Eight total.
+Count prior attempts on the answering response independently of chat sums.
+Compare repeated source, held releases and actual additional usage.
+Selected diagnostics. No replacement of prior cases or publication upstream.
+Parent study b9405ae72f333f2ef7b141bcab335012c8b88f91.
+No model or tool message content sent to Sentry.
+
+SHA-256 of files before the scored runs
+b3e024393327b38fcfc113e9e43708457d15fb301598e21d581c9b5d8c600b4b  method.md
+b0004f55034eb9bc21307c7afa380fe95fe627b80a4361bce4f91e53a22c30c9  plan.json
+11b2cf9425c013b25625b062edc87846bc748f16b1994023fa41c7e103fc31c2  locked.json
+44670545e73bf5bf85c57408d048e2135aae11f5b4b0db564e3df82251edbc02  attempt_meter.py
+23214460da1f9d1f12799ce2d24ef707a20814ff53ed2df2851d4979647ec280  desk.py
+eda5f54607812ec09b75f48b92ad150b6b46eefaea8d170f9e38ba65135648be  dispatch.py
+9eea5d6210513ea844857abacfffcd66b9645a4e1377dd6ebe100770e0a8a359  fixtures.py
+b1f2b4dc52cb1dcdf186f718ff5d63792302d5f20cabb0b0138f6a39ca32f1ab  grade.py
+af891a7f84994235f0fcb5684b06e20934caee082122eda89335c545cfd33930  inputs.json
+d57fdf3e8533d403a9fcdc4e54a7d56a56adc1e3e4679425344f4fd7e9a34458  send_one.py
+abc0ef9a12c98fa06541f3bcd47c76cbe04bae9d16d0d29b625001102374037c  session.py
+d46705f5d187cc2a2f2e162a63caf17ed0310fb098981aed0f62fa9562b1d9a8  tasks.py
+5c46f117018b91866bfdb704ad1d9279ff9a11e26c8c41cd23284730660eea65  upstream_runner.py
+6276ecf4e4da4a7d09d0aa985610f3918c93cbd0f22229bb5957dbb76c4279d6  verification.py
+e9143e8fcc1bad9a804cee35da80eed7a66d6864e8b3521c731ab22944d1ff2c  workers.py
