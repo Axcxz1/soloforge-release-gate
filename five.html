@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Q6FpLj7otMUu4cdrxDv0cZvsnVayd1Bz26/rP1ZvC6k='; style-src 'unsafe-inline'; connect-src 'none'; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dnCqsyJUh+M9RoUSbCY+cGG0GLlQsNm1Z2oumap5PUA='; style-src 'unsafe-inline'; connect-src 'none'; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Five extra tokens · SoloForge Trace Lab</title>
 <meta name="description" content="Inspect paired agent requests. Compare what the SDK captured, what the client sent and what a tool actually did. Runs locally in this tab.">
 <style>*{box-sizing:border-box}html{--ink:#102e38;--paper:#f8f7f2;--teal:#146550;--red:#b63e21;--muted:#50646b;--line:#cbd2cb;--cream:#fffefa;--mint:#dfede6;--orange:#ffb760;--mono:'Cascadia Mono','SFMono-Regular',Consolas,monospace;color:var(--ink);background:var(--paper);font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;scroll-padding-block-start:20px}
@@ -284,13 +284,40 @@ input::file-selector-button{font:inherit;margin-right:10px;padding:7px 12px;bord
 #typo-result{margin:18px 0 6px;padding:11px 14px;color:#2d4547;background:#edf0eb;border-radius:8px;font-weight:600}
 #typo-result.changed{color:#872d15;background:#ffedda}
 @media(max-width:800px){.aliasGrid{grid-template-columns:1fr;gap:12px}#typo-preview{font-size:14px}#typo-effect{padding:12px;font-size:15px}#typo-effect b{font-size:18px}#typo-receipt{font-size:17px}#typo-result{font-size:15px}#typo-pick{gap:7px;flex-wrap:nowrap}#typo-pick button{padding-inline:11px}}
-@media(max-width:380px){#typo-pick button{font-size:13px;padding-inline:9px}}</style></head>
+@media(max-width:380px){#typo-pick button{font-size:13px;padding-inline:9px}}
+#typo-snippet,#typo-whole>summary,.instant{display:none}
+#typo-whole{margin:0;padding:0;border:none;background:none}
+#typo-whole[open] #typo-preview{display:block}
+@media (max-width:800px){
+#one-word .titleRow{gap:6px}
+#one-word .titleRow h2{font-size:clamp(1.42rem,5.5vw,1.9rem);letter-spacing:-.03em}
+#one-word>p:first-of-type{font-size:.94rem;line-height:1.42;margin:7px 0 12px}
+#one-word .aliasGrid{gap:10px}
+#typo-pick{margin:10px 0}
+#typo-pick button,#typo-change{min-height:44px}
+#typo-name{font-size:.79rem}
+#typo-snippet{display:block;margin:5px 0 0}
+#typo-snippet code{font-size:.96rem;display:inline-block;background:#ffdda6;color:#102f37;padding:4px 7px}
+#typo-whole>summary{display:block;cursor:pointer;padding:10px 0;min-height:44px;text-decoration:underline;text-underline-offset:3px;font-size:.93rem}
+#typo-whole>summary::before{content:'＋ ';font-weight:bold}
+#typo-whole[open]>summary::before{content:'− '}
+#typo-effect .instant{display:block}
+#typo-effect .long-verdict{display:none}
+#typo-effect .instant p{margin-top:3px}
+#typo-effect{margin-bottom:10px}#typo-change{width:100%}
+#typo-effect.changed{background:#fce7d8;border-left:4px solid #aa441f;color:#732711}
+#typo-effect.changed b{color:#732711}
+#one-word>p#typo-result.changed{display:none}
+#typo-whole>summary:focus-visible{outline:2px solid #2478bb;outline-offset:3px}
+#typo-result{margin-top:11px}
+}
+</style></head>
 <body>
 <a href="#case" class="skip">Skip to comparison</a>
 <header><div class="nav wrap"><a class="brand" href="#case" aria-label="SoloForge">
 <svg width="31" height="31" viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="M2 5h19v6H8v5h18v13H7v-6h13v-2H2z" fill="currentColor"/><path d="M25 5h7v6h-7z" fill="var(--red)"/></svg>SoloForge</a>
 <span class="labtag">Trace lab</span>
-<nav aria-label="Explore"><a href="https://axcxz1.github.io/soloforge-release-gate/film.html">Film · 1:45</a><a href="#findings">Evidence</a><a href="#carry">New cases</a><a href="#inspect">Your JSON</a><a href="#code" class="btn border">Code <b aria-hidden="true">↓</b></a></nav>
+<nav aria-label="Explore"><a href="https://axcxz1.github.io/soloforge-release-gate/film.html">Film · 1:45</a><a href="#findings">Evidence</a><a href="questions.html">48 runs</a><a href="#inspect">Your JSON</a><a href="#code" class="btn border">Code <b aria-hidden="true">↓</b></a></nav>
 </div></header>
 <main class="wrap" id="case">
 <section class="lead">
@@ -335,11 +362,11 @@ input::file-selector-button{font:inherit;margin-right:10px;padding:7px 12px;bord
 <p id="resultReadout"></p>
 </section>
 <section class="paper" id="one-word">
- <div class="titleRow"><h2>What if I fixed the spelling?</h2><span class="label">Offline experiment</span></div>
- <p>Ten reports stalled on plain text. In three of them, the first stalled reply named <code>summary</code>. I changed that one word and passed the result back through the installed parser and the application, with the original arguments.</p>
+ <div class="titleRow"><h2>What if I fix one name?</h2><span class="label">Offline experiment</span></div>
+ <p>In three runs the first failed reply said <code>summary</code>. Switch to <code>summarize</code> and replay the same arguments. No new model call.</p>
  <div id="typo-pick" class="pills" role="group" aria-label="Choose a recorded reply"></div>
  <div class="aliasGrid">
-   <div><p id="typo-name" class="label"></p><pre id="typo-preview"></pre><button id="typo-change" aria-pressed="false" class="btn primary">Change one name →</button></div>
+   <div><p id="typo-name" class="label"></p><div id="typo-snippet"></div><details id="typo-whole"><summary>Full reply</summary><pre id="typo-preview"></pre></details><button id="typo-change" aria-pressed="false" class="btn primary">Change one name →</button></div>
    <div><div id="typo-effect" aria-live="polite"></div>
    <p class="label">What the correction said</p>
    <blockquote id="typo-receipt"></blockquote></div>
@@ -1048,9 +1075,22 @@ function typoReplay(){
    const rawName=repaired?'summarize':'summary',arr=txt.split('<function=summary>');
    assert(arr.length===2);
    copy.replaceChildren(document.createTextNode(arr[0]+'<function='),node('mark',rawName),document.createTextNode('>'+arr[1]));
+   $('typo-snippet').replaceChildren(node('code','<function='+rawName+'>'));
+   const wanted=t.inputs.desks.join(', '),receipt=t.expected.length?t.expected.join(' and '):'none';
+   const instant=node('div');instant.className='instant';
+   if(repaired){
+      instant.append(node('b',t.desks_match?'Right desks by chance':'Accepted, wrong destination'),
+                     node('p','Suggested: '+wanted+'.'),
+                     node('p','Open: '+receipt+'. No correction read.'));
+   }else{
+      instant.append(node('b','No structured call'),node('p','The agent gave no directions.'));
+   }
    text('typo-change',repaired?'Restore original ↶':'Change one name →');$('typo-change').setAttribute('aria-pressed',String(repaired));
    text('typo-receipt',c.note);
    box.replaceChildren(node('b',repaired?'Accepted in replay':'No structured request'),node('p',repaired?'Would send a reader to '+t.inputs.desks.join(', ')+'. Cites the morning log.':'The application rejected the text. Nobody was given directions.'));
+   const full=node('div');full.className='long-verdict';
+   while(box.firstChild)full.append(box.firstChild);
+   box.append(instant,full);
    text('typo-result',repaired?(t.desks_match?'The desks match by accident. The new instructions reversed the old ones, and the assistant never saw them.':'Wrong destination. '+(t.expected.length?'The open desks were '+t.expected.join(' and ')+'.':'Every return desk was closed.')):'The agent had not fetched this correction. Try changing only the function name.');
    box.classList.toggle('changed',repaired);$('typo-result').classList.toggle('changed',repaired);
  }
@@ -1058,6 +1098,9 @@ function typoReplay(){
    const b=node('button',data.cases[a[k].question-1].branch);
    b.dataset.sample=k;b.addEventListener('click',()=>{pos=k;update()});list.append(b);
  }
+ const viewport=matchMedia('(max-width:800px)');
+ function arrange(){ $('typo-whole').open=!viewport.matches; }
+ arrange();viewport.addEventListener('change',arrange);
  $('typo-change').addEventListener('click',()=>{repaired=!repaired;update()});
  update();
 }
