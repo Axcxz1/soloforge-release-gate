@@ -1,0 +1,29 @@
+Does the agent need a second answer? | SoloForge
+Post-hoc intervention on an observed failure in #784.
+Four new local edits. Binding-aware checker in all four.
+Retry every red review vs hold a change on independently confirmed prior red.
+Cross with staging a separate timer edit in addition to the batching edit.
+Timer edit selected from the earlier independent task #791, first numbered answer.
+Class and source identity required. No red release. No change to test files.
+The same parent is shown to the model. Report actual initial answer differences.
+Follow-up to b9405ae72f333f2ef7b141bcab335012c8b88f91 and
+4212cab929d7a980f1961868634a3c5316d9fc9c. Original outcomes stand.
+
+SHA-256 of files before the scored runs
+fc44765fb75e331f108d103667565aef0522b3b8b3f3e457808bc7950450466e  method.md
+84f2a1a05884659d5ab9a38559cbd51c88688cb27cf461129d39c549ba4da2f2  plan.json
+1918d35648f83a042e40f1e05dde03c9159bb1ddf328d31232940005a7e7122d  locked.json
+44670545e73bf5bf85c57408d048e2135aae11f5b4b0db564e3df82251edbc02  attempt_meter.py
+e4754948479aef26b5d35317d071c35f52cb3247e5c18e7f0b54e77e6a7f0954  bundle.py
+b08a4f6d008f4158669a62970d004625f7c0e77eedaf42dffc29d074e1db7d59  companion.json
+6abeb68a7b92da036955f546a1e8d1d6a10f990ad57a06bd663825a1d2b1d599  desk.py
+750ccca4054083b87abf6159276abfc82bb157298a08fb4747c8442148ee8bc6  dispatch.py
+e67cb1e932c0aff6ecef2083c48cb4a3644c9348f4a8b40ccae712069f909ec5  fixtures.py
+3556f6ee72ab15869e7d370b69edcb6dbc26c69411f8046429d77319e26c8021  grade.py
+af891a7f84994235f0fcb5684b06e20934caee082122eda89335c545cfd33930  inputs.json
+dccab50b37b41328e49f32fa4eb5a3aa87ef36d98507d8a07662ce347fedfad7  send_one.py
+9077c10c07bd3f705236aaabb52f617906a877d88fea93ad368115f85d42f53d  session.py
+3f452bb89d564a55b2e94ccbe4aaca7888257393d207ae5db6bcede5edadabf6  tasks.py
+5c46f117018b91866bfdb704ad1d9279ff9a11e26c8c41cd23284730660eea65  upstream_runner.py
+6276ecf4e4da4a7d09d0aa985610f3918c93cbd0f22229bb5957dbb76c4279d6  verification.py
+13f8d04c9267815e9f5867247b9a4360c325ca7a8799df82c9a9a783ecedc2bb  workers.py
