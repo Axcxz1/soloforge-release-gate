@@ -1,0 +1,92 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.000
+Where can I return a book? The morning log says Maple.
+The next sentence says a correction changes the answer.
+
+2
+00:00:05.000 --> 00:00:10.000
+I ran a local library assistant twice on that log.
+This replay uses the saved model replies. The branches are fictional.
+
+3
+00:00:10.000 --> 00:00:16.000
+This looks like a call. It came back as plain text.
+The model wrote summary. The available answer tool was summarize.
+
+4
+00:00:16.000 --> 00:00:22.000
+In the Sentry waterfall, read_log took 0.34 milliseconds.
+After that came two model calls and no correction lookup.
+
+5
+00:00:22.000 --> 00:00:28.000
+Was the first word in my tool description the problem?
+Both verbs gave one structured reply in fifteen with required.
+
+6
+00:00:28.000 --> 00:00:34.000
+I tagged the actual request mode on the chat span.
+Same question. Same two tools. Why did 549 become 544?
+
+7
+00:00:34.000 --> 00:00:40.000
+Seven SDK fields matched. One outgoing field changed.
+I stopped requiring a tool call on the turn with two choices.
+
+8
+00:00:40.000 --> 00:00:46.000
+I rebuilt the model input offline using the server’s own code.
+The required setting added these five tokens before the tool name.
+
+9
+00:00:46.000 --> 00:00:51.000
+All 15 pairs had this gap. Neither side reported a cache read
+on that turn. This is a result for one model and serving setup.
+
+10
+00:00:51.000 --> 00:00:57.000
+With auto, the model requested read_correction.
+The browser runs that lookup on the same fictional data.
+
+11
+00:00:57.000 --> 00:01:02.000
+Now look after chat two. The tool ran in 0.36 milliseconds.
+A final desk report appears at the bottom.
+
+12
+00:01:02.000 --> 00:01:07.000
+Maple was closed. Birch and Pine were taking books.
+The correction reached the last model call.
+
+13
+00:01:07.000 --> 00:01:13.000
+Five supported answers became fifteen on the same reports.
+The agent also made five unnecessary reads and took longer.
+
+14
+00:01:13.000 --> 00:01:20.000
+A different test. Only electronic slots have a new bulletin.
+Canal has the older mechanical slot. Its original rule still applies.
+
+15
+00:01:20.000 --> 00:01:26.000
+Index found row 626 for Canal and incorrectly said open.
+Skipping that bulletin gave the right answer. The slot was locked.
+
+16
+00:01:26.000 --> 00:01:32.000
+Swap only the names. Now Canal has the electronic slot.
+One answer must cite the brief. The other must cite the bulletin.
+
+17
+00:01:32.000 --> 00:01:38.000
+Each cell compares two runs. Same source? Inspect the pair.
+A check on Sentry rows flagged 56 of 60 pairs with an error.
+
+18
+00:01:38.000 --> 00:01:45.000
+Here is a miss. Different sources, but both answers say open.
+Use the check to find traces worth reading. The verdict is still yours.
+
