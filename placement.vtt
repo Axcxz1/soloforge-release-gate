@@ -1,0 +1,47 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.100
+All three requests returned HTTP 200. Where is the second reply?
+
+00:00:05.100 --> 00:00:10.300
+This separate run took 27 seconds. The timings come from the recording.
+
+00:00:10.300 --> 00:00:16.200
+The agent corrects B. This take used 1,538 tokens. We’ll return to the study now.
+
+00:00:16.200 --> 00:00:21.500
+Back in the study, the chat history shows the correction. Where did the agent explain B?
+
+00:00:21.500 --> 00:00:27.700
+In chat 3 I opened Input. See the Assistant message above the test feedback.
+
+00:00:27.700 --> 00:00:33.300
+The application sent the rejected reply back to the model. I checked it word for word against the original response.
+
+00:00:33.300 --> 00:00:39.600
+Sentry put my check inside the chat. The model request had already succeeded when my application raised ModelRetry.
+
+00:00:39.600 --> 00:00:45.300
+In this integration, an exception on the first line can skip the update on the second. That leaves both output and usage absent.
+
+00:00:45.300 --> 00:00:51.000
+I moved the same check to an output validator. The chat can finish recording before my application accepts or rejects the code.
+
+00:00:51.000 --> 00:00:57.100
+The model made the same mistake in this live pair. Now Conversations shows its original answer, too.
+
+00:00:57.100 --> 00:01:03.600
+Model usage was 1,540 both times. The missing 382 tokens are the 361 input and 21 output tokens of the rejected reply.
+
+00:01:03.600 --> 00:01:10.400
+The live groups did different work. Inside looks cheaper, yet the model reported 642 more tokens.
+
+00:01:10.400 --> 00:01:16.600
+I replayed every captured sequence both ways. Every decision stayed the same. The sum changed by 8,653 tokens.
+
+00:01:16.600 --> 00:01:24.500
+In 22 version changes, retesting helped five more jobs finish. Seven still failed. This time the agent wrote its own expression.
+
+00:01:24.500 --> 00:01:30.000
+Try the same case in the interactive replay. Then inspect the original Sentry captures and the tests.
+

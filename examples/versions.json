@@ -1,0 +1,245 @@
+{
+  "checked": "2026-12-27 02:32:23",
+  "matrix": [
+    {
+      "sdk": "3.1.0",
+      "ai": "2.84.0",
+      "result": "ok",
+      "evidence": {
+        "inside": {
+          "output": "second",
+          "fixture_tokens": 36,
+          "framework": 36,
+          "chats": [
+            [
+              "error",
+              null
+            ],
+            [
+              "ok",
+              22
+            ]
+          ],
+          "chat_sum": 22
+        },
+        "outside": {
+          "output": "second",
+          "fixture_tokens": 36,
+          "framework": 36,
+          "chats": [
+            [
+              "ok",
+              14
+            ],
+            [
+              "ok",
+              22
+            ]
+          ],
+          "chat_sum": 36
+        }
+      },
+      "identical": true
+    },
+    {
+      "sdk": "3.0.2",
+      "ai": "2.84.0",
+      "result": "ok",
+      "evidence": {
+        "inside": {
+          "output": "second",
+          "fixture_tokens": 36,
+          "framework": 36,
+          "chats": [
+            [
+              "error",
+              null
+            ],
+            [
+              "ok",
+              22
+            ]
+          ],
+          "chat_sum": 22
+        },
+        "outside": {
+          "output": "second",
+          "fixture_tokens": 36,
+          "framework": 36,
+          "chats": [
+            [
+              "ok",
+              14
+            ],
+            [
+              "ok",
+              22
+            ]
+          ],
+          "chat_sum": 36
+        }
+      },
+      "identical": true
+    },
+    {
+      "sdk": "3.0.0",
+      "ai": "2.84.0",
+      "result": "ok",
+      "evidence": {
+        "inside": {
+          "output": "second",
+          "fixture_tokens": 36,
+          "framework": 36,
+          "chats": [
+            [
+              "error",
+              null
+            ],
+            [
+              "ok",
+              22
+            ]
+          ],
+          "chat_sum": 22
+        },
+        "outside": {
+          "output": "second",
+          "fixture_tokens": 36,
+          "framework": 36,
+          "chats": [
+            [
+              "ok",
+              14
+            ],
+            [
+              "ok",
+              22
+            ]
+          ],
+          "chat_sum": 36
+        }
+      },
+      "identical": true
+    },
+    {
+      "sdk": "3.1.0",
+      "ai": "2.80.0",
+      "result": "ok",
+      "evidence": {
+        "inside": {
+          "output": "second",
+          "fixture_tokens": 36,
+          "framework": 36,
+          "chats": [
+            [
+              "error",
+              null
+            ],
+            [
+              "ok",
+              22
+            ]
+          ],
+          "chat_sum": 22
+        },
+        "outside": {
+          "output": "second",
+          "fixture_tokens": 36,
+          "framework": 36,
+          "chats": [
+            [
+              "ok",
+              14
+            ],
+            [
+              "ok",
+              22
+            ]
+          ],
+          "chat_sum": 36
+        }
+      },
+      "identical": true
+    },
+    {
+      "sdk": "3.0.2",
+      "ai": "2.80.0",
+      "result": "ok",
+      "evidence": {
+        "inside": {
+          "output": "second",
+          "fixture_tokens": 36,
+          "framework": 36,
+          "chats": [
+            [
+              "error",
+              null
+            ],
+            [
+              "ok",
+              22
+            ]
+          ],
+          "chat_sum": 22
+        },
+        "outside": {
+          "output": "second",
+          "fixture_tokens": 36,
+          "framework": 36,
+          "chats": [
+            [
+              "ok",
+              14
+            ],
+            [
+              "ok",
+              22
+            ]
+          ],
+          "chat_sum": 36
+        }
+      },
+      "identical": true
+    },
+    {
+      "sdk": "3.0.0",
+      "ai": "2.80.0",
+      "result": "ok",
+      "evidence": {
+        "inside": {
+          "output": "second",
+          "fixture_tokens": 36,
+          "framework": 36,
+          "chats": [
+            [
+              "error",
+              null
+            ],
+            [
+              "ok",
+              22
+            ]
+          ],
+          "chat_sum": 22
+        },
+        "outside": {
+          "output": "second",
+          "fixture_tokens": 36,
+          "framework": 36,
+          "chats": [
+            [
+              "ok",
+              14
+            ],
+            [
+              "ok",
+              22
+            ]
+          ],
+          "chat_sum": 36
+        }
+      },
+      "identical": true
+    }
+  ]
+}
