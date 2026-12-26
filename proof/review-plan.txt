@@ -1,0 +1,73 @@
+# Which edit should get another model call?
+
+## Question
+
+In an earlier, separate experiment, a retry rule acted on red examples. One formatting patch broke old behavior despite passing all three working examples. Can a trace-driven review give the right first drafts another chance? Does a snapshot of execution help beyond a useful failure report?
+
+## Before inference
+
+Four selected, known unsuccessful first proposals from an earlier experiment are for calibration only. Deliver two fresh reviews per proposal. Keep their results separate. The 16 assignments below have never been used for inference in this experiment. No artificial background failures. These are different historical changes, including two related changes to version indexing.
+
+Select localized Python library changes from Arrow (2), boltons (2), python-dateutil (1), humanize (2), python-semver (5), python-slugify (2), tabulate (1) and wcwidth (1). The author inspected the public changes when defining the tickets, edit windows, working examples and maintainer test slices. Some projects, files or tests repeat. A model may have encountered public code in training. No claim about prevalence or unseen training examples.
+
+On Python 3.12, before collecting a proposal, confirm the old revision fails each selected slice of the corresponding destination checks and the published revision passes. A reference change in the permitted window must also be able to pass both working examples and target tests. There are 658 selected target item invocations, including parametrizations, with 60 failures on the original code. The earlier test slices include 531 previously passing invocations. Some later versions intentionally change behavior. Three published versions lose at least one prior pass. Prior-pass alarms request review, never an automatic reversal.
+
+## Fixed comparison
+
+Use the same local model and server profile throughout. Temperature zero, thinking disabled, 520 maximum output tokens per request. Sequential calls. The agent retrieves the parent source window, chooses one developer example to run, and submits a bounded edit. No destination test reports or target source go to the model. Save the first proposal before follow-up. An unstageable proposal counts as failed.
+
+* Initial policy, on all 16 tasks. A failed developer check or unstaged patch can cause one same-step request with unchanged conversation using Pydantic AI's RetryOnModelErrors. Save the first and the final edit independently. Capture the number of successful model POSTs with the same before_send_span observer. Old-pass changes are measured in shadow here.
+* Review selection. Use Sentry Trace Explorer rows for first assessments, including staged status, developer errors and counts of old passes lost. Select every flagged first, including a lost old pass even with green working examples. Seal the returned set before review. If cloud data is incomplete, distinguish the local fallback explicitly. Never change the selection using the target tests.
+* Notice. A new agent gets the original request, the identical first edit and its diagnosis from review_ticket. The report includes failed developer examples and up to two lost old checks. The agent may reply KEEP or supply one complete revision.
+* Context. The same procedure appends a short local execution snapshot for a failed check when available. The first failing developer example with data has priority, followed by the lost old checks. It contains only small simple values from the most recent observed call around the edit. The local observer is for these public fixtures only. No locals or source are sent to Sentry. A missing snapshot is left missing.
+* Both reviews always start from the first edit, never from each other or from an automatic retry. Alternate planned order by shuffled assignment index. Each review has one tool call before its proposal. Unselected cases use the unchanged first edit in both review policies, with no additional requests. No rerolls for better results. Report technical interruptions. Save complete inputs and answers for replay.
+
+## Measurement
+
+Lock responses and evidence before running any submitted change against the destination tests. The primary unit is one assigned task. Score the first, the initial policy's last response, Notice and Context separately. An unstageable result, missing test, wrong inventory, failure or timeout cannot pass. Compare net full passes, corrections and new failures on identical first proposals. Also report old alarms on correct first proposals, missed failures, tool and model work, token use and failed staging. Report the number of cases that actually received extra state. A small purposive set informs debugging, not population estimates. All operations are local experiments on historical snapshots. Nothing is deployed or sent upstream.
+
+
+
+## Frozen first-pass filter
+
+gate.scenario:repair-new gate.variant:initial span.op:repair.assess tags[repair.index,number]:1 tags[repair.flag,number]:1
+
+## Sixteen assignments, parent and target commits
+
+arrow-19  arrow-py/arrow  f7a3aa3225eb646fec9156e8e39dc33750f2a227  cc1cbeb01878b0985aba8f6ec4e3a7a748b527a6  Arrow.humanize
+arrow-40  arrow-py/arrow  405e0a5535343d594c4c646a643c83d347a8ae75  da6ed8c028136ae2b4421e156d3cd65ecbf5efae  Arrow.range
+boltons-5  mahmoud/boltons  0a3084e3058fd814684b1fc98343ec2e76d13ddc  435774ef8b10c1355bf77483a837945034011754  MultiReplace.sub
+boltons-9  mahmoud/boltons  8a2a93d8213e1fa4da30c8167ab1a18caad17a17  766b5547392fe8d54c1e000098499dc556bb5cb7  bytes2human
+dateutil-0  dateutil/dateutil  5391455e7c7839e300b63649041806fb5219432e  d23ff760f8448b51579016d96f39590018445724  relativedelta.__init__
+humanize-3  python-humanize/humanize  7574e0cc377d80db0d2756fc2c5e0b8799a6f8b4  823ad6096e1e5ba82ea876ce761fc2efebd76157  naturalsize
+humanize-7  python-humanize/humanize  a0602c70bb6e11322107b51114333bab7adab021  11e62eeedb8990298c3612af82376dc2344d24f8  naturalsize
+semver-7  python-semver/python-semver  011d37aced80bd24b6744717132b0126aa537967  2555adfa259d560a3ef76b8ed3829f2eb45182a4  _comparator.wrapper
+semver-8  python-semver/python-semver  72aba3e5f24239a1e7e6494d4a0845c59e33559e  011d37aced80bd24b6744717132b0126aa537967  Version.__getitem__
+semver-12  python-semver/python-semver  72734e6af3e0b30ce131e5e9147af342d7f9b462  0358e494c8ce847b5ca2864fd796ae81a7b499de  Version.__init__
+semver-19  python-semver/python-semver  f3c7138120d7f49e190bd7c555c6e7eb155b482d  9f6894daaf62d55fc37cece10948e7e1cc3dc369  Version.__getitem__
+semver-21  python-semver/python-semver  bcd151fa63df3053b9f30e698e9ae1020187be1a  9ef41316dbe85f7d0fae6e396c45a1bbf69ebb29  Version.next_version
+slugify-4  un33k/python-slugify  b91081447b68517081089aeb758628036fd79222  c9e9698c70c8fe1ffe6e13158bb19a6251471b8b  _modern_truncate
+slugify-8  un33k/python-slugify  df37f92c5329eaf28328e88d0da0a7a93709e37a  548b14fab321ae9bfcb6db7fd990f6ddd7d3192b  _modern_truncate
+tabulate-24  astanin/python-tabulate  8f32086665760bcb2bd729623dc58a8da259a68b  5373ebfa9568db65cf6b9a4edfe22662d028ef12  _format
+wcwidth-11  jquast/wcwidth  a1b9a8382ca4848bd2728b71e324d98e9d85747a  030b4b53a604e28553a677dcffd64d3f3cb6d64d  center
+
+## SHA-256 before the fresh runs
+
+59ba9f474e923945e6214117531be6edebaff06f6a2db1f46f10fccaf06f0be1  plan.json
+ad6e5ee62d90b41e28e97825f097c96b2e45256cdde25c5a6ada366a42cd092b  locked.json
+6f75430fd06147b74242ae2e14fa0eaebdf3af12c09f50e15e5f19e465a960cd  desk.py
+0fcef13f4ee34beb829f985e10469edca5df74d6c64e10d61ea8ecd00d31f177  desk_index.py
+87aed9fbcfdabff14e430cc6bdc8028e0ab8522cd6989465aeb3382df52de14e  develop.py
+33e4afb2cee4851af0b806652d5b06e41fe1ff530be5b3106b20a8a8ee784766  dispatch.py
+8181b6d5072ed036d2ff339fea7baf005cb6df48e3af58e3533997c1e95d46e4  gate.py
+ec62efddb96fac37463778e58707fdb3972b8f0410850703b8536e96b1ab9f94  green.py
+12660b76275c8612100a003a02eb64d81a1c6f10b5c96f0efa5a87fe3a4d1d4c  projects.py
+e7936ce686f3da7688c0024baeb95c21179cacde2af98496ecdbfa171c0244db  reference_examples.py
+47743fe11285305879f6c73272e9836b5d3b5205e794850bd4596271d7eedd8e  runner.py
+1506dd329e0f76f7202451eb54178c71181023f8daecf092fd85df8f35cb02b3  score.py
+3d21336a42aad80d03ae918ce33e6ff39445c0b80c9f3b03b5d3440ceaf76198  send_one.py
+d869ea1efba01c02cf84255ddf097e411f9a3f910b51d2b8baedc040fa5d4bf2  session.py
+4facf2d98800ad82657750ae4c9b88214647ed9f2bab340f48a8bcbdad1387c6  tasks.py
+c2968bf722f4b984bfa95ee2caa3ee888f7a17da9f773c313e0df2de47615c53  tech.py
+a520e707070606e9a0b5ca4351b28f9cc0259d7a2c78f44e3beab151cbf97d2f  witness.py
+7b92ad68de5f54be7d032eeb2f013dc137f0bf5c05a307c93c83c79f647837c8  method.md
