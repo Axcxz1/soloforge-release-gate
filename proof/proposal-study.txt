@@ -1,0 +1,20 @@
+Proposal study | SoloForge
+What if the tool proposal already passes every destination check?
+Six new expression tasks and four Python worker schedules per policy.
+24 reviews in each of three arms, including a direct structured submission.
+Count independently confirmed returns before looking at tokens or latency.
+Each task reserves 24 new inputs unknown to the agent and its gate.
+Keep observed abstentions and regressions. Message capture off in Sentry.
+This study is separate from earlier live runs and fixed-response replays.
+
+SHA-256 of files before the scored runs
+9a2080dad87f2cc4b83caace33e91c53546a93277f93e0083f19e8bc0ab8abf6  method.md
+f2b77bbdfb351fc9a7bd81801dcc85312d4fa293b47386a2c4461cf0f1537333  agent.py
+e261c452166f78542d480651b2e159296263c4ec8a2e6ad135438df459616513  expressions.py
+44670545e73bf5bf85c57408d048e2135aae11f5b4b0db564e3df82251edbc02  attempt_meter.py
+a45bf8284930d63d43dfe34c115c7540f67b9dcfd03dc24f40399a9f50369fc6  grade.py
+c38f41e29bdbd30b01afc527697b2ad7173b07ea9ea1f54c0731d0e514675f8a  contract.py
+27db869a41c23dea54755a1daaef77458560187de63f427db9c322a477f45d48  holdout.py
+4886aa039f34518fafe5c1bf4c22746ead1679adb16b8cf1bc92ecf458ac9b38  prior-expressions.json
+a126e3c3041d2e5fe93cc8d625e24e7e0d218004667f297f92f9a9445d5c7356  plan.json
+25d058f0f34af5fd803eb361594f2290b504d36e1f6c69c68cdfcdd6be5d7038  locked.json
