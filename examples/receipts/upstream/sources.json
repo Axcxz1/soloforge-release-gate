@@ -1,0 +1,6 @@
+{
+  "target": "sentry_sdk/integrations/pydantic_ai/spans/ai_client.py",
+  "before": "48084455a1e34a20a39b2bb0b354586e37e2618323b8140bf1bdde688ccc15d4",
+  "after": "542ef7e39671485a559a864edb2220173a2732a828f3c7b592f19727d68db6db",
+  "patch": "d5d4eb1ef5542306857457aaf50d7b5714fb2994d119a53dad6320a1b9ee71a9"
+}

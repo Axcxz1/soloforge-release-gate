@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'sha256-RYq6zd9dSoNQTy9a2jeGKkZnGYNojxhRoQyLIXMTbXU='; connect-src 'none'; media-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Two generated Python patches cleared the same tests. Reconstruct a green Sentry trace, run both replies, and expose an invalid batch size the retry silently accepted.">
+<title>One green chat, two patches · SoloForge</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23171d32'/%3E%3Cpath d='M6 10h12v6h8M6 22h12v-6' fill='none' stroke='%23ef72a9' stroke-width='3'/%3E%3C/svg%3E">
+<style>*{box-sizing:border-box}
+:root{--paper:#f8f8f5;--ink:#171c2e;--body:#3c4657;--mute:#5b6575;--line:#d9dddF;--teal:#07675b;--petal:#aa2863;--pink:#fae3ee;--mono:"Cascadia Code","SFMono-Regular",Consolas,"Liberation Mono",monospace;--serif:Georgia,"Times New Roman",serif;--violet:#4c42ac;color-scheme:light}
+html{scroll-behavior:smooth;scroll-padding-top:28px}
+body{margin:0;background:var(--paper);font-family:"Segoe UI",system-ui,Arial,sans-serif;color:var(--ink);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-wrap:anywhere}
+h1,h2,h3,p,figure,pre{margin:0}
+button,select,input{font:inherit;color:inherit;cursor:pointer}
+button,a{touch-action:manipulation}
+:focus-visible{outline:3px solid #3446da;outline-offset:4px}
+a{color:var(--violet);text-decoration:underline;text-decoration-color:#9690d3;text-underline-offset:4px}
+a:hover{color:var(--petal)}
+button{font-weight:620;background:#fff;border:1px solid var(--line);border-radius:9px;min-height:44px;padding:9px 17px;line-height:1.25}
+button:hover{background:#f3f2fa}
+button:disabled{cursor:progress;opacity:.74}
+.primary,.watch-link,.text-link,.image-link,nav a,.brand,.section-top>a,.under>a,.proof-grid a,footer a{text-decoration:none}
+.primary,.watch-link{display:inline-flex;align-items:center;justify-content:center;column-gap:11px;min-height:46px;font-weight:640;line-height:1.25}
+.watch-link{color:var(--ink);background:white;border:1px solid #cacdd5;border-radius:26px;padding:9px 19px;font-size:14px;min-height:44px}
+.primary{border:1px solid var(--ink);background:var(--ink);color:white;border-radius:10px;padding:15px 21px;font-size:16px;flex-shrink:0;gap:30px}
+.primary:hover,.watch-link:hover{background:#30295e;color:white}
+.primary span{font-weight:410;font-size:1.3em;line-height:1}
+.skip{position:absolute;left:18px;top:-100px;background:white;padding:16px;z-index:2}
+.skip:focus{top:7px}
+.wrap{width:min(calc(100% - 108px),1110px);margin:auto}
+header{border-bottom:1px solid var(--line)}
+.mast,.mast nav,.mast .brand,.lead,.head,.head-id,.total,.section-top,.under,.wave-h,.timeline-foot,.scale,.gallery-ctrl,footer .wrap,dialog>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:22px}
+.mast{min-height:77px}
+.brand{font-weight:720;font-size:21px;letter-spacing:-.92px;gap:11px!important;color:var(--ink);min-height:44px}
+.mast nav{gap:30px;font-size:14px;font-weight:550}
+.mast nav a{display:flex;align-items:center;color:var(--body);min-height:44px;white-space:nowrap}
+.mast nav a:hover{color:var(--petal)}
+.intro{padding:68px 0 52px;position:relative}
+.eyebrow,.small,.index,.scope-key,.head-id>span:last-child{font-family:var(--mono);line-height:1.4}
+.small,.index,.eyebrow{font-size:12px;font-weight:650;text-transform:uppercase;letter-spacing:.088em;color:var(--mute)}
+.eyebrow{display:flex;gap:11px;align-items:center;font-size:13px;color:#484c62}
+.eyebrow b{color:#9398a7;font-weight:400}
+.tagdot{position:relative;width:10px;height:10px;border:2px solid var(--teal);border-radius:50%;box-shadow:0 0 0 4px #daeee5;margin:0 4px}
+h1{font:500 clamp(64px,6.9vw,96px)/.99 var(--serif);letter-spacing:-.062em;margin:24px 0 22px}
+h1 em{color:var(--petal);font-weight:400;letter-spacing:-.064em}
+.lead{align-items:flex-end}
+.lead p{color:var(--body);font-size:clamp(18px,1.52vw,21px);line-height:1.53;max-width:716px;letter-spacing:-.012em}
+.wrap>section+section{padding:60px 0 0}
+.wrap>.intro+#trace{padding-top:0}
+.section-top{margin-bottom:19px;align-items:baseline}
+.section-top>div{display:flex;align-items:baseline;gap:16px}
+h2{font:500 38px/1.18 var(--serif);letter-spacing:-.044em}
+.index{font-size:14px;color:var(--petal);letter-spacing:0}
+.section-top>a,.under>a,.text-link{font-size:14px;line-height:1.3;font-weight:600;color:#4b418e;flex-shrink:0}
+.section-top>a:hover,.under>a:hover,.text-link:hover{color:var(--petal);text-decoration:underline}
+.card{background:#fff;border:1px solid #d7d9df;border-radius:19px;box-shadow:0 3px 8px rgba(21,28,60,.035),0 1px 2px rgba(21,28,60,.035);overflow:hidden}
+.head{padding:13px 23px;border-bottom:1px solid #e2e3e9}
+.head-id{gap:12px;flex-wrap:wrap}
+.ok{display:inline-flex;gap:5px;align-items:center;line-height:1;font-size:13px;font-weight:720;border-radius:6px;padding:8px 10px;color:var(--teal);background:#e2f5ee}
+.ok i{font-style:normal}
+.head-id strong,.mono,code,output,pre{font-family:var(--mono)}
+.head-id strong{font-size:16px;letter-spacing:-.03em}
+.head-id>span:last-child{color:var(--mute);font-size:13px;padding-left:10px;border-left:1px solid var(--line)}
+.choice,.switches,.step-select{display:inline-flex;background:#f0f0f4;border-radius:10px;padding:3px;gap:2px}
+.choice button,.switches button,.step-select button{background:transparent;box-shadow:none;min-height:37px;font-size:14px;letter-spacing:-.012em;border-radius:8px;border-color:transparent;padding:8px 15px;color:#52576b;white-space:nowrap}
+.choice button[aria-pressed=true],.switches button[aria-pressed=true],.step-select button[aria-pressed=true]{color:var(--ink);background:white;box-shadow:0 1px 4px #1a1c3414;border:1px solid #e2e3e8}
+.choice button:hover,.switches button:hover,.step-select button:hover{color:var(--petal)}
+.inspect-main{display:grid;grid-template-columns:minmax(0,1.76fr) minmax(318px,1fr)}
+.wave,.detail,.policy-text,#policy-out{padding:29px 32px;min-width:0}
+.wave{position:relative;align-self:center}
+.wave-h{margin-bottom:19px}
+.mono{font-size:14px;font-weight:bold;font-variant-numeric:tabular-nums}
+.wave-main{display:grid;grid-template-columns:26.92fr 2.25fr 24.13fr;gap:4px;position:relative;z-index:1}
+.bar{color:white;display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:65px;font-size:14px;min-width:0;border-radius:7px;padding:12px 15px;border:1px solid #0001;font-family:var(--mono);font-weight:600;white-space:nowrap}
+.bar b{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-weight:610}
+.bar.first{background:#4057a1}
+.bar.check{background:#7664bc;padding:0;justify-content:center}
+.bar.retry{background:#ae2866}
+.bar[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:2px}
+.bar:focus-visible{outline:3px solid #081bcc;outline-offset:4px}
+.bar:hover{filter:brightness(1.07)}
+.bar.check[aria-pressed=true]{outline-offset:1px}
+.native .bar.first,.native .bar.check{opacity:.52}
+.native .bar:not(.retry){color:white}
+.track{display:flex;position:absolute;pointer-events:none;left:32px;right:32px;top:65px;height:82px;justify-content:space-between}
+.track i{height:100%;width:1px;background:#dfe1ea}
+.scale{font:12px/1.5 var(--mono);color:var(--mute);margin-top:12px;gap:5px}
+.timeline-foot{margin-top:19px;padding-top:18px;border-top:1px solid #e4e4ed;gap:25px;justify-content:flex-start}
+.total{justify-content:flex-start;gap:8px;line-height:1;flex-shrink:0;align-items:baseline}
+.total span{font-family:var(--serif);font-size:52px;letter-spacing:-.045em;font-variant-numeric:lining-nums}
+.total b{font-size:14px;color:var(--body);font-weight:550}
+.total-desc{font-size:15px;color:#333b4c;max-width:355px;line-height:1.44}
+.scope-key{font-size:12px;margin-top:23px;color:#515b70}
+.detail{background:#f5f5f9;border-left:1px solid #e2e4eb;display:flex;align-items:flex-start;flex-direction:column;justify-content:space-between;gap:13px}
+.detail .small{color:#854267}
+#explain{flex:1}
+#explain h3,.policy-text h3{font:500 29px/1.2 var(--serif);letter-spacing:-.036em;margin:0 0 10px}
+#explain p,.policy-text p,#policy-out p{color:var(--body);font-size:15px;line-height:1.52;margin:0}
+.step-select{background:#e9e9f0}
+.step-select button{min-width:70px}
+.under{margin:16px 0 0;align-items:baseline}
+.under p,.footnote{font-size:14px;color:var(--mute);max-width:790px;line-height:1.5}
+.footnote{margin-top:15px;max-width:940px}
+.pre{font-size:17px;color:var(--body);max-width:746px;line-height:1.56;margin:0 0 22px}
+p code,li code{font-size:.91em;background:#ececf0;color:#2c2e42;border-radius:4px;padding:1px 4px}
+.fold{border-top:1px solid var(--line);margin-top:19px}
+.fold+.fold{margin-top:0}
+.fold:not([open])+.fold{border-top:1px solid var(--line)}
+.fold summary{font-weight:620;cursor:pointer;list-style:none;line-height:1.34;min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:24px;font-size:15.5px;padding:12px 0}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::after{content:'+';font-size:24px;line-height:1;font-weight:410;color:var(--violet)}
+.fold[open]>summary::after{content:'−'}
+.fold>div{padding:0 0 23px;max-width:930px}
+.fold p{color:var(--body);font-size:15.8px;margin:6px 0 12px}
+.fold p:last-child{margin-bottom:0}
+.fold.in{padding:0 30px;margin:0}
+.fold.in>div{max-width:none}
+.command{background:#1a1d32;color:#fdfbff;font:500 20px/1.5 var(--mono);padding:24px 32px;display:flex;align-items:baseline;gap:17px}
+.command span{color:#fa92c3;font-size:.83em}
+.command code{font-size:1em}
+.command-ctrl{display:grid;gap:13px;align-items:end;padding:22px 30px 18px;grid-template-columns:1fr 1fr 1.25fr auto auto}
+label,legend{font-size:14px;color:#434d60;line-height:1.4;font-weight:600}
+.command-ctrl label, .gallery-ctrl label{display:flex;flex-direction:column;gap:7px}
+select{width:100%;border:1px solid #cdd1da;border-radius:9px;min-height:47px;padding:8px 13px;background:white;font-size:16px}
+.command-ctrl>button{min-height:47px;font-size:15px;padding:10px 18px}
+#execute{background:#146450;border-color:#135e4d;min-width:181px;gap:20px}
+#execute:hover{background:#084b3a}
+#execute span{font-size:.95em}
+#status{margin:0 30px 19px;color:var(--mute);font-size:14px}
+#status b{color:var(--teal)}
+#status.problem{color:#9e3028}
+.results{margin:0 30px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.result{min-width:0;flex:1;display:flex;flex-direction:column;gap:13px;align-items:flex-start;padding:20px;border-radius:10px;border:1px solid #cfe1d9;background:#f0f9f5;color:var(--teal)}
+.result h3{font-size:14px;font-weight:650}
+.result span{font-size:14px;margin-top:auto;font-weight:550}
+.result.off{background:#fff3ef;color:#9a372b;border-color:#f1d0c4}
+.result.ref,.result.pending{background:#f6f6fa;color:#495270;border-color:#e0e1ec}
+.result output{font-size:clamp(18px,2.15vw,27px);font-weight:650;line-height:1.4;max-width:100%;letter-spacing:-.028em}
+.result output.long{font-size:15px;font-weight:540;line-height:1.52;white-space:pre-wrap}
+.note{margin:18px 30px 24px;font-size:15px;color:var(--body)}
+.patches{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.patches figure{min-width:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#f7f8fc}
+.patches pre{font-size:13px;line-height:1.5;tab-size:4;white-space:pre-wrap;overflow-wrap:anywhere;color:#2a3046;padding:18px 14px}
+.patches figcaption{border-bottom:1px solid #e0e3eb;background:#eeeef6;font-size:14px;font-weight:600;padding:14px 16px}
+.patches mark{background:#ffe0b2;color:#4f2912}
+.grid-table{display:grid;grid-template-columns:1.36fr repeat(6,1fr);gap:5px;max-width:590px;margin:15px 0;align-items:center}
+.grid-table>*{min-width:0;text-align:center}
+.grid-table>span{font:14px var(--mono);color:var(--body)}
+.grid-table>span:first-child{font-size:12px;line-height:1.25}
+.grid-table button{background:#e7f5f0;border-color:#c9e5d9;color:var(--teal);border-radius:6px;padding:1px;font-size:15px;font-weight:bold}
+.grid-table button.changed{background:var(--pink);color:#87204e;border-color:#e6b8d0}
+.grid-table button:hover{outline:2px solid var(--ink)}
+.grid-table button.current{box-shadow:inset 0 0 0 2px var(--ink)}
+.simulation,.policy-box{display:grid;grid-template-columns:minmax(290px,.85fr) minmax(0,1.15fr)}
+.test-controls{padding:25px 31px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+fieldset+fieldset{padding-top:4px;margin-top:22px}
+legend{margin-bottom:6px;font-family:var(--mono);text-transform:uppercase;color:#505a6f;font-size:13px;font-weight:670;letter-spacing:.07em}
+fieldset label{display:flex;align-items:center;gap:11px;min-height:44px;font-weight:520;font-size:16px;color:var(--ink);cursor:pointer}
+input[type=radio]{accent-color:var(--violet);width:18px;height:18px;margin:0;flex-shrink:0}
+.outcomes,#policy-out{padding:31px;background:#f7f7fb;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:20px;justify-content:center}
+.out-row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:15px 0;border-bottom:1px solid #dcdfea}
+.out-row:first-child{padding-top:0}
+.out-row strong{font-weight:600}
+.badge{display:inline-flex;color:var(--teal);border-radius:7px;background:#ddf4eb;min-height:32px;align-items:center;padding:4px 10px;font-size:14px;font-weight:650;text-align:center}
+.badge.hold{background:#fff0cf;color:#794905}
+.badge.revise{background:#fee3dc;color:#983628}
+.outcomes p{color:var(--body);font-size:15px}
+.policy-text .small{margin-bottom:12px}
+.policy-text h3{font-size:31px}
+.policy-text p{max-width:420px}
+.switches{margin-top:24px}
+.gallery-ctrl{padding:24px 28px 18px}
+.gallery-ctrl label{min-width:0;width:min(480px,70%)}
+.gallery-ctrl button{font-size:22px;min-width:48px;padding:6px 14px}
+.gallery-ctrl>div{display:flex;gap:7px;align-self:flex-end}
+.gallery figure{padding:10px 28px 26px}
+.gallery figure>a,.fold .source-image{display:block;border:1px solid #d8dce3;overflow:hidden;border-radius:8px;background:white;cursor:zoom-in}
+.gallery figure img,.fold .source-image img{max-width:100%;display:block;margin:auto}
+.gallery figcaption{color:#434c62;font-size:15px;margin-top:14px}
+.proof-grid{margin:18px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.proof-grid a{background:white;border:1px solid var(--line);border-radius:11px;color:var(--ink);padding:21px;display:flex;flex-direction:column;gap:7px;line-height:1.4}
+.proof-grid a:hover{border-color:var(--violet)}
+.proof-grid a span{font-size:14px;color:var(--mute)}
+.proof-grid a b{font-weight:620;font-size:17px}
+video{display:block;max-width:100%;width:100%;aspect-ratio:16/9;border-radius:17px;background:#16192b}
+footer{margin-top:68px;padding:30px 0;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+dialog{width:min(1120px,calc(100% - 32px));max-width:100%;max-height:calc(100% - 26px);border:1px solid #b6bccc;border-radius:14px;padding:20px;color:var(--ink)}
+dialog::backdrop{background:#151427b8}
+dialog>div:first-child{margin-bottom:14px}
+dialog .scroll{overflow:auto;border:1px solid var(--line);border-radius:8px;max-height:65vh}
+dialog #photo{display:block;width:100%;min-width:900px}
+dialog p{font-size:15px;color:var(--body);margin:14px 0 0}
+#photo-note{display:none}
+@media(max-width:1010px){
+ .wrap{width:calc(100% - 72px)}
+ .mast nav{gap:18px}
+ .wave,.detail,.policy-text,#policy-out,.outcomes,.test-controls{padding:24px}
+ .track{left:24px;right:24px;top:60px}
+ .bar{padding:12px 10px;font-size:13px}
+ .timeline-foot{gap:18px}
+ .total span{font-size:43px}
+ .scope-key{line-height:1.65}
+ .step-select button{min-width:58px}
+ .command-ctrl{grid-template-columns:1fr .95fr 1.25fr auto auto}
+ .results,.note,#status{margin-inline:22px}
+ .command-ctrl,.fold.in,.gallery-ctrl,.gallery figure{padding-inline:22px}
+ .result{padding:16px}
+ #photo-note{display:block;margin:0 0 12px}
+}
+@media(max-width:860px){
+ .mast{min-height:68px}
+ .mast nav{display:none}
+ .wrap{width:min(95%,calc(100% - 48px))}
+ .inspect-main,.simulation,.policy-box{grid-template-columns:auto}
+ .detail,.outcomes,#policy-out{border:0;border-top:1px solid var(--line)}
+ .detail{display:grid;grid-template-columns:1fr auto;gap:10px 24px;align-items:center}
+ .detail .small{grid-column:1/-1}
+ .choice button,.switches button,.step-select button{min-height:44px}
+ .command-ctrl{grid-template-columns:1fr .88fr 1.3fr}
+ #execute{grid-column:2/4;min-width:0;grid-row:2}
+ .lead{align-items:flex-start;flex-direction:column}
+ .lead .primary{display:none}
+ .intro{padding:46px 0 39px}
+ .intro h1{font-size:clamp(53px,8.9vw,73px)}
+ .wave-main{grid-template-columns:minmax(0,1.1fr) max(44px,4.22%) minmax(0,1fr)}
+ .track{top:56px}
+ h2{font-size:34px}
+ .proof-grid{grid-template-columns:1fr}
+ .policy-text p{max-width:100%}
+ .scope-key{margin-top:15px}
+}
+@media(max-width:625px){
+ .wrap{width:calc(100% - 34px)}
+ .mast{gap:8px;min-height:64px}
+ .brand{font-size:18px;letter-spacing:-.6px;gap:8px!important}
+ .brand svg{width:27px;height:27px}
+ .watch-link{padding:8px 12px;font-size:13px;gap:7px}
+ .eyebrow{font-size:11.5px;gap:7px;letter-spacing:.04em;flex-wrap:wrap}
+ .intro{padding:37px 0 33px}
+ .intro h1{font-size:clamp(43px,10.6vw,60px);margin:20px 0 16px;line-height:1.04}
+ .lead p{font-size:17px;line-height:1.5}
+ .wrap>section+section{padding-top:43px}
+ .wrap>.intro+#trace{padding-top:0}
+ .section-top{flex-wrap:wrap;gap:5px;align-items:center;margin-bottom:12px}
+ .section-top>div{gap:9px}
+ .section-top>a,.under>a{display:flex;min-height:40px;align-items:center}
+ .section-top>a{font-size:14px;gap:7px}
+ h2{font-size:30px}
+ .card{border-radius:14px}
+ .head{align-items:flex-start;flex-direction:column;gap:12px;padding:16px 17px}
+ .head-id{gap:9px}
+ .head-id>span:last-child{font-size:12px}
+ .choice,.step-select,.switches{width:100%}
+ .choice button,.step-select button,.switches button{flex:1;padding:8px;min-width:0;font-size:14px}
+ .wave,.detail,.outcomes,.policy-text,#policy-out,.test-controls{padding:19px 17px}
+ .wave-h{margin-bottom:15px}
+ .track{display:none}
+ .bar{flex-direction:column;align-items:flex-start;font-size:13px;justify-content:center;padding:11px 9px;min-height:69px;gap:7px}
+ .bar.check{align-items:center;font-size:19px}
+ .scale{font-size:11.5px;text-align:center}
+ .timeline-foot{align-items:flex-start;flex-direction:column;gap:9px;padding-top:14px;margin-top:15px}
+ .total span{font-size:43px}
+ .total-desc{max-width:none;font-size:15px}
+ .detail{display:flex;align-items:flex-start;gap:8px}
+ .step-select{margin-top:8px}
+ .scope-key{font-size:12px}
+ .under{align-items:flex-start;flex-direction:column;gap:4px;margin-top:13px}
+ .fold{margin-top:15px}
+ .fold summary{font-size:15px;gap:12px}
+ .fold>div{padding-bottom:17px}
+ .pre{font-size:16px}
+ .command{padding:15px 17px;gap:8px;line-height:1.6;font-size:15px}
+ .command span{display:none}
+ .command-ctrl{gap:10px;padding:16px}
+ .command-ctrl>button{padding:8px;font-size:14px}
+ #status,.results,.note{margin-inline:16px}
+ .results{grid-template-columns:1fr;gap:9px}
+ .result{padding:14px;gap:7px;display:grid;align-items:start;grid-template-columns:1fr auto}
+ .result span{grid-column:1/-1;font-size:13px}
+ .result output{font-size:18px;line-height:1.2}
+ .result output.long{grid-column:1/-1}
+ .note{font-size:14px}
+ .fold.in,.gallery-ctrl,.gallery figure{padding-inline:16px}
+ .patches{grid-template-columns:1fr}
+ .patches pre{font-size:12.5px}
+ select{padding:7px}
+ label{font-size:13px}
+ .gallery-ctrl{flex-wrap:wrap;gap:10px;align-items:center;padding:17px 16px 8px}
+ .gallery-ctrl label{width:100%}
+ .gallery-ctrl div{margin-left:auto}
+ .gallery figure{padding-bottom:18px}
+ .gallery figcaption{font-size:14px}
+ .out-row{font-size:15px;gap:5px}
+ .out-row strong{max-width:58%}
+ .badge{font-size:13px;flex-shrink:0}
+ .policy-text h3{font-size:27px}
+ .grid-table{gap:3px;grid-template-columns:1.2fr repeat(6,1fr)}
+ .grid-table button{min-height:40px}
+ .grid-table>span:first-child{font-size:11px}
+ footer .wrap{flex-direction:column;align-items:flex-start;gap:9px}
+ dialog{padding:13px}
+}
+@media(max-width:382px){
+ .wrap{width:calc(100% - 26px)}
+ .intro h1{font-size:clamp(36px,10.3vw,41px)}
+ .intro{padding:29px 0 26px}
+ .brand{font-size:17px}
+ .watch-link{font-size:12.5px;padding-inline:10px;gap:6px}
+ .watch-link svg{width:12px}
+ .eyebrow{font-size:11px;gap:6px}
+ .lead p{font-size:16px}
+ .bar{font-size:12px}
+ .choice button,.switches button,.step-select button{font-size:13px}
+ .hero h1{letter-spacing:-.07em}
+ h2{font-size:27px}
+ .head-id strong{font-size:15px}
+ .command-ctrl{grid-template-columns:.92fr .85fr 1.22fr;gap:7px}
+ .command-ctrl label{font-size:12px}
+ select{font-size:15px}
+ .result output.long{font-size:13px}
+ .scale{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+@media print{.mast nav,.watch-link,button,#watch,dialog,.skip{display:none!important}.card{box-shadow:none;break-inside:avoid}.wrap{width:100%}}
+
+[hidden]{display:none!important}
+.index{flex:none;white-space:nowrap}
+.bar.one-span{width:100%;background:#99285c;position:relative;flex-direction:row;justify-content:space-between;align-items:center}
+.scope-brand b{padding-right:7px}
+h1 em{margin-left:.025em}
+@media(min-width:861px){
+ .intro{display:grid;grid-template-columns:1.13fr 1fr;gap:16px 42px;align-items:center;padding:54px 0 55px}
+ .eyebrow{grid-column:1/-1}
+ .intro h1{font-size:clamp(51px,5.88vw,82px);margin:0;line-height:1.035;letter-spacing:-.055em}
+ .lead{display:flex;flex-direction:column;align-items:flex-start;align-self:end;gap:20px;padding-bottom:4px}
+ .lead p{font-size:clamp(17px,1.37vw,20px);max-width:476px}
+ .lead .primary{padding:13px 19px;font-size:15px}
+}
+@media(min-width:861px)and (max-height:850px){
+ .intro{padding:33px 0 34px;gap:11px 40px}
+ .intro h1{font-size:clamp(50px,5.5vw,77px)}
+ .lead{gap:14px}
+ .mast{min-height:68px}
+ .head{padding-block:9px}
+ .detail,.wave{padding-block:22px}
+ .track{top:56px}
+ .scope-key{margin-top:14px}
+}
+@media(max-width:860px){
+ .lead .primary{display:inline-flex;min-height:44px;padding:10px 15px;font-size:14px;gap:18px}
+ .intro h1{font-size:min(11.5vw,67px);line-height:.99;letter-spacing:-.055em}
+ .lead{gap:14px}
+ .intro{padding-block:34px}
+}
+@media(max-width:625px){
+ .intro{padding-block:29px}
+ .intro h1{font-size:clamp(39px,12vw,55px);line-height:1.025;margin:14px 0 13px}
+ .scope-brand{display:none}
+ .eyebrow,.scale,.grid-table>span:first-child{font-size:12px}
+ .grid-table{grid-template-columns:1.37fr repeat(6,1fr)}
+ .scale span:nth-child(2){font-size:12px;line-height:1.3}
+ .scale span:first-child,.scale span:last-child{flex-shrink:0}
+ .command{font-size:14px}
+ .bar.one-span{min-height:56px}
+ .lead p{font-size:16px}
+ .head-id{gap:7px}
+ .section-top h2{font-size:clamp(24px,7.15vw,30px)}
+}
+
+#close{white-space:nowrap;flex-shrink:0}
+@media(max-width:425px){#close{padding-inline:11px;font-size:14px}dialog>div:first-child{gap:9px}}
+@media(max-width:860px){.bar.check{flex:none}.scope-key span{margin-inline:2px}}
+@media(min-width:990px){.headline-stamp{font-size:13px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the case</a>
+<header>
+ <div class="wrap mast">
+ <a class="brand" href="#top" aria-label="SoloForge case study home"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#1a1d32"/><path d="M6 10h10q2 0 2 2v2q0 2 2 2h6M6 22h10q2 0 2-2v-6" fill="none" stroke="#fc76ad" stroke-width="2.6"/><circle cx="7" cy="10" r="2" fill="white"/><circle cx="7" cy="22" r="2" fill="white"/></svg> SoloForge</a>
+ <nav aria-label="This investigation"><a href="#trace">Trace</a><a href="#run">Python lab</a><a href="#gate">Release check</a><a href="#evidence">Evidence</a></nav>
+ <a class="watch-link" href="#watch"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16"><path d="M4 2L14 8L4 14Z" fill="currentColor"/></svg> Watch the demo</a>
+ </div>
+</header>
+<main id="main">
+<div id="top" class="wrap">
+ <section class="intro" aria-labelledby="main-title">
+ <div class="eyebrow"><span class="tagdot"></span>Sentry Agent Tracing <b>/</b> <span>Python</span> <span class="scope-brand"><b>/</b> more-itertools</span></div>
+ <h1 id="main-title">One green chat.<br>Two <em>patches.</em></h1>
+ <div class="lead"><p>The first patch rejected a batch size of zero. The retry silently accepted it. A Sentry trace showed me why the agent tried again.</p>
+ <a href="#run" class="primary">Run both patches <span aria-hidden="true">↓</span></a></div>
+ </section>
+ <section id="trace" aria-labelledby="trace-title">
+ <div class="section-top">
+ <div><span class="index">01</span><h2 id="trace-title">Inside the 53-second chat</h2></div>
+ <a class="image-link" href="proof/retry-boundary.jpg" data-img="boundary">Original Sentry waterfall <span>↗</span></a>
+ </div>
+ <div class="inspector card">
+ <div class="head"><div class="head-id"><span class="ok"><i>✓</i> OK</span><strong>gen_ai.chat</strong><span>Step 3 of 3</span></div>
+ <div class="choice" aria-label="Token accounting" role="group"><button data-source="native" aria-pressed="false">Chat span</button><button data-source="receipts" aria-pressed="true">Both receipts</button></div>
+ </div>
+ <div class="inspect-main">
+ <div class="wave">
+   <div class="wave-h"><div class="small">Trace reconstruction</div><div class="mono">53.30 s</div></div>
+   <div class="track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+   <button class="bar one-span" id="one-span" hidden><span>One green chat</span><span>1,275 tokens</span></button>
+   <div class="wave-main" id="track">
+    <button class="bar first" data-step="0" aria-pressed="false"><span>1 <b>First call</b></span><span>26.92 s</span></button>
+    <button class="bar check" data-step="1" aria-pressed="false" aria-label="Worker check, 2.25 seconds"><span>✓</span></button>
+    <button class="bar retry" data-step="2" aria-pressed="true"><span>2 <b>Retry</b></span><span>24.13 s</span></button>
+   </div>
+   <div class="scale"><span>0 s</span><span id="scale-center">Worker check · 2.25 s</span><span>53.30 s</span></div>
+   <div class="timeline-foot"><div class="total"><span id="large-count">2,473</span> <b>tokens</b></div><div class="total-desc" id="large-note" aria-live="polite"></div></div>
+   <p class="scope-key">One Pydantic AI request step <span>·</span> Two HTTP 200s <span>·</span> No new feedback</p>
+ </div>
+ <div class="detail" aria-live="polite">
+ <div class="small" id="detail-key">Selected event</div>
+ <div id="explain"></div>
+ <div class="step-select" role="group" aria-label="Explore each event"><button data-step="0" aria-pressed="false">First</button><button data-step="1" aria-pressed="false">Check</button><button data-step="2" aria-pressed="true">Retry</button></div>
+ </div>
+ </div>
+ </div>
+ <div class="under"><p>Recorded review <b>487000</b>. The agent fetched the original code and tested Python 3.12. This last chat wrote the change. The host tested it again after the chat closed.</p>
+ <a class="text-link" href="#policy">Compare retry policies ↓</a></div>
+ <details class="fold"><summary>How can a green chat omit a return?</summary>
+ <div><p>I configured <code>RetryOnModelErrors</code> to repeat the same request once on any failed review. That rule was mine. The Pydantic AI integration wraps the request step. <a href="https://github.com/getsentry/sentry-python/blob/c517f525acbfb3b0b283775dd9db41a959a1ba0a/sentry_sdk/integrations/pydantic_ai/spans/ai_client.py#L346-L358">Sentry reads the answering response</a>. The framework also keeps an earlier attempt in <code>failed_attempts</code>.</p>
+ <p>The recorded chat took 53.30 seconds, including two model attempts and a software check. The additional <code>meter.*</code> fields in the screenshots come from my observer. It leaves the native fields untouched. The local server reported tokens without a per-token bill.</p></div>
+ </details>
+ </section>
+ <section id="run" aria-labelledby="try-title">
+ <div class="section-top"><div><span class="index">02</span><h2 id="try-title">Run both patches</h2></div><a href="try/two_patches.py" download>Python source ↓</a></div>
+ <p class="pre">This function groups input into batches. Strict mode raises an error for a short final batch. A batch size of zero must always raise <code>ValueError</code>.</p>
+ <div class="workbench card">
+  <div class="command"><span>&gt;&gt;&gt;</span> <code id="call">list(batched("x", 0, strict=True))</code></div>
+  <div class="command-ctrl">
+    <label>Batch size<select id="size"><option value="-1">-1</option><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="7">7</option></select></label>
+    <label>Items<select id="length"><option value="0">0</option><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="9">9</option><option value="17">17</option></select></label>
+    <label>Strict<select id="strict"><option value="1">True</option><option value="0">False</option><option value="2">Omitted</option></select></label>
+    <button id="reset">Reset</button>
+    <button id="execute" class="primary">Run Python <span aria-hidden="true">▶</span></button>
+  </div>
+  <div id="status" role="status"><b>Recorded result</b> · CPython 3.13.18. Run locally with a one-time 12.3 MB download.</div>
+  <div class="results" aria-live="polite" aria-label="Function results">
+   <section class="result" id="out-first"><h3>First answer</h3><output>ValueError</output><span>✓ Matches reference</span></section>
+   <section class="result off" id="out-retry"><h3>Retry</h3><output>[]</output><span>× Silent empty result</span></section>
+   <section class="result ref" id="out-reference"><h3>Python reference</h3><output>ValueError</output><span>itertools.batched</span></section>
+  </div>
+  <div class="note" id="step-note">Try switching <b>Strict</b> to <b>False</b>. Both versions reject size zero there. The original checks tested zero and strict mode separately.</div>
+  <details class="fold in"><summary>Compare the two function bodies</summary>
+   <div><p>On Python 3.12 and 3.13, look at the public <code>batched</code> definition in each answer. The first checks <code>n &lt; 1</code> before choosing a path. The retry takes a separate strict path. Asking <code>islice</code> for zero values returns no items, so its loop stops silently.</p>
+   <div class="patches"><figure><figcaption>First · 350 output tokens</figcaption><pre><code>def _batched(iterable, n):
+    if n &lt; 1:
+        raise ValueError(&#x27;n must be at least one&#x27;)
+    it = iter(iterable)
+    while True:
+        batch = tuple(islice(it, n))
+        if not batch:
+            break
+        yield batch
+
+
+try:
+    from itertools import batched as _itertools_batched
+
+    def batched(iterable, n, *, strict=False):
+        <mark>if n &lt; 1:</mark>
+            raise ValueError(&#x27;n must be at least one&#x27;)
+        it = iter(_itertools_batched(iterable, n))
+        while True:
+            try:
+                batch = next(it)
+            except StopIteration:
+                break
+            if strict and len(batch) != n:
+                raise ValueError(&#x27;batched(): incomplete final batch&#x27;)
+            yield tuple(batch)
+
+except ImportError:
+
+    def batched(iterable, n, *, strict=False):
+        <mark>if n &lt; 1:</mark>
+            raise ValueError(&#x27;n must be at least one&#x27;)
+        it = iter(iterable)
+        while True:
+            batch = tuple(islice(it, n))
+            if not batch:
+                break
+            if strict and len(batch) != n:
+                raise ValueError(&#x27;batched(): incomplete final batch&#x27;)
+            yield batch
+
+    batched.__doc__ = _batched.__doc__</code></pre></figure><figure><figcaption>Retry · 427 output tokens</figcaption><pre><code>def _batched(iterable, n):
+    &quot;&quot;&quot;Batch data into tuples of length *n*. The last batch may be shorter.
+
+    &gt;&gt;&gt; list(batched(&#x27;ABCDEFG&#x27;, 3))
+    [(&#x27;A&#x27;, &#x27;B&#x27;, &#x27;C&#x27;), (&#x27;D&#x27;, &#x27;E&#x27;, &#x27;F&#x27;), (&#x27;G&#x27;,)]
+
+    On Python 3.12 and above, this is an alias for :func:`itertools.batched`.
+    &quot;&quot;&quot;
+    if n &lt; 1:
+        raise ValueError(&#x27;n must be at least one&#x27;)
+    it = iter(iterable)
+    while True:
+        batch = tuple(islice(it, n))
+        if not batch:
+            break
+        yield batch
+
+
+try:
+    from itertools import batched as _itertools_batched
+except ImportError:
+    def batched(iterable, n, *, strict=False):
+        <mark>if strict:</mark>
+            it = iter(iterable)
+            while True:
+                batch = tuple(islice(it, n))
+                if not batch:
+                    break
+                if len(batch) &lt; n:
+                    raise ValueError(&#x27;batched() incomplete final batch&#x27;)
+                yield batch
+        else:
+            yield from _batched(iterable, n)
+else:
+    def batched(iterable, n, *, strict=False):
+        <mark>if strict:</mark>
+            it = iter(iterable)
+            while True:
+                batch = tuple(islice(it, n))
+                if not batch:
+                    break
+                if len(batch) &lt; n:
+                    raise ValueError(&#x27;batched() incomplete final batch&#x27;)
+                yield batch
+        else:
+            yield from _itertools_batched(iterable, n)
+
+    batched.__doc__ = _batched.__doc__</code></pre></figure></div>
+   <p>The runner uses the two original Python fragments and imports <code>islice</code>. It omits the stubs and the host’s fixed example. The <a href="port.zip" download>full kit</a> reproduces the package checks.</p></div>
+  </details>
+  <details id="grid" class="fold in"><summary>See all 162 inputs per implementation</summary>
+    <div><p id="grid-explain">The saved checks cover six sizes, nine input lengths and three settings for strict mode. This is a diagnostic grid written after inspecting the retry. Select a cell to try its settings above.</p>
+    <div class="choice" aria-label="Grid filter" role="group"><button data-filter="1" aria-pressed="true">True</button><button data-filter="0" aria-pressed="false">False</button><button data-filter="2" aria-pressed="false">Omitted</button></div>
+    <div class="grid-table" id="table-grid"></div><p id="grid-summary"></p></div>
+  </details>
+ </div>
+ <p class="footnote">This interactive check uses <a href="try/NOTICE.txt">Pyodide · CPython 3.13.2</a> in a browser worker. Only fixed inputs are available. No model request or sign-in. The <a href="try/more-itertools-LICENSE.txt">original package license</a> applies to the source excerpts.</p>
+ </section>
+ <section id="gate" aria-labelledby="gate-title">
+ <div class="section-top"><div><span class="index">03</span><h2 id="gate-title">Would the test gate catch it?</h2></div></div>
+ <p class="pre">In the live review, both proposals stayed on hold. A timer test in a different module was already failing on the unchanged parent. What happens if we fix the timer?</p>
+ <div class="card simulation">
+ <div class="test-controls">
+  <fieldset><legend>Staged code</legend><label><input type="radio" name="base" value="parent"> Batching edit alone</label><label><input type="radio" name="base" value="paired" checked> Also repair the timer</label></fieldset>
+  <fieldset><legend>Test coverage</legend><label><input type="radio" name="coverage" value="old"> Original checks</label><label><input type="radio" name="coverage" value="new" checked> Also cross size and strictness</label></fieldset>
+ </div>
+ <div class="outcomes" aria-live="polite"><div id="outcomes"></div><p id="conclusion"></p></div>
+ </div>
+ <div class="under"><p>Recorded re-tests of two saved edits. I staged a second change from the agent’s independent timer task. This local experiment never deployed code.</p><a href="proof/retry-audit.jpg" data-img="audit">Sentry re-tests ↗</a></div>
+ <details class="fold"><summary>Inspect the original timer failure</summary><div>
+ <p>The timer code fetched one item before checking the time. If two clock readings were equal, a zero limit could still let that item through. The unchanged original and the maintainer merge failed on two Windows workers. A controlled clock confirmed consumption on all three.</p>
+ <p>The separate repair checks the time limit before reading. I verified that the class was identical on the two original branches, then staged the agent’s timing method explicitly. This resolves a failing test without skipping it. See <a href="https://github.com/more-itertools/more-itertools/pull/784">the batching change</a> and <a href="https://github.com/more-itertools/more-itertools/pull/791">the timer change</a>.</p>
+ </div></details>
+ <details class="fold"><summary>What else did both answers miss?</summary><div>
+ <p>Both returned <code>Iterator[tuple[_T]]</code> in their type stubs, as did the historical merge. Mypy inferred a fixed one-item tuple and flagged a caller reading a valid second item. I tested <code>tuple[_T, ...]</code> separately. It removed the warning.</p>
+ <p>The host restored a fixed public documentation example. Both patches have limitations beyond this one runtime regression. A passing result here covers these checks only.</p>
+ </div></details>
+ </section>
+ <section id="policy" aria-labelledby="policy-title">
+ <div class="section-top"><div><span class="index">04</span><h2 id="policy-title">When should the agent try again?</h2></div></div>
+ <div class="policy-box card">
+  <div class="policy-text">
+   <div class="small">Same first patch · same failed tests</div>
+   <h3>Keep the edit. Hold the release.</h3>
+   <p>Both policies see the same original result. Only previously confirmed out-of-scope failures can take the hold path.</p>
+   <div class="switches" role="group" aria-label="Failure to investigate">
+    <button data-action="prior" aria-pressed="true">Prior failure</button>
+    <button data-action="new" aria-pressed="false">New failure</button>
+   </div>
+  </div>
+  <div id="policy-out" aria-live="polite"></div>
+ </div>
+ <details class="fold"><summary>How the two live runs compared</summary><div>
+   <p>The chat summaries differed by 83 tokens. The client receipts differed by 1,281. In the stricter run the first answer was six tokens longer, and the retry cost 1,275. The fixed-response comparison above isolates the retry decision.</p>
+   <a class="source-image" data-img="cost" href="proof/retry-cost.jpg"><img src="proof/retry-cost.jpg" loading="lazy" alt="Sentry Explore. Three chats per run. Native totals of 2,861 and 2,944. Observed totals of 2,861 and 4,142."></a>
+ </div></details>
+ </section>
+ <section id="evidence" aria-labelledby="evidence-title">
+ <div class="section-top"><div><span class="index">05</span><h2 id="evidence-title">Check the evidence</h2></div></div>
+ <div class="card gallery">
+  <div class="gallery-ctrl"><label>Original Sentry captures<select id="figure-select"><option>The agent and its tools</option><option>Inside one green chat</option><option>The hidden first return</option><option>Individual model receipts</option><option>Two runs on the same task</option><option>Unchanged timer failure</option><option>Final live editing outcomes</option><option>With and without the timer repair</option><option>What the extra check caught</option><option>The independent grid</option><option>All 11 distinct answers</option><option>No model wrapper</option><option>Controlled worker outcome</option><option>Eight earlier response-retry runs</option><option>A distinct failure mechanism</option></select></label>
+  <div><button id="prev" aria-label="Previous screenshot">←</button><button id="next" aria-label="Next screenshot">→</button></div></div>
+  <figure><a href="proof/retry-tools.jpg" class="source-image" id="shot-link" data-img="tools"><img id="shot" loading="lazy" src="proof/retry-tools.jpg" alt="The agent read its assigned source and called the test tool before writing the edit."></a>
+  <figcaption id="shot-note"></figcaption></figure>
+ </div>
+ <div class="proof-grid">
+  <a href="port.zip" download><b>Full experiment ↓</b><span>Python, reviewed snapshots, receipts, recorded tests and exact inputs</span></a>
+  <a href="canary.zip" download><b>Usage checker ↓</b><span>Offline integration examples, controls and an experimental SDK diff</span></a>
+  <a href="https://github.com/Axcxz1/soloforge-release-gate/tree/main/examples"><b>Browse the source ↗</b><span>One-file reproductions and the coverage of each check</span></a>
+ </div>
+ <details class="fold"><summary>Scope, chronology and limitations</summary><div>
+ <p>I used a local open-weight model on four selected public maintenance tasks. The agent had to read the assigned code and run a tool. It chose the interpreter and wrote the change. I used the retrieved parent files, two upstream unittest modules and local behavioral checks. The runs were a lab exercise independent of the maintainers.</p>
+ <p>Thirty-two editing reviews covered four changes with deliberate repetitions. The first <a href="proof/port-study.txt">16 reviews</a> produced 12 passes. An overly narrow import rule rejected the other four before testing. I also ran <a href="proof/green-study.txt">eight built-in retry cases</a>, <a href="proof/repair-study.txt">four alias repairs</a> and <a href="proof/preserve-study.txt">four preservation checks</a>. The last group contains the main example. Original outcomes are retained.</p>
+ <p>In 14 batching runs the agent made 24 proposals, 11 distinct texts. I found the zero-size issue while comparing replies after the runs, then checked all 11 texts against the same 162 input combinations on each of three Python versions. Only the focal retry failed any of those combinations. The findings show how to investigate one class of failure. They cannot tell us how often retries harm other agents.</p>
+ <p>The cloud screenshots show actual Sentry data, cropped to relevant fields. The interactive charts are reconstructions. I recorded software re-tests under their own operations. They add no model calls. The source package is MIT-licensed. Model prompts contain no destination implementation or test files. The public tasks may be in training data.</p>
+ </div></details>
+ </section>
+ <section id="watch" aria-labelledby="watch-title">
+ <div class="section-top"><div><span class="index">06</span><h2 id="watch-title">Watch the investigation</h2></div></div>
+ <video id="demo" controls muted playsinline preload="none" poster="proof/retry-poster.jpg" width="1600" height="900" aria-label="One green chat and two Python patches, silent walkthrough with English text"><source src="retry.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="retry.vtt"><a href="retry.mp4">Download the video</a></video>
+<div class="under"><p>1 min 42 s · Silent with English captions. The film combines Sentry captures, browser replays and a recording of the Python check. The review itself is a saved run.</p><a href="retry.mp4" download>Download film ↓</a></div>
+<details class="fold"><summary>Read the transcript</summary><div><p><b>0:00</b> &nbsp; A Python agent got this edge case right. One retry broke it.</p><p><b>0:05</b> &nbsp; The agent read the old function and tested Python 3.12. Its job was to add strict mode to batched.</p><p><b>0:11</b> &nbsp; The native chat sums looked just 83 tokens apart. My observer counted 1,281 more tokens in the strict run.</p><p><b>0:19</b> &nbsp; At 53.30 seconds, the last chat stood out. Look inside. A software check sits between two model calls. The second got the same request.</p><p><b>0:27</b> &nbsp; The native chat field held the answering response. The earlier 1,198 were in failed_attempts. The retry used 1,275 tokens, including 841 cached inputs.</p><p><b>0:36</b> &nbsp; I had asked for a retry on any failure. The timer already failed in the original code.</p><p><b>0:42</b> &nbsp; I compared the two replies. The retry skipped the size guard on the strict path. Asking for zero items returned an empty tuple. The loop stopped silently.</p><p><b>0:49</b> &nbsp; Here are the actual saved functions running in the browser. Python and the first patch raise ValueError. The retry returns an empty list.</p><p><b>0:57</b> &nbsp; Now all three agree. I had tested these settings separately. The combination was the missing test.</p><p><b>1:03</b> &nbsp; Both edits stayed on hold in the original review. I staged a separate timer repair. Both passed the old checks. The new check rejected only the retry. No release went out.</p><p><b>1:14</b> &nbsp; In later software re-tests, only this retry failed the grid among 11 distinct answers.</p><p><b>1:20</b> &nbsp; An exact prior failure in an unchanged, unrelated test keeps the patch on hold. A deliberate rename broke a different caller. That new failure still called for a revision.</p><p><b>1:29</b> &nbsp; With a simulated worker failure, the stock integration showed only the last 45 tokens. Giving feedback recorded both answers but used more input.</p><p><b>1:36</b> &nbsp; Check what failed before asking for another answer. You can run the two patches yourself.</p></div></details>
+ </section>
+</div>
+</main>
+<footer><div class="wrap"><span>SoloForge · Sentry Agent Tracing Challenge</span><a href="#top">Back to the trace ↑</a></div></footer>
+<dialog aria-label="Sentry screenshot" id="viewer"><div><strong id="view-title"></strong><button aria-label="Close screenshot" id="close">Close ×</button></div><p id="photo-note">Scroll across the full-size image on a small screen.</p><div class="scroll"><img alt="" id="photo"></div><p id="caption"></p></dialog>
+<script>'use strict';
+const caseData={"matrix":{"first":{"parent":{"old":"hold","new":"hold"},"paired":{"old":"pass","new":"pass"}},"retry":{"parent":{"old":"hold","new":"revise"},"paired":{"old":"pass","new":"revise"}}},"differences":[["retry",0,0,true],["retry",0,1,true],["retry",0,2,true],["retry",0,3,true],["retry",0,4,true],["retry",0,5,true],["retry",0,6,true],["retry",0,9,true],["retry",0,17,true]],"reported":1275,"usage":2473,"gallery":[{"id":"tools","url":"proof/retry-tools.jpg","title":"The agent and its tools","alt":"Two real tools ran between three model steps. The final chat took 53.30 seconds.","caption":"The agent read the editable source and ran a test on the unmodified Python 3.12 worker. The last chat contains the disputed retry."},{"id":"boundary","url":"proof/retry-boundary.jpg","title":"Inside one green chat","alt":"One gen_ai.chat with two model attempts, a 2.25 second verification and a second verification outside the chat.","caption":"Original Sentry waterfall. Two model attempts took 26.92 s and 24.13 s. The first application check is inside the chat. The final check follows it."},{"id":"one","url":"proof/retry-one.jpg","title":"The hidden first return","alt":"One green chat span reports 1,275 tokens. The observer records 2,473 with a difference of 1,198.","caption":"This step recorded only the answering response under the native usage field. My meter also counted the first return."},{"id":"receipts","url":"proof/retry-receipts.jpg","title":"Individual model receipts","alt":"Two attempts used 848 input tokens each. They produced 350 and 427 tokens. The retry reused 841 input tokens.","caption":"The second attempt cost 1,275 tokens, including 841 cached inputs. The 1,198 missing from the native chat sum belong to the first attempt."},{"id":"cost","url":"proof/retry-cost.jpg","title":"Two runs on the same task","alt":"Three chats under each policy. Native sums are 2,861 and 2,944. Measured sums are 2,861 and 4,142.","caption":"The displayed sums differ by 83. The receipts differ by 1,281. The first answers differed by six tokens, so this is a descriptive comparison."},{"id":"worker","url":"proof/retry-worker.jpg","title":"Unchanged timer failure","alt":"The same prior failure is marked twice on Python 3.11 and 3.12. Python 3.13 passes both times.","caption":"Each row summarizes two checks of a staging tree. The timer failure predates the batch edit."},{"id":"final","url":"proof/retry-final.jpg","title":"Final live editing outcomes","alt":"Both batching-only proposals stayed on hold. With a separate timer repair both passed.","caption":"Four fresh runs on a known case. Paired adds an agent-written repair from another task. Each cell represents a different inferred edit."},{"id":"retest","url":"proof/retry-retest.jpg","title":"With and without the timer repair","alt":"Controlled software re-test of both retained answers. The new probe finds 27 mismatches on the retry in each base.","caption":"Separate worker re-test. The two original holds become two passes under the old tests when the timer is repaired. The new check rejects the retry on either base."},{"id":"audit","url":"proof/retry-audit.jpg","title":"What the extra check caught","alt":"In the tree with the timer fix both proposed bodies passed the earlier checks. The new checks found 27 differences in the retry.","caption":"Nine lengths on each of three Python versions. Every mismatch has size zero and strict mode enabled. No new model calls."},{"id":"audit-grid","url":"proof/retry-audit-grid.jpg","title":"The independent grid","alt":"The additional grid ran 486 combinations across three interpreters for each answer. It found zero and 27 differences.","caption":"Six sizes \u00d7 nine input lengths \u00d7 three flag settings \u00d7 three interpreters. These are related checks of the same function."},{"id":"bodies","url":"proof/retry-bodies.jpg","title":"All 11 distinct answers","alt":"With the timer repair, all 11 bodies pass the prior checks. One needs revision under the extended checks.","caption":"The audit included all distinct reply texts for this API. It was designed after source inspection."},{"id":"stock","url":"proof/retry-stock.jpg","title":"No model wrapper","alt":"The stock-integration control reports a green 45-token chat or two green chats totaling 235.","caption":"Real model, deliberate application failure. One in-step retry used 45 + 45 tokens, with only 45 in the chat. Output validation sent feedback, using 235."},{"id":"terminal","url":"proof/retry-terminal.jpg","title":"Controlled worker outcome","alt":"Both retry paths recover once and produce one application-level error in the terminal fixture.","caption":"A green model span is compatible with a failed application run. This control used no model wrapper."},{"id":"all","url":"proof/retry-all.jpg","title":"Eight earlier response-retry runs","alt":"26 green native chats report 19,921 tokens. The observer found 22,526.","caption":"Eight real editing jobs before the binding fixes. The difference of 2,605 tokens also appears in the framework\u2019s prior-attempt records."},{"id":"red","url":"proof/retry-red.jpg","title":"A distinct failure mechanism","alt":"Four red model chats show no token field while the meter records 5,955 tokens.","caption":"Early experiment only. Raising ModelRetry in a response hook aborted the chat handler. The later green span is a different mechanism."}],"sourceHash":"1be73fb0a9871fa41c4a3d192a902592851acb27d1ee7f1e7d676ace8eaee120"};
+const find=id=>document.getElementById(id);
+const selectAll=selector=>[...document.querySelectorAll(selector)];
+const pressed=(what,value)=>selectAll('[data-'+what+']').forEach(e=>e.setAttribute('aria-pressed',String(e.dataset[what]===String(value))));
+const format=n=>n.toLocaleString('en-US');
+const eventNotes=[
+ ['First return','It checked the size first.','The model returned 350 output tokens on 848 input tokens. The proposal rejected zero correctly. Its 1,198 tokens appear in the framework’s earlier attempts.'],
+ ['Software check','A timer test failed.','The batching tests passed. A timer test failed in a different module on Python 3.11 and 3.12. The same test already failed before this edit.'],
+ ['Retry','It got the same prompt.','The retry used 848 input and 427 output tokens. It dropped a size check in strict mode. The timer test still failed.']
+];
+function eventChoice(step){
+  pressed('step',step);const entry=eventNotes[+step];
+  find('detail-key').textContent=entry[0];
+  const heading=document.createElement('h3'),body=document.createElement('p');
+  heading.textContent=entry[1];body.textContent=entry[2];find('explain').replaceChildren(heading,body)
+}
+function sourceChoice(mode){
+  const native=mode==='native';pressed('source',mode);
+  find('track').hidden=native;find('one-span').hidden=!native;
+  find('scale-center').textContent=native?'Show the two calls ↑':'Worker check · 2.25 s';
+  find('large-count').textContent=format(native?caseData.reported:caseData.usage);
+  find('large-note').innerHTML=native?'The chat shows the <b>last reply only</b>. It took two model calls to get there.':'<b>1,198 + 1,275.</b> The last call is the only one in the native chat total.';
+}
+selectAll('[data-source]').forEach(el=>el.onclick=()=>sourceChoice(el.dataset.source));
+selectAll('[data-step]').forEach(el=>el.onclick=()=>{eventChoice(el.dataset.step);sourceChoice('receipts')});
+find('one-span').onclick=()=>sourceChoice('receipts');
+eventChoice(2);sourceChoice('receipts');
+
+const sizes=[-1,0,1,2,3,7],lengths=[0,1,2,3,4,5,6,9,17],flags=[false,true,'omitted'];
+const settings=()=>[+find('size').value,+find('length').value,+find('strict').value];
+const initStatus=find('status').innerHTML,initResults=document.querySelector('.results').innerHTML;
+const defaultMessage=find('step-note').innerHTML;
+let worker=null,seq=0,ready=false,busy=false,delay,actualGrid=null,activeFlag=1;
+const isOriginal=()=>settings().join()==='0,1,1';
+const activeResult=(key,body)=>{
+  const box=find('out-'+key),out=box.querySelector('output');
+  box.classList.remove('pending');box.classList.toggle('off',!body.correct);
+  out.textContent=body.outcome;out.classList.toggle('long',body.outcome.length>14);
+  box.querySelector('span').textContent=key==='reference'?'itertools.batched':
+   body.correct?'✓ Matches reference':body.outcome==='[]'?'× Silent empty result':'× Differs from reference';
+};
+function preferReduced(){return window.matchMedia('(prefers-reduced-motion: reduce)').matches}
+function describe(){
+  const [n,len,flag]=settings();
+  const data=len===1?'x':'abcdefghijklmnopq'.slice(0,len),kw=flag===2?'':', strict='+(flag?'True':'False');
+  find('call').textContent='list(batched('+JSON.stringify(data)+', '+n+kw+'))';
+}
+function idle(){
+  busy=false;clearTimeout(delay);find('execute').disabled=false;
+  find('execute').textContent=ready?'Run again  ▶':'Run Python  ▶';
+  find('run').setAttribute('aria-busy','false');
+}
+function fail(reason){
+  worker?.terminate();worker=null;ready=false;actualGrid=null;seq++;idle();
+  if(isOriginal()){document.querySelector('.results').innerHTML=initResults;find('step-note').innerHTML=defaultMessage}else{pending()}
+  find('status').classList.add('problem');
+  find('status').innerHTML=(reason==='integrity'?'The file version changed. Reload before running.':'Local Python could not load. You can retry or use the Python source above.')+' '+(isOriginal()?'Showing the recorded result.':'Reset to see the recorded input.');
+  drawGrid();
+}
+function pending(){
+  for(const id of ['first','retry','reference']){
+    const box=find('out-'+id);box.classList.remove('off');box.classList.add('pending');
+    box.querySelector('output').textContent='—';box.querySelector('output').classList.remove('long');
+    box.querySelector('span').textContent='Waiting for a run';
+  }
+}
+function launch(){
+  find('status').classList.remove('problem');
+  if(!window.Worker||location.protocol==='file:'){fail('runtime');return}
+  const sequence=++seq;
+  if(!worker){
+    try{
+      worker=new Worker('./try/worker.js');
+      worker.onerror=()=>fail('runtime');
+      worker.onmessage=receive;
+    }catch{fail('runtime');return}
+  }
+  if(!ready)pending();
+  busy=true;find('execute').disabled=true;
+  find('run').setAttribute('aria-busy','true');
+  find('status').textContent=ready?'Running both functions…':'Loading the local Python check…';
+  find('execute').textContent=ready?'Running…':'Starting…';
+  clearTimeout(delay);delay=setTimeout(()=>fail('timeout'),85000);
+  const [size,length,flag]=settings();
+  worker.postMessage({size,length,flag,sequence})
+}
+function receive(e){
+  const msg=e.data;
+  if(msg.phase==='source'){find('status').textContent='Source verified. Loading the 12.3 MB Python runtime…';return}
+  if(msg.phase==='interpreter'){find('status').textContent='Python ready. Running both patches and the reference…';return}
+  if(msg.sequence!==seq)return;
+  if(msg.phase==='error'||msg.hash!==caseData.sourceHash||msg.all?.total!==162){fail(msg.stage||'integrity');return}
+  const r=msg.one;ready=true;actualGrid=msg.all;idle();
+  for(const key of ['first','retry','reference'])activeResult(key,r[key]);
+  find('status').innerHTML='<b>Ran on this device</b> · CPython '+r.python+' · Two saved functions and the standard library.';
+  const unchanged=r.first.correct&&r.retry.correct;
+  const [size,len,flag]=settings();
+  const inFlight=r.reference.outcome==='ValueError'&&r.reference.partial!=='[]';
+  find('step-note').textContent=unchanged?
+   (inFlight?'Both versions yield the full groups, then raise ValueError on the short tail.':size<1?'Both reject this combination. Set size to 0 and Strict to True to trigger the regression.':'These results agree. Keep the same input length and try size 0 with Strict set to True.'):
+   'The reference rejects this size. In the retry, requesting zero items produced an empty tuple and ended the loop before validation.';
+  drawGrid()
+}
+function change(){
+  const current=settings();
+  activeFlag=current[2];
+  find('status').classList.remove('problem');
+  describe();
+  if(!ready){
+    if(isOriginal()){
+       document.querySelector('.results').innerHTML=initResults;
+       find('step-note').innerHTML=defaultMessage;find('status').innerHTML=initStatus;
+    }else{
+       pending();
+       find('status').textContent='Ready to execute. Run Python to check this input on your device.';
+       find('step-note').textContent='The browser loads Python once, then runs each change locally.';
+    }
+  }
+  drawGrid();
+  if(ready||busy)launch();
+}
+function chooseValues(n,l,flag){
+  find('size').value=n;find('length').value=l;find('strict').value=flag;
+  change()
+}
+['size','length','strict'].forEach(id=>find(id).addEventListener('change',change));
+find('reset').onclick=()=>chooseValues(0,1,1);
+find('execute').onclick=launch;
+function drawGrid(){
+  const grid=find('table-grid');grid.replaceChildren();pressed('filter',activeFlag);
+  const [n,L,F]=settings();
+  const span=(t)=>{const p=document.createElement('span');p.textContent=t;grid.append(p)};
+  const problems=actualGrid?.mismatches||caseData.differences;
+  span('Len / n');for(const k of sizes)span(k);
+  let bad=0;
+  for(let l of lengths){
+    span(l);
+    for(let k of sizes){
+      const wrong=problems.filter(([which,s,len,strict])=>s===k&&l===len&&strict===flags[activeFlag]);
+      const b=document.createElement('button');
+      b.classList.toggle('current',k===n&&l===L&&F===activeFlag);
+      b.classList.toggle('changed',!!wrong.length);
+      const message=wrong.length?'Mismatch on '+wrong.map(v=>v[0]).join(' and '):'Both match';
+      if(wrong.length)bad++;
+      b.title='Length '+l+', size '+k+'. '+message+'. Select these inputs.';
+      b.setAttribute('aria-label',b.title);b.textContent=wrong.length?'×':'✓';
+      b.onclick=()=>{chooseValues(k,l,activeFlag);find('size').focus({preventScroll:true});find('run').scrollIntoView({behavior:preferReduced()?'instant':'smooth'})};
+      grid.append(b)
+    }
+  }
+  const mark=actualGrid?'Your browser run':'Archived CPython 3.13 run';
+  find('grid-summary').textContent=mark+' · '+bad+' differences in these 54 settings. Rows are input lengths. Columns are batch sizes. The full grid uses integer inputs. The small example above uses letters.'
+}
+selectAll('[data-filter]').forEach(b=>b.onclick=()=>{activeFlag=+b.dataset.filter;drawGrid()});drawGrid();
+const decisionLabels={pass:'✓ Pass',hold:'Ⅱ Hold',revise:'↺ Revise'};
+function resultRow(title,label,text){
+   const d=document.createElement('div'),s=document.createElement('strong'),b=document.createElement('span');
+   d.className='out-row';s.textContent=title;b.className='badge '+label;b.textContent=text||decisionLabels[label];d.append(s,b);return d
+}
+function calculate(){
+  const current=name=>document.querySelector('input[name="'+name+'"]:checked').value;
+  const stage=current('base'),tests=current('coverage');const results=find('outcomes');
+  results.replaceChildren(...['first','retry'].map(id=>{
+    const rec=caseData.matrix[id][stage];return resultRow(id==='first'?'First answer':'Retry',rec[tests])
+  }));
+  let takeaway;
+  if(stage==='parent')takeaway=tests==='old'?'The existing timer failure kept both edits on hold. Neither went out.':'The old failure still holds the first patch. The new check also identifies a defect in the retry itself.';
+  else takeaway=tests==='old'?'Both clear the earlier checks. The retry can still return an empty list for an invalid size.':'The first answer passes these runtime checks. The retry fails at size 0 with strict mode enabled, for all nine lengths on all three interpreters.';
+  find('conclusion').textContent=takeaway;
+}
+selectAll('.test-controls input').forEach(b=>b.onchange=calculate);calculate();
+function action(v){
+  const prior=v==='prior';
+  pressed('action',v);
+  const s=find('policy-out');s.replaceChildren(resultRow('Retry on every failure','revise','Request a new edit'),resultRow('Check the parent first',prior?'hold':'revise',prior?'Hold for review':'Request a new edit'));
+  const t=document.createElement('p');
+  t.textContent=prior?'The same failure appeared in the untouched module with both test trees on the same workers. The scoped rule retains the patch, skips one model call and keeps release blocked.':'In a deliberate control I renamed the parameter n. An unchanged caller in another module still used n=. Its new failure correctly triggered rework.';
+  s.append(t);
+  document.querySelector('.policy-text h3').textContent=prior?'Keep the edit. Hold the release.':'A different file can catch a new bug.';
+  document.querySelector('.policy-text .small').textContent=prior?'Same first patch · same failed tests':'Control · deliberately renamed parameter';
+  document.querySelector('.policy-text p').textContent=prior?'I replayed the exact first verdict under both policies. The code and test evidence are fixed.':'Failures outside the edited file are not automatically inherited. The test identity, file and error must match the previous result on that worker.';
+}
+selectAll('[data-action]').forEach(b=>b.onclick=()=>action(b.dataset.action));action('prior');
+const list=caseData.gallery;const pick=find('figure-select');
+function shot(n){
+   const index=(n+list.length)%list.length;pick.selectedIndex=index;const f=list[index];
+   const photo=find('shot'),a=find('shot-link');photo.src=f.url;photo.alt=f.alt;a.href=f.url;a.dataset.img=f.id;
+   find('shot-note').textContent=(index+1)+' / '+list.length+' · '+f.caption;
+}
+pick.onchange=()=>shot(pick.selectedIndex);find('prev').onclick=()=>shot(pick.selectedIndex-1);find('next').onclick=()=>shot(pick.selectedIndex+1);
+shot(0);
+const dialog=find('viewer');
+selectAll('[data-img]').forEach(el=>el.onclick=e=>{
+  if(e.metaKey||e.ctrlKey||e.shiftKey||!dialog.showModal)return;
+  const row=list.find(it=>it.id===el.dataset.img);if(!row)return;
+  e.preventDefault();find('view-title').textContent=row.title;
+  find('photo').src=row.url;find('photo').alt=row.alt;find('caption').textContent=row.caption;
+  dialog.showModal();dialog.querySelector('.scroll').scrollLeft=0;
+});
+find('close').onclick=()=>dialog.close();
+dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
+const showAnchor=()=>{
+ const k=location.hash.slice(1);if(!k)return;
+ const dest=find(k);if(dest?.tagName==='DETAILS')dest.open=true;
+};
+window.addEventListener('hashchange',showAnchor);showAnchor();
+
+</script>
+</body>
+</html>

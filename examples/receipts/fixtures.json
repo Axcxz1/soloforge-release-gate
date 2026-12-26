@@ -1,0 +1,1214 @@
+{
+  "rows": [
+    {
+      "answer": "Unclear.",
+      "audit": {
+        "alarm": false,
+        "chats": 1,
+        "delta": 0,
+        "native_sum": 14,
+        "no_fields": 0,
+        "non_success": 0,
+        "provider_sum": 14,
+        "reason": [],
+        "responses": 1,
+        "result": "equal",
+        "total_fields": 1
+      },
+      "case": "normal",
+      "changed": [],
+      "chats": [
+        {
+          "input": 11,
+          "origin": "auto.ai.openai",
+          "output": 3,
+          "status": "ok",
+          "total": 14
+        }
+      ],
+      "family": "openai",
+      "http": [
+        200
+      ],
+      "outcome": "ok",
+      "provider": [
+        14
+      ]
+    },
+    {
+      "answer": null,
+      "audit": {
+        "alarm": false,
+        "chats": 1,
+        "delta": 0,
+        "native_sum": 14,
+        "no_fields": 0,
+        "non_success": 0,
+        "provider_sum": 14,
+        "reason": [],
+        "responses": 1,
+        "result": "equal",
+        "total_fields": 1
+      },
+      "case": "after-return",
+      "changed": [],
+      "chats": [
+        {
+          "input": 11,
+          "origin": "auto.ai.openai",
+          "output": 3,
+          "status": "ok",
+          "total": 14
+        }
+      ],
+      "family": "openai",
+      "http": [
+        200
+      ],
+      "outcome": "CheckedAnswer",
+      "provider": [
+        14
+      ]
+    },
+    {
+      "answer": null,
+      "audit": {
+        "alarm": true,
+        "chats": 1,
+        "delta": 14,
+        "native_sum": 0,
+        "no_fields": 1,
+        "non_success": 0,
+        "provider_sum": 14,
+        "reason": [],
+        "responses": 1,
+        "result": "short",
+        "total_fields": 0
+      },
+      "case": "after-receipt",
+      "changed": [],
+      "chats": [
+        {
+          "input": null,
+          "origin": "auto.ai.openai",
+          "output": null,
+          "status": "error",
+          "total": null
+        }
+      ],
+      "family": "openai",
+      "http": [
+        200
+      ],
+      "outcome": "CheckedAnswer",
+      "provider": [
+        14
+      ]
+    },
+    {
+      "answer": null,
+      "audit": {
+        "alarm": false,
+        "chats": 1,
+        "delta": null,
+        "native_sum": 0,
+        "no_fields": 1,
+        "non_success": 1,
+        "provider_sum": null,
+        "reason": [],
+        "responses": 0,
+        "result": "no_receipt",
+        "total_fields": 0
+      },
+      "case": "http-503",
+      "changed": [],
+      "chats": [
+        {
+          "input": null,
+          "origin": "auto.ai.openai",
+          "output": null,
+          "status": "error",
+          "total": null
+        }
+      ],
+      "family": "openai",
+      "http": [
+        503
+      ],
+      "outcome": "InternalServerError",
+      "provider": []
+    },
+    {
+      "answer": "Unclear.",
+      "audit": {
+        "alarm": false,
+        "chats": 1,
+        "delta": 0,
+        "native_sum": 14,
+        "no_fields": 0,
+        "non_success": 1,
+        "provider_sum": 14,
+        "reason": [],
+        "responses": 1,
+        "result": "equal",
+        "total_fields": 1
+      },
+      "case": "503-then-200",
+      "changed": [],
+      "chats": [
+        {
+          "input": 11,
+          "origin": "auto.ai.openai",
+          "output": 3,
+          "status": "ok",
+          "total": 14
+        }
+      ],
+      "family": "openai",
+      "http": [
+        503,
+        200
+      ],
+      "outcome": "ok",
+      "provider": [
+        14
+      ]
+    },
+    {
+      "answer": null,
+      "audit": {
+        "alarm": false,
+        "chats": 0,
+        "delta": null,
+        "native_sum": 0,
+        "no_fields": 0,
+        "non_success": 0,
+        "provider_sum": null,
+        "reason": [],
+        "responses": 0,
+        "result": "no_receipt",
+        "total_fields": 0
+      },
+      "case": "cancel",
+      "changed": [],
+      "chats": [],
+      "family": "openai",
+      "http": [
+        "cancel"
+      ],
+      "outcome": "CancelledError",
+      "provider": []
+    },
+    {
+      "answer": "Unclear.",
+      "audit": {
+        "alarm": false,
+        "chats": 1,
+        "delta": null,
+        "native_sum": 0,
+        "no_fields": 1,
+        "non_success": 0,
+        "provider_sum": null,
+        "reason": [
+          "unavailable provider usage"
+        ],
+        "responses": 1,
+        "result": "unknown",
+        "total_fields": 0
+      },
+      "case": "no-usage",
+      "changed": [],
+      "chats": [
+        {
+          "input": null,
+          "origin": "auto.ai.openai",
+          "output": null,
+          "status": "ok",
+          "total": null
+        }
+      ],
+      "family": "openai",
+      "http": [
+        200
+      ],
+      "outcome": "ok",
+      "provider": [
+        null
+      ]
+    },
+    {
+      "answer": "Unclear.",
+      "audit": {
+        "alarm": false,
+        "chats": 1,
+        "delta": 0,
+        "native_sum": 14,
+        "no_fields": 0,
+        "non_success": 0,
+        "provider_sum": 14,
+        "reason": [],
+        "responses": 1,
+        "result": "equal",
+        "total_fields": 1
+      },
+      "case": "normal",
+      "changed": [],
+      "chats": [
+        {
+          "input": 11,
+          "origin": "auto.ai.openai_agents",
+          "output": 3,
+          "status": "ok",
+          "total": 14
+        }
+      ],
+      "family": "agents",
+      "http": [
+        200
+      ],
+      "outcome": "ok",
+      "provider": [
+        14
+      ]
+    },
+    {
+      "answer": null,
+      "audit": {
+        "alarm": false,
+        "chats": 1,
+        "delta": 0,
+        "native_sum": 14,
+        "no_fields": 0,
+        "non_success": 0,
+        "provider_sum": 14,
+        "reason": [],
+        "responses": 1,
+        "result": "equal",
+        "total_fields": 1
+      },
+      "case": "after-return",
+      "changed": [],
+      "chats": [
+        {
+          "input": 11,
+          "origin": "auto.ai.openai_agents",
+          "output": 3,
+          "status": "ok",
+          "total": 14
+        }
+      ],
+      "family": "agents",
+      "http": [
+        200
+      ],
+      "outcome": "CheckedAnswer",
+      "provider": [
+        14
+      ]
+    },
+    {
+      "answer": null,
+      "audit": {
+        "alarm": true,
+        "chats": 1,
+        "delta": 14,
+        "native_sum": 0,
+        "no_fields": 1,
+        "non_success": 0,
+        "provider_sum": 14,
+        "reason": [],
+        "responses": 1,
+        "result": "short",
+        "total_fields": 0
+      },
+      "case": "after-receipt",
+      "changed": [],
+      "chats": [
+        {
+          "input": null,
+          "origin": "auto.ai.openai_agents",
+          "output": null,
+          "status": "error",
+          "total": null
+        }
+      ],
+      "family": "agents",
+      "http": [
+        200
+      ],
+      "outcome": "CheckedAnswer",
+      "provider": [
+        14
+      ]
+    },
+    {
+      "answer": null,
+      "audit": {
+        "alarm": false,
+        "chats": 1,
+        "delta": null,
+        "native_sum": 0,
+        "no_fields": 1,
+        "non_success": 1,
+        "provider_sum": null,
+        "reason": [],
+        "responses": 0,
+        "result": "no_receipt",
+        "total_fields": 0
+      },
+      "case": "http-503",
+      "changed": [],
+      "chats": [
+        {
+          "input": null,
+          "origin": "auto.ai.openai_agents",
+          "output": null,
+          "status": "error",
+          "total": null
+        }
+      ],
+      "family": "agents",
+      "http": [
+        503
+      ],
+      "outcome": "InternalServerError",
+      "provider": []
+    },
+    {
+      "answer": "Unclear.",
+      "audit": {
+        "alarm": false,
+        "chats": 1,
+        "delta": 0,
+        "native_sum": 14,
+        "no_fields": 0,
+        "non_success": 1,
+        "provider_sum": 14,
+        "reason": [],
+        "responses": 1,
+        "result": "equal",
+        "total_fields": 1
+      },
+      "case": "503-then-200",
+      "changed": [],
+      "chats": [
+        {
+          "input": 11,
+          "origin": "auto.ai.openai_agents",
+          "output": 3,
+          "status": "ok",
+          "total": 14
+        }
+      ],
+      "family": "agents",
+      "http": [
+        503,
+        200
+      ],
+      "outcome": "ok",
+      "provider": [
+        14
+      ]
+    },
+    {
+      "answer": null,
+      "audit": {
+        "alarm": false,
+        "chats": 1,
+        "delta": null,
+        "native_sum": 0,
+        "no_fields": 1,
+        "non_success": 0,
+        "provider_sum": null,
+        "reason": [],
+        "responses": 0,
+        "result": "no_receipt",
+        "total_fields": 0
+      },
+      "case": "cancel",
+      "changed": [],
+      "chats": [
+        {
+          "input": null,
+          "origin": "auto.ai.openai_agents",
+          "output": null,
+          "status": "error",
+          "total": null
+        }
+      ],
+      "family": "agents",
+      "http": [
+        "cancel"
+      ],
+      "outcome": "CancelledError",
+      "provider": []
+    },
+    {
+      "answer": "Unclear.",
+      "audit": {
+        "alarm": false,
+        "chats": 1,
+        "delta": null,
+        "native_sum": 0,
+        "no_fields": 0,
+        "non_success": 0,
+        "provider_sum": null,
+        "reason": [
+          "unavailable provider usage"
+        ],
+        "responses": 1,
+        "result": "unknown",
+        "total_fields": 1
+      },
+      "case": "no-usage",
+      "changed": [],
+      "chats": [
+        {
+          "input": 0,
+          "origin": "auto.ai.openai_agents",
+          "output": 0,
+          "status": "ok",
+          "total": 0
+        }
+      ],
+      "family": "agents",
+      "http": [
+        200
+      ],
+      "outcome": "ok",
+      "provider": [
+        null
+      ]
+    },
+    {
+      "answer": "Unclear.",
+      "audit": {
+        "alarm": false,
+        "chats": 1,
+        "delta": 0,
+        "native_sum": 14,
+        "no_fields": 0,
+        "non_success": 0,
+        "provider_sum": 14,
+        "reason": [],
+        "responses": 1,
+        "result": "equal",
+        "total_fields": 1
+      },
+      "case": "normal",
+      "changed": [],
+      "chats": [
+        {
+          "input": 11,
+          "origin": "auto.ai.langchain",
+          "output": 3,
+          "status": "ok",
+          "total": 14
+        }
+      ],
+      "family": "langchain",
+      "http": [
+        200
+      ],
+      "outcome": "ok",
+      "provider": [
+        14
+      ]
+    },
+    {
+      "answer": null,
+      "audit": {
+        "alarm": false,
+        "chats": 1,
+        "delta": 0,
+        "native_sum": 14,
+        "no_fields": 0,
+        "non_success": 0,
+        "provider_sum": 14,
+        "reason": [],
+        "responses": 1,
+        "result": "equal",
+        "total_fields": 1
+      },
+      "case": "after-return",
+      "changed": [],
+      "chats": [
+        {
+          "input": 11,
+          "origin": "auto.ai.langchain",
+          "output": 3,
+          "status": "ok",
+          "total": 14
+        }
+      ],
+      "family": "langchain",
+      "http": [
+        200
+      ],
+      "outcome": "CheckedAnswer",
+      "provider": [
+        14
+      ]
+    },
+    {
+      "answer": null,
+      "audit": {
+        "alarm": true,
+        "chats": 1,
+        "delta": 14,
+        "native_sum": 0,
+        "no_fields": 1,
+        "non_success": 0,
+        "provider_sum": 14,
+        "reason": [],
+        "responses": 1,
+        "result": "short",
+        "total_fields": 0
+      },
+      "case": "after-receipt",
+      "changed": [],
+      "chats": [
+        {
+          "input": null,
+          "origin": "auto.ai.langchain",
+          "output": null,
+          "status": "error",
+          "total": null
+        }
+      ],
+      "family": "langchain",
+      "http": [
+        200
+      ],
+      "outcome": "CheckedAnswer",
+      "provider": [
+        14
+      ]
+    },
+    {
+      "answer": null,
+      "audit": {
+        "alarm": false,
+        "chats": 1,
+        "delta": null,
+        "native_sum": 0,
+        "no_fields": 1,
+        "non_success": 1,
+        "provider_sum": null,
+        "reason": [],
+        "responses": 0,
+        "result": "no_receipt",
+        "total_fields": 0
+      },
+      "case": "http-503",
+      "changed": [],
+      "chats": [
+        {
+          "input": null,
+          "origin": "auto.ai.langchain",
+          "output": null,
+          "status": "error",
+          "total": null
+        }
+      ],
+      "family": "langchain",
+      "http": [
+        503
+      ],
+      "outcome": "OpenAIAPIError",
+      "provider": []
+    },
+    {
+      "answer": "Unclear.",
+      "audit": {
+        "alarm": false,
+        "chats": 1,
+        "delta": 0,
+        "native_sum": 14,
+        "no_fields": 0,
+        "non_success": 1,
+        "provider_sum": 14,
+        "reason": [],
+        "responses": 1,
+        "result": "equal",
+        "total_fields": 1
+      },
+      "case": "503-then-200",
+      "changed": [],
+      "chats": [
+        {
+          "input": 11,
+          "origin": "auto.ai.langchain",
+          "output": 3,
+          "status": "ok",
+          "total": 14
+        }
+      ],
+      "family": "langchain",
+      "http": [
+        503,
+        200
+      ],
+      "outcome": "ok",
+      "provider": [
+        14
+      ]
+    },
+    {
+      "answer": null,
+      "audit": {
+        "alarm": false,
+        "chats": 1,
+        "delta": null,
+        "native_sum": 0,
+        "no_fields": 1,
+        "non_success": 0,
+        "provider_sum": null,
+        "reason": [],
+        "responses": 0,
+        "result": "no_receipt",
+        "total_fields": 0
+      },
+      "case": "cancel",
+      "changed": [],
+      "chats": [
+        {
+          "input": null,
+          "origin": "auto.ai.langchain",
+          "output": null,
+          "status": "error",
+          "total": null
+        }
+      ],
+      "family": "langchain",
+      "http": [
+        "cancel"
+      ],
+      "outcome": "CancelledError",
+      "provider": []
+    },
+    {
+      "answer": "Unclear.",
+      "audit": {
+        "alarm": false,
+        "chats": 1,
+        "delta": null,
+        "native_sum": 0,
+        "no_fields": 1,
+        "non_success": 0,
+        "provider_sum": null,
+        "reason": [
+          "unavailable provider usage"
+        ],
+        "responses": 1,
+        "result": "unknown",
+        "total_fields": 0
+      },
+      "case": "no-usage",
+      "changed": [],
+      "chats": [
+        {
+          "input": null,
+          "origin": "auto.ai.langchain",
+          "output": null,
+          "status": "ok",
+          "total": null
+        }
+      ],
+      "family": "langchain",
+      "http": [
+        200
+      ],
+      "outcome": "ok",
+      "provider": [
+        null
+      ]
+    },
+    {
+      "answer": "Unclear.",
+      "audit": {
+        "alarm": false,
+        "chats": 1,
+        "delta": 0,
+        "native_sum": 14,
+        "no_fields": 0,
+        "non_success": 0,
+        "provider_sum": 14,
+        "reason": [],
+        "responses": 1,
+        "result": "equal",
+        "total_fields": 1
+      },
+      "case": "normal",
+      "changed": [],
+      "chats": [
+        {
+          "input": 11,
+          "origin": "auto.ai.pydantic_ai",
+          "output": 3,
+          "status": "ok",
+          "total": 14
+        }
+      ],
+      "family": "pydantic",
+      "http": [
+        200
+      ],
+      "outcome": "ok",
+      "provider": [
+        14
+      ]
+    },
+    {
+      "answer": null,
+      "audit": {
+        "alarm": false,
+        "chats": 1,
+        "delta": 0,
+        "native_sum": 14,
+        "no_fields": 0,
+        "non_success": 0,
+        "provider_sum": 14,
+        "reason": [],
+        "responses": 1,
+        "result": "equal",
+        "total_fields": 1
+      },
+      "case": "after-return",
+      "changed": [],
+      "chats": [
+        {
+          "input": 11,
+          "origin": "auto.ai.pydantic_ai",
+          "output": 3,
+          "status": "ok",
+          "total": 14
+        }
+      ],
+      "family": "pydantic",
+      "http": [
+        200
+      ],
+      "outcome": "CheckedAnswer",
+      "provider": [
+        14
+      ]
+    },
+    {
+      "answer": null,
+      "audit": {
+        "alarm": true,
+        "chats": 1,
+        "delta": 14,
+        "native_sum": 0,
+        "no_fields": 1,
+        "non_success": 0,
+        "provider_sum": 14,
+        "reason": [],
+        "responses": 1,
+        "result": "short",
+        "total_fields": 0
+      },
+      "case": "after-receipt",
+      "changed": [],
+      "chats": [
+        {
+          "input": null,
+          "origin": "auto.ai.pydantic_ai",
+          "output": null,
+          "status": "error",
+          "total": null
+        }
+      ],
+      "family": "pydantic",
+      "http": [
+        200
+      ],
+      "outcome": "CheckedAnswer",
+      "provider": [
+        14
+      ]
+    },
+    {
+      "answer": null,
+      "audit": {
+        "alarm": false,
+        "chats": 1,
+        "delta": null,
+        "native_sum": 0,
+        "no_fields": 1,
+        "non_success": 1,
+        "provider_sum": null,
+        "reason": [],
+        "responses": 0,
+        "result": "no_receipt",
+        "total_fields": 0
+      },
+      "case": "http-503",
+      "changed": [],
+      "chats": [
+        {
+          "input": null,
+          "origin": "auto.ai.pydantic_ai",
+          "output": null,
+          "status": "error",
+          "total": null
+        }
+      ],
+      "family": "pydantic",
+      "http": [
+        503
+      ],
+      "outcome": "ModelUnavailableError",
+      "provider": []
+    },
+    {
+      "answer": "Unclear.",
+      "audit": {
+        "alarm": false,
+        "chats": 1,
+        "delta": 0,
+        "native_sum": 14,
+        "no_fields": 0,
+        "non_success": 1,
+        "provider_sum": 14,
+        "reason": [],
+        "responses": 1,
+        "result": "equal",
+        "total_fields": 1
+      },
+      "case": "503-then-200",
+      "changed": [],
+      "chats": [
+        {
+          "input": 11,
+          "origin": "auto.ai.pydantic_ai",
+          "output": 3,
+          "status": "ok",
+          "total": 14
+        }
+      ],
+      "family": "pydantic",
+      "http": [
+        503,
+        200
+      ],
+      "outcome": "ok",
+      "provider": [
+        14
+      ]
+    },
+    {
+      "answer": null,
+      "audit": {
+        "alarm": false,
+        "chats": 1,
+        "delta": null,
+        "native_sum": 0,
+        "no_fields": 1,
+        "non_success": 0,
+        "provider_sum": null,
+        "reason": [],
+        "responses": 0,
+        "result": "no_receipt",
+        "total_fields": 0
+      },
+      "case": "cancel",
+      "changed": [],
+      "chats": [
+        {
+          "input": null,
+          "origin": "auto.ai.pydantic_ai",
+          "output": null,
+          "status": "error",
+          "total": null
+        }
+      ],
+      "family": "pydantic",
+      "http": [
+        "cancel"
+      ],
+      "outcome": "CancelledError",
+      "provider": []
+    },
+    {
+      "answer": "Unclear.",
+      "audit": {
+        "alarm": false,
+        "chats": 1,
+        "delta": null,
+        "native_sum": 0,
+        "no_fields": 0,
+        "non_success": 0,
+        "provider_sum": null,
+        "reason": [
+          "unavailable provider usage"
+        ],
+        "responses": 1,
+        "result": "unknown",
+        "total_fields": 1
+      },
+      "case": "no-usage",
+      "changed": [],
+      "chats": [
+        {
+          "input": 0,
+          "origin": "auto.ai.pydantic_ai",
+          "output": 0,
+          "status": "ok",
+          "total": 0
+        }
+      ],
+      "family": "pydantic",
+      "http": [
+        200
+      ],
+      "outcome": "ok",
+      "provider": [
+        null
+      ]
+    },
+    {
+      "answer": "Metres.",
+      "audit": {
+        "alarm": true,
+        "chats": 2,
+        "delta": 14,
+        "native_sum": 22,
+        "no_fields": 1,
+        "non_success": 0,
+        "provider_sum": 36,
+        "reason": [],
+        "responses": 2,
+        "result": "short",
+        "total_fields": 1
+      },
+      "case": "retry-in",
+      "changed": [],
+      "chats": [
+        {
+          "input": null,
+          "origin": "auto.ai.pydantic_ai",
+          "output": null,
+          "status": "error",
+          "total": null
+        },
+        {
+          "input": 17,
+          "origin": "auto.ai.pydantic_ai",
+          "output": 5,
+          "status": "ok",
+          "total": 22
+        }
+      ],
+      "family": "pydantic",
+      "http": [
+        200,
+        200
+      ],
+      "outcome": "ok",
+      "provider": [
+        14,
+        22
+      ]
+    },
+    {
+      "answer": "Metres.",
+      "audit": {
+        "alarm": false,
+        "chats": 2,
+        "delta": 0,
+        "native_sum": 36,
+        "no_fields": 0,
+        "non_success": 0,
+        "provider_sum": 36,
+        "reason": [],
+        "responses": 2,
+        "result": "equal",
+        "total_fields": 2
+      },
+      "case": "retry-out",
+      "changed": [],
+      "chats": [
+        {
+          "input": 11,
+          "origin": "auto.ai.pydantic_ai",
+          "output": 3,
+          "status": "ok",
+          "total": 14
+        },
+        {
+          "input": 17,
+          "origin": "auto.ai.pydantic_ai",
+          "output": 5,
+          "status": "ok",
+          "total": 22
+        }
+      ],
+      "family": "pydantic",
+      "http": [
+        200,
+        200
+      ],
+      "outcome": "ok",
+      "provider": [
+        14,
+        22
+      ]
+    },
+    {
+      "answer": null,
+      "audit": {
+        "alarm": true,
+        "chats": 1,
+        "delta": 14,
+        "native_sum": 0,
+        "no_fields": 1,
+        "non_success": 0,
+        "provider_sum": 14,
+        "reason": [],
+        "responses": 1,
+        "result": "short",
+        "total_fields": 0
+      },
+      "case": "reject-in",
+      "changed": [],
+      "chats": [
+        {
+          "input": null,
+          "origin": "auto.ai.pydantic_ai",
+          "output": null,
+          "status": "error",
+          "total": null
+        }
+      ],
+      "family": "pydantic",
+      "http": [
+        200
+      ],
+      "outcome": "CheckedAnswer",
+      "provider": [
+        14
+      ]
+    },
+    {
+      "answer": null,
+      "audit": {
+        "alarm": false,
+        "chats": 1,
+        "delta": 0,
+        "native_sum": 14,
+        "no_fields": 0,
+        "non_success": 0,
+        "provider_sum": 14,
+        "reason": [],
+        "responses": 1,
+        "result": "equal",
+        "total_fields": 1
+      },
+      "case": "reject-out",
+      "changed": [],
+      "chats": [
+        {
+          "input": 11,
+          "origin": "auto.ai.pydantic_ai",
+          "output": 3,
+          "status": "ok",
+          "total": 14
+        }
+      ],
+      "family": "pydantic",
+      "http": [
+        200
+      ],
+      "outcome": "CheckedAnswer",
+      "provider": [
+        14
+      ]
+    },
+    {
+      "answer": "Metres.",
+      "audit": {
+        "alarm": true,
+        "chats": 1,
+        "delta": 14,
+        "native_sum": 22,
+        "no_fields": 0,
+        "non_success": 0,
+        "provider_sum": 36,
+        "reason": [],
+        "responses": 2,
+        "result": "short",
+        "total_fields": 1
+      },
+      "case": "native-retry",
+      "changed": [],
+      "chats": [
+        {
+          "input": 17,
+          "origin": "auto.ai.pydantic_ai",
+          "output": 5,
+          "status": "ok",
+          "total": 22
+        }
+      ],
+      "family": "pydantic",
+      "http": [
+        200,
+        200
+      ],
+      "outcome": "ok",
+      "provider": [
+        14,
+        22
+      ]
+    },
+    {
+      "answer": "Metres.",
+      "audit": {
+        "alarm": true,
+        "chats": 1,
+        "delta": 14,
+        "native_sum": 22,
+        "no_fields": 0,
+        "non_success": 0,
+        "provider_sum": 36,
+        "reason": [],
+        "responses": 2,
+        "result": "short",
+        "total_fields": 1
+      },
+      "case": "native-fallback",
+      "changed": [],
+      "chats": [
+        {
+          "input": 17,
+          "origin": "auto.ai.pydantic_ai",
+          "output": 5,
+          "status": "ok",
+          "total": 22
+        }
+      ],
+      "family": "pydantic",
+      "http": [
+        200,
+        200
+      ],
+      "outcome": "ok",
+      "provider": [
+        14,
+        22
+      ]
+    }
+  ],
+  "versions": {
+    "httpx2": "2.18.2",
+    "langchain": "1.7.1",
+    "langchain-core": "1.9.6",
+    "langchain-openai": "1.8.11",
+    "openai": "3.76.1",
+    "openai-agents": "0.30.0",
+    "pydantic-ai-slim": "2.84.0",
+    "sentry-sdk": "3.1.0"
+  }
+}

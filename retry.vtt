@@ -1,0 +1,74 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.000
+A Python agent got this edge case right. One retry broke it.
+
+00:00:05.000 --> 00:00:11.500
+The agent read the old function and tested Python 3.12. Its job was to add strict mode to batched.
+
+00:00:11.500 --> 00:00:15.000
+The native chat sums looked just 83 tokens apart.
+
+00:00:15.000 --> 00:00:19.000
+My observer counted 1,281 more tokens in the strict run.
+
+00:00:19.000 --> 00:00:22.700
+At 53.30 seconds, the last chat stood out. Look inside.
+
+00:00:22.700 --> 00:00:27.500
+A software check sits between two model calls. The second got the same request.
+
+00:00:27.500 --> 00:00:32.000
+The native chat field held the answering response. The earlier 1,198 were in failed_attempts.
+
+00:00:32.000 --> 00:00:36.000
+The retry used 1,275 tokens, including 841 cached inputs.
+
+00:00:36.000 --> 00:00:42.000
+I had asked for a retry on any failure. The timer already failed in the original code.
+
+00:00:42.000 --> 00:00:46.000
+I compared the two replies. The retry skipped the size guard on the strict path.
+
+00:00:46.000 --> 00:00:49.500
+Asking for zero items returned an empty tuple. The loop stopped silently.
+
+00:00:49.500 --> 00:00:52.700
+Here are the actual saved functions running in the browser.
+
+00:00:52.700 --> 00:00:57.500
+Python and the first patch raise ValueError. The retry returns an empty list.
+
+00:00:57.500 --> 00:01:00.700
+Now all three agree. I had tested these settings separately.
+
+00:01:00.700 --> 00:01:03.500
+The combination was the missing test.
+
+00:01:03.500 --> 00:01:06.800
+Both edits stayed on hold in the original review.
+
+00:01:06.800 --> 00:01:10.300
+I staged a separate timer repair. Both passed the old checks.
+
+00:01:10.300 --> 00:01:14.000
+The new check rejected only the retry. No release went out.
+
+00:01:14.000 --> 00:01:20.000
+In later software re-tests, only this retry failed the grid among 11 distinct answers.
+
+00:01:20.000 --> 00:01:24.600
+An exact prior failure in an unchanged, unrelated test keeps the patch on hold.
+
+00:01:24.600 --> 00:01:29.000
+A deliberate rename broke a different caller. That new failure still called for a revision.
+
+00:01:29.000 --> 00:01:33.000
+With a simulated worker failure, the stock integration showed only the last 45 tokens.
+
+00:01:33.000 --> 00:01:36.500
+Giving feedback recorded both answers but used more input.
+
+00:01:36.500 --> 00:01:41.500
+Check what failed before asking for another answer. You can run the two patches yourself.
+

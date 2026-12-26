@@ -1,3 +1,13 @@
+# One green chat, two patches
+
+Start with [the interactive case](https://axcxz1.github.io/soloforge-release-gate/retry.html), [the two Python fragments](../try/two_patches.py) or [the Sentry usage checks](receipts/README.md).
+
+The agent's 53.30-second chat contained two successful calls. A retry of the same request introduced a runtime regression. Download [the source archive](../port.zip) for the worker receipts, comparative checks, agent definitions and limitations. The checker has a short [same-step reproduction](receipts/upstream/repro.py) with an optional local SDK proposal.
+
+The earlier case below concerns a separate step after a thrown response-hook exception. It uses different tasks and a different mechanism.
+
+---
+
 # A retry that keeps its history
 
 This folder accompanies [a local Python compatibility agent and its Sentry traces](https://axcxz1.github.io/soloforge-release-gate/placement.html). It shows why model attempts, chat spans and business verdicts can disagree.

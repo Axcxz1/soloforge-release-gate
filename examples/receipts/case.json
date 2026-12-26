@@ -1,0 +1,18 @@
+{
+  "receipts": [
+    {
+      "prompt_tokens": 11,
+      "completion_tokens": 3
+    },
+    {
+      "prompt_tokens": 17,
+      "completion_tokens": 5
+    }
+  ],
+  "spans": [
+    {
+      "sentry.op": "gen_ai.chat",
+      "gen_ai.usage.total_tokens": 22
+    }
+  ]
+}
