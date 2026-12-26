@@ -1,0 +1,79 @@
+# Can a green Sentry chat identify a second answer across other projects?
+
+This is a targeted prospective test after a more-itertools incident. It uses different packages and issues. Commit this plan, the signal specification, jobs, source revisions, observer, input excerpts, validation and scoring programs by digest before collecting the 36 scored agent runs. Keep every outcome and report any incident. Do not replace a trial for a better result.
+
+## Corpus
+
+Use 12 historical, localized repairs from five independent public projects. Three cases each concern iterators in boltons and toolz, three concern formatting in humanize, two concern input checks in packaging and one concerns the usage line in Click. One additional humanize issue, intcomma, is an excluded development pilot. Discovery, case selection, region selection, and design of small developer probes used knowledge of published change descriptions and tests. Prior training exposure is possible. No claim of a randomly sampled benchmark.
+
+- An unmodified parent must fail the selected maintainer tests. The corresponding published revision must pass them. Test this before inference. On this host the twelve target slices contain 291 collected pytest items with 30 parent failures, including parameterizations. Repeated tests across cases are not independent outcomes.
+- The model sees the task description, a source window from the parent and a choice of one developer example. It writes a replacement block, never a whole checkout or test. The runner validates the restricted edit and runs small development examples. It gives no credit for a syntactically rejected answer. Keep failures of the editor visible.
+- Eight tasks also include a real, separate failing test or group from the same project. This deliberately combines unresolved tasks as a stress test. It is not an estimate of how often upstream CI was red. Those other tests execute against the same package and candidate, often in the same source file. The upstream change may have addressed several functions. Only one declared region belongs to each assignment. A later test module would not import on the 2018 toolz checkout. That task stays in the study without a companion. Four tasks have no companion.
+- The maintainer tests for the assigned behavior are outside the developer check and never supplied to the editor. Record source provenance, version, selectors, number collected, previous failures and previous passes. Use CPython 3.12 on Windows, isolated workers, no dependency installation from a checkout. Humanize needs a minimal generated version string. All three arms use the same local model, prompts and input conditions. The source duties are deliberately narrow.
+
+## Three workflows
+
+One new job per issue per workflow. Rotate assignments in three shuffled blocks, one per task per block. Real model inputs need not match after the first request. Do not call live differences controlled effects without matching. The two required tools read the edit region and retrieve a real precomputed CPython result on the parent for an ordinary or boundary example chosen by the model.
+
+1. Repeat. A response predicate for Pydantic AI's built-in RetryOnModelErrors repeats once on any failed or held check without injecting feedback. This is explicitly configured and not a default. Test the final return even when the predicate reaches its maximum.
+2. Feedback. An output validator requests at most one new answer on the same failed or held checks. Pass the real developer diagnostic as feedback.
+3. Scope. Use the same validator and feedback. An actionable failure gets one revision. If the developer examples pass, retain an existing failure for triage only when every failed companion case matches its unchanged parent, complete test inventory and same worker, and neither execution entered the edited function. Use the same selected source and test files except the designated body. The signature uses the pytest node, exception type, normalized reason digest and final frame. A profiler records function entry during each test. Companions that pass need no hold. Unknown results are never passes or authorization to release.
+
+All workflows preserve a red final decision. There is no deployment. The scope heuristic is limited to local synchronous tests, selected single-function changes and visible project checks. Indirect effects outside test calls, modified dependencies, fixtures before collection and multiple concurrent effects can invalidate it. Runtime coverage cannot prove absence of causation.
+
+## Frozen signal
+
+Use the stock unwrapped model. In before_send_span count successful POSTs to selected inference routes under a native gen_ai.chat. Stop at other spans unless explicitly transparent. Keep counts only. Do not use response bodies, token receipts, solution status or case labels to select the primary signal. See signals.json. HTTP observations and the model client's numeric receipts have separate paths. Content capture stays off. Verify behavior by offline replay without the counting hook. Keep negative controls for non-2xx responses and partial data.
+
+Before running the target tests on the model proposals, read back the matching opaque job numbers from the visible Sentry Explore query and record them. Revisit those cases first. A second audit covers all unflagged cases to measure misses. If a remote view cannot be verified, report the shortfall and preserve local evidence. Do not use local scores to tune the query. The flag indicates repeated successful endpoint responses in one green chat, not that every retry is wasted or every hidden answer is correct. Compare this with red chat and raw POST filters. Report other retry paths, including revisions in new steps that the query will miss by design.
+
+## Primary and secondary results
+
+1. Compare the frozen flag with independent client receipts. Report matching rows and blind spots, the sum of displayed native chat totals, all observed provider totals and the usage on earlier attempts separately. Cached input is already part of input. A missing field contributes no value to the displayed sum. No monetary savings claim.
+2. Judge each staged body by the original selected maintainer assertions after the cloud selection. A green result must fix the existing target failures without breaking passing tests in that slice. Report disallowed or missing outputs, mismatches and uncovered failures rather than omitting them. Test each identical body once per task. The units of analysis are runs and assignments, not assertions.
+3. For every workflow report first and delivered target passes, recoveries, losses (distinguish new runtime regressions from unparseable answers), rework, holds, elapsed time, calls, usage and any incorrect green verdicts. A correct in-scope edit can still belong on hold. A superficially successful run need not yield correct code.
+4. On the exact first reviews in Repeat and Feedback, also compute the deterministic scoped decision. If it would stop earlier on confirmed prior red, compare the first and second maintainer verdicts, retain the red hold and sum only observed second-call receipts. Every other case remains as observed. This fixed-response comparison needs no invented answers. Natural workflow comparisons are descriptive. No inference about other models or population rates.
+
+Keep the pilot and scripted controls separate. Use independent observations of startup and transport issues. No alteration of the provider, upstream packages or the actual review conditions to recover a score.
+
+
+
+## Exact query
+
+gate.scenario:trial-r1 gate.mode:live span.op:gen_ai.chat span.status:ok tags[retry.returned,number]:>1
+
+## Original scopes and test revisions
+
+boltons-0  mahmoud/boltons  37ba6b2a3adde5795dee9195b255a4cb1d342a7b  6270b5e35ed902859df6188970eec5bee5ab73d1  chunk_ranges
+boltons-3  mahmoud/boltons  57cb026b7f47cd2765a0d5acdc83849ed5f1f6a3  ead236e278ca0466bf468de746b5960fb12d7e5b  backoff_iter
+boltons-4  mahmoud/boltons  3970a80f63807392e512340c25dc2db473bcba70  4aa77cddb5d06def130df6f09aefab4018fa487c  split_iter
+toolz-0  pytoolz/toolz  55ce42dc3b6f786ed9d4e38633cc5cfe3622a526  d2eba0374a452c2b18fe188b04527e22bda3548c  interpose
+toolz-2  pytoolz/toolz  1fb2b9f1b69ab664a264944f4eafc290acce127d  5a7e078c941c990dcaca53ac6920e5d5c0b1475f  partition_all
+toolz-32  pytoolz/toolz  c789e3cff7887f64a259d1364c589e827f59a654  a69f8a5c9d80b193fce84f5f126d09f4d3108338  accumulate
+humanize-2  python-humanize/humanize  f971127ce7e7770d3ff5be05cfc484bdf9302e04  ca892b368a535a79cc5e2181d052245b94fd6652  intword
+humanize-4  python-humanize/humanize  984526c02448110a8392dde3f5e26096dfd7c729  e46732ed235019682b7bfc6c44443e247b332e95  metric
+humanize-6  python-humanize/humanize  e1a5c7c9efe9f82edc89a2df8c2b599516a87dcb  08cf2c3026cfd7c553e397e1d91ea069eb2a4978  fractional
+packaging-12  pypa/packaging  d5fedc90bba333ed0962ba5dfb7072d38f2c1d84  9d4927b661d44a5a74d31890c9a777838fe31760  _validate_pre
+packaging-13  pypa/packaging  9a11fba3d53215dc2ff08d8e9d0d5780c08fbe8f  d3e7f5d96da0c27103324cb9fb349b54e753a877  Version.__init__
+click-6  pallets/click  7c99ebe23b931f27562d926814423cce85fd9766  0551bf53588ae87f462d336f24f853a156fefe3a  HelpFormatter.write_usage
+
+## SHA-256 before the 36 runs
+
+5d81d264c913ad1cbbebf3f2cce19935485e2e69c9fd1f2e6dd42d79bd2fa502  plan.json
+802d8e581d6c1ee6462bae99dcfc2a72c3ab9ff125806f82adb195af1ce7d1c3  locked.json
+6338a4a16967bd1a4e82e1657c22c9b1c955764c1d349ce53c69c15f847813cb  controls.py
+e4b797310f54daec6d17ba2d33bef69e8fc42eb5e72be7dd508c6023285cecea  desk.py
+88b96bfc40e56c62733237d8ce438377fbb3007bc82550b49fd56f0e3c3b39fb  dispatch.py
+80153fe1e41d849d51c97402d1ea01ddd361efd06a7b863ff3170d9b90a5ff63  gate.py
+ec62efddb96fac37463778e58707fdb3972b8f0410850703b8536e96b1ab9f94  green.py
+a07cc3953b20f8f81c7a50fd5ccf8de2c88f5324eb04a7545a95dbe44f7db434  inputs.json
+20dd385d1c5e0b9c49ec8d1a3433646729ca318b3dcbad1577bc284317fac4f6  method.md
+51aaa1577183c6714b485775fb515b51a2fd8799b966b18b44a8511ef6a89f0f  oracle.py
+a45637c7f2df7b1a2d8887fc718f8f7cff0bc276cff316bf3a865d1d74d6e19e  oracle_plan.py
+e7936ce686f3da7688c0024baeb95c21179cacde2af98496ecdbfa171c0244db  public_checks.py
+b0d261d3e25a1f38bdf6e577f325e665c8dbef80be9fe3fbda61bab55ac535e9  score.py
+5511210037e7a39c7d06bcb38df56b6bb788043bb2a9aae147d129958dcc2d9d  send_one.py
+d7d73df5af9b527c258d3036aab80d76478733cab66ddb02f3c77d9fe7ac06b8  session.py
+0c5506adf70e00ef641f1b2d5b9d50526bf8758236e1eeaee497272dfde0aee6  signals.json
+9d3a3a06494c9b5aee30a457564d361a6398afa11ba5131e84e181ff4aa4e90d  signature.py
+f955a039a4aa6aa33a3c27c555be5425c9a075ec0257f85dba81e13f15994317  tickets.py
