@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-z7GyDTHJv+UnPLI6CrLqcv9EQsN3Hm4BHkm2OdoHJrc='; style-src 'unsafe-inline'; connect-src 'none'; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Q6FpLj7otMUu4cdrxDv0cZvsnVayd1Bz26/rP1ZvC6k='; style-src 'unsafe-inline'; connect-src 'none'; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Five extra tokens · SoloForge Trace Lab</title>
 <meta name="description" content="Inspect paired agent requests. Compare what the SDK captured, what the client sent and what a tool actually did. Runs locally in this tab.">
 <style>*{box-sizing:border-box}html{--ink:#102e38;--paper:#f8f7f2;--teal:#146550;--red:#b63e21;--muted:#50646b;--line:#cbd2cb;--cream:#fffefa;--mint:#dfede6;--orange:#ffb760;--mono:'Cascadia Mono','SFMono-Regular',Consolas,monospace;color:var(--ink);background:var(--paper);font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;scroll-padding-block-start:20px}
@@ -395,6 +395,11 @@ input::file-selector-button{font:inherit;margin-right:10px;padding:7px 12px;bord
    <div><h3>What counts as correct?</h3><p>All open desks must be named, with the right source in the last chat. The five unnecessary lookups still count as work. This comparison uses the same 15 logs that motivated the diagnostic.</p></div>
    <div><h3>Why the extra work?</h3><p>The automatic version retrieved all eight necessary corrections, but it asked for five more that were not needed. When a short notice is cheap to load, <a href="library.html#compare">preloading can win</a>.</p></div>
  </div>
+ <details class="paper more" id="negative"><summary>Did this model always fail with two options in required mode?</summary>
+ <p>No. In a previous release-review task, the same model requested the declared final function on 786 of 786 required turns. These included repeat trials, with 477 distinct normalized request bodies. Each turn offered two functions. The prompt explicitly told it which one to request next.</p>
+ <p>That is a counterexample to a blanket claim about the model. The task, prompt, names, schemas, history and output limit differ. It says nothing about the correctness of those release recommendations. The script checks the stored model responses and corresponding SDK outputs without executing anything from the old archive.</p>
+ <p>Download <a href="https://axcxz1.github.io/soloforge-release-gate/tool-check.zip">the separate earlier data</a> and run <code>python other_task.py tool-check.zip</code> from the new kit.</p>
+ </details>
  <details class="paper more" id="experiments"><summary>Inspect two failed hypotheses and 135 single-step requests</summary>
  <p>These are fresh model requests, not complete reviews. None of the requested functions was executed. I compared reply shape separately from the suitability of the next step.</p>
  <div id="diagnostics"></div>
@@ -1056,4 +1061,12 @@ function typoReplay(){
  $('typo-change').addEventListener('click',()=>{repaired=!repaired;update()});
  update();
 }
-typoReplay();</script></body></html>
+typoReplay();
+
+function showLinkedEvidence(){
+ if(!['#without-content','#negative','#experiments','#city-cloud'].includes(location.hash))return;
+ const panel=document.getElementById(location.hash.slice(1));
+ if(panel){panel.open=true;panel.scrollIntoView({block:'start'})}
+}
+window.addEventListener('hashchange',showLinkedEvidence);
+showLinkedEvidence();</script></body></html>
