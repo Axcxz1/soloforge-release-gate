@@ -1,0 +1,28 @@
+What does another retry fix? | SoloForge
+Four public more-itertools changes (#784, #791, #1139, #1223).
+One local free-form model run for each change x placement x retry policy.
+Sixteen runs total, three Python workers per accepted source change.
+Pass, review hold and unresolved are distinct. No red pass in either policy.
+Check against the unchanged parent, version by version.
+Measure native chat usage against completed model receipts.
+Replay identical work across both placements. Preserve terminal errors.
+Purposively selected diagnostics. The inherited clock failure was known.
+An earlier change to the batching API was used for unscored pilots.
+Message capture off. No deployments or submissions to the library.
+
+SHA-256 of files before the scored runs
+039ebffaae801d143e6b220eafd6b5910188f49e34ddcad657b2eed7a28cb24c  method.md
+fad230435274c7c87b02e38253053a2fc97b8ed6ab4ad6c4aec1ef0f4f11d3ca  plan.json
+f0e07822372bb6d3cb6438393637dd94c92e06885b671e9904fd328d6d581f16  locked.json
+44670545e73bf5bf85c57408d048e2135aae11f5b4b0db564e3df82251edbc02  attempt_meter.py
+fd925a357f9597f68d8a093500b1383e7125cd33ff0f048f39db57cda5425395  desk.py
+923a1969224232033fe8163abf99d7dbe81fdd7e4766082d58b371375c59ea5e  dispatch.py
+8612c0933a1665f32609c26b6172d61333334ca52720108efea09625f4087e88  fixtures.py
+b6d712e415aa24a15298311cc5cb67b7fba50e77b49ac5d37a7ffdb4b28ffcef  grade.py
+af891a7f84994235f0fcb5684b06e20934caee082122eda89335c545cfd33930  inputs.json
+ec056d778d27b3acdbc92f3da2ba30b8effebfdc6a2847b282fab6a056dbf45d  send_one.py
+44bd217b804f2af070a3a208052d08c1c9e021a3a89f6ad14e5c7ab286bc54f2  session.py
+d46705f5d187cc2a2f2e162a63caf17ed0310fb098981aed0f62fa9562b1d9a8  tasks.py
+5c46f117018b91866bfdb704ad1d9279ff9a11e26c8c41cd23284730660eea65  upstream_runner.py
+6276ecf4e4da4a7d09d0aa985610f3918c93cbd0f22229bb5957dbb76c4279d6  verification.py
+e9143e8fcc1bad9a804cee35da80eed7a66d6864e8b3521c731ab22944d1ff2c  workers.py
