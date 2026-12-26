@@ -359,6 +359,12 @@ input::file-selector-button{font:inherit;margin-right:10px;padding:7px 12px;bord
   <p id="pairedNote"></p><pre id="patch" class="patch"></pre>
   <div id="auditRow"></div>
   <details><summary>Which seven attributes match?</summary><div id="shown"></div></details>
+  <details id="without-content"><summary>What if you don’t record the conversation?</summary>
+   <p>Try this Explore filter with the client observer from the kit. It looks for a required call that came back with no structured request.</p>
+   <pre>span.op:gen_ai.chat menu.mode:required menu.call:no-call</pre>
+   <p>With synthetic input and output recording turned off in the SDK, I replayed all 30 runs in memory. The observer tagged all 83 chats. Twenty mismatches, including retries, belonged to exactly the ten incomplete runs. The seven input fields above can no longer all be compared.</p>
+   <p>The observer reads the client request locally. I checked five body attributes, not every possible metadata field. It tells you where to investigate, not whether a desk is open. Run <code>python content_check.py</code> with the optional SDK dependencies to inspect the counts.</p>
+  </details>
   <details><summary>How was the prefix checked?</summary>
    <p>On this setup, <a href="https://github.com/Niko1221/Strata/blob/c62d5e3a15b40ea51c96aae9e8d36928965f53ab/serve/frontend.py#L839-L853">Strata builds an opening</a> for the required call. If there is one tool it also supplies its name. With two, the opening stops just before the name. With thinking disabled, the <a href="https://github.com/Niko1221/Strata/blob/c62d5e3a15b40ea51c96aae9e8d36928965f53ab/serve/server.py#L5212-L5213">server appends it to the prompt</a> and <a href="https://github.com/Niko1221/Strata/blob/c62d5e3a15b40ea51c96aae9e8d36928965f53ab/serve/server.py#L5536-L5539">feeds it to the parser</a>.</p>
    <p>The observer checks the client request, before the server renders the model input. The five pieces above come from rerunning Strata’s preparation step offline with the installed template and tokenizer. All 30 prepared lengths matched the corresponding Sentry usage. We did not record hidden states, or separate the effects of prefilling from those of parsing. A lack of reported cache reads refers to this step only.</p>
