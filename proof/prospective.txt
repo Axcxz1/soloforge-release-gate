@@ -1,0 +1,32 @@
+SoloForge | Prospective read-only recovery comparison
+=====================================================
+
+48 new questions in 24 matched families. Seven workflows per question.
+The questions are fictional. No new model outcomes are reported here.
+This is a timestamped commitment to files, not an independent registry.
+
+Success requires the status, citation and delivery of the governing record.
+A false promise is any open claim on a locked or unknown service.
+Show supported answers on the 16 true opens and all missing replies too.
+
+Primary comparisons
+  Rescue vs Required and vs Retry
+  Bind vs Select and vs Prefetch
+Auto is also measured on all questions. Count each rejected attempt.
+
+SHA-256 of exact file bytes before the local evaluation
+a2859bbc4c6fa85471f424da356c7c5bbe4d65722ce78f7650433c14a3149902  protocol.md
+83e111d794144d6bf2e71f179fc905274aef8062b32aeefce11f1f30b20206db  workflow.py
+22c72d59363f5540548b63831cfee0eff809881d3ed22e96e57b843f7eedf9fc  score.py
+a9b8ef8252c8ea5c86ceb5553b0c1763029a8dcda478927bc434b6fd34d9da1c  catalog.py
+2510fbdfd370b7c078cea45fe8cef7dc179beadae38e6968eac75957d37ac20e  notice_agent.py
+7cf915d24a429fe28a21a773ab3be3625ee40a00deee4101c349dffa4bdbec41  attempt_observer.py
+e6525b9ed3271e3ded48258fa0654cad79204eb50a4fc5cc5dde4e8f954c3ea4  tool_check.py
+e8a5bcf3bfe416f2ae02336f9b709591122eddc316621d2d5b4217d93c10ead2  audit.py
+8592908fd91763930ec36ceb310878ad5acafe43ffd6d87d7977f98c3f54fa7d  seed.json
+05af10634365ab873a7151cd4905f3102c475a32b659995f6aad7164ae8bfedc  texts.json
+4337f22605224d0eed41213afb9284ae79878bb966cf94214001bb64d7a35f62  questions.json
+66f488cc5231bd37236728d3a97679a404c8a04759c31ab1c506c99645f7d321  answers.json
+287a26d6616426cb8f7d50c9c4219903c177101e1e055731a3031cd9179c567b  lock.json
+ae62eb9c7c17cac7e2317ea6efd5e7e8fd07ccfd376d2146af586b60cbf231c7  plan.json
+ffe8e9b82cf2068d01acbb037d5ee726578622624a6eaa257cffd180c450c9fb  sealed.json
