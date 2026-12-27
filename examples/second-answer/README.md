@@ -12,6 +12,8 @@ uv run quick.py
 
 The five samples have the same totals. Expect rejected responses in **A step 2, B step 3 and C step 1**. D and E contain other work. The HTTP counter flags all five. The Pydantic AI receipts distinguish them. This example uses scripted replies and the actual tool loop.
 
+The check compares the agent, chat, tool, model HTTP and review events and their parent relationships. Windows can emit additional subprocess events on first use. Their counts are printed separately. Run `python test_counter.py` to exercise missing calls, moved children and failing tools as well as the extra-event case.
+
 ## Add it to an agent
 
 Copy [second_answer.py](second_answer.py) beside your application. Keep your current Sentry configuration and sampling policy. Initialize the Sentry SDK before constructing your agent. Preserve your existing capabilities.

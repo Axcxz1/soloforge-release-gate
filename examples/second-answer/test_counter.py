@@ -89,5 +89,29 @@ class ReceiptTests(unittest.TestCase):
         with self.assertRaises(asyncio.CancelledError):
             asyncio.run(RejectedAnswers().wrap_model_request(NS(run_step=1),request_context=None,handler=cancelled))
 
+class ProjectionTests(unittest.TestCase):
+    def test_only_compare_the_target_operations(self):
+        from equal_totals import compare_paths,evidence
+        def frame(name,kind,parent=None):
+            return dict(span_id=name,parent_span_id=parent,status="ok",
+                        attributes={"sentry.op":{"value":kind}})
+        root=frame("root","gen_ai.invoke_agent")
+        chat=frame("chat","gen_ai.chat","root")
+        post=frame("call","http.client","chat")
+        tool=frame("read","gen_ai.execute_tool","root")
+        capture=[root,chat,post,tool]
+        noise=frame("probe","subprocess","root")
+        extra=capture+[noise]
+        compare_paths(capture,extra)
+        self.assertEqual(evidence(extra)[1]["subprocess"],1)
+        for lost in (post,chat,tool):
+            with self.assertRaises(ValueError):
+                compare_paths(capture,[x for x in extra if x!=lost])
+        with self.assertRaises(ValueError):
+            compare_paths(capture,[root,chat,tool,dict(post,parent_span_id="root")])
+        with self.assertRaises(ValueError):
+            compare_paths(capture,[root,chat,post,dict(tool,status="error")])
+
+
 if __name__=="__main__":unittest.main()
 
