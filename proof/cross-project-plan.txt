@@ -1,0 +1,13 @@
+SoloForge | Cross-project, independent receiver
+
+Question. Can a model design a test that exposes a real historical change and correctly forecast what the repaired library does? Will an alert reach a worker when the reviewer meant to withhold it?
+
+Eight public maintenance changes across five open-source libraries. These are the eight remaining source pairs in the earlier twenty-item source archive, outside the preceding twelve-case author study. They were previously inspected and selected by the experimenter. The interfaces are narrow and some mappings make useful test dimensions apparent. There is no claim of unseen repositories or random sampling. We disclose source hashes, task constraints and the measurements on every task.
+
+For each pair independently write four typed examples and exact predictions in each of two conditions. One asks for diagnostic tests. The other asks for different representations or ways to exercise a behavior, with an ordinary control. Both see the same API and earlier implementation excerpt, never the fix, change description, validation samples or outcome. Inspired by Squid Ink (https://github.com/asi-mir/squid-ink/tree/c932bd0879898010858ad979a76436b67b0b8f8b). The author has prepared known working checks as positive controls. Do not send those to models. Keep all invalid examples. No outcome-dependent retries.
+
+Execute each four-input set on both pinned versions. The second model sees a single anonymous build, the contract, the four actual results and the four predictions. It may name one discrepancy or hold. It cannot consult the other build. Score exposure when an input has different outputs. Count a confirmed witness only when it also predicts the repaired result exactly. Check which row was nominated, the decision after the evidence check and false reports on the repaired code. The repaired library is a retrospective comparator, never an online decision input. A differing string alone is not proof of a regression.
+
+Use a local NATS JetStream worker with durable acknowledgment. Compare immediately exposing the first prediction mismatch and then correcting it, versus waiting until the reviewer has decided. Record the first notice an independent receiver actually committed, using a separate connection to audit. Verify a trace-only comparison on these receipts. Missing or conflicting evidence is unknown. Compare with final producer state and an early-disagreement signal. Keep injected failures, redeliveries, timing controls and removed spans separate from observed model runs. Synthetic messages only, no contact with real recipients. No production-rate estimate.
+
+Canonical design and application inputs SHA-256 36aa28eb0f8be5727fd07374eccc2cb1e7833ceade9d897a76a43f0b730dc791
