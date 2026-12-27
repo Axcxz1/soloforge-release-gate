@@ -1,6 +1,6 @@
 # SoloForge · The wrong patch
 
-**[Try it in the browser](https://axcxz1.github.io/soloforge-release-gate/hold.html)** · [Watch the 2-minute film](https://axcxz1.github.io/soloforge-release-gate/hold.mp4) · [Compare real Sentry readbacks](https://axcxz1.github.io/soloforge-release-gate/hold.html#receipts) · [Get the evidence](https://axcxz1.github.io/soloforge-release-gate/live-review.zip)
+**[Try it in the browser](https://axcxz1.github.io/soloforge-release-gate/hold.html)** · [Watch the 2:19 film](https://axcxz1.github.io/soloforge-release-gate/hold.mp4) · [Compare real Sentry readbacks](https://axcxz1.github.io/soloforge-release-gate/hold.html#receipts) · [Get the evidence](https://axcxz1.github.io/soloforge-release-gate/live-review.zip)
 
 A reviewer picked A, got a rejection and switched to B. One unique key kept A in SQLite. A successful agent run can still leave its rejected answer in the queue.
 
@@ -11,6 +11,12 @@ I used a local Qwen model with native function calls, Pydantic AI and Sentry Age
 3. [Reopen the queues](https://axcxz1.github.io/soloforge-release-gate/hold.html#runs) for 32 reviews of 16 issues. The early key left 9 wrong patches and 4 tickets on holds. The late queue delivered all 27 approvals and left all 5 holds empty.
 4. [Compare a simpler rule](https://axcxz1.github.io/soloforge-release-gate/hold.html#cost). Dropping the model retry reproduced every decision on that sample. With a fixed source order, checking the other option when needed found one more approval with the same 44 reads.
 5. [Check a separate set of 30 tasks](https://axcxz1.github.io/soloforge-release-gate/hold.html#later). The last 18 were a test of a secondary prediction. All 30 stay visible, including the stronger fixed-source result.
+
+### Test the warning rule
+
+[Try the lost confirmation](https://axcxz1.github.io/soloforge-release-gate/restart.html) · [Review the independent SDK comparison](examples/restart/ALERT.md) · [Download the fault controls](https://axcxz1.github.io/soloforge-release-gate/restart-lab.zip)
+
+The same 13 reviews were flagged before and after the fix. They were all wrong in the early queue and all correct in the late queue. A separate read of actual tickets distinguishes the outcomes. The [new film](https://axcxz1.github.io/soloforge-release-gate/hold.mp4) shows this comparison. The [earlier version](https://axcxz1.github.io/soloforge-release-gate/hold-first.mp4) and [earlier captions](https://axcxz1.github.io/soloforge-release-gate/hold-first.vtt) remain available.
 
 ## Run the handoff locally
 

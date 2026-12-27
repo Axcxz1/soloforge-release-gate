@@ -1,83 +1,98 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:07.000
+00:00:00.000 --> 00:00:05.500
 Patch B passed all ten checks. My queue still held the failed patch.
 
-00:00:07.000 --> 00:00:11.000
+00:00:05.500 --> 00:00:09.500
 The reviewer read two changes to an Astropy table reader.
 
-00:00:11.000 --> 00:00:15.500
-The validator looked up the original SWE-bench results for its choice.
+00:00:09.500 --> 00:00:13.000
+I checked its choice against the archived SWE-bench result.
 
-00:00:15.500 --> 00:00:20.000
+00:00:13.000 --> 00:00:17.500
 Sentry showed Qwen reading the pair. Where were the two nominations?
 
-00:00:20.000 --> 00:00:24.500
+00:00:17.500 --> 00:00:22.000
 I’d registered the nomination as a final output function in Pydantic AI.
 
-00:00:24.500 --> 00:00:29.000
+00:00:22.000 --> 00:00:26.500
 I traced the function body and its enclosing validation step separately.
 
-00:00:29.000 --> 00:00:33.500
+00:00:26.500 --> 00:00:31.000
 The first insert had committed before the validator rejected A.
 
-00:00:33.500 --> 00:00:37.500
+00:00:31.000 --> 00:00:35.000
 The agent could hold or nominate B. It chose B, and B passed.
 
-00:00:37.500 --> 00:00:41.500
+00:00:35.000 --> 00:00:39.000
 The unique key was taken. The insert for B changed no rows.
 
-00:00:41.500 --> 00:00:46.000
+00:00:39.000 --> 00:00:43.500
 I removed the key and both patches landed in the queue.
 
-00:00:46.000 --> 00:00:50.000
+00:00:43.500 --> 00:00:47.500
 Adding the key back kept only A. One record. Still wrong.
 
-00:00:50.000 --> 00:00:54.500
+00:00:47.500 --> 00:00:52.000
 In the live run, three isolated databases followed the same proposals.
 
-00:00:54.500 --> 00:00:59.000
+00:00:52.000 --> 00:00:56.500
 I reopened each one. Only the late queue stored B alone.
 
-00:00:59.000 --> 00:01:03.000
+00:00:56.500 --> 00:01:00.500
 A is source 2. B is source 1. The late queue contains only 1.
 
-00:01:03.000 --> 00:01:06.500
+00:01:00.500 --> 00:01:04.000
 I also disabled my observer. The decision stayed the same.
 
-00:01:06.500 --> 00:01:11.000
+00:01:04.000 --> 00:01:08.500
 Across 16 issues in both orders, the output function never threw.
 
-00:01:11.000 --> 00:01:15.500
+00:01:08.500 --> 00:01:13.000
 Yet 17 proposals failed validation. Four reviews exhausted both options.
 
-00:01:15.500 --> 00:01:19.500
-I filtered for a second nomination and a nonzero approval.
+00:01:13.000 --> 00:01:17.000
+Same responses. A fresh SDK capture for every run.
 
-00:01:19.500 --> 00:01:24.500
-For those nine reviews, the early queue kept the rejected patch.
+00:01:17.000 --> 00:01:22.000
+Version 1 rejected A inside the function. Versions 2 and 3 returned first.
 
-00:01:24.500 --> 00:01:31.500
-The same query on the late queue showed nine matching pairs.
+00:01:22.000 --> 00:01:25.000
+My rule flagged versions 2 and 3.
 
-00:01:31.500 --> 00:01:35.500
-A missing span cannot prove an empty queue.
+00:01:25.000 --> 00:01:30.000
+Only version 2 had written A. The repaired version looked just as risky.
 
-00:01:35.500 --> 00:01:40.500
-All 27 approvals arrived. All five holds stayed empty with the late write.
+00:01:30.000 --> 00:01:35.000
+Read the last two columns. All 13 flags on the early queue found a mismatch.
 
-00:01:40.500 --> 00:01:45.500
+00:01:35.000 --> 00:01:40.000
+With late writes, all 13 flags were false alarms. I checked the actual tickets.
+
+00:01:40.000 --> 00:01:44.500
+Early writes kept nine wrong patches and four tickets on holds.
+
+00:01:44.500 --> 00:01:49.000
+The late queue got all 27 approvals right. All five holds stayed empty.
+
+00:01:49.000 --> 00:01:53.500
+In a separate recovery test, I retried B. Both inserts changed zero rows.
+
+00:01:53.500 --> 00:01:57.500
+One queue held B. The other still held A. I had to read them.
+
+00:01:57.500 --> 00:02:02.500
 Thirteen retries consumed 23,535 tokens and 220 seconds of model time.
 
-00:01:45.500 --> 00:01:50.500
-Directly checking the remaining patch reproduced all 32 final decisions.
+00:02:02.500 --> 00:02:06.500
+Checking the other patch directly reproduced all 32 decisions.
 
-00:01:50.500 --> 00:01:55.000
+00:02:06.500 --> 00:02:11.000
 A fixed order found 28 approvals with the same 44 lookups.
 
-00:01:55.000 --> 00:01:59.500
+00:02:11.000 --> 00:02:14.500
 This is a comparison on the same archive. No new tests ran.
 
-00:01:59.500 --> 00:02:06.500
+00:02:14.500 --> 00:02:19.500
 Wherever I use an agent, I check what the next person will actually receive.
 
