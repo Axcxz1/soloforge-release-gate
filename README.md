@@ -1,45 +1,55 @@
-# SoloForge · One green chat, two patches
+# SoloForge · Was the retry worth it?
 
-A Python coding agent repeated a request because an unrelated timer test failed. Its first patch rejected an invalid batch size. The retry silently accepted it.
+A coding agent spent 10.87 seconds answering the same request again. The staging rule that sent it back ran for 1.75 milliseconds. Once both Python patches were allowed into an isolated copy, both passed the same 76 tests.
 
-[**Follow the Sentry trace**](https://axcxz1.github.io/soloforge-release-gate/retry.html) · [Run the two functions in your browser](https://axcxz1.github.io/soloforge-release-gate/retry.html#run) · [Watch the silent 1:42 walkthrough](https://axcxz1.github.io/soloforge-release-gate/retry.html#watch)
+**[Insert one digit and see which patch changes units](https://axcxz1.github.io/soloforge-release-gate/review.html)** · [Watch the 1:52 silent film](https://axcxz1.github.io/soloforge-release-gate/review.html#watch) · [Inspect real receipts](https://axcxz1.github.io/soloforge-release-gate/audit.html?job=764018#inspect)
 
-## Two minutes to reproduce
+## Take the check with you
 
-From a checkout, run the [two original Python fragments](try/two_patches.py) in a standard Python 3.11+ environment. The references to input and output tokens come from the recorded model run. This command makes no inference and no network request.
+[`second_answer.py`](examples/second-answer/second_answer.py) is a small Pydantic AI capability. It reads prior response metadata on the way out of a model request, while the native Sentry chat is still open. Use it beside your existing capabilities. It adds separate counts, keeps native usage intact and leaves your retry policy alone.
 
-```sh
-python try/two_patches.py
-python examples/receipts/compare.py
-python examples/receipts/test_audit.py
+```python
+from second_answer import RejectedAnswers
+
+agent = Agent(model, capabilities=[*existing_capabilities, RejectedAnswers()])
 ```
 
-For `list(batched("x", 0, strict=True))` the first patch raises `ValueError` and the retry returns `[]`. On Python 3.13+ the first answer agrees with `itertools.batched`. The other checks are a separate set of HTTP fixtures that exercise four Sentry integrations. See [scope and caveats](examples/receipts/README.md).
+[Installation and scope](examples/second-answer) · [Compare the test outcomes that changed](examples/second-look) · [Why a second HTTP call alone is ambiguous](examples/locate)
 
-## The evidence
+## Start with a number
 
-- The [source and receipt archive](port.zip) contains the agent, tests, redacted traces, intervention code, caller controls and pinned library snapshots. Extract the ZIP and run `python verify_all.py` in the `port` folder. This command reconstructs the edits without executing generated functions. To run the selected cases use `python audit/appeal.py --here`. Read the included README first.
-- [A small CI example](examples/receipts/usage_audit.py) compares numeric receipts and chat usage. [Controlled reproduction and local SDK diff](examples/receipts/upstream/REPORT.md) shows how a prior attempt could be surfaced separately. This proposal has not been submitted upstream. The [checker ZIP](canary.zip) includes the four-integration fixture suite.
-- [The actual SDK observer](examples/attempt_meter.py) records usage at each model return. The checker's measurements and SDK-native fields stay separate.
-- The lab used an open-weight model, Pydantic AI 2.84.0 and sentry-sdk 3.1.0. Message capture was off for package work. No vendor charge or release to users is claimed. Archived experiments on this site used different protocols and themes.
+Python 3.11+ works for the following commands from a checkout. They run fixed snapshots of the two answers on the actual library code. Review the fixtures first. No project login, new inference or network requests.
 
-## How to read the numbers
+```sh
+python try/filesize_lab.py 999900
+python try/intword_lab.py
+```
 
-One successful 53.30-second chat contained two model responses and one software check. The native chat field contained the answering 1,275 tokens. Another 1,198 were recorded on the earlier attempt. The extra call was the second one. Its 841 cached input tokens were already included.
+The [interactive page](https://axcxz1.github.io/soloforge-release-gate/review.html#run) runs the formatting examples in a local browser worker. The first download of the Python runtime is about 12 MB. [Python source](try/filesize_lab.py) · [humanize license](try/humanize-LICENCE.txt) · [Pyodide notices](try/NOTICE.txt).
 
-The entire run used 4,142 tokens. A separate run checking the parent first used 2,861 and also held the release. The first model answers differed by six tokens. To isolate the decision, I ran the two policies on the same recorded first patch and worker receipts.
+## Reproduce the evidence
 
-The hidden regression was found in a post-run comparison. Neither answer shipped. A controlled comparison with a separate timer repair would have cleared both under the earlier checks. A grid crossing size and strict mode rejected only the retry across the 11 distinct batching proposal texts tested. They are deliberately related diagnostics. They cannot estimate the frequency of this problem in the wild. Both focal type stubs also retained a tuple-length issue.
+Download and extract any kit. Run its first command in the extracted folder. The initial checks use the Python standard library. They inspect the artifacts without executing submitted edits. Deeper worker tests and offline framework replays are documented inside.
 
-## Pinned before each editing study
+| Kit | Starting command | Contains |
+| --- | --- | --- |
+| [answer.zip](answer.zip) | `python check.py` | Observer, paired live review, independent client records, synthetic controls and comparisons with Sentry tables |
+| [reviews.zip](reviews.zip) | `python check_kit.py` | 16 fresh historical tasks in eight repositories, 32 live jobs, separate four-case calibration and post-score format checks |
+| [retries.zip](retries.zip) | `python check_kit.py` | Earlier 36 runs on 12 other changes, framework receipts and 50 transport controls |
 
-[16 initial runs](proof/port-study.txt) · [8 built-in response retries](proof/green-study.txt) · [4 binding checks](proof/repair-study.txt) · [4 preservation checks](proof/preserve-study.txt)
+[Fresh plan](proof/review-plan.txt) · [Eight cases returned by Explore](proof/review-queue.txt) · [Digests before target grading](proof/review-sealed.txt) · [Previous plan](proof/cross-study.txt) · [Previous review queue](proof/selected-retries.txt)
 
-The latter studies are follow-ups on prior observations. Captures, outcomes and limitations remain separate. [Earlier experiments](examples/README.md) include a distinct new-step retry case that left a reply in the next request.
+## What the traces establish
 
-## Credits
+* In one live coding job the native last chat showed 771 tokens. A separately counted 868 belonged to an earlier rejected response. The client received both. The second answer preserved a formatting property that the existing tests missed.
+* With intentional rejection enabled only in the middle of a separate review, the capability identified the correct step. The reviewer then recommended the patch contradicted by its own evidence. Returning the comparison directly removed one narration request on the matched input. The same measured verdict also held in a live control with no induced rejection.
+* Two main coding and review collections covered 68 live jobs, 200 successful chats and 216 model returns. The different feedback policies tied on the fresh target checks. The exact conditions and limitations are reported on the [evidence page](https://axcxz1.github.io/soloforge-release-gate/audit.html).
 
-This is independent experimentation on [more-itertools](https://github.com/more-itertools/more-itertools), using the parents and tests of historical changes. Selected library files preserve the authors’ [MIT notice](try/more-itertools-LICENSE.txt). The opt-in browser runtime uses unmodified [Pyodide](https://pyodide.org/) 0.29.5 files with CPython 3.13.2. [Source and notices](try/NOTICE.txt). The proposed SDK diff includes [Sentry's license](examples/receipts/upstream/SENTRY-LICENSE).
+This is an independent study of historical changes. No patches were merged or submitted upstream. Source, prompts and generated code in the public fixtures are distinct from the numerical data sent to Sentry. The experiment used local GYRO-L inference, Pydantic AI 2.84.0 and sentry-sdk 3.1.0. There was no model API invoice. The examples are not a claim of natural failure prevalence.
 
-An [earlier release project](https://github.com/Axcxz1/soloforge-dark-factory-v61) inspired the work. Codex assisted with the implementation and documentation. Gemini independently reviewed design and evidence.
+## Sources and earlier work
+
+The main formatting case uses [humanize](https://github.com/python-humanize/humanize/commit/823ad6096e1e5ba82ea876ce761fc2efebd76157). Selected library files, revision digests, license texts and source acknowledgments are included in the kits. See the [adapter notes](examples/second-answer) for links to the Sentry and Pydantic AI source. [Pyodide](https://pyodide.org/) runs the opt-in Python checks. My [earlier release project](https://github.com/Axcxz1/soloforge-dark-factory-v61) inspired SoloForge. Codex helped with implementation, verification and writing. Gemini independently reviewed design and evidence.
+
+[Earlier studies and source examples](examples/README.md) include a [timer-triggered regression](https://axcxz1.github.io/soloforge-release-gate/retry.html) and [a separate worker handoff problem](https://axcxz1.github.io/soloforge-release-gate/placement.html). The [original decision lab](https://axcxz1.github.io/soloforge-release-gate/archive-start.html) is still available. These use different protocols and denominators.
 

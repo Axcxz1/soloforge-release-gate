@@ -1,0 +1,7 @@
+[
+  {"pair":1,"before":{"p":"passed","q":"failed"},"after":{"p":"passed","q":"failed"},"examples_ok":true},
+  {"pair":2,"before":{"p":"passed","q":"failed"},"after":{"p":"failed","q":"passed"},"examples_ok":true},
+  {"pair":3,"before":{"p":"passed","q":"failed"},"after":{"p":"passed","q":"failed"},"examples_ok":false},
+  {"pair":4,"before":{"p":"passed","q":"failed"},"after":{"p":"failed","q":"failed"},"examples_ok":false},
+  {"pair":5,"before":{"p":"passed"},"after":{},"examples_ok":true,"complete":false}
+]

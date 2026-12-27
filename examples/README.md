@@ -1,3 +1,16 @@
+# SoloForge examples
+
+[Read the case](https://axcxz1.github.io/soloforge-release-gate/review.html) · [Inspect a job](https://axcxz1.github.io/soloforge-release-gate/audit.html#inspect)
+
+- [Rejected answers on the original native chat](second-answer/README.md) · Pydantic AI capability with scripted controls and a socket-free reproduction
+- [Before-and-after test evidence](second-look/README.md) · local checks and an example Sentry span
+- [Successful HTTP counts](retry-count/README.md) · a separate signal for triage
+- [When another successful HTTP call is independent work](locate/README.md) · five paired controls
+
+Earlier experiments remain independently reproducible.
+
+---
+
 # One green chat, two patches
 
 Start with [the interactive case](https://axcxz1.github.io/soloforge-release-gate/retry.html), [the two Python fragments](../try/two_patches.py) or [the Sentry usage checks](receipts/README.md).

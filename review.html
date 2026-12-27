@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-RBR7wqee0WVD/gaq1kC3lkJLzNpSfHVkUT8+ZTGT+kg='; worker-src 'self'; img-src 'self' data:; media-src 'self'; base-uri 'none'; connect-src 'none'; form-action 'none'">
+<meta name="color-scheme" content="light">
+<meta name="description" content="A 1.75 ms check, an unexpected second request and a one-character test. Run both real Python patches and inspect the Sentry traces.">
+<meta property="og:title" content="Was the retry worth it? · SoloForge">
+<meta property="og:description" content="A 1.75 ms check, an unexpected second request and a one-character test. Run both real Python patches and inspect the Sentry traces.">
+<link rel="canonical" href="https://axcxz1.github.io/soloforge-release-gate/review.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235941cb'/%3E%3Cpath d='M8 23V8h16M8 16h8l7 7' fill='none' stroke='%23e1ff77' stroke-width='3'/%3E%3C/svg%3E">
+<title>Was the retry worth it? · SoloForge</title>
+<style>:root{--paper:#f8f7f2;--panel:#fffefa;--ink:#201b33;--text:#413e50;--mute:#655f70;--edge:#dcd9e0;--lav:#eeeafe;--violet:#5941cb;--grape:#3b2c90;--plum:#241b43;--lime:#e1ff77;--mint:#006950;--green:#cdf4df;--rust:#b33520;--rose:#fee1d6;--mono:"Cascadia Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;--serif:Georgia,"Times New Roman",serif;--ui:"Segoe UI",system-ui,Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-padding-top:24px}
+body{margin:0;font:16px/1.55 var(--ui);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-wrap:anywhere}
+a{color:var(--grape);text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:#938ad9}
+a:hover{text-decoration-color:currentColor;color:#3f20c7}
+b,strong{font-weight:665}
+p,figure,h1,h2,h3,h4,ul,blockquote,pre{margin:0}
+code,pre,kbd,samp{font: .93em/1.42 var(--mono);font-variant-ligatures:none}
+p code,li code,td code,summary code{border-radius:4px;padding:.04em .18em;color:#37266f;background:#eae7f5}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+button,select,input{font:inherit;color:inherit;cursor:pointer}
+button,.button,summary{touch-action:manipulation;min-height:44px;cursor:pointer}
+button{background:none;border:none;padding:0}
+input{cursor:text}
+button,a,label,summary,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button:disabled{cursor:wait}
+:focus-visible{outline:3px solid #6556fb;outline-offset:4px}
+[hidden]{display:none!important}
+::selection{background:#e1dbff;color:#271c5e}
+.dark :focus-visible{outline-color:var(--lime)}
+.wrap{margin:0 auto;width:min(1128px,91.8%)}
+.tight{max-width:790px}
+.flex,.spread,.brand,.links,.inline,.btn,.pill,.choice,.cap,.byline,.crumb{display:flex;align-items:center;gap:12px}
+.spread,.byline{justify-content:space-between}
+.flex,.links,.inline{flex-wrap:wrap}
+.topbar{border-bottom:1px solid var(--edge)}
+.topbar .wrap{min-height:77px;gap:22px}
+.brand{font-size:22px;letter-spacing:-1.07px;font-weight:750;color:var(--ink);text-decoration:none;white-space:nowrap;gap:9px}
+.brand svg{width:31px;height:32px;flex-shrink:0}
+.mark{font:normal 12px/1.5 var(--mono);letter-spacing:.05em;text-transform:uppercase;border-left:1px solid #ccc7d6;padding-left:16px;color:var(--mute)}
+.links{gap:30px;font-size:14px;font-weight:595}
+.links a,.footnav a,.tinyLink,.btn{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none;justify-content:center}
+.links a:hover,.footnav a:hover{color:var(--violet);text-decoration:underline}
+.links .last,.btn.line{border:1px solid #c7c3d3;padding:0 17px;border-radius:99px;gap:10px}
+.links .last:hover,.btn.line:hover{background:white;color:var(--grape);border-color:var(--violet);text-decoration:none}
+.crumb{min-height:44px;text-decoration:none;color:var(--ink);font-size:14px;font-weight:600}
+.spot,.minor,.cap,.kicker,.counter,.axis,.mini{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.spot,.minor,.kicker,.counter{font-size:12px;font-weight:650;color:var(--mute);line-height:1.45;letter-spacing:.075em;text-transform:uppercase}
+.spot{display:flex;align-items:center;gap:12px;color:var(--violet)}
+.spot::before{content:"";width:28px;height:2px;background:currentColor}
+.btn{color:#fff;min-height:49px;background:var(--violet);border:1px solid var(--violet);border-radius:99px;font-size:15px;font-weight:630;padding:0 22px;gap:10px;white-space:nowrap}
+.btn:hover{background:var(--grape);border-color:var(--grape);color:#fff}
+.btn.line{background:transparent;color:var(--ink);padding:0 22px}
+.btn svg,.tinyLink svg,.links .last svg{width:18px;height:18px}
+.tinyLink{font-weight:620;font-size:15px;gap:8px;white-space:nowrap;padding:2px 3px}
+.tinyLink:hover{text-decoration:underline;color:var(--violet)}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,5.1vw,77px);align-items:center;padding:clamp(46px,5.6vw,77px) 0 clamp(52px,6.5vw,88px)}
+h1,.section-head h2,.lead h2,.article h1,.statement,.signal{font-family:var(--serif);font-weight:normal;text-wrap:balance;line-height:1.04;letter-spacing:-.05em}
+h1{font-size:clamp(48px,6.7vw,92px);margin:20px 0;line-height:1.02}
+h1 em,.section-head em,.lead h2 em{font-weight:normal;color:var(--violet)}
+.lead{color:var(--text);font-size:19px;max-width:491px;line-height:1.52;letter-spacing:-.17px}
+.lead strong{color:var(--ink)}
+.hero-actions{margin-top:27px;gap:22px}
+.dark{color:white;background:var(--plum);border-radius:22px}
+.experiment{box-shadow:0 18px 46px -26px #30264766,0 4px 9px -5px #3026471c;overflow:hidden;position:relative;background:#251d43}
+.experiment::before{content:"";width:45%;height:100px;position:absolute;right:0;top:0;background-image:radial-gradient(#a7a0e45c .9px,transparent .9px);background-size:11px 11px;mask-image:linear-gradient(160deg,#0000 18%,#000 120%);pointer-events:none}
+.ex-top{padding:25px 28px 21px;border-bottom:1px solid #4d4368;position:relative}
+.ex-top .cap{color:#d3c8ff;font:13px/1.5 var(--mono);gap:10px}
+.ex-top .cap::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--lime)}
+.ex-top .minor{color:#d6cdef;font-size:11px}
+.ex-mid{padding:24px 28px 22px}
+.query{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.query h2{font-size:clamp(25px,2.4vw,34px);font-weight:540;letter-spacing:-1.15px;line-height:1.15}
+.query code{font-size:21px;font-weight:650;color:var(--lime);padding:4px 10px;background:#3c3258;border-radius:8px;letter-spacing:.02em}
+.query code mark{padding:0 .08em;color:var(--plum);background:var(--lime);border-radius:3px}
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.readout{border:1px solid #554b73;background:#332a50;border-radius:13px;padding:15px 17px}
+.readout>small{font-size:13px;color:#e3dff6}
+.readout samp{display:block;color:white;white-space:nowrap;font-size:clamp(21px,2.1vw,29px);font-weight:550;line-height:1.25;margin:7px 0 2px;letter-spacing:-1.1px}
+.experiment.changed .readout:first-child{border-color:#ff9f8b;background:#472b43}
+.experiment.changed .readout:first-child samp{color:#ffb9a5}
+.experiment.changed .readout:last-child{border-color:#91d5c0}
+.experiment.changed .readout:last-child samp{color:#b5f6d7}
+.ex-hint{color:#ddd8ed;line-height:1.45;margin:16px 0 2px;font-size:15px;min-height:44px}
+.ex-bottom{display:flex;align-items:center;gap:16px;padding:0 28px 28px}
+.insert{display:flex;flex:1;justify-content:center;align-items:center;background:var(--lime);border-radius:11px;min-height:52px;color:#23193a;font-weight:680;gap:12px;padding:10px 12px}
+.insert:hover{background:#eeffaa}
+.insert code{font-size:16px;background:#282041;color:var(--lime);border-radius:5px;min-width:23px;line-height:25px;padding:0 6px}
+.reveal{color:#fff;text-decoration:none;font-size:14px;white-space:nowrap;display:flex;align-items:center;gap:7px;min-height:44px}
+.reveal:hover{color:var(--lime);text-decoration:underline}
+.band{border-top:1px solid var(--edge);padding:62px 0 70px}
+.paper{background:#fffefa;border-bottom:1px solid var(--edge)}
+.paper+.band{border-top:0}
+.section-head{display:grid;grid-template-columns:1.3fr 1fr;gap:5%;align-items:end;margin-bottom:30px}
+.section-head h2,.lead h2,.article h1{font-size:clamp(39px,4.4vw,61px);color:var(--ink);margin:12px 0 0}
+.section-head p,.text{font-size:17px;line-height:1.57;color:var(--text);letter-spacing:-.04px}
+.section-head p{max-width:492px}
+.section-head>p:first-child{max-width:none}
+.counter{color:var(--violet);display:flex;align-items:center;gap:10px}
+.counter b{font-size:14px;padding:3px 8px;letter-spacing:0;background:var(--lav);border-radius:6px}
+.frame{border:1px solid var(--edge);border-radius:17px;background:var(--panel);overflow:hidden}
+.barhead{padding:17px 22px;border-bottom:1px solid var(--edge)}
+.pill{display:inline-flex;min-height:24px;font:600 12px/1.35 var(--mono);border-radius:30px;padding:5px 10px;gap:6px;background:#e0f7e9;color:var(--mint);white-space:nowrap;letter-spacing:.012em}
+.pill.negative{color:#922916;background:var(--rose)}
+.pill.neutral{background:#eeeaf6;color:#4a3b79}
+.pill::before{content:"";background:currentColor;width:6px;height:6px;border-radius:50%}
+.mini,.meta{font-size:13px;color:var(--mute)}
+.meta{line-height:1.5}
+.barhead .mini{font-size:14px;color:var(--ink)}
+.zoom{padding:13px 24px 15px;display:block;width:100%;background:white;border-radius:inherit;text-align:left}
+.zoom img{width:100%;max-width:100%;height:auto;object-fit:contain;display:block;margin:0 auto}
+.zoom:hover{background:#f5f3ff}
+.under{padding:13px 22px;border-top:1px solid var(--edge);background:var(--panel);font-size:14px;color:var(--text)}
+.under .accent{font-weight:630;color:var(--violet)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.flow{display:grid;grid-template-columns:1.05fr 1fr 1fr;gap:0;padding:0 6px;margin:26px 0 30px}
+.flow>div{padding:2px 26px;border-left:1px solid var(--edge)}
+.flow>div:first-child{padding-left:0;border:0}
+.flow>div:last-child{padding-right:0}
+.flow p{font-size:15px;color:var(--text);margin-top:7px;max-width:340px}
+.flow strong{font-size:20px;font-weight:650;line-height:1.2;letter-spacing:-.4px}
+.swatch{height:10px;width:10px;border-radius:3px;background:#f26d78;display:inline-block;margin-right:9px}
+.swatch.lime{background:#a9ae03}
+.swatch.grape{background:var(--violet)}
+.expand{border-top:1px solid var(--edge)}
+.expand:last-child{border-bottom:1px solid var(--edge)}
+details>summary{display:flex;align-items:center;gap:12px;font-weight:610;line-height:1.4;min-height:58px;font-size:16px;list-style:none;padding:12px 0}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 23px/1 var(--ui);margin-left:auto;color:var(--violet)}
+details[open]>summary::after{content:"−"}
+details[open]>summary{color:var(--violet)}
+.detail{padding-bottom:23px}
+.detail>p,.detail>ul{max-width:850px;color:var(--text);margin:10px 0 18px}
+.detail .meta{margin:12px 0 0}
+.block{background:#eeeaf9;border-radius:10px;padding:16px 20px;font-size:14px;color:#302355}
+.probe{padding:24px}
+.controls{display:flex;align-items:flex-end;flex-wrap:wrap;gap:18px}
+.group{flex:1;min-width:126px}
+.group.wide{flex:3;min-width:187px}
+.group label,.lab-label{display:block;font:600 13px/1.4 var(--ui);margin-bottom:7px}
+.group select,.group input{display:block;width:100%;font-size:16px;height:48px;border-radius:9px;background:white;border:1px solid #b9b5c5;padding:0 12px}
+.group input{font:17px var(--mono)}
+.controls .btn,.runbtn{border-radius:10px;min-height:48px}
+.presets{display:flex;align-items:center;flex-wrap:wrap;gap:4px 18px;margin:6px 0 2px}
+.presets button,.inline-btn{font-size:14px;font-weight:600;color:var(--grape);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#bcadea}
+.status{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--text);line-height:1.5;border-radius:8px;min-height:48px;padding:8px 12px;background:#f1eeff}
+.status.error{color:#872719;background:var(--rose)}
+.status.busy::before{content:"";height:13px;width:13px;flex:none;border-radius:50%;border:2px solid #c2b9f3;border-top-color:var(--violet);animation:load 1s linear infinite}
+@keyframes load{to{transform:rotate(360deg)}}
+table{width:100%;border-collapse:collapse;margin:0;text-align:left;border-spacing:0;font-size:15px;font-variant-numeric:tabular-nums}
+th{font-size:13px;font-weight:615;color:#514867}
+td,th{padding:13px 14px;border-bottom:1px solid var(--edge);vertical-align:middle}
+tr:last-child td{border:0}
+th:first-child,td:first-child{padding-left:0}
+th:last-child,td:last-child{padding-right:0}
+tr td:first-child{font-weight:575}
+table .right{text-align:right}
+tbody tr.fails{color:#9b2619}
+tbody tr.fails td{background:#fff1ec}
+tbody tr.fails td:first-child{padding-left:10px;border-radius:8px 0 0 8px}
+tbody tr.fails td:last-child{padding-right:10px;border-radius:0 8px 8px 0}
+#readings{margin-top:9px;table-layout:fixed}
+#readings th:last-child,#readings td:last-child{text-align:right;width:18%}
+#readings th:first-child{width:22%}
+#readings td:not(:first-child){font:15px var(--mono);line-height:1.42}
+#readings td:last-child{font-size:13px}
+.proofbox{padding:22px 24px;background:#f2f0f9;border-top:1px solid var(--edge)}
+.proofbox h3,.headline{font-size:24px;font-weight:620;line-height:1.25;letter-spacing:-.6px}
+.proofbox p{font-size:15px;color:var(--text);margin-top:7px}
+.chart{margin:23px 0 14px;padding:0}
+.stripe{display:grid;grid-template-columns:50fr 45fr 5fr;height:22px;border-radius:5px;overflow:hidden;gap:2px}
+.stripe span{background:#c8c4e2}
+.stripe .lost{background:repeating-linear-gradient(125deg,#c44b2d,#c44b2d 5px,#db7851 5px,#db7851 7px)}
+.axis{display:flex;justify-content:space-between;gap:4px;font-size:12px;color:#54506b;margin-top:6px}
+.axis .center{position:absolute;left:50%;transform:translateX(-50%);color:#942e1c;font-weight:700}
+.chart{position:relative}
+.probe-note{padding:16px 0 4px;font-size:14px;color:var(--mute)}
+.probe-note a{font-weight:570}
+.prove{display:grid;grid-template-columns:1fr .95fr;gap:38px;margin-top:35px}
+.prove p{color:var(--text)}
+.prove h3,.note h3{margin-bottom:11px}
+.chip{margin:7px 0;display:flex;align-items:center;gap:11px;font:14px/1.4 var(--mono)}
+.chip strong{font-size:18px}
+.chip b{color:#a92f22}
+.sample{background:#f2eff9;border:1px solid #e1dbf6;border-radius:13px;padding:19px}
+.sample .minor{color:var(--grape)}
+.sample pre{margin-top:10px;color:#332661;font-size:14px}
+.sample.bad{background:#fff1eb;border-color:#f1d7ce}
+.sample.bad .minor,.sample.bad pre{color:#892d18}
+.vtabs{display:flex;gap:4px;padding:5px;border:1px solid var(--edge);background:#efedf5;border-radius:12px;margin-bottom:20px}
+.vtabs>button{border-radius:8px;min-width:0;flex:1;color:#514b62;font-weight:600;font-size:15px;padding:8px 12px;line-height:1.35}
+.vtabs>button[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:0 1px 3px #130b341a}
+.decision{padding:23px;display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:start}
+.decision blockquote{font:400 24px/1.28 var(--serif);letter-spacing:-.5px;margin-top:11px}
+.decision p{font-size:15px;margin-top:8px;color:var(--text)}
+.numbers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:5px 0 0}
+.numbers small{display:block;color:var(--mute);font-size:13px}
+.numbers strong{font-size:30px;display:block;font-weight:610;letter-spacing:-1px;line-height:1.1}
+.callout{margin:20px 0 24px;display:flex;align-items:center;gap:18px;color:var(--text);line-height:1.5}
+.callout .drive{width:42px;height:42px;flex-shrink:0;display:grid;place-items:center;border-radius:50%;background:var(--lav);color:var(--grape);font:22px/1 var(--serif)}
+.with-note{margin-top:24px}
+.liveframe .zoom{border-radius:0}
+.lens{margin-top:22px}
+.lens p{font-size:15px;color:var(--text);margin-top:10px}
+.pocket{padding:25px}
+.pocket a{min-height:44px}
+.pocket p{color:var(--text);margin-top:8px}
+.buttons{margin:18px 0 0}
+.terminal{background:var(--plum);border-radius:12px;position:relative;padding:22px;color:#f7f2ff}
+.terminal pre{font-size:14px;line-height:1.68}
+.terminal .minor{color:#dbd1ff}
+.terminal .copycode{border:1px solid #777292;color:#fff;border-radius:8px;font-size:13px;padding:0 14px;font-weight:630}
+.terminal .copycode:hover{background:#483868}
+.terminal pre b{color:var(--lime)}
+.footline{padding:26px 0;border-top:1px solid var(--edge);font-size:13px;color:var(--mute)}
+.footnav{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+footer .spread{flex-wrap:wrap;gap:5px 16px}
+footer a{color:var(--text)}
+dialog{border:1px solid #e2ddeb;max-width:min(1120px,96vw);width:fit-content;max-height:92dvh;color:var(--ink);background:#fff;border-radius:16px;padding:18px 22px;margin:auto;box-shadow:0 18px 74px #20153436}
+dialog::backdrop{background:#180e399c}
+body:has(dialog[open]){overflow:hidden}
+dialog h2{font-size:19px;letter-spacing:-.45px}
+dialog .quit{min-width:44px;display:flex;justify-content:center;align-items:center;color:var(--violet);font-weight:640;font-size:15px}
+dialog .scroller{max-height:66dvh;overflow:auto}
+dialog img{display:block;width:100%;height:auto}
+dialog p{font-size:14px;max-width:932px;margin-top:14px;color:var(--text)}
+.maxpic{min-width:min(96vw,800px)}
+.film{background:var(--plum);border-radius:16px;overflow:hidden}
+video{width:100%;display:block;aspect-ratio:16/9;background:#22193b}
+@media(min-width:801px){.onlymobile{display:none}}
+@media(max-width:1000px){
+ .mark{display:none}.hero{gap:30px}.links{gap:23px}.ex-top{padding:23px 22px 18px}.ex-mid{padding:22px}.ex-bottom{padding:0 22px 22px}.readout{padding:13px 12px}.query h2{font-size:25px}
+ .links .last{padding:0 14px}.ex-hint{font-size:14px}.lead{font-size:17px}.hero-actions{gap:13px}.hero .btn{padding:0 17px}
+}
+@media(max-width:800px){
+ .wrap{width:min(626px,91%)}.topbar .wrap{min-height:64px;gap:10px}.brand{font-size:21px}.links{gap:16px;font-size:14px}.links a:first-child{display:none}
+ .hero,.section-head,.duo,.prove,.decision{grid-template-columns:1fr;gap:20px}
+ .hero{padding:35px 0 43px;gap:24px}
+ .hero h1{font-size:clamp(58px,10.8vw,80px);line-height:1;margin:16px 0}.hero .lead,.section-head p{max-width:none;font-size:17px}
+ .hero h1 br{display:none}.hero-actions{margin-top:16px;gap:19px}
+ .hero .btn{min-height:45px;padding:0 18px}
+ .section-head{gap:14px;margin-bottom:23px}.section-head h2{margin-top:10px}
+ .band{padding:40px 0 46px}
+ .readout samp{font-size:25px}.flow{padding:0;grid-template-columns:1fr;gap:14px;margin:19px 0}
+ .flow>div{padding:0!important;border:0}.flow p{max-width:none;margin:4px 0 0}
+ .flow strong{font-size:17px}.proofbox,.probe,.decision{padding:20px}
+ .decision{gap:18px}.decision blockquote{font-size:23px}.numbers{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.numbers strong{font-size:24px}
+ .numbers small{font-size:12px}.controls{gap:13px}.controls .group.wide{flex:1 1 100%}.controls .group{min-width:105px}
+ .footnav a{min-height:44px}.ex-hint{min-height:0}.zoom{padding:12px 8px}.under,.barhead{padding:13px 15px}.barhead .mini{font-size:13px}
+ .probe-note{line-height:1.6}.vtabs>button{padding:8px 7px;font-size:14px}
+ .terminal{padding:16px}.terminal pre{font-size:13px}.pocket{padding:18px}
+ th,td{padding:12px 9px;font-size:14px}
+ .headline,.proofbox h3{font-size:23px}
+ .spot,.minor,.counter,.kicker{font-size:12px}
+ .cap{font-size:13px}.spot{gap:8px}.spot::before{width:23px}
+}
+@media(max-width:560px){
+ .topbar .wrap{min-height:60px}.wrap{width:calc(100% - 36px)}.links a:not(.last):not(.keep){display:none}.links .last{font-size:13px;padding:0 12px;min-height:44px}.links{gap:12px}
+ .brand svg{width:25px;height:26px}.brand{font-size:19px;gap:6px}
+ .hero{padding:30px 0 37px;gap:21px}.hero h1{font-size:clamp(52px,12.8vw,67px);margin:13px 0}.hero .lead{font-size:16px}.hero-actions{gap:18px;margin-top:12px}.hero .btn,.hero .tinyLink{font-size:14px}
+ .ex-top .minor{display:none}.ex-top{padding:16px 18px}.ex-mid{padding:17px 18px 15px}
+ .ex-top .cap{font-size:12px}.query h2{font-size:23px}.query code{font-size:18px}
+ .compare{margin-top:15px;gap:8px}.readout{padding:11px}.readout samp{font-size:clamp(18px,5.7vw,24px);letter-spacing:-.8px}.readout>small{font-size:12px}
+ .ex-hint{font-size:14px;margin-top:13px}.ex-bottom{padding:0 18px 18px;gap:13px}.insert{font-size:15px;min-height:48px;gap:7px}.reveal{font-size:13px}
+ .section-head p,.text{font-size:16px}.section-head h2,.article h1{font-size:clamp(36px,8.8vw,45px)}
+ .band{padding:36px 0 42px}.probe,.proofbox,.decision{padding:15px}
+ .controls .btn{width:100%}.presets{gap:0 15px}.presets button{font-size:13px}.group select,.group input{padding:0 8px}.group label{font-size:13px}
+ #readings th,#readings td{font-size:12px;line-height:1.4;padding:11px 4px;word-break:normal}#readings th:first-child{width:22%}#readings th:last-child,#readings td:last-child{width:18.5%}
+ #readings td:first-child,#readings th:first-child{padding-left:2px}#readings th:last-child,#readings td:last-child{padding-right:2px}
+ .barhead,.under{flex-wrap:wrap;gap:5px 12px}.barhead strong{font-size:15px}.under{font-size:13px}
+ .numbers{grid-template-columns:1fr 1fr;gap:16px}.numbers strong{font-size:25px}
+ .decision blockquote{font-size:22px}.callout{align-items:flex-start;gap:12px;font-size:15px}.callout .drive{height:32px;width:32px}
+ .vtabs{margin-bottom:14px;padding:4px}.vtabs>button{font-size:13px;line-height:1.35}
+ dialog{padding:12px}dialog img{min-width:645px}dialog h2{font-size:17px}dialog p{font-size:14px}dialog .scroller{max-height:62dvh}
+ .buttons{gap:14px}.section-head{gap:13px}.duo{gap:16px}
+ .proofbox p,.detail p,.flow p{font-size:15px}.fieldtable th,.fieldtable td{font-size:13px;padding:10px 4px}
+ .footline{padding:19px 0 24px}.hero .spot{letter-spacing:.05em}.axis{font-size:12px}
+}
+@media(max-width:370px){
+ .wrap{width:calc(100% - 28px)}.links{gap:9px}.links a.keep{font-size:13px}.links .last{padding:0 10px;gap:5px}
+ .hero .btn{padding:0 12px}.hero-actions{gap:10px}.hero .tinyLink{font-size:13px}.hero .spot{font-size:12px;letter-spacing:.025em}
+ .hero h1{font-size:48px}.hero .lead{font-size:15px}
+ .ex-top{padding:15px}.ex-mid{padding:15px 14px 13px}.ex-bottom{padding:0 14px 16px;gap:9px}
+ .readout{padding:9px}.readout samp{font-size:17px}.ex-hint,.reveal,.insert{font-size:13px}.query h2{font-size:20px}
+ .vtabs>button{padding:7px 3px;font-size:13px}.terminal pre{font-size:12px}
+ .probe,.proofbox,.decision,.pocket{padding:13px}.status{font-size:13px}.group select{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
+#readings[data-stale="1"] tbody{color:#695f7b}
+#readings[data-stale="1"] tbody tr.fails td{color:#695f7b;background:transparent}
+#readings td{white-space:pre-wrap}
+#grid-badge{text-align:right}
+#answer-note{min-height:26px}
+main a.tinyLink{min-height:44px}
+.prove .chip{flex-wrap:wrap}
+.ex-top .minor{font-size:12px}
+@media(min-width:801px)and(max-width:970px){
+ .hero h1{font-size:clamp(56px,6.75vw,66px)}
+ .compare{gap:9px}
+ .ex-top .minor{display:none}
+ .ex-bottom{gap:15px}
+ .ex-mid{padding:18px 21px}
+ .insert{font-size:15px;gap:6px}
+ .ex-top{padding:19px 21px}
+ .ex-bottom{padding:0 20px 20px}
+}
+@media(max-width:370px){
+ .hero .tinyLink{padding-left:0;padding-right:0}
+ .chip{gap:7px}
+ .probe .meta{font-size:13px}
+}
+
+#readings th code{font-size:1em}
+.links .keep,.presets button,.footnav a{min-width:44px}
+@media(max-width:365px){.topbar .wrap{gap:8px}.links{gap:6px}.links .last{font-size:12.5px}.brand{font-size:18px}}
+
+#demo{height:auto}
+#transcript .detail p{display:grid;grid-template-columns:60px minmax(0,1fr);align-items:baseline;gap:16px;font-size:16px;max-width:932px;margin:0;border-top:1px solid #eceaf0;padding:8px 0}
+#transcript .clip{display:inline-flex;min-height:44px;align-items:center;font:600 15px var(--mono);letter-spacing:0}
+@media(max-width:560px){#transcript .detail p{grid-template-columns:47px minmax(0,1fr);gap:10px;font-size:15px}}</style>
+</head><body>
+<header class="topbar" id="top"><div class="wrap spread">
+<div class="flex"><a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="0" y="0" width="32" height="32" rx="9" fill="#5941cb"/><path d="M8 22V11q0-3 3-3h11M8 16h8l7 7" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="2.4"/><circle cx="8" cy="23" r="2.8" fill="#e1ff77"/><circle cx="23" cy="8" r="2.8" fill="#e1ff77"/><circle cx="23" cy="23" r="2.8" fill="#fff"/></svg>SoloForge</a><span class="mark">Agent lab</span></div>
+<nav class="links" aria-label="Main navigation"><a href="#trace">The trace</a><a href="#run">Run Python</a><a href="#fix">The fix</a><a href="audit.html" class="keep">Evidence</a><a class="last" href="#watch"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="m7 4 12 8-12 8z" fill="currentColor" stroke="none"/></svg> Watch</a></nav>
+</div></header>
+<main>
+<div class="wrap hero">
+ <div>
+  <p class="spot">Sentry Agent Tracing · Python</p>
+  <h1>Was the <em>retry</em> <br>worth it?</h1>
+  <p class="lead">A <strong>1.75 ms</strong> check triggered <strong>10.87 seconds</strong> of extra work for my coding agent. The first patch and its replacement both passed the same 76 tests.</p>
+  <div class="flex hero-actions"><a href="#trace" class="btn">Read the trace <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a><a class="tinyLink" href="#run">Run both patches <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
+ </div>
+ <section class="experiment dark" id="try" aria-label="Compare two recorded Python results">
+  <div class="ex-top spread"><span class="cap">humanize.naturalsize</span><span class="minor">Recorded output</span></div>
+  <div class="ex-mid">
+   <div class="query"><h2>999,900 bytes</h2><code id="format">%.1f</code></div>
+   <div role="status" aria-live="polite" aria-atomic="true" id="instant">
+    <div class="compare">
+     <div class="readout"><small>First patch</small><samp id="word-a">999.9 kB</samp></div>
+     <div class="readout"><small>Retry</small><samp id="word-b">999.9 kB</samp></div>
+    </div>
+    <p class="ex-hint" id="reaction">Set a minimum width of one. The number already fits. Should the unit change?</p>
+   </div>
+  </div>
+  <div class="ex-bottom">
+   <button class="insert" type="button" id="switch" aria-label="Insert the digit 1" aria-pressed="false"><span id="offer">Insert</span> <code>1</code> <span id="where">into the format</span></button>
+   <a class="reveal" href="#why">Why? <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+  </div>
+ </section>
+</div>
+<section class="band paper" id="trace"><div class="wrap">
+ <div class="section-head"><div><span class="counter"><b>01</b> Sentry · Live run</span><h2>Inside one <em>green</em> chat</h2></div><p>My agent was fixing how a Python library rounds file sizes. It read the code, chose an example, then wrote two patches inside its last model step.</p></div>
+ <figure class="frame">
+  <figcaption class="barhead spread"><b>Original Sentry waterfall</b><span class="pill">OK · 39.40 s final chat</span></figcaption>
+  <button class="zoom" type="button" data-photo="format-waterfall" aria-label="Enlarge The original coding agent"><img loading="lazy" width="956" height="312" src="proof/check-format-waterfall.jpg" alt="Live Sentry trace. The 39.40 s chat encloses two model requests, 28.52 s and 10.87 s, separated by a 1.75 ms staging check."></button>
+  <div class="under spread"><span>Last chat expanded · Local model · Live execution</span><span class="accent">Tap the image to enlarge</span></div>
+ </figure>
+ <div class="flow">
+  <div><strong><i class="swatch"></i>28.52 s · First answer</strong><p>588 input + 280 output tokens. The patch used Python’s <code>re</code> module.</p></div>
+  <div><strong><i class="swatch lime"></i>1.75 ms · Rejected</strong><p>My own import rule stopped it before a single test ran. My retry policy sent the same prompt again.</p></div>
+  <div><strong><i class="swatch"></i>10.87 s · Retry</strong><p>588 input + 183 output tokens. The native chat field showed the final 771. Both returns added up to <strong>1,639</strong>.</p></div>
+ </div>
+ <details class="expand" id="receipts"><summary>How I verified the missing 868 tokens</summary>
+  <div class="detail">
+  <p>The two HTTP calls surround the staging check. <a href="audit.html?job=764018#inspect">Inspect the original local receipts.</a> My local client logged both responses. Pydantic AI kept the rejected response’s usage in <code>failed_attempts</code>. A small capability now adds it to the same chat while leaving the answering model’s numbers intact.</p>
+  <div class="duo"><figure class="frame"><figcaption class="barhead spread"><strong>Live · Native chat fields</strong><span class="minor">Sentry</span></figcaption><button class="zoom" type="button" data-photo="format-native" aria-label="Enlarge Live · Native chat fields"><img loading="lazy" width="917" height="138" src="proof/check-format-native.jpg" alt="The last line contains a single successful chat with two returned HTTP requests. The native chat total is 771 tokens."></button><p class="under">The last line contains a single successful chat with two returned HTTP requests. The native chat total is 771 tokens.</p></figure><figure class="frame"><figcaption class="barhead spread"><strong>Replay · Earlier usage</strong><span class="minor">Sentry</span></figcaption><button class="zoom" type="button" data-photo="paired-cost" aria-label="Enlarge Replay · Earlier usage"><img loading="lazy" width="917" height="187" src="proof/check-paired-cost.jpg" alt="The final chat reports 771 tokens under the original and property checks. The separate earlier field contains 868. Admitting the first response alone reports 868 and zero earlier tokens."></button><p class="under">The final chat reports 771 tokens under the original and property checks. The separate earlier field contains 868. Admitting the first response alone reports 868 and zero earlier tokens.</p></figure></div>
+  <p>In the paired replay, <b>recorded</b> uses my original policy, <b>permit</b> allows the import and <b>property</b> checks the display. Only one response is needed in the permit branch. The original request and response bodies stayed out of Sentry.</p>
+  <p class="meta">The 868 belong to the first response. Asking again added 771, including 581 cached input tokens. I ran the model locally and paid no per-token API invoice.</p>
+  </div>
+ </details>
+ <details class="expand"><summary>Which tool did it call first?</summary>
+  <div class="detail duo"><figure class="frame"><figcaption class="barhead spread"><strong>The two inspection tools</strong><span class="minor">Sentry</span></figcaption><button class="zoom" type="button" data-photo="format-agent" aria-label="Enlarge The two inspection tools"><img loading="lazy" width="544" height="233" src="proof/check-format-agent.jpg" alt="Sentry Conversations timeline. Read the edit, choose a parent example, then write the patch. The last chat reports 771 tokens."></button><p class="under">Sentry Conversations timeline. Read the edit, choose a parent example, then write the patch. The last chat reports 771 tokens.</p></figure><div class="note"><h3 class="headline">An ordinary example looked fine.</h3><p>The agent chose <code>naturalsize(3100)</code>. It returned <code>3.1 kB</code>. That example said nothing about rounding just below a unit change. I found the source of the rejected patch in my local records.</p><p class="meta">I configured Pydantic AI’s response-based retry policy. The timing is for this run of GYRO-L on historical library code.</p></div></div>
+ </details>
+</div></section>
+<section class="band" id="run"><div class="wrap">
+ <div class="section-head">
+ <div><span class="counter"><b>02</b> Browser experiment</span><h2>Try a number of <em>your own.</em></h2></div>
+ <p>Try the saved edits inside the original <a href="https://github.com/python-humanize/humanize/commit/823ad6096e1e5ba82ea876ce761fc2efebd76157">humanize</a> module. Compare them with the original code and the maintainers’ fix. No model or login required.</p>
+ </div>
+ <div class="frame">
+  <div class="probe">
+   <div class="controls" role="group" aria-label="Inputs to Python">
+    <div class="group wide"><label for="size">Bytes</label><input type="text" inputmode="numeric" autocomplete="off" spellcheck="false" id="size" value="999900" aria-describedby="runtime-status"></div>
+    <div class="group"><label for="unit">Units</label><select id="unit"><option value="decimal">Decimal</option><option value="binary">Binary</option><option value="gnu">GNU</option></select></div>
+    <div class="group"><label for="digits">Decimal places</label><select id="digits"><option>0</option><option selected>1</option><option>2</option><option>3</option></select></div>
+    <button class="btn" id="execute"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="m7 4 12 8-12 8z" fill="currentColor" stroke="none"/></svg> Run Python</button>
+   </div>
+   <div class="presets" aria-label="Example inputs"><span class="meta">Try</span><button data-size="999499">999,499</button><button data-size="999900">999,900</button><button data-size="999998">999,998</button><button data-size="-999900">−999,900</button></div>
+   <div class="status" id="runtime-status" role="status">Recorded example. Run Python to execute the edits and all 1,000 pairs locally. First load about 12 MB.</div>
+   <table id="readings" aria-label="Rendered text with and without the minimum width">
+    <thead><tr><th scope="col">Version</th><th scope="col"><code id="f0">%.1f</code></th><th scope="col"><code id="f1">%1.1f</code></th><th scope="col">Equal?</th></tr></thead>
+    <tbody><tr id="value-parent" class=""><td>Parent</td><td>999.9 kB</td><td>999.9 kB</td><td>Yes</td></tr><tr id="value-first" class="fails"><td>First</td><td>999.9 kB</td><td>1.0 MB</td><td>No</td></tr><tr id="value-second" class=""><td>Retry</td><td>999.9 kB</td><td>999.9 kB</td><td>Yes</td></tr><tr id="value-published" class=""><td>Published</td><td>999.9 kB</td><td>999.9 kB</td><td>Yes</td></tr></tbody>
+   </table>
+   <p class="probe-note" id="answer-note">Same input, one extra digit. Only the first patch changes the unit.</p>
+  </div>
+  <div class="proofbox">
+   <div class="spread"><h3>450 differences in 1,000 pairs</h3><span class="minor" id="grid-badge">Recorded</span></div>
+   <div class="chart" role="img" aria-label="The first patch changes units for every integer from 999500 to 999949. The other implementations have zero changes in this comparison."><div class="stripe"><span></span><span class="lost"></span><span></span></div><div class="axis"><span>999,000</span><span class="center">999,500</span><span>999,999</span></div></div>
+   <p id="grid-summary">The striped range ends at 999,949. I compared one decimal place, once with a minimum width of one and once without. The retry, parent and published version had zero differences between the two formats.</p>
+   <p class="meta">This is a targeted check I added after the test run. These adjacent integers represent one issue. The parent still misses a carry on 50 inputs under <em>both</em> formats.</p>
+  </div>
+ </div>
+ <p class="probe-note">Python runs in a worker using <a href="https://pyodide.org/">Pyodide</a>. No input is uploaded. <a href="try/filesize_lab.py" download>Download the exact Python file</a> · <a href="try/humanize-LICENCE.txt">License</a></p>
+ <div class="prove" id="why">
+  <div>
+   <h3 class="headline">Why one digit mattered</h3>
+   <p><code>%1.1f</code> requests at least one character and one decimal place. A number already uses at least one character. Adding the width should never move it from kilobytes to megabytes.</p>
+   <div class="chip"><b>First</b> <code>999.9 ≥ 999.5</code> <span>→</span> <strong>1.0 MB</strong></div>
+   <div class="chip"><span>Retry</span> <code>999.9 &lt; 1,000</code> <span>→</span> <strong>999.9 kB</strong></div>
+  </div>
+  <div>
+   <div class="sample bad"><span class="minor">First · guesses the precision</span><pre>match = re.search(r'%\.(\d+)f', format)</pre></div>
+   <p class="probe-note">It only recognized a dot immediately after <code>%</code>. The extra digit made it assume zero decimal places. The retry checked the number that Python actually formatted.</p>
+  </div>
+ </div>
+ <details class="expand with-note"><summary>Would simply allowing the import have worked?</summary><div class="detail">
+ <p>No. To separate the API choice from the defect, I added two code controls after inspecting the results. All four pass all 76 selected destination tests once staged.</p>
+ <table class="fieldtable"><thead><tr><th>Patch</th><th>Import rule</th><th>Display check</th><th>Differences</th></tr></thead><tbody>
+ <tr><td>First</td><td>Reject</td><td>Reject</td><td>450</td></tr>
+ <tr><td>Retry</td><td>Allow</td><td>Allow</td><td>0</td></tr>
+ <tr class="fails"><td>Defect, no import¹</td><td>Allow</td><td>Reject</td><td>450</td></tr>
+ <tr><td>Correct width, import¹</td><td>Reject</td><td>Allow</td><td>0</td></tr>
+ </tbody></table>
+ <p class="meta">¹ Constructed controls. The first two rows are model outputs. On 936 more comparisons across signs, unit systems and precision, the two failing variants each disagreed 312 times. The others agreed throughout.</p>
+ <div class="duo"><figure class="frame"><figcaption class="barhead spread"><strong>Replay · Why the agent retried</strong><span class="minor">Sentry</span></figcaption><button class="zoom" type="button" data-photo="cases-reasons" aria-label="Enlarge Replay · Why the agent retried"><img loading="lazy" width="917" height="284" src="proof/check-cases-reasons.jpg" alt="The reason changes from invalid to width. Simply allowing the import would have cleared the first answer."></button><p class="under">The reason changes from invalid to width. Simply allowing the import would have cleared the first answer.</p></figure><figure class="frame"><figcaption class="barhead spread"><strong>Replay · Earlier usage</strong><span class="minor">Sentry</span></figcaption><button class="zoom" type="button" data-photo="paired-cost" aria-label="Enlarge Replay · Earlier usage"><img loading="lazy" width="917" height="187" src="proof/check-paired-cost.jpg" alt="The final chat reports 771 tokens under the original and property checks. The separate earlier field contains 868. Admitting the first response alone reports 868 and zero earlier tokens."></button><p class="under">The final chat reports 771 tokens under the original and property checks. The separate earlier field contains 868. Admitting the first response alone reports 868 and zero earlier tokens.</p></figure></div>
+ </div></details>
+</div></section>
+<section class="band paper" id="fix"><div class="wrap">
+ <div class="section-head">
+ <div><span class="counter"><b>03</b> Live review · Before and after</span><h2>It read the evidence. <em>Then it chose wrong.</em></h2></div>
+ <p>I asked a review agent to compare the edits. It chose decimal units, quoted all four outputs correctly and recommended the inconsistent patch. Its final chat took 23.35 seconds.</p>
+ </div>
+ <div class="vtabs" role="group" aria-label="Choose a live review run">
+  <button data-view="live" aria-pressed="true">Before · Prose</button>
+  <button data-view="matched" aria-pressed="false">After · Matched</button>
+  <button data-view="ordinary" aria-pressed="false">After · Ordinary</button>
+ </div>
+ <div class="frame liveframe">
+  <div class="decision" id="decision" aria-live="polite">
+   <div><span class="pill negative" id="outcome">Picked the first edit</span><blockquote id="explain">“Recommend keeping the first edit's logic or fixing the second to match this behavior.”</blockquote><p id="reason">The tool measured two different outputs for the first edit. The model described that contradiction as a success.</p></div>
+   <div class="numbers"><div><small>Agent duration</small><strong id="duration">46.98 s</strong></div><div><small>Client tokens</small><strong id="usage">3,130</strong></div><div><small>Model requests</small><strong id="issued">4</strong></div><div><small>Display checks</small><strong id="executions">1</strong></div></div>
+  </div>
+  <div id="active-fall"><button class="zoom" type="button" data-photo="live-before" aria-label="Enlarge Live · Final model narration"><img loading="lazy" width="955" height="239" src="proof/check-live-before.jpg" alt="The agent calls read_edits, selects compare_display, executes it once and spends another 23.35 s on an incorrect recommendation."></button></div>
+  <div class="under spread"><span id="fall-copy">Live Sentry trace · One deliberate rejection at step 2</span><span class="accent">Enlarge ↗</span></div>
+ </div>
+ <div class="callout"><span class="drive" aria-hidden="true">↳</span><p>The “Before” and “Matched” runs had the same first three model requests and responses, including tool choices. The tool results matched too. I normalized only temporary tool IDs. I made the comparison an <strong>output tool</strong>. It now returns the measured property directly, saving one 889-token narration in this example.</p></div>
+ <details class="expand"><summary>Why is there an extra request in step 2?</summary><div class="detail">
+  <p>I deliberately rejected the first choice of comparison tool in the two matched runs. That tested whether my observer could locate a rejected response in the <em>middle</em> of a real agent run. The comparison still ran once. The ordinary control removes this injection.</p>
+  <div class="duo"><figure class="frame"><figcaption class="barhead spread"><strong>Live · One scheduled rejection</strong><span class="minor">Sentry</span></figcaption><button class="zoom" type="button" data-photo="live-step" aria-label="Enlarge Live · One scheduled rejection"><img loading="lazy" width="917" height="187" src="proof/check-live-step.jpg" alt="There is one rejection in step 2. The native usage is 935 tokens, plus a separate 935 earlier tokens. Steps 1 and 3 have zero earlier tokens."></button><p class="under">There is one rejection in step 2. The native usage is 935 tokens, plus a separate 935 earlier tokens. Steps 1 and 3 have zero earlier tokens.</p></figure><figure class="frame"><figcaption class="barhead spread"><strong>Live · Output tool result</strong><span class="minor">Sentry</span></figcaption><button class="zoom" type="button" data-photo="after-decision" aria-label="Enlarge Live · Output tool result"><img loading="lazy" width="917" height="138" src="proof/check-after-decision.jpg" alt="The terminal check chooses the second edit in both the matched and ordinary runs."></button><p class="under">The terminal check chooses the second edit in both the matched and ordinary runs.</p></figure></div>
+  <p>Once I made <code>compare_display</code> the terminal tool, the SDK showed it as the custom <code>repair.invariant</code> check. Only the code-reading step is now counted as an automatic tool span. Run times come from one observation per condition. No general speedup is implied.</p>
+ </div></details>
+ <details class="expand"><summary>What if both patches are consistent?</summary><div class="detail"><p>The output reports <code>both</code>. It can also report <code>neither</code> or <code>incomplete</code>. It only names a single patch when exactly one meets this property. It makes no release decision.</p><p><a href="answer.zip">Download the traces and tests</a> to reverse the order and try these outcomes.</p></div></details>
+</div></section>
+<section class="band" id="code"><div class="wrap">
+ <div class="section-head"><div><span class="counter"><b>04</b> Take the check with you</span><h2>See both answers.</h2></div><p>My Pydantic AI capability adds the count and usage of rejected responses to the same Sentry chat. It reads metadata only and leaves the returned answer alone.</p></div>
+ <div class="duo">
+  <section class="terminal dark"><div class="spread"><span class="minor">Python · local audit</span><button class="copycode" data-copy="basic-code">Copy</button></div><pre id="basic-code">python check.py
+python src/test_counter.py
+python src/quick.py</pre><p class="meta" style="color:#dfd9f6;margin-top:18px">The first command needs Python 3.11+ only. For the other two, install the pinned dependencies from requirements.txt.</p></section>
+  <section class="pocket frame"><h3 class="headline">Make the numbers add up.</h3><p>Use a Sentry account only if you want to integrate the observer yourself. All the saved comparisons run offline.</p><div class="flex buttons"><a class="btn" href="answer.zip" download>Get the kit <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a><a class="tinyLink" href="https://github.com/Axcxz1/soloforge-release-gate/tree/main/examples/second-answer">View source <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div></section>
+ </div>
+ <div class="callout"><span class="drive" aria-hidden="true">↳</span><p>There were 200 successful chats and 216 model returns across two collections. <a href="audit.html">Audit the 16 extra returns</a>, the 16 new repair tasks, the negative results and the sampling trap.</p></div>
+</div></section>
+<section class="band paper" id="watch"><div class="wrap">
+<div class="section-head"><div><span class="counter"><b>05</b> Captioned film · 1 min 52 s</span><h2>Watch the <em>investigation.</em></h2></div>
+<p>Follow the original trace, run the one-digit check and see what changed when the model stopped narrating the result. Silent video with English captions.</p></div>
+<div class="film">
+<video id="demo" width="1920" height="1080" controls playsinline muted preload="none" poster="proof/check-poster.jpg" aria-label="Was the retry worth it? English captions on screen."><source src="review.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="review.vtt"><a href="review.mp4">Open the film</a></video></div>
+<p class="probe-note"><a href="review.mp4" download>Download MP4</a> · <a href="review.vtt" download>English captions</a> · <a href="audit.html#kits">Check the evidence</a></p>
+<details id="transcript" class="expand with-note"><summary>Read the transcript or jump to a section</summary><div class="detail"><p><a class="clip" href="review.mp4#t=0" data-start="0">0:00</a><span>Both patches passed 76 tests when I ran them. Was the retry worth it? Adding a harmless width of one changed only the first patch’s output.</span></p>
+<p><a class="clip" href="review.mp4#t=8" data-start="8">0:08</a><span>The agent read the edit window, tested an example and submitted a patch. Expand its last green chat in Sentry. Inside are two successful requests.</span></p>
+<p><a class="clip" href="review.mp4#t=17" data-start="17">0:17</a><span>My 1.75 millisecond staging check blocked the first patch. It used Python’s re module. My retry rule sent the same prompt again. That took another 10.87 seconds.</span></p>
+<p><a class="clip" href="review.mp4#t=25.5" data-start="25.5">0:25</a><span>The live chat reported the last 771 tokens. My client recorded 1,639 across both responses. In replay, my Pydantic AI hook showed the earlier 868 on that same step.</span></p>
+<p><a class="clip" href="review.mp4#t=34.5" data-start="34.5">0:34</a><span>I allowed the import on an isolated copy. With both patches passing, I tried another test. Minimum width one should never add padding to a number that already has a digit.</span></p>
+<p><a class="clip" href="review.mp4#t=43" data-start="43">0:43</a><span>The first patch looked for a dot immediately after the percent sign. It misread the precision. On this narrow range it changed units 450 times. The retry stayed consistent.</span></p>
+<p><a class="clip" href="review.mp4#t=52" data-start="52">0:52</a><span>I also built two controls. Without the import, the same defect slipped through. Keeping the import but fixing the behavior still got rejected. I now check the output pair.</span></p>
+<p><a class="clip" href="review.mp4#t=61" data-start="61">1:01</a><span>Across 68 coding and review runs, 200 green chats covered 216 model returns. Only A, B and C were retries. In D and E, both requests served different tasks.</span></p>
+<p><a class="clip" href="review.mp4#t=70.5" data-start="70.5">1:10</a><span>In a live review I deliberately rejected one tool choice to test the hook in the middle of a run. The hook found 917 input and 18 output tokens there. The comparison still ran once.</span></p>
+<p><a class="clip" href="review.mp4#t=80.5" data-start="80.5">1:20</a><span>The review agent quoted both results correctly. Then it recommended the inconsistent edit. Its final model call took 23.35 seconds to contradict the evidence.</span></p>
+<p><a class="clip" href="review.mp4#t=89" data-start="89">1:29</a><span>I let the comparison tool deliver the result directly. I kept the deliberate rejection. The first three requests and responses matched. The new run stopped at the comparison, saving the last 889 tokens. Without a forced rejection, the same code also chose the second edit.</span></p>
+<p><a class="clip" href="review.mp4#t=103" data-start="103">1:43</a><span>The coding retry was worth it. The final narration contradicted the test. I cut that call. Run both patches in the demo, or check the records offline. No account required.</span></p></div></details>
+</div></section>
+
+</main>
+<footer class="footline"><div class="spread wrap"><span>SoloForge · Local engineering study · December 2026</span><div class="footnav"><a href="review.html">The case</a><a href="audit.html">Evidence</a><a href="https://github.com/Axcxz1/soloforge-release-gate">Source ↗</a><a href="#top">Top ↑</a></div></div></footer>
+<dialog id="gal" aria-labelledby="gal-title"><div class="spread"><h2 id="gal-title">Sentry</h2><button type="button" class="quit" id="hide" aria-label="Close image">Close ×</button></div><div class="scroller" id="gal-scroll"><img id="large" alt=""></div><p id="gal-text"></p><a class="tinyLink" id="full-view" href="#top" target="_blank" rel="noopener">Open original crop ↗</a></dialog>
+
+
+<script>'use strict';
+const $=k=>document.getElementById(k);
+const all=selector=>Array.from(document.querySelectorAll(selector));
+const write=(id,txt)=>{$(id).textContent=txt};
+const gallery={"after-decision":{"url":"proof/check-after-decision.jpg","w":917,"h":138,"title":"Live \u00b7 Output tool result","caption":"The terminal check chooses the second edit in both the matched and ordinary runs."},"cases-reasons":{"url":"proof/check-cases-reasons.jpg","w":917,"h":284,"title":"Replay \u00b7 Why the agent retried","caption":"The reason changes from invalid to width. Simply allowing the import would have cleared the first answer."},"format-agent":{"url":"proof/check-format-agent.jpg","w":544,"h":233,"title":"The two inspection tools","caption":"Sentry Conversations timeline. Read the edit, choose a parent example, then write the patch. The last chat reports 771 tokens."},"format-native":{"url":"proof/check-format-native.jpg","w":917,"h":138,"title":"Live \u00b7 Native chat fields","caption":"The last line contains a single successful chat with two returned HTTP requests. The native chat total is 771 tokens."},"format-waterfall":{"url":"proof/check-format-waterfall.jpg","w":956,"h":312,"title":"The original coding agent","caption":"Live Sentry trace. The 39.40 s chat encloses two model requests, 28.52 s and 10.87 s, separated by a 1.75 ms staging check."},"live-after":{"url":"proof/check-live-after.jpg","w":955,"h":191,"title":"Live \u00b7 Matched review","caption":"The same two model steps and controlled rejection. The run ends on the 0.20 ms format check at 23.31 seconds."},"live-before":{"url":"proof/check-live-before.jpg","w":955,"h":239,"title":"Live \u00b7 Final model narration","caption":"The agent calls read_edits, selects compare_display, executes it once and spends another 23.35 s on an incorrect recommendation."},"live-ordinary":{"url":"proof/check-live-ordinary.jpg","w":955,"h":167,"title":"Live \u00b7 Ordinary review","caption":"No rejection was scheduled. Two chats and two model requests lead directly to a measured result at 20.31 seconds."},"live-step":{"url":"proof/check-live-step.jpg","w":917,"h":187,"title":"Live \u00b7 One scheduled rejection","caption":"There is one rejection in step 2. The native usage is 935 tokens, plus a separate 935 earlier tokens. Steps 1 and 3 have zero earlier tokens."},"paired-cost":{"url":"proof/check-paired-cost.jpg","w":917,"h":187,"title":"Replay \u00b7 Earlier usage","caption":"The final chat reports 771 tokens under the original and property checks. The separate earlier field contains 868. Admitting the first response alone reports 868 and zero earlier tokens."}};
+function choose(btns,el){for(const b of btns)b.setAttribute('aria-pressed',String(el===b));}
+const zoom=$('gal');
+let previous=null;
+function openImage(id,source){
+ const pic=gallery[id];
+ if(!pic)return;
+ previous=source;
+ $('large').src=pic.url;
+ $('large').alt=pic.caption;
+ write('gal-title',pic.title);
+ write('gal-text',pic.caption);
+ $('full-view').href=pic.url;
+ zoom.showModal();
+ $('gal-scroll').scrollLeft=0;
+}
+function onTab(id){
+ if(!id)return;
+ for(const el of document.querySelectorAll('details'))if(el.id===id)el.open=true;
+}
+onTab(location.hash.slice(1));
+addEventListener('hashchange',()=>onTab(location.hash.slice(1)));
+document.addEventListener('click',ev=>{
+ const button=ev.target.closest('button.zoom');
+ if(button)openImage(button.dataset.photo,button);
+});
+$('hide').onclick=()=>zoom.close();
+zoom.addEventListener('click',ev=>{if(ev.target===zoom&&ev.clientX>0){
+  const r=zoom.getBoundingClientRect();
+  if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)zoom.close()
+}});
+zoom.addEventListener('close',()=>previous?.focus({preventScroll:true}));
+for(const b of all('button[data-copy]'))b.addEventListener('click',async()=>{
+ const area=$(b.dataset.copy);
+ try{
+  await navigator.clipboard.writeText(area.textContent);
+  b.textContent='Copied';
+ }catch{
+  const sel=getSelection(),r=document.createRange();
+  r.selectNodeContents(area);sel.removeAllRanges();sel.addRange(r);
+  b.textContent='Selected';
+ }
+ setTimeout(()=>b.textContent='Copy',2200);
+});
+function stopWorker(state){
+ if(state.timer)clearTimeout(state.timer);
+ if(state.worker)state.worker.terminate();
+ state.worker=null;state.busy=false;state.timer=null;
+}
+function message(id,msg,kind=''){
+ write(id,msg);$(id).className='status'+(kind?' '+kind:'');
+}
+function groupButtons(selector,callback){
+ const opts=all(selector);
+ for(let i=0;i<opts.length;i++){
+  const b=opts[i];
+  b.addEventListener('click',()=>{choose(opts,b);callback(b)});
+  b.addEventListener('keydown',ev=>{
+   let dir=['ArrowRight','ArrowDown'].includes(ev.key)?1:['ArrowLeft','ArrowUp'].includes(ev.key)?-1:0;
+   if(!dir)return;
+   ev.preventDefault();
+   const next=opts[(i+dir+opts.length)%opts.length];
+   next.focus();next.click()
+  })
+ }
+}
+
+const facts={"sha":"7781a048c67bb4aeac7a88790ab3d98a53d413a0693681b0af9de8f8acd9c86c","grid":{"inputs":1000,"start":999000,"end":999999,"rows":{"parent":{"unequal":0,"minimum":null,"maximum":null,"differs_plain":50,"differs_width":50},"first":{"unequal":450,"minimum":999500,"maximum":999949,"differs_plain":0,"differs_width":450},"second":{"unequal":0,"minimum":null,"maximum":null,"differs_plain":0,"differs_width":0},"published":{"unequal":0,"minimum":null,"maximum":null,"differs_plain":0,"differs_width":0}}},"example":{"x":"999900","formats":["%.1f","%1.1f"],"places":1,"mode":"decimal","values":{"parent":["999.9 kB","999.9 kB"],"first":["999.9 kB","1.0 MB"],"second":["999.9 kB","999.9 kB"],"published":["999.9 kB","999.9 kB"]},"changed":{"parent":false,"first":true,"second":false,"published":false}},"reviews":{"live":{"time":"46.98","posts":4,"usage":3130,"quote":"\u201cRecommend keeping the first edit's logic or fixing the second to match this behavior.\u201d","photo":"live-before","reason":"The tool measured two different outputs for the first edit. The model described that contradiction as a success.","caption":"Live Sentry trace \u00b7 One deliberate rejection at step 2","label":"Picked the first edit"},"matched":{"time":"23.31","posts":3,"usage":2241,"quote":"Second edit. Both formats printed 999.9 kB for 999,900 bytes.","photo":"live-after","reason":"The comparison now produces the final answer. The second model step still contains a deliberately repeated request.","caption":"Live \u00b7 Same scheduled rejection \u00b7 Check returned directly","label":"Only the retry is consistent"},"ordinary":{"time":"20.31","posts":2,"usage":1306,"quote":"Second edit. Both formats printed 999.9 kB for 999,900 bytes.","photo":"live-ordinary","reason":"No response was deliberately rejected. The agent chose the same decimal probe and the tool returned the same evidence.","caption":"Live \u00b7 No scheduled rejection \u00b7 Check returned directly","label":"Only the retry is consistent"}}};
+let wide=false;
+function switchDigit(){
+ wide=!wide;
+ $('try').classList.toggle('changed',wide);
+ $('switch').setAttribute('aria-pressed',String(wide));
+ $('switch').setAttribute('aria-label',wide?'Remove the digit 1':'Insert the digit 1');
+ $('format').replaceChildren('%');
+ if(wide){let strong=document.createElement('mark');strong.textContent='1';$('format').append(strong)}
+ $('format').append('.1f');
+ write('offer',wide?'Remove':'Insert');write('where',wide?'from the format':'into the format');
+ const item=facts.example.values;
+ write('word-a',item.first[+wide]);write('word-b',item.second[+wide]);
+ write('reaction',wide?'Only the first patch changed units. The retry kept the same answer.':'Set a minimum width of one. The number already fits. Should the unit change?')
+}
+$('switch').addEventListener('click',switchDigit);
+const state={id:0,busy:false,worker:null,timer:null};
+const say=(m,flag='')=>message('runtime-status',m,flag);
+function numText(v){return BigInt(v).toLocaleString('en-US')}
+function syncGrid(){
+ const table=$('readings');
+ table.dataset.stale='1';
+ say('Inputs changed. Run Python to replace the last result below.');
+}
+function lockSize(loading){
+ state.busy=loading;
+ for(const el of [$('execute'),$('unit'),$('size'),$('digits'),...all('button[data-size]')])el.disabled=loading;
+ $('execute').setAttribute('aria-busy',String(loading));
+}
+function renderResults(result){
+ for(let h of ['parent','first','second','published']){
+  const row=$('value-'+h),cells=row.cells;
+  cells[1].textContent=result.values[h][0];cells[2].textContent=result.values[h][1];
+  cells[3].textContent=result.changed[h]?'No':'Yes';
+  row.classList.toggle('fails',result.changed[h]);
+ }
+ const diff=Object.keys(result.changed).filter(k=>result.changed[k]);
+ write('f0',result.formats[0]);write('f1',result.formats[1]);
+ $('readings').dataset.stale='0';
+ const note=diff.length===0?'Each version gave consistent answers across these two formats. That alone cannot establish the right unit.':
+ (diff.length===1&&diff[0]==='first'?'Only the first patch changed units when the field width changed.':diff.length+' versions returned different strings for this input.');
+ write('answer-note',note);
+}
+function failSize(reason){
+ stopWorker(state);lockSize(false);
+ say(reason+' The table keeps the previous result. Try again or download the Python file.','error');
+}
+function launchSize(){
+ if(state.busy)return;
+ let raw=$('size').value.trim();
+ if(/^[+-]?[0-9]{1,3}(,[0-9]{3})+$/.test(raw))raw=raw.replaceAll(',','');
+ if(!/^[+-]?[0-9]{1,30}$/.test(raw)){
+   $('size').setAttribute('aria-invalid','true');say('Enter a whole number with up to 30 digits. The last results are unchanged.','error');
+   $('size').focus();return;
+ }
+ $('size').removeAttribute('aria-invalid');
+ const packet={id:++state.id,raw,d:Number($('digits').value),mode:$('unit').value};
+ lockSize(true);
+ const started=performance.now();
+ say(state.worker?'Running Python in this tab…':'Loading the local example and Python runtime…','busy');
+ try{
+  if(!state.worker)state.worker=new Worker('try/size-worker.js');
+  state.worker.onerror=()=>failSize('The browser could not start Python.');
+  state.worker.onmessage=ev=>{
+   const p=ev.data;
+   if(p.id!==undefined&&p.id!==state.id)return;
+   if(p.phase==='verified'){say('Source verified. Loading Python from this site…','busy');return}
+   if(p.phase==='executing'){say('Executing all four versions across 1,000 pairs…','busy');return}
+   if(p.phase==='error'){failSize(p.issue==='integrity'?'The source file did not match the recorded digest.':'Python could not finish.');return}
+   if(p.phase!=='complete')return;
+   clearTimeout(state.timer);state.timer=null;lockSize(false);
+   if(p.expected!==facts.sha||p.result.x!==BigInt(raw).toString()||p.result.mode!==packet.mode||p.result.places!==packet.d){
+     failSize('The response and request differ.');return;
+   }
+   renderResults(p.result);
+   let ms=performance.now()-started;
+   let delay=ms<995?Math.max(1,Math.round(ms))+' ms':(ms/1000).toFixed(1)+' s';
+   say('CPython '+p.python+' · '+numText(raw)+' bytes · '+p.result.mode+' · '+delay+' in this browser');
+   const grid=p.grid;
+   const same=grid.inputs===facts.grid.inputs&&['first','second','parent','published'].every(k=>{
+    const x=facts.grid.rows[k],y=grid.rows[k];
+    return Object.keys(x).every(u=>x[u]===y[u])
+   });
+   write('grid-badge',same?'Verified here':'Different result');
+   if(!same)write('grid-summary','The result from your browser differs from the recorded example. Your first patch produced '+grid.rows.first.unequal+' different pairs and the second produced '+grid.rows.second.unequal+'.');
+  };
+  state.timer=setTimeout(()=>failSize('Python took longer than expected.'),60000);
+  state.worker.postMessage(packet);
+ }catch{failSize('This browser could not run the worker.')}
+}
+$('execute').addEventListener('click',launchSize);
+$('size').addEventListener('keydown',e=>{if(e.key==='Enter')launchSize()});
+for(let el of ['unit','digits','size'])$(el).addEventListener('input',syncGrid);
+for(let b of all('button[data-size]'))b.onclick=()=>{
+ $('unit').value='decimal';$('digits').value='1';$('size').value=b.dataset.size;launchSize()
+};
+groupButtons('[data-view]',b=>{
+ const v=b.dataset.view,rec=facts.reviews[v];
+ const shot=gallery[rec.photo];
+ write('duration',rec.time+' s');write('usage',rec.usage.toLocaleString('en-US'));write('issued',rec.posts);
+ write('outcome',rec.label);$('outcome').classList.toggle('negative',v==='live');
+ write('reason',rec.reason);write('explain',rec.quote);write('fall-copy',rec.caption);
+ const container=$('active-fall').querySelector('button'),image=container.querySelector('img');
+ container.dataset.photo=rec.photo;container.setAttribute('aria-label','Enlarge '+shot.title);
+ image.src=shot.url;image.alt=shot.caption;image.width=shot.w;image.height=shot.h;
+});
+for(const media of all('video'))media.addEventListener('play',()=>{for(const other of all('video'))if(media!==other)other.pause()});
+
+
+for(const jump of all('a[data-start]'))jump.onclick=e=>{
+ if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ const video=$('demo');
+ if(!video.canPlayType('video/mp4'))return;
+ e.preventDefault();
+ video.scrollIntoView({block:'center'});video.currentTime=Number(jump.dataset.start);video.muted=true;
+ video.play().catch(()=>{video.focus()})
+}
+</script></body></html>
