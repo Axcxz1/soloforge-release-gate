@@ -1,0 +1,17 @@
+Review queue | SoloForge
+
+Source: the grouped rows visible in Sentry Explore after the 16 fresh agent jobs.
+No follow-up review or grading against destination tests has started for these jobs.
+
+gate.scenario:repair-new gate.variant:initial span.op:repair.assess tags[repair.index,number]:1 tags[repair.flag,number]:1
+
+Review both ways, starting from each identical first proposal:
+
+731333, 740144, 744408, 753205, 760213, 764018, 773079, 779327
+
+SHA-256
+
+59ba9f474e923945e6214117531be6edebaff06f6a2db1f46f10fccaf06f0be1  plan.json
+9d2effe3b3feb47803645e48f8a3a2ffa8ace10f1756d969b4923de55125aa8f  first-queue.json
+ec6b20d1d6f14cd03662b2e3c307694ec0413939fa5505f68b9e063d9cd73e12  selection.json
+da1702293a9f7ccb7b175b7c7002dc8b54a3dff80adbb112c5f3f23e50c6d48d  begun.json
