@@ -1,0 +1,80 @@
+SoloForge · From a receipt to a failing test
+Recorded walkthrough · 48 seconds · no audio
+
+00:00–00:06   01 / THE FAILURE
+Eight spaces for five letters.
+NO WIDTH SET
+False
+→
+WIDTH 8
+True
+
+Python · tabulate 0.10.0
+My tester flagged the version I trusted. A width setting flipped the word.
+
+00:06–00:12   02 / SENTRY EXPLORE
+Which report should I reopen?
+REVIEWS
+32
+MISMATCHES
+8
+REPEATED PAIR
+1
+
+Review IDs + three numeric tables · No prompts, predictions or library code
+I matched reviewer decisions to the worker’s receipts using only IDs and Sentry tables.
+
+00:12–00:18   03 / REVIEWERS
+Both builds pointed to test 3.
+
+Sentry Explore · first rows sorted by distinct build slots
+Only one suite had the same evidence-backed choice on both builds.
+
+00:18–00:24   04 / RECEIVER
+The early worker took test 1.
+
+Lane 1 sent immediately. Lane 2 waited. Effect is the test that arrived.
+I followed both review IDs to the recipient. The first pickup had survived a correction.
+
+00:24–00:30   05 / RECONSTRUCT
+Now open the separate input catalog.
+REVIEWER · TEST 3
+Tru / e
+
+width = 3
+
+WORKER · TEST 1
+True
+
+width = 8
+
+Both inputs were the text “False”. The trace supplied only the numbers.
+Test 3 split the wrong word over two lines. Test 1 exposed the same bug without wrapping.
+
+00:30–00:36   06 / RECORDED AGENT RUN
+Which example would a fresh agent keep?
+
+Sentry · 22.46 s to predict → 250 ms in Python → 15.21 s to decide
+The agent got the two inputs without the old answers. In both orders, it chose test 1.
+
+00:36–00:42   07 / RECHECK
+Keep the text. Change only the width.
+CONTROL
+False
+RELEASE
+True
+LOCAL FIX
+False
+
+bool("False") → True
+Python treats a nonempty string as true. The local patch kept the original spelling.
+
+00:42–00:48   08 / YOUR TURN
+Run the missing test.
+IN YOUR BROWSER · NO LOGIN
+
+axcxz1.github.io/soloforge-release-gate/recover.html
+
+Recorded investigation · Real Python replay · No tickets sent to maintainers
+Hide the receipt. You can still find the bug, but you can’t prove which test arrived.
+

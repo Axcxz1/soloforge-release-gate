@@ -1,4 +1,10 @@
-# SoloForge · My AI tester’s only false alarm was a real bug
+# SoloForge · From a receipt to a failing test
+
+[Try it](https://axcxz1.github.io/soloforge-release-gate/recover.html) · [48-second walkthrough](https://axcxz1.github.io/soloforge-release-gate/trail.mp4) · [Download the kit](https://axcxz1.github.io/soloforge-release-gate/trail.zip) · [Read the method](examples/trail/README.md)
+
+A reviewer signed test 3. The worker took test 1. A standalone program can find that discrepancy using numeric Sentry Explore exports before opening a separate input catalog. You can run the recovered cases locally against real Python code.
+
+## Earlier investigation · The false alarm
 
 [Run the released Python code](https://axcxz1.github.io/soloforge-release-gate/false.html) · [Replay the agent](https://axcxz1.github.io/soloforge-release-gate/false.html#recheck) · [Verify an alert](https://axcxz1.github.io/soloforge-release-gate/false.html#alerts) · [Source and study design](examples/false-lab/README.md) · [Download the complete lab](https://axcxz1.github.io/soloforge-release-gate/false.zip)
 
