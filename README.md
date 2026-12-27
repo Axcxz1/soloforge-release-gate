@@ -1,4 +1,34 @@
-# SoloForge · Was the retry worth it?
+# SoloForge · Move the 9
+
+A repair passed seven upstream tests. Moving one digit exposed a regression. The agent had also proposed a working fix, but my checker refused to test it.
+
+**[Try it in the browser](https://axcxz1.github.io/soloforge-release-gate/digit.html)** · [Watch the two-minute walkthrough](https://axcxz1.github.io/soloforge-release-gate/digit.html#watch) · [Inspect the Sentry observations](https://axcxz1.github.io/soloforge-release-gate/digit.html#timing) · [Download the evidence kit](https://axcxz1.github.io/soloforge-release-gate/verdict.zip)
+
+1. Change `dev9` to `9dev`. Compare the returned build with the original library.
+2. Find the four quick checks. Use the trial numbers to distinguish an empty test result from a failing test.
+3. [Toggle two rules](https://axcxz1.github.io/soloforge-release-gate/digit.html#policy). Count all 16 requests or the seven distinct answer texts.
+4. [Follow one agent call](https://axcxz1.github.io/soloforge-release-gate/digit.html#live). Read the tool result and compare each model response with the behavior checks.
+
+The demonstration uses one real [python-semver maintenance change](https://github.com/python-semver/python-semver/commit/ea2524a51767cefab58a9b3bb6bcf38e5cdc7d54). The 2,340 short builds and 256 longer ones are targeted synthetic checks. The rules are retrospective and no patch was merged. The initial context comparison used one model call per run. The subsequent three agent runs each required a single tool call and a second model turn. Those are different experiments.
+
+## Run it from the kit
+
+In the extracted `verdict` folder, with Python 3.11 or later, you can run
+
+```sh
+python check.py
+python move9.py 9dev
+python test_handoff.py
+python test_gate.py
+```
+
+To run the read-only tool and validators through Pydantic AI with the six stored model responses, use `uv run --no-project replay_agent.py`. Package installation needs network access on a cold machine. The replay itself blocks network calls. No model or Sentry credentials are required. It compares the normalized outbound requests and exercises real library and test code. The source, pinned dependency versions, recorded evidence and upstream licenses are in the kit.
+
+[Original instrumentation and small reusable checks](examples/decisions) · [Public experiment fingerprints](examples/decisions/history.md) · [Python fixture](try/build_lab.py) · [Upstream license](try/semver-LICENSE.txt) · [Browser runtime notices](try/NOTICE.txt)
+
+[Review the wider experiments](https://axcxz1.github.io/soloforge-release-gate/results.html) to see how a different checker changed the apparent winner of a prompt comparison, including an unchanged comparison and an independent archive. Keep denominators separate. [The two original failed proposals](https://axcxz1.github.io/soloforge-release-gate/order.html) show what happened before the retry.
+
+## Earlier investigation · Was the retry worth it?
 
 A coding agent spent 10.87 seconds answering the same request again. The staging rule that sent it back ran for 1.75 milliseconds. Once both Python patches were allowed into an isolated copy, both passed the same 76 tests.
 

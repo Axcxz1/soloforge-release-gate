@@ -1,0 +1,92 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.500
+Fix dev → dev.0. Keep working counters intact.
+
+00:00:03.500 --> 00:00:06.500
+Move the 9. The patch breaks the counter.
+
+00:00:06.500 --> 00:00:11.000
+The agent picked dev. Both first attempts missed dev.0.
+
+00:00:11.000 --> 00:00:16.000
+I wrote “a final number.” The retry checked only the last character.
+
+00:00:16.000 --> 00:00:19.000
+Here I run the recorded edits in the browser.
+
+00:00:19.000 --> 00:00:23.000
+Seven tests passed. The retry returned 9dev.0 instead of 10dev.
+
+00:00:23.000 --> 00:00:25.000
+I tried 2,340 short builds.
+
+00:00:25.000 --> 00:00:29.000
+This stress test found 1,032 regressions in 2,202 working inputs.
+
+00:00:29.000 --> 00:00:32.500
+Four contexts. One repair. Every model call succeeded.
+
+00:00:32.500 --> 00:00:36.500
+The fastest checks all had source code. Why?
+
+00:00:36.500 --> 00:00:41.500
+Timing isolates four trials here. They used 2,220 tokens.
+
+00:00:41.500 --> 00:00:47.000
+The model spent 16 seconds. My checker stopped its answer in 113 milliseconds.
+
+00:00:47.000 --> 00:00:51.000
+Five trials passed the tests but broke counters.
+
+00:00:51.000 --> 00:00:54.500
+The other four all contained one identical edit.
+
+00:00:54.500 --> 00:01:00.000
+I found a missing permission. I reviewed the lookup and allowed it.
+
+00:01:00.000 --> 00:01:04.000
+In replay, five bad replies would have gone through.
+
+00:01:04.000 --> 00:01:06.000
+Two examples caught all five.
+
+00:01:06.000 --> 00:01:10.500
+Allowing that lookup recovered four good replies. No new inference.
+
+00:01:10.500 --> 00:01:17.000
+One repair. Seven distinct answers. We gained one good patch after removing duplicates.
+
+00:01:17.000 --> 00:01:20.500
+I asked the agent to read the helper first.
+
+00:01:20.500 --> 00:01:23.000
+Here the tool returned the actual source.
+
+00:01:23.000 --> 00:01:25.500
+The model reused the pattern.
+
+00:01:25.500 --> 00:01:29.000
+The patch passed the seven tests and both larger checks.
+
+00:01:29.000 --> 00:01:32.000
+The two model calls took almost all the time.
+
+00:01:32.000 --> 00:01:36.500
+Why does the tool say zero bytes? I had turned content capture off.
+
+00:01:36.500 --> 00:01:42.500
+Pydantic AI replayed the saved replies. I compared the tool bytes with the next request.
+
+00:01:42.500 --> 00:01:47.500
+I compared the strings locally. Only the counts and match flag went to Sentry.
+
+00:01:47.500 --> 00:01:51.000
+Only the source run passed both checks this time.
+
+00:01:51.000 --> 00:01:54.500
+One run per tool result cannot tell us which will win next.
+
+00:01:54.500 --> 00:01:59.000
+Try both changes on the same 16 replies.
+

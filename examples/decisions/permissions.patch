@@ -1,0 +1,20 @@
+--- a/tasks.py
++++ b/tasks.py
+@@ -72,7 +72,7 @@
+     allowed_imports={'operator':{'index'},'calendar':{'monthrange','isleap'},'numbers':{'Number','Real','Integral'},
+                      'decimal':{'Decimal'},'math':{'log','isfinite','isinf','isnan','trunc','floor','ceil'}}
+     allowed_imports.update(re={'compile','sub','fullmatch','IGNORECASE','Pattern'},unicodedata={'normalize'})
+-    calls={'re.compile','re.sub','re.match','unicodedata.normalize','unidecode.unidecode','_numeric_reference','_replace_disallowed_unicode','_match_case','bytearray','ascii','_ngettext','is_iterable','type','_cmp','_IS_PY3','Version','_nat_cmp','_get_plural','ngettext','divmod','ascii','abs','all','any','bool','cast','dict','enumerate','filter','float','format','int','isinstance','issubclass','iter',
++    calls={'cls._LAST_NUMBER.search','re.compile','re.sub','re.match','unicodedata.normalize','unidecode.unidecode','_numeric_reference','_replace_disallowed_unicode','_match_case','bytearray','ascii','_ngettext','is_iterable','type','_cmp','_IS_PY3','Version','_nat_cmp','_get_plural','ngettext','divmod','ascii','abs','all','any','bool','cast','dict','enumerate','filter','float','format','int','isinstance','issubclass','iter',
+         'len','list','log','map','max','min','next','pow','range','round','len','LookupError','islice','ArithmeticError','format','AssertionError','Exception','repr','isinstance','math.log10','math.isclose','OverflowError','_format_not_finite','math.fabs','AssertionError','TypeError','slice','str','sum','tuple','type','zip','cls','operator',
+         'IndexError','NotImplementedError','OverflowError','ValueError','TypeError','StopIteration','ArithmeticError','KeyError','AttributeError',
+         'Number','Real','Integral','Decimal','isfinite','sorted','reversed','chr','ord','isinstance','repr','divmod','frozenset','bool','math.ceil','math.trunc','math.isinf','math.isnan','math.isfinite','math.log10','int','str','len','bytes','float','float.is_integer','re.escape','re.fullmatch','operator.index','calendar.monthrange','calendar.isleap',
+@@ -80,7 +80,7 @@
+     methods={'_nat_cmp','_increment_string','to_dict','compare','capitalize','casefold','istitle','isdigit','decode','encode','normalize','isascii','isnumeric','isupper','match','subn','isdecimal','swapcase','title','isalpha','maketrans','get','removeprefix','removesuffix','zfill','find','rfind','partition','rpartition','expandtabs','year','validate','format','rstrip','casefold','isspace','replace','join','split','rsplit','count','startswith','endswith','sub','strip','rstrip','lstrip','lower',
+          'upper','rjust','ljust','append','to_tuple','shift','fromdatetime','monthrange','format','is_integer','group','items','values',
+          'format_map','bump_patch','bump_prerelease','copy','__index__','center','is_signed','is_zero','is_finite','isdigit','isascii','isprintable'}
+-    owners={'self.group_map','self.combined_pattern','self._get_value','self.leapdays','self.to_tuple','self.MAX_LENGTH',
++    owners={'cls._LAST_NUMBER','self.group_map','self.combined_pattern','self._get_value','self.leapdays','self.to_tuple','self.MAX_LENGTH',
+         'cls._ATTRS','cls._get_frames','cls._get_tzinfo','cls._get_datetime','cls._get_iteration_params','cls.fromdatetime'}
+     names={n.id for n in ast.walk(fn)if isinstance(n,ast.Name)}
+     names.update(n.arg for n in ast.walk(fn)if isinstance(n,ast.arg))

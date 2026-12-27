@@ -1,5 +1,9 @@
 # SoloForge examples
 
+**[Move the 9](decisions/README.md)** · Two small checks, their tests, and the instrumentation behind the current case.
+
+## Earlier formatting study
+
 [Read the case](https://axcxz1.github.io/soloforge-release-gate/review.html) · [Inspect a job](https://axcxz1.github.io/soloforge-release-gate/audit.html#inspect)
 
 - [Rejected answers on the original native chat](second-answer/README.md) · Pydantic AI capability with scripted controls and a socket-free reproduction
