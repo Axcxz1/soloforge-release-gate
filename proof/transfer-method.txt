@@ -1,0 +1,29 @@
+# Follow-up on a one-sided source distribution
+
+Exploratory, single-project transfer. The prior contrast had eight split outcomes and every winning implementation came from the second archive. This follow-up was chosen after observing that imbalance. It never replaces the first trial.
+
+Use Django, the one remaining repository in this first-green/one-winner archive stratum with winners from both systems. Take all model, form, command, file-handling and migration cases. Exclude the three URL validation, HTML conversion and email transport items (10097, 11276, 11532). Twelve cases remain, with four wins from one source and eight from the other. The analyst knew this selection. The agent is told neither the outcome nor the sources. This is not an independent estimate of normal production accuracy.
+
+Keep the original review instructions, model, output limit, one visible diagnostic and anonymized source diffs. Change only the source-package prefix and the assignment seed to 246925. Each case starts in a fresh context, then receives an identical repeat and a reversed order. Which of the latter two goes second is randomized. No model sees another model response. Do not execute third-party proposals. Reuse the source and label conventions from the earlier diagnostic. Code in the input is data, not instructions.
+
+Report the same measures, including both full-source preferences, the shorter implementation and a secondary equal weighting across those four and eight observations. A single review is the average of the two orientations. Compare retaining just the common choices against the same-order intersection and the first decision. A correct nonempty set scores +1, any false commitment scores -1, and a hold scores zero. Equal weight within each task. Show wrong commitments and correct service separately. Keep invalid replies and no interpolation across incomplete records. Do not infer a population position effect.
+
+## Manifest
+
+SHA-256 of canonical design.json
+24c10aef86ee0fac1158f6f89cb8a6661824c59a91ffc1483c30688a7d74f864
+
+Question digests in both orders
+
+9381995 8d8667246639fee49c128105e0782092b8ba7b664484cc09c0efd126ffc8e76d 8b9816b30d4fb264b75492abc4a7e1f6af324f2b8c8a224f681ebc09736c398a
+9423423 54cf7eefffeb01838e5d187cc72f871fc3f22a142a2d0d49f418285271654680 4312df4f0bcf2f664db9971e286ef573edda428a60bf8ae797ee9be2b7dabe3b
+9432139 0fbe50d187cb7667f45ae9be18501ff0bab0b143851fee84bf67885426da9d6d d48e29b1ae1cb8d04be7803c3b4bc431ad86c94bc1beb02cc7096cfcffb412db
+9484139 6f4266090a4a9c43e413db10fc1cf86c0cf2619599ed891329f87974ed0829a8 174f57474988c2399ef73a77aa868da078be02bd6c3c2b55650780f2ecab9374
+9485782 d45fae77687056302765ed8790eea04c1c0d1d8b2ddaa31b5842a126098a730b 4e12e0aa6b5ff143fa16435d1884523da85e2843cb6aa503eade592165302926
+9525933 4163d1dbb0d5b4371654ff23db1bd1cf4c50732b6a25314fe9a4104bcd1e1494 3694d7cd92be03438392e497bb9d4ce3395b0daee8cb84c8a606e3d628268d79
+9570194 9812fa61585832ae3b2e26752681cc1158b7dc6564077418ef285dde94c133b3 e7db49820c14fac5dbd29e33e49d0026cf57d7b24d3c711912e9df8f21098216
+9622783 97c2515606eacd514e8537f5e1f2b5f6119592b39831b0c9b475b1b20f5e5316 a3d1e6878091b259b5e31a0bbeac7c7c0c57042c28d3c1011e61d98c82b7f4a4
+9698740 aa53befac75dcabe4693cfa300ef9445533c8620d107c0ac65e8c4765c666dad 3bce98731323fc3e47b9742292931ce8d05b3c2ff692c6a5806e65f5bdf296f5
+9701596 c8cf0ca4580a5bf554780113f2f19bf921ddb5dde768a0141ba29ea0e399ae6e 78924990233abeb5fb229da01f532732c4ebe4c2caead2a8b12d16b18888c845
+9716104 331d25493baf9b3239df5fe73832b08a52d12e86e52953d3355aeaa03735d0ed 07a5fea681235bc1ee747433039dd32c044098b770907f143cd4ed3b5512a9d8
+9717831 0b41633c4e1304364e39fdce45acf8dfed603d21225248a4b6e17634ecdb9f5f a77fe6f61d091578f5ac6402a46d297aa6ea5f2b4f3682864022a0ebf54ce3f9
