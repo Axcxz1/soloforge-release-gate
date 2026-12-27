@@ -1,0 +1,14 @@
+Archive review, telemetry correction before any model inference.
+
+Offline preflight found that our local span filter retained review.* but dropped
+the new swap.* fields. We allow these fields through the local collector and
+test the marker values on both orderings. Outbound values remain restricted to
+enumerated labels and numbers. No case or prompt changed. No judgments existed.
+
+The earlier design and method remain available. The study now uses these hashes.
+First design 248437057c4aeb740f8ea0e843cf49fbdb2c15dc4bb7ee0bcc249d88e8e5bab8
+Effective design 3897f21f3d1c7d6dd356a30de41c8e2a1ab4cce326663cd91976d013abce3a6d
+session.py 1e0079a9fefd97a09875c5aded0ef7a9e04f4af72cbcd537785080d0323f17a8 -> a3497e4df85879e64532aa5ce333798f41c1585860d25a6c733ba2a08cce5679
+wire.py 594598acae24eb617c8d4913809d7fc389b6e76db69ad6b18fca03a5f926fa42 -> 81a48af0ee48a2b25ac1b5159990d6bd7eb83def5c6be79b7793664c30feb9f1
+Common case set d0e08cf38563a1feca0c50dd4a1364bdebc10e04a0ca15cbd0aead25030e526e
+Common order 7617bb2f1b7ee43d93b39969a334241cf98cc27f75d99d5c5b0818b2758d4953
