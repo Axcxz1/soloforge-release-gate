@@ -1,0 +1,11 @@
+SoloForge | Secondary test of the decision to remove a retry
+
+The full native order and time limit were fixed in native-review-plan.txt. This additional note was written during the extension, after the paired 32 but before the final 18 native reviews started. It changes neither the calls nor the assignment. Earlier archived labels and CLI results exist. Only the new native answers remain unseen. Keep all 30 extension reviews separate from the 32 paired ones. Also report the final 18 as a subset of those 30, never as extra trials.
+
+I found that a direct check reproduced the native reviewer’s final decisions in the paired run. I now test whether this survives on the last 18, which all have one eligible option by construction. Leave an immediate hold unchanged. If the first choice fails, read the other archived report once and use its outcome in place of the third model call. Compare the exact final stable ID including hold, counts of approvals, report reads, and recorded third-call input plus output tokens. Any changed decision falsifies exact agreement in this subset. Report incomplete episodes without replacement.
+
+For a single report lookup, compare first nominations to always choosing source 1, always choosing source 2, the smaller patch in displayed changed-line counts with source 1 winning a tie, and always choosing screen position A. Report unspent lookups for holds. For adaptive lookup, show both fixed source orders and stop after the first eligible patch. These are within-sample alternatives using archived outcomes, not measurements of new test cost or general model superiority. A rule with perfect coverage on this selected set is expected.
+
+Design hash 3279ea10c9f26bf3c26b8ba9a67692c7c46eab772a7c0132ef025ec18c112a75
+Enrolled sequence numbers in order
+[66025, 66070, 66043, 66028, 66033, 66045, 66036, 66021, 66068, 66062, 66048, 66065, 66019, 66073, 66038, 66051, 66008, 66034]
