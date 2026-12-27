@@ -1,5 +1,7 @@
 # SoloForge · The wrong patch
 
+[New worker and test-design lab](https://axcxz1.github.io/soloforge-release-gate/pickup.html) · [Eight live pickups and the anonymous test inputs](examples/pickup/README.md) · [Download the standalone verifier](https://axcxz1.github.io/soloforge-release-gate/pickup.zip)
+
 **[Try it in the browser](https://axcxz1.github.io/soloforge-release-gate/hold.html)** · [Watch the 2:19 film](https://axcxz1.github.io/soloforge-release-gate/hold.mp4) · [Compare real Sentry readbacks](https://axcxz1.github.io/soloforge-release-gate/hold.html#receipts) · [Get the evidence](https://axcxz1.github.io/soloforge-release-gate/live-review.zip)
 
 A reviewer picked A, got a rejection and switched to B. One unique key kept A in SQLite. A successful agent run can still leave its rejected answer in the queue.
