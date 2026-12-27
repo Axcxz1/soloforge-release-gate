@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6jJ78KM3IGyHvYmfyKFT6e7f66LC5abA8/K5612n5eQ='; style-src 'unsafe-inline'; worker-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-shn9ruXfyU+cg0Jx5mJmzu9GUXjYRgedGW/itXqBTyM='; style-src 'unsafe-inline'; worker-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <title>The false alarm · SoloForge</title><meta name="description" content="Run the Python release that turned False into True. Inspect the original agent tests, follow a JetStream delivery and test a Sentry alert with a missing receipt.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38'%3E%3Crect width='38' height='38' rx='9' fill='%23152f2a'/%3E%3Cpath d='M5 13h25l-6-6m7 18H6l6 6' fill='none' stroke='%23ddf594' stroke-width='3'/%3E%3C/svg%3E">
 <style>*{box-sizing:border-box}
@@ -45,6 +45,15 @@ footer{padding:24px 0 40px;font-size:14px;color:var(--mut)}.foot{display:flex;ga
 .toggle button,.casehead .toggle button,.steps button{min-height:44px}
 @media(min-width:821px){.hero h1{font-size:clamp(43px,5.05vw,70px)}}
 @media(max-width:820px){.hero h1 br{display:inline}.hero h1{font-size:clamp(36px,10.25vw,61px)}}
+
+.observations{background:#fff;border:1px solid var(--line);border-radius:14px;padding:25px;margin-top:34px}
+.observations .eyebrow{margin-bottom:10px}.observations p{max-width:850px;margin-top:10px}
+.lagButtons{margin-top:19px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px}
+.lagButtons button{background:var(--wash);border:1px solid #c8d9cf;padding:9px 4px;font:600 15px var(--code)}
+.lagButtons button[aria-pressed=true]{background:var(--ink);color:var(--lime)}
+.lagResult{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:21px;padding-block:17px;border-block:1px solid var(--line)}
+.lagResult .return{margin:7px 0 0;font:600 18px var(--code)}.lagResult .metricline{margin-top:10px}
+@media(max-width:720px){.lagButtons{grid-template-columns:repeat(4,1fr);gap:6px}.lagButtons button{font-size:13px}.lagResult{grid-template-columns:1fr;gap:17px}.observations{padding:16px}}
 </style></head>
 <body><a class="skip" href="#test">Skip to test</a>
 <header><nav class="wrap"><a class="brand" href="./false.html"><svg width="31" height="31" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="9" fill="#152f2a"/><path d="M5 13h25l-6-6m7 18H6l6 6" fill="none" stroke="#ddf594" stroke-width="3"/></svg>SoloForge</a>
@@ -159,6 +168,17 @@ print(tabulate(data, tablefmt="plain", maxcolwidths=[8]))</pre>
 <div><figure class="screen"><a href="proof/false-both.jpg"><img src="proof/false-both.jpg" alt="Sentry Explore. The first export had four hidden mismatches. Later the alert found eight mismatches, and 56 outcomes matched."></a><figcaption>Derived checks sent back to Sentry. Index 0 and 1 are the earlier and later reads. Signal 0 means match, 1 alert and 2 unknown. Actual 1 means a wrong pickup.</figcaption></figure>
 <p class="top">If I only checked the final sender state, I’d miss all eight mismatches. If I flagged every revision, I’d catch eight and falsely flag eight more. The receiver’s durable receipt distinguishes them.</p>
 </div></div>
+<div id="lag" class="observations">
+<div class="eyebrow">One job across seven observations</div>
+<h3>When did the wrong pickup become visible?</h3>
+<p>Review 502030 took less than ten seconds. In the first scored export I could not yet match it to a receipt. Move through the recorded reads. No original message or trace was resent.</p>
+<div class="lagButtons" id="snapshots" role="group" aria-label="Observation time"></div>
+<div class="lagResult" aria-live="polite">
+<div><span class="tag">Review 502030 · eager</span><p id="singleLag" class="return"></p><p id="singleFlag" class="flag"></p></div>
+<div><span class="tag">Both policies · all 64 outcomes</span><div class="metricline"><div>Covered<span id="knownLag"></span></div><div>Alerts<span id="alertsLag"></span></div><div>Hidden errors<span id="hiddenLag"></span></div></div></div>
+</div>
+<p class="hint">December 27, UTC+8. Each time is a saved set of Explore tables, read sequentially. 19:53 is a preliminary capture. The two exports scored on this page uses 19:55 and 20:10. These are observation times, not exact ingestion delays. The full local SDK set is held separate. <a href="examples/false-lab/lag.py">Rebuild the timeline</a>.</p>
+</div>
 <details><summary>Inspect the first wrong pickup or hide a receipt</summary>
 <div class="details"><p>Use a complete SDK trace. The program needs the decision and the final receiver confirmation. Repeated identical receipts count once. Conflicting receipts are unknown.</p></div>
 <div class="minirows space"><label>Trace input<select id="remove"><option value="none">Both spans</option><option value="no-receipt">Remove the receipt</option><option value="no-choice">Remove the decision</option><option value="repeat">Repeat the receipt</option><option value="conflict">Add a conflicting receipt</option></select></label><div class="report" id="manual" aria-live="polite"></div></div></details>
@@ -291,5 +311,26 @@ function manual(){
  say('manual','502030 · decision '+(x.join(', ')||'absent')+' / receipt '+(y.join(', ')||'absent')+' → '+['Match','Alert','Unknown'][alarm([x,y])]);
 }
 $('remove').onchange=manual;manual();
+
+const shots=[{"events":{"decisions":[[502002,3],[502003,0],[502004,0],[502005,0],[502006,0],[502007,0],[502009,1],[502010,0],[502012,0],[502013,1],[502014,0],[502017,2],[502018,0],[502019,1],[502020,0],[502021,0],[502022,0],[502024,1],[502026,0],[502029,0],[502032,2]],"eager":[[502002,1],[502003,0],[502004,0],[502005,0],[502006,1],[502007,0],[502009,1],[502010,1],[502011,0],[502012,0],[502013,1],[502014,0],[502017,2],[502018,0],[502019,1],[502020,0],[502021,0],[502022,0],[502024,1],[502026,0],[502029,0],[502032,1]],"held":[[502002,3],[502003,0],[502004,0],[502005,0],[502006,0],[502007,0],[502009,1],[502010,0],[502011,0],[502012,0],[502013,1],[502014,0],[502017,2],[502018,0],[502019,1],[502020,0],[502021,0],[502022,0],[502024,1],[502026,0],[502029,0],[502032,2]]},"snapshot":"sync","time":"19:53:38"},{"events":{"decisions":[[502002,3],[502003,0],[502004,0],[502005,0],[502006,0],[502007,0],[502009,1],[502010,0],[502011,0],[502012,0],[502013,1],[502014,0],[502017,2],[502018,0],[502019,1],[502020,0],[502021,0],[502022,0],[502024,1],[502026,0],[502029,0],[502032,2]],"eager":[[502002,1],[502003,0],[502004,0],[502005,0],[502006,1],[502007,0],[502009,1],[502010,1],[502011,0],[502012,0],[502013,1],[502014,0],[502017,2],[502018,0],[502019,1],[502020,0],[502021,0],[502022,0],[502024,1],[502026,0],[502029,0],[502032,1]],"held":[[502002,3],[502003,0],[502004,0],[502005,0],[502006,0],[502007,0],[502009,1],[502010,0],[502011,0],[502012,0],[502013,1],[502014,0],[502017,2],[502018,0],[502019,1],[502020,0],[502021,0],[502022,0],[502024,1],[502026,0],[502029,0],[502032,2]]},"snapshot":"early","time":"19:55:40"},{"events":{"decisions":[[502002,3],[502003,0],[502004,0],[502005,0],[502006,0],[502007,0],[502008,0],[502009,1],[502010,0],[502011,0],[502012,0],[502013,1],[502014,0],[502017,2],[502018,0],[502019,1],[502020,0],[502021,0],[502022,0],[502024,1],[502025,0],[502026,0],[502027,0],[502029,0],[502032,2]],"eager":[[502002,1],[502003,0],[502004,0],[502005,0],[502006,1],[502007,0],[502008,0],[502009,1],[502010,1],[502011,0],[502012,0],[502013,1],[502014,0],[502017,2],[502018,0],[502019,1],[502020,0],[502021,0],[502022,0],[502024,1],[502025,0],[502026,0],[502027,1],[502029,0],[502032,1]],"held":[[502002,3],[502003,0],[502004,0],[502005,0],[502006,0],[502007,0],[502008,0],[502009,1],[502010,0],[502011,0],[502012,0],[502013,1],[502014,0],[502017,2],[502018,0],[502019,1],[502020,0],[502021,0],[502022,0],[502024,1],[502025,0],[502026,0],[502027,0],[502029,0],[502032,2]]},"snapshot":"second","time":"19:58:13"},{"events":{"decisions":[[502002,3],[502003,0],[502004,0],[502005,0],[502006,0],[502007,0],[502008,0],[502009,1],[502010,0],[502011,0],[502012,0],[502013,1],[502014,0],[502016,0],[502017,2],[502018,0],[502019,1],[502020,0],[502021,0],[502022,0],[502023,0],[502024,1],[502025,0],[502026,0],[502027,0],[502029,0],[502030,3],[502032,2],[502033,0]],"eager":[[502002,1],[502003,0],[502004,0],[502005,0],[502006,1],[502007,0],[502008,0],[502009,1],[502010,1],[502011,0],[502012,0],[502013,1],[502014,0],[502016,0],[502017,2],[502018,0],[502019,1],[502020,0],[502021,0],[502022,0],[502023,1],[502024,1],[502025,0],[502026,0],[502027,1],[502029,0],[502030,1],[502032,1],[502033,0]],"held":[[502002,3],[502003,0],[502004,0],[502005,0],[502006,0],[502007,0],[502008,0],[502009,1],[502010,0],[502011,0],[502012,0],[502013,1],[502014,0],[502016,0],[502017,2],[502018,0],[502019,1],[502020,0],[502021,0],[502022,0],[502023,0],[502024,1],[502025,0],[502026,0],[502027,0],[502029,0],[502030,3],[502032,2],[502033,0]]},"snapshot":"third","time":"20:02:46"},{"events":{"decisions":[[502002,3],[502003,0],[502004,0],[502005,0],[502006,0],[502007,0],[502008,0],[502009,1],[502010,0],[502011,0],[502012,0],[502013,1],[502014,0],[502016,0],[502017,2],[502018,0],[502019,1],[502020,0],[502021,0],[502022,0],[502023,0],[502024,1],[502025,0],[502026,0],[502027,0],[502029,0],[502030,3],[502031,3],[502032,2],[502033,0]],"eager":[[502002,1],[502003,0],[502004,0],[502005,0],[502006,1],[502007,0],[502008,0],[502009,1],[502010,1],[502011,0],[502012,0],[502013,1],[502014,0],[502016,0],[502017,2],[502018,0],[502019,1],[502020,0],[502021,0],[502022,0],[502023,1],[502024,1],[502025,0],[502026,0],[502027,1],[502029,0],[502030,1],[502031,1],[502032,1],[502033,0]],"held":[[502002,3],[502003,0],[502004,0],[502005,0],[502006,0],[502007,0],[502008,0],[502009,1],[502010,0],[502011,0],[502012,0],[502013,1],[502014,0],[502016,0],[502017,2],[502018,0],[502019,1],[502020,0],[502021,0],[502022,0],[502023,0],[502024,1],[502025,0],[502026,0],[502027,0],[502029,0],[502030,3],[502031,3],[502032,2],[502033,0]]},"snapshot":"revisit","time":"20:06:16"},{"events":{"decisions":[[502002,3],[502003,0],[502004,0],[502005,0],[502006,0],[502007,0],[502008,0],[502009,1],[502010,0],[502011,0],[502012,0],[502013,1],[502014,0],[502015,0],[502016,0],[502017,2],[502018,0],[502019,1],[502020,0],[502021,0],[502022,0],[502023,0],[502024,1],[502025,0],[502026,0],[502027,0],[502029,0],[502030,3],[502031,3],[502032,2],[502033,0]],"eager":[[502002,1],[502003,0],[502004,0],[502005,0],[502006,1],[502007,0],[502008,0],[502009,1],[502010,1],[502011,0],[502012,0],[502013,1],[502014,0],[502015,0],[502016,0],[502017,2],[502018,0],[502019,1],[502020,0],[502021,0],[502022,0],[502023,1],[502024,1],[502025,0],[502026,0],[502027,1],[502029,0],[502030,1],[502031,1],[502032,1],[502033,0]],"held":[[502002,3],[502003,0],[502004,0],[502005,0],[502006,0],[502007,0],[502008,0],[502009,1],[502010,0],[502011,0],[502012,0],[502013,1],[502014,0],[502015,0],[502016,0],[502017,2],[502018,0],[502019,1],[502020,0],[502021,0],[502022,0],[502023,0],[502024,1],[502025,0],[502026,0],[502027,0],[502029,0],[502030,3],[502031,3],[502032,2],[502033,0]]},"snapshot":"near","time":"20:08:51"},{"events":{"decisions":[[502002,3],[502003,0],[502004,0],[502005,0],[502006,0],[502007,0],[502008,0],[502009,1],[502010,0],[502011,0],[502012,0],[502013,1],[502014,0],[502015,0],[502016,0],[502017,2],[502018,0],[502019,1],[502020,0],[502021,0],[502022,0],[502023,0],[502024,1],[502025,0],[502026,0],[502027,0],[502028,1],[502029,0],[502030,3],[502031,3],[502032,2],[502033,0]],"eager":[[502002,1],[502003,0],[502004,0],[502005,0],[502006,1],[502007,0],[502008,0],[502009,1],[502010,1],[502011,0],[502012,0],[502013,1],[502014,0],[502015,0],[502016,0],[502017,2],[502018,0],[502019,1],[502020,0],[502021,0],[502022,0],[502023,1],[502024,1],[502025,0],[502026,0],[502027,1],[502028,1],[502029,0],[502030,1],[502031,1],[502032,1],[502033,0]],"held":[[502002,3],[502003,0],[502004,0],[502005,0],[502006,0],[502007,0],[502008,0],[502009,1],[502010,0],[502011,0],[502012,0],[502013,1],[502014,0],[502015,0],[502016,0],[502017,2],[502018,0],[502019,1],[502020,0],[502021,0],[502022,0],[502023,0],[502024,1],[502025,0],[502026,0],[502027,0],[502028,1],[502029,0],[502030,3],[502031,3],[502032,2],[502033,0]]},"snapshot":"fourth","time":"20:10:25"}];
+function reveal(i){
+ const sample=shots[i];set('snapshots',i);
+ const grid=Object.fromEntries(Object.entries(sample.events).map(([k,v])=>[k,new Map(v)]));
+ const results=[0,0,0];let hidden=0;
+ let caseView;
+ for(let prior of receipts.live){
+  let a=grid.decisions.get(prior.seq),b=grid[prior.lane===1?'eager':'held'].get(prior.seq);
+  const flag=alarm([a===undefined?[]:[a],b===undefined?[]:[b]]);
+  results[flag]++;
+  if(flag===2&&prior.wrong)hidden++;
+  if(prior.seq===502030&&prior.lane===1)caseView=[a,b,flag];
+ }
+ const [a,b,flag]=caseView;
+ say('singleLag','Choice '+(a??'—')+' / receipt '+(b??'—'));
+ say('singleFlag',['Matched','Mismatched evidence','Unknown'][flag]);$('singleFlag').className='flag '+['pass','bad','unknown'][flag];
+ say('knownLag',(64-results[2])+'/64');say('alertsLag',results[1]);say('hiddenLag',hidden);
+}
+shots.forEach((r,i)=>{const button=el('button',r.time.slice(0,5));button.dataset.x=i;$('snapshots').append(button)});
+bind('snapshots',i=>reveal(+i));reveal(1);
 </script>
 </body></html>
