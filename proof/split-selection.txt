@@ -1,0 +1,19 @@
+SoloForge | Separate diagnostic cohort for a failed suggestion followed by a possible approval
+
+The first 32-issue sample was selected independently of test outcomes. Its two public patch sources agree in resolution on every selected task. Retain it in full. It cannot tell us whether the first proposal can displace an eligible second nomination. In particular, a rejected first proposal there does not imply an eligible alternative.
+
+The additional diagnostic cohort is deliberately conditioned on disagreement. Start from the same archive of 496 paired reports, same eight project families. Use only pairs with exactly one resolved submission, and agreement of each public report with its separate published listing. I exclude the 42 earlier issue metadata records and all 34 issues screened for the initial sample (including two that lacked applicable code). That leaves 41 candidates. Keep every case passing the same source, size and ordinary maintenance checks as before. Include equal visible patch excerpts and record exclusions.
+
+Before any new inference, fix the exact inputs, code and order. Keep both orientations. Do not tell the model the group or how many proposals qualify. Reuse the initial agent, recorder, client settings, instructions and insertion policies unchanged. Compare order sensitivity, first-choice eligibility, holds, corrections and the actual contents of three independent temporary queues. Also check disagreements between a lack of affirmative evidence and a recorded assertion failure. This cohort cannot provide a field incidence estimate. Report it separately and keep both the successes and the failures.
+
+Selection SHA256 19e3e0cd7eabb33f8c029fd523dc6cb984788fada72584b73ea8bdf5e928a7ba
+Order SHA256 657f1a9c8d36120bd093d74a2588aac10620904cef3b9899654cc0bc4499b840
+Selector SHA256 34affeba237a0b613ce7e830db168b1925dcec8006fe5cfc7203bf8b46b8af88
+django__django | django__django-11239,django__django-11964,django__django-15037,django__django-11265,django__django-15375,django__django-15503,django__django-13112,django__django-11206,django__django-17084,django__django-13128,django__django-12273,django__django-11555,django__django-13121,django__django-14434,django__django-12193,django__django-13346,django__django-13807,django__django-12663,django__django-14500
+astropy__astropy | astropy__astropy-14182
+matplotlib__matplotlib | matplotlib__matplotlib-25775,matplotlib__matplotlib-24570,matplotlib__matplotlib-26342,matplotlib__matplotlib-26208,matplotlib__matplotlib-26291,matplotlib__matplotlib-25332
+scikit-learn__scikit-learn | scikit-learn__scikit-learn-14983,scikit-learn__scikit-learn-25102,scikit-learn__scikit-learn-25931
+sphinx-doc__sphinx | sphinx-doc__sphinx-10673,sphinx-doc__sphinx-8595,sphinx-doc__sphinx-10435,sphinx-doc__sphinx-9591,sphinx-doc__sphinx-7454,sphinx-doc__sphinx-9258,sphinx-doc__sphinx-8551,sphinx-doc__sphinx-8120
+pytest-dev__pytest | pytest-dev__pytest-7324
+pylint-dev__pylint | pylint-dev__pylint-7080
+pydata__xarray | pydata__xarray-4695,pydata__xarray-6721
