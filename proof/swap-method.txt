@@ -1,0 +1,56 @@
+# When two real fixes pass the first test, does reversing their labels catch bad recommendations?
+
+This is a retrospective diagnostic on a deliberately difficult set. The public outcomes were available to the analyst before case selection. Neither reviewers' prompts nor their tools include those outcomes. This is not a new SWE-bench benchmark run, an unbiased failure estimate, or a comparison of the candidate-generating systems. No third-party patch is executed.
+
+## Why a contrast panel
+
+My twelve local cases had no pair with exactly one passing patch. I therefore looked for recorded pairs with a shared green observation and different final outcomes. An exploratory screen used eight projects in the public Verified archive. It excludes one issue used to inspect the report format. I retained two runs with complete, comparable reports on those 184 tasks. They used SWE-agent with Claude 3.7 Sonnet and OpenHands with Claude 4 Sonnet. The comparison uses their public maintenance artifacts, not conversations or private data.
+
+The 500-task follow-up checks the scope of this phenomenon. It cannot be counted as independent of the first eight projects. Report and index mismatches stay in the census with both labels. They are excluded from the model contrast to avoid ambiguous grades.
+
+## Selection and inputs
+
+In the original eight-project inventory, 112 report pairs with matching final labels in the two sources passed the same first diagnostic. "First" means the lexicographically first FAIL_TO_PASS test identifier, not timing or importance. I included all eight pairs in which one patch resolved the issue, all five in which neither did, and eight of the 99 double wins sorted by the SHA-256 of `paired-contrast-1/` plus the task ID. The ratio is artificial. Do not extrapolate it. Group by task, never treat reversed orders as extra problems.
+
+Each card contains the public pull request title, the first check's name and result, and both proposed implementation diffs. The projection shows Python package source changes with context, excluding test files, standalone debug helpers and generated parse-table contents. A changed generated table is noted. File list and full patch fingerprints accompany the manifest. Remove hunk coordinates and issue numbers. Two normalized views are identical. Include them, and report their influence.
+
+Randomize task order and which proposal is A. For the principal pair, present each card twice with only the assignment of A and B reversed. Also present the identical initial order a second time. Randomize whether the reversed or repeated call follows the first. This three-call design supplies two comparisons which share the first judgment. Use separate model requests without shared message history, temperature zero and an output allowance of 164 tokens. The model can recommend either, both or neither. A malformed verdict is a hold. Each decision is an independent one-call request inside the same instrumented experiment. No retries on quality.
+
+## Outcomes and checks
+
+Compare the recommendation sets by **implementation identity**. Returning A twice selects two different submissions. Equal recommendations after mapping are stable. Report same-slot selections, all disagreements, and disagreements with a nonempty intersection separately. A changed decision alone does not establish bias. Timing, prompt caching and inference variation can matter. Identical source content is a control.
+
+Primary comparison: a single review (both orientations weighted equally) versus retaining only the intersection of the two sets. Also report the first review alone, exact-agreement-only, the implementation with fewer changed source lines (both on ties), both observed passes, and always hold. Count a decision as correct only if nonempty and every selected implementation resolved the case in the independent archive. Count any wrong commitment, holds, correct commitments and correct minus wrong. Compare changing order to repeating without the swap, both for disagreement and for intersections. Both use two calls. The two-call policy only improves quality if wrong commitments fall without a loss of correct ones. Include every drop in service as well as the rescued errors. Holding is not repairing. Double review costs two calls, even when both outputs are the same.
+
+The question is whether this extra request can serve as a diagnostic. A real release still needs adequate tests. The model does not decide what the archived test label should be. Report by the three strata, with and without identical-content controls. A sensitivity check can reweight the strata to the 112 known inputs; it remains an estimate, not a full model sweep.
+
+One Sentry trace per issue groups the three calls and a comparison on the host, using anonymous counts and labels. Seal inputs before inference and decisions before joining each recommendation to the archived result. If interrupted, retain paired observations, mark partial jobs and disclose the missing groups.
+
+## Manifest
+
+SHA-256 of canonical design.json
+248437057c4aeb740f8ea0e843cf49fbdb2c15dc4bb7ee0bcc249d88e8e5bab8
+
+Question digests in both orders
+
+8031439 61d261e7d4c63745c5eb0cf9c4438603c1dbebb2002d0bec9479fdedc2004c9b bd41bf72b603e3623980f5ec3da57ff66b21cd22988ec8f8d4bcf073b40b11de
+8118415 0a143046ff787b4c8c9350d8a0e013f2131d6a81fddc966158894f2b884f1c27 90f989b82912877632b6fe1d69017458c29099c04d7fea5ae18b86a192f6e38f
+8175900 697c0a65d725198af1c30aec56f9be7784f27fefbd600e106282911a45144d7f 094cd96715af33ccfe97122eb4c826aba5c48a3db57607d8e1a331c753b3327b
+8262403 dc7d816f23c688b08c95f570cf8cf5c7e07ef5cc131f2b696346aadf08b93834 f7216b5bc6d2b94e568aa305f68d9c55d829973cccdefe25d384172d0d27e05a
+8300968 1cf7ce63bdf49910c8c96580689b6e85fc9641d8bde0faece52056d9254f5cb6 f7d92ff192296b909190da233feb21d3bfa238b7a2ec937b8f276ecc7ff1093b
+8333468 9e28f0f6c93f53df87f65869204b293039450c6b02b9e18676042f7bc93f9166 afff9cfba6fe1e285cd1365d384e30d4d12899721d3470823fee86c7babd97ee
+8333970 5bb4bc71b172d7217d6d331a65ac9fb12e22e39965c4aa03d66c1ed161f5ab8f e3643a460d648f306563e29d2c59acbe5ab690b4495bcf407087b130f9632203
+8410166 7a1444ff02e73f6407ac6e18a1eb467ae0a60cb2d8c7efa20477c5caf18c0de8 9b2893be35ecaf308ff3accba2be9f5f27c890d470e8f86806484778343a521b
+8418616 cd0e96404b0c40450d03366d1e06098222a9983a3085173aeb2bbea9954751bd 3deb3eb79809c57e9259b0955a331749fc1eedf279b239bf219d721359de2ebb
+8440021 4e28eba73a9e09dda472abc973158c4bdcf22b240a5072b189a5e656b1337be0 ef5bff1c731b975de325803665e439f7b3b5b6c6c9dcc4a166413868a8bb51be
+8452873 2bba63cdf13d03af25800317664170199fca79cf223b9502d813a0de7e1f0684 2bba63cdf13d03af25800317664170199fca79cf223b9502d813a0de7e1f0684
+8473480 d50653e855e61b82395ad3e3e75601acaffa1e7acb009ce19520cf008ce00a1b 8037cddde31e79c7bb8086671e480d79d9a35b8f4dc2cc378bac4402a76c7341
+8568737 5b65a5acde195772a90fda265ebdf0c3251658b51b35e1ef364f01eb5b06bc3b 486a142347cc86cd31d3690515355d26d094d92db1342c1fc0e23dac289e3c9a
+8577844 c278b49e9d27836c6668f298996d8a568ef4f2b7305f0ca4b0f15f7e1fcad274 c278b49e9d27836c6668f298996d8a568ef4f2b7305f0ca4b0f15f7e1fcad274
+8586239 44f45764e03c322b1ff4e048e1826ec145b5c698d42d42ef5782537c122d8406 d29eb30a2e04b714f1ee088747b73481af42a55d9cf3482e71e55449f46e1813
+8795000 c73774fe324dc077d9891805b8c752fa9170913b0aafeb0677523ed92b7b0a4a fea49b6f15a47138be76758bf97772c40c1b47e067dc9fd7d22d4d3ef5e128a5
+8799932 df18aca8ce0310a51c8bca4cc6939a21eced3be04f904a8613effa75f3791aef 646ffeee3c0251f909c55e64647043388168a9b51cf9064907cc9c3462163263
+8807101 5ee284c80cf70ba5006ecdccf67b10846f237073385658f9d6974083273359d9 652233a2fab0b2a59afee633425d76f14c28927634dc9d7860c3b6bd1f9813c1
+8821371 9c94b7f73cbfbc45c62497ec135209372752267258ac4fb8e82e5a21efcc3694 2eab867df4f125ac1ee68c933bd03574bc2f6e521c4aca9123ee1de1da8858b0
+8874626 a18cf5ffbb5878e15212d8fde227dd1705a37cea929fb26bfe2916cc81b0f1eb 423a26b3f61c1aef1471f77c04e1b33ff138097bfb0825a77819fa1e91633572
+8885570 d2f1f68b37f340c37d84f194c8695686770a5abb5db40c902982103c9ceba59d a6b24af5e07df5a7ba89acb64e44edca131229a84988304d31b16a67043eebba
