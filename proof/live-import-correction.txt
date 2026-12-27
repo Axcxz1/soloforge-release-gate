@@ -1,0 +1,15 @@
+Pre-inference launcher correction
+
+Three worker processes stopped at import time before the first review. No entry reached the start record, model invocation, grading or database writes. The single-task calibration imported isolate from the right module. The separate launcher did not. The only program change is shown below. I verified the corrected launch path in a disposable directory with the old calibration issue and scripted responses.
+
+The 64 scheduled presentations, input data, model configuration, prompt, candidate identities and grading policy remain unchanged. The original commitment stays public. Both manifests are retained.
+Old experiment digest 9b26e5a73cbd8f3ffe14acccdfa70b8fde3f028d65f8b76002d2185cf0200dae
+New experiment digest 6d844788411a97e4d35a9fbc4643944b87520790e92da3397644660615c7b227
+Corrected launcher SHA256 65fd350a2bef2d4db15d23ac67caa0fedf89c74def55243e68ee74430bf367c7
+
+Line 53
+--- original execute.py
++++ corrected execute.py
+-    from workflow import setup,isolate,decode,review
++    from recorder import setup,isolate,decode
++    from workflow import review
