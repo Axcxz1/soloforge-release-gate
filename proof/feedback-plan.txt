@@ -1,0 +1,54 @@
+# What belongs in a retry?
+
+The previous agent sometimes wrote the very same patch on the next request. An API success or an additional generation does not prove behavioral progress. I will compare three uses of exactly one more model call on the same frozen first error.
+
+## Primary test
+
+Sixteen distinct historical fixes across seven Python libraries. These fixing revisions have not been used for model runs here. Some projects and functions are familiar. The author reviewed upstream source and tests when preparing the tickets, edit regions, checks and local reference implementations. This is a curated pilot and pretraining exposure is unknown.
+
+For every case the parent fails, the upstream revision passes, and an edit confined to the permitted region can pass the selected tests. All primary jobs get the same initial model and instructions, detached from the fixing revision. An isolated worker tests a small set of working examples and checks the proposal for local execution. The destination tests and their results are not in the model's inputs. An example or staging failure queues a retry. A clean proposal remains unchanged in every arm. Infrastructure problems are recorded separately. No selective replacement of difficult cases.
+
+## Secondary panels
+
+* Sixteen tasks from the previous tracing study. The eight first drafts flagged in the archived Sentry selection are included. Reuse the response to the original exact retry. New feedback arms use those original failure reports, including old test observations where available. Earlier final results were known to the author.
+* Twelve tasks from the choice pilot. Always start from the quick prompt. Run the three developer cases, irrespective of the selector and reviewer results. Use all eligible failures. These are a diagnostic extension, not additional independent confirmation. Use the same request payload as the first quick attempt for the repeat arm.
+
+## Treatment
+
+At most one new model request per arm on a flagged job. A local server, temperature zero and fixed per-request limits within each panel. Randomize order within each task. The earlier repeat in the first secondary panel was already executed. No injected errors or hand edits.
+
+* Repeat the identical model request.
+* Show the repair prompt, original context, working failure and failed draft.
+* Hide just the failed draft. Same repair instructions, code context and failure. The model still sees the original code.
+
+Only show versus hide isolates the prompt ingredient. Repeating uses the original prompt and may differ in other ways. Caching, prompt length, non-determinism, job ordering and local server conditions can all influence timings. No inference about monetary cost.
+
+The counter is computed on the actual attempt and reported on a Sentry span. It compares the normalized replacement block with the failed one locally. It does not transmit hashes, patch text, or messages. Identical code is a diagnostic signal, never sufficient to establish correctness or uselessness.
+
+## Decision and score
+
+The deliverable for each arm is the replacement if its working checks pass. Otherwise the case remains on hold. On all tasks report correct releases, mistaken releases and holds. A correct release passes the selected independent tests on the parent plus the submitted change. A staged but failing edit and an edit rejected before execution are distinguished. For every proposal including holds, also report whether the code would pass, the number of unchanged proposals and net newly passing tasks (gains minus regressions). Separately report tokens, reached output limits and the cost of a useful correction. A quality win requires more correct releases without more incorrect releases. A cheaper or more cautious path is not automatically a quality win.
+
+Compare within tasks; a test item is not a separate sample. Report matched wins and losses, including adverse examples. Present panels separately. No significance claim from a small single pass. Freeze the method, task and input fingerprints, then seal fresh proposals and eligible IDs before the extra calls. Seal answers before new destination grading. If the resource window closes, preserve completed tasks and disclose partial groups; do not replace an assigned case.
+
+## Fixed manifest
+
+SHA-256 of canonical design.json
+4a515f5ac8962afa7430507cd107345a3ad268ac1736720427f015b055810d12
+
+- more-24: af341af7fd98bd77246930eed7260ee64f83201e, 10 tests
+- recipes-21: 43decdd76072519fbf1392fb3d066ad26601c147, 4 tests
+- tabulate-16: 3aa568c66987dbc97c079c6a2e4bd0ad362a949f, 3 tests
+- time-9: 906a38cb957e37ada2cb3574102b56a3dbc5e4e9, 111 tests
+- time-3: 392aef707c0e74341ab4a51420984e9ea6b566c5, 47 tests
+- time-1: 318888db38ac12e5aaf3144546a11b8ebe60555d, 148 tests
+- recipes-20: d64a7d6971bfd31c5719d02f0001e58de85683d1, 7 tests
+- semver-20: 0bd62d4547c808233f6e033059a98218c9b637c1, 23 tests
+- timeutils-15: 8ba3a7fa0d99b73f7f43c1aed82c571b941eecea, 3 tests
+- slugify-10: bc388221e3b48a0d33fc64090acb3985ba955fdf, 14 tests
+- packaging-12: ba17fcea2367a70cba21d6bfb0931ae476ee8583, 12 tests
+- more-0: 9cb9bf106364ece6ec66890398dc82a723c850de, 18 tests
+- more-28: 71e070b35d8c136484e91189719c2a4eccd36fc3, 6 tests
+- humanlist-0: ffdf407fdfe1a5738159b989eb2df190ed780448, 14 tests
+- more-23: fbd55137fe47b44f55190c3714c75f1b21bf834d, 9 tests
+- more-26: e6ce1b0f65a57c459fc5004ad84158447b65b0ac, 5 tests
