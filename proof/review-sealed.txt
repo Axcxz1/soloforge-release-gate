@@ -1,0 +1,12 @@
+Fresh experiment | SoloForge
+
+Four policy columns, sixteen maintenance tasks. Model calls have finished.
+The selected destination tests have not yet run against any of the 16 tasks' model submissions.
+Prior pilot data are excluded from these hashes.
+
+SHA-256
+
+c5bafa86bbb28eb75582e8e61745ea1efb36a02c180291b92ddb6811c26aaf77  captures.json
+3942205cc0c6255dc2a610fd1ffc3427c9608152e88f9f8d0dca2c9a5be8de26  before-score.json
+29a8938d8cc8e8f4d09bcd3df55d6b5b25acbd77872ebbbb1747cb2ebd9e5bf6  closed.json
+ec6b20d1d6f14cd03662b2e3c307694ec0413939fa5505f68b9e063d9cd73e12  selection.json
