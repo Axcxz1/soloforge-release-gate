@@ -1,0 +1,27 @@
+# One helper, four contexts
+
+This is an exploratory follow-up after finding a specific regression in a generated python-semver patch. It is one maintenance task, not sixteen separate fixes. The purpose is to test the context we supplied. The operator already knows the original source and the observed failure.
+
+All conditions start from the recorded repair request for the digitless build bug (pilot 574136, feedback without the failed draft). The system instruction and every other byte of the user message stay fixed. The archived request is included. No new observations, upstream repairs, examples from the extra suite, or answers from other conditions enter a prompt.
+
+* short — verbatim original request, including my ambiguous summary that the helper increments "a final number".
+* precise — replace that one sentence to say it increments the last run of digits, even before trailing text.
+* omit — remove just that sentence.
+* source — substitute the original helper implementation and its class pattern, excluding its docstring.
+
+Use GYRO-L, temperature 0 and 680 output tokens. Four blocks of four requests, every version once per block and once at every within-block position. These are dependent repeats on one warm local server. They check stability, not statistical significance. Record the actual payload hash before each local request, the returned usage, finish reason, and exact code. Keep truncations, failed validation and failed tests. Do not retry to obtain a preferred answer.
+
+Evaluate each candidate in the original one-function staging harness. Report the seven selected upstream pytest items. Separately count the following two behavior checks.
+
+1. The exploratory screen that revealed the bug. All 2,340 valid identifiers of length one to five over a, 0, 9, dash and dot.
+2. A disjoint set of 256 longer identifiers fixed before this follow-up. The four groups consist of digitless names, a terminal number, an internal number and two numeric runs. This is an engineered stress set, not a production frequency estimate. The original failing repair was used for pipeline validation, so this is a transfer check on the rule rather than a blind new task.
+
+The data-dependent contract is the same for both. For a build the parent already changes, preserve its result. If the parent did nothing, add the requested .0. Confirm on the upstream version as a positive control. Never infer a real-world failure rate from this input distribution.
+
+Primary outcome per prompt is a candidate that stages, passes all seven pytest items and satisfies both behavior checks. Also report candidates that pass pytest but violate existing behavior, input and output tokens, and elapsed time. The first block is the illustrative set, including failures. A result in another block is always labeled by its index. Comparison of short and precise tests the one sentence; omit and source are alternatives. The data cannot establish that the wording caused any one earlier model choice.
+
+Method SHA-256 85d0abf85971972b5099c14a445987b71e9d398abab457170f92d41b248fd8d6
+short 9bf9597b0aa52557dfc28ee5594c153e3d6718cb68cc8c6738398114294bbdaf
+precise be21d2c9e0d5e856bf6824c0b514d75c7310554ccf37f66488259ada5f2ddf78
+omit 11bb5460a42ccf8325be987226c2cdad4e41d080c4ddbc90330eca52adb34f8b
+source e49b9f718d3db4c53d49e2957c9e374341de3f0a47ab1d44fa43dddce748581d
