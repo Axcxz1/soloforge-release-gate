@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-1WPjk9z+RtWtNcLyZy3Ff5Wv/gzjRhZzDdtU/yGI5jA='; img-src 'self' data:; media-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>One row, wrong patch · SoloForge</title>
+<meta name="description" content="A unique key prevented duplicates and blocked an approved patch. Replay two recorded agent decisions, run real SQLite in your browser, and inspect the Sentry traces.">
+<link rel="canonical" href="https://axcxz1.github.io/soloforge-release-gate/queue.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38'%3E%3Crect width='38' height='38' rx='9' fill='%23251f38'/%3E%3Cpath d='M5 13h25l-6-6m7 18H6l6 6' fill='none' stroke='%23d7fd7a' stroke-width='3'/%3E%3C/svg%3E">
+<style>*{box-sizing:border-box}
+:root{--ink:#241e37;--text:#403a52;--bg:#f8f7f2;--paper:#fffefa;--rule:#d9d6de;--muted:#645f72;--p:#593dc7;--purple:#452996;--tint:#ece7fe;--lime:#dbff81;--teal:#126747;--red:#ab371f;--peach:#ffbb97;--mono:"Cascadia Mono",Consolas,"Liberation Mono",monospace;--serif:Georgia,"Times New Roman",serif;--ui:"Segoe UI",system-ui,-apple-system,sans-serif}
+body{margin:0;background:var(--bg);font:17px/1.6 var(--ui);color:var(--ink);text-rendering:optimizeLegibility}
+html{scroll-padding-top:22px}
+a{color:var(--purple);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #dc642f;outline-offset:4px}
+button,a,summary{touch-action:manipulation}
+button,select{font:inherit;min-height:45px;border-radius:9px;cursor:pointer;line-height:1.25;color:inherit}
+button{font-weight:650;border:0}
+button:disabled{cursor:wait;opacity:.68}
+svg{display:block}
+img{display:block;width:100%;height:auto;border-radius:9px;border:1px solid var(--rule)}
+h1,h2,h3,p,figure,pre{margin:0}
+p{color:var(--text);overflow-wrap:anywhere}
+code,pre,.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+code,pre{overflow-wrap:anywhere;white-space:pre-wrap}
+code{font-size:.94em}
+pre{font-size:16px;line-height:1.5;tab-size:2}
+.wrap{max-width:1184px;width:90%;margin-inline:auto}
+.skip{position:absolute;top:-150px;left:0;padding:1em;background:white;z-index:9}
+.skip:focus{top:0}
+header{border-bottom:1px solid var(--rule)}
+.top,.spread,.actions,.logo,nav,.over,.pills,.sql-actions,.editor-head{display:flex;gap:20px;align-items:center}
+.top,.spread,.editor-head{justify-content:space-between}
+.top{min-height:74px}
+header a,.grab{color:var(--ink);font-weight:650;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;line-height:1.16}
+.logo{font-size:24px;gap:10px;letter-spacing:-1.35px}
+.logo svg{height:36px;width:36px}
+.logo rect{fill:var(--ink)}
+.logo path,.actions svg path{stroke-linecap:round;stroke-width:2.7;stroke:var(--lime);fill:none}
+nav{font-size:15px;gap:clamp(18px,3.2vw,48px)}
+nav a:hover,.grab:hover{color:var(--p)}
+.grab{border:1px solid #c2bfc9;border-radius:24px;padding:11px 19px;font-size:14px}
+.grab:hover{background:white;border-color:var(--p)}
+.hero{display:grid;grid-template-columns:1fr minmax(0,1.14fr);gap:clamp(32px,5vw,78px);align-items:center;padding:58px 0 49px}
+.intro{min-width:0}
+.over,.state,.tag,.editor-head,.kind{font:600 13px/1.32 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.over{color:var(--p);gap:9px}
+.over span{opacity:.58}.over i{border:1px solid var(--p);border-radius:50%;height:11px;width:11px;position:relative}
+.over i:after{position:absolute;content:"";inset:2px;border-radius:50%;background:var(--p)}
+h1,h2{font:400 clamp(57px,6.4vw,94px)/.99 var(--serif);letter-spacing:-.063em}
+h1{margin:23px 0 25px}
+h1 em{color:var(--p);white-space:nowrap}
+h2{font-size:clamp(39px,4.04vw,59px);letter-spacing:-.05em;line-height:1.05;margin-top:16px}
+h3{font-size:clamp(24px,2vw,31px);letter-spacing:-.04em;line-height:1.22;margin:10px 0 12px}
+.intro p{max-width:46ch;font-size:clamp(18px,1.43vw,21px);line-height:1.56}
+.intro .small,.small,figcaption{font-size:15px;line-height:1.55;color:var(--muted)}
+.intro .small{font-size:14px}
+.actions{margin:28px 0 16px;gap:24px;flex-wrap:wrap}
+.actions button{display:inline-flex;align-items:center;gap:23px;padding:0 24px;min-height:55px;color:#fff;background:var(--p)}
+.actions button:hover{background:var(--purple)}
+.actions svg{width:22px;height:22px}
+.actions svg path{stroke:#fff}
+.actions a{font-weight:625;min-height:44px;display:flex;align-items:center}
+.board{background:var(--ink);color:white;position:relative;padding:27px 30px 22px;border-radius:21px;box-shadow:0 17px 37px -21px #251a3944;min-width:0}
+.board-heading{gap:12px;margin-bottom:5px}
+.board .over{color:#c9bee5}
+.state{font-size:12px;letter-spacing:.065em;border-radius:7px;color:var(--peach);background:#512e3e;padding:7px 10px}
+.board[data-correct=true] .state{background:#37442e;color:var(--lime)}
+.hop{display:grid;grid-template-columns:34px auto 1fr auto;gap:12px;align-items:center;position:relative;padding:21px 0;border-bottom:1px solid #49425e}
+.hop:last-child{border:0}
+.hop .index{height:30px;width:30px;border-radius:50%;border:1px solid #837b98;color:#eee9fe;text-align:center;font:600 14px/28px var(--mono)}
+.hop h4{font:600 17px/1.45 var(--ui);margin:0 0 4px}
+.hop small{font-size:14px;display:block;line-height:1.4;color:#c4badb}
+.origin{font:600 19px/1.4 var(--mono);justify-self:center;letter-spacing:-.02em}
+.hop .kind{display:block;line-height:1.4;color:var(--lime);letter-spacing:.03em;text-align:right}
+.hop .kind.no{color:var(--peach)}
+.ticket-body{display:grid;grid-template-columns:1fr 1px 1fr;align-items:center;gap:12px;padding:17px 0 13px;position:relative;border-top:1.6px dashed #827995}
+.ticket-body:before,.ticket-body:after{content:"";position:absolute;top:-10px;width:20px;height:20px;border-radius:100%;background:var(--bg)}
+.ticket-body:before{left:-40px}.ticket-body:after{right:-40px}
+.receipt{display:flex;flex-direction:column;align-items:center;gap:0;min-width:0}
+.receipt span{font-size:14px;color:#d6cfea}
+.receipt strong{font:600 clamp(36px,3.55vw,51px)/1.25 var(--mono);letter-spacing:-.06em;color:var(--lime)}
+#ticket[data-correct=false] #written{color:var(--peach)}
+.separator{height:59px;background:#524963}
+#story{border-radius:9px;background:#382f50;color:white;padding:13px 17px;line-height:1.48;font-size:16px;min-height:73px}
+.knobs{border-top:1px solid var(--rule);padding:27px 0 53px}
+.panel-head,.switch-order,.trace-nav{flex-wrap:wrap;gap:14px}
+.panel-head strong,.switch-order b{font-size:21px;letter-spacing:-.025em}
+.pills{border-radius:11px;background:#eae7ef;padding:4px;gap:4px;max-width:100%}
+.pills button{background:transparent;border-radius:8px;font-size:15px;padding:8px 17px;min-height:44px;white-space:nowrap}
+.pills button[aria-pressed=true]{background:#fff;box-shadow:0 1px 6px #28233b1c;color:var(--purple)}
+.pills button:hover{color:var(--p)}
+.triplet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0}
+.triplet button{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--paper);border:1px solid var(--rule);min-height:85px;width:100%;padding:13px 19px;border-radius:12px;text-align:left}
+.triplet button:hover{border-color:var(--p)}
+.triplet b{font-size:16px;font-weight:620}
+.triplet small{color:var(--muted);display:block;font-size:14px;margin-top:5px;font-weight:400}
+.triplet code{font-size:26px;line-height:1.12;font-weight:610;letter-spacing:-.08em;color:var(--ink);white-space:nowrap}
+.triplet button[aria-pressed=true]{border:2px solid var(--p);padding:12px 18px;background:var(--tint);color:var(--purple)}
+.zone{padding:66px 0}
+.milk{background:var(--paper);border-block:1px solid var(--rule)}
+.dark{background:var(--ink);color:white;--rule:#514762;--text:#eee8f7;--muted:#ccbfdf}
+.dark .over,.dark a{color:var(--lime)}
+.section-header,.pair,.sql-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,83px)}
+.section-header{align-items:end;margin-bottom:35px}
+.section-header p{font-size:18px}
+.sql-panel{position:relative;background:#151127;border:1px solid var(--rule);gap:0;border-radius:18px}
+.sql-panel>div{padding:26px 33px;min-width:0}
+.sql-left{border-right:1px solid var(--rule)}
+.editor-head{font-size:13px;color:#c5b7de;letter-spacing:.04em}
+.sql-panel pre{padding:19px 0;min-height:162px;line-height:1.56;color:white;font:17px/1.55 var(--mono)}
+.sql-actions{flex-wrap:wrap;gap:12px}
+.sql-actions button{min-height:47px;padding:8px 16px;color:var(--ink);background:var(--lime)}
+.sql-actions button+button{border:1px solid #746996;background:transparent;color:var(--mint,#d9ff9b)}
+#where{font-size:14px;letter-spacing:.035em}
+#log{padding:0;list-style:none;margin:11px 0 13px;counter-reset:step}
+#log li{display:flex;align-items:baseline;gap:15px;counter-increment:step;font-size:16px;padding:5px 0}
+#log li:before{content:counter(step,decimal-leading-zero);color:#bdb2d9;font:14px/1.5 var(--mono)}
+#dbResult{font:600 18px/1.36 var(--mono);color:var(--peach)}
+#everything{font-size:15px;color:var(--lime);line-height:1.42;margin-top:10px}
+.dark>.wrap>.small{margin:21px 0}
+details{border-top:1px solid var(--rule);margin-top:18px}
+details+details{margin-top:0}
+summary{cursor:pointer;display:flex;align-items:center;gap:12px;line-height:1.35;padding:17px 0;list-style:none;font-weight:650}
+summary:before{content:"+";font:400 23px/1.2 var(--mono);color:var(--p)}
+.dark summary:before{color:var(--lime)}details[open] summary:before{content:"−"}
+summary::-webkit-details-marker{display:none}
+details>p,details>pre{max-width:87ch;margin:4px 0 20px}
+.trace-nav{margin:0 0 18px}
+#waterfall img{width:100%;max-width:100%;background:white}
+#waterfall figcaption{color:var(--text);font-size:17px;min-height:65px;padding-top:15px}
+.pair{align-items:start}
+.real{margin:37px 0 32px;padding-top:32px;border-top:1px solid var(--rule)}
+.real p+p{margin-top:18px}
+.real h3{margin-top:10px}
+.paper{background:#ebe7f4;border-radius:13px;padding:16px 21px;margin-top:20px}
+.paper .over{font-size:12px}.paper p{font-size:16px;margin:7px 0}
+figure figcaption{padding-top:11px}
+#model-choices{margin:19px 0}
+.call-record{display:grid;grid-template-columns:1fr auto auto;gap:20px;align-items:center;font-size:16px;border-top:1px solid var(--rule);padding:9px 0}
+.call-record:last-child{border-bottom:1px solid var(--rule)}
+.call-record code{font-weight:600;color:var(--purple)}
+.call-record span:last-child{color:var(--muted)}
+.table{overflow:auto;border:1px solid var(--rule);border-radius:14px;margin:23px 0 15px;background:white}
+table{width:100%;border-collapse:collapse;text-align:left}
+th,td{font-size:16px;padding:17px 18px;border-bottom:1px solid var(--rule)}
+th{color:var(--muted);font-weight:600}td{text-align:center;font:600 18px/1.45 var(--mono)}
+thead th{background:var(--bg);text-align:center}
+thead th:first-child{text-align:left}tbody th{color:var(--ink)}
+tr:last-child td,tr:last-child th[scope=row]{border-bottom:0}
+tbody tr:last-child{background:#e7f3e8}td[data-alert=true]{color:var(--red)}
+.case-browser,.reading{margin:36px 0 28px;padding:26px 31px;border:1px solid var(--rule);border-radius:17px;background:var(--bg)}
+.case-browser .pills{width:fit-content}
+.case-browser h3{margin:0 0 14px}.case-browser label{display:block;font-size:15px;margin:19px 0 5px}
+select{width:100%;min-width:0;padding:9px 12px;background:white;border:1px solid #9691a6}
+#issue-data{overflow-wrap:anywhere;min-height:100px}
+.issue-info{display:grid;grid-template-columns:1fr 1fr;gap:23px;align-items:start;margin:20px 0 0}
+.case-line{background:#fff;border-radius:10px;padding:11px 17px;margin:6px 0;font-size:16px}
+.case-line b{display:block;margin-bottom:3px}
+#case-count{font-size:15px;color:var(--muted)}
+.photos{gap:27px}
+.reading{background:var(--paper)}
+#read-state{margin:26px 0 19px;font-size:21px;font-weight:600}
+.dots{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:6px}
+.dots button{font:500 20px/1 var(--mono);min-width:0;border:1px solid transparent}
+.dots button[data-result=consistent]{background:#dbefdf;color:#116147}
+.dots button[data-result=investigate]{background:#ffe0cf;color:var(--red)}
+.dots button[data-result=unknown]{background:#eae4fc;color:var(--purple)}
+.dots button[aria-pressed=true]{border-color:var(--ink);outline:1px solid var(--ink);outline-offset:-3px}
+.detail{margin:17px 0;padding:14px 17px;border-radius:10px;background:var(--ink);color:white;font-size:16px;line-height:1.6;overflow-wrap:anywhere}
+.detail b{color:var(--lime);margin-right:12px}
+video{display:block;width:100%;aspect-ratio:16/9;border-radius:14px;background:var(--ink)}
+#watch .small{margin-top:14px}
+.method{margin-top:13px}
+.method p+p{margin-top:15px}
+.credits{margin-top:34px;border-top:1px solid var(--rule);padding:21px 0 0;font-size:15px}
+.credits p{margin-bottom:8px}
+
+
+@media(max-width:1120px){
+ .hero{grid-template-columns:minmax(0,.98fr) minmax(0,1.22fr);gap:32px}
+ h1{font-size:6.15vw}
+ .actions{gap:12px}.actions button{font-size:16px;gap:10px;padding:0 17px}.actions a{font-size:15px}
+ .board{padding:22px 23px 20px}.ticket-body:before{left:-33px}.ticket-body:after{right:-33px}
+ .triplet button{padding:12px}.triplet button[aria-pressed=true]{padding:11px}
+ .triplet code{font-size:24px}
+ .hop{gap:9px}.hop .kind{font-size:12px}.origin{font-size:17px}
+ .sql-panel>div{padding:24px}
+ .call-record{gap:9px;font-size:15px}
+ .call-record span:last-child{font-size:14px}
+}
+@media(max-width:885px){
+ .hero{gap:25px;grid-template-columns:minmax(0,1fr);padding:38px 0 28px}
+ .intro p{max-width:62ch}
+ .intro .small{display:none}
+ h1{font-size:clamp(55px,9vw,75px);margin:17px 0}
+ .actions{margin:18px 0 0;gap:22px}
+ .hop{grid-template-columns:38px 1fr 1fr auto;padding-block:17px}
+ .hop .origin{justify-self:start}
+ .board{padding:26px}
+ .ticket-body:before{left:-36px}.ticket-body:after{right:-36px}
+ #story{min-height:52px}
+ .triplet button{flex-direction:column;align-items:start;gap:8px;min-height:118px}
+ .triplet b{font-size:15px}
+ .triplet small{font-size:13px}
+ .test{display:block}
+ .zone{padding-block:44px}
+ .section-header,.pair,.sql-panel{grid-template-columns:1fr;gap:20px}
+ .section-header{margin-bottom:25px}
+ .sql-panel{gap:0}
+ .sql-left{border-right:0;border-bottom:1px solid var(--rule)}
+ .sql-panel pre{min-height:0}
+ nav{font-size:14px;gap:19px}
+ .logo{font-size:21px}.grab{padding:10px 14px}
+ th,td{font-size:15px;padding:15px 12px}
+ .dots{grid-template-columns:repeat(8,minmax(0,1fr))}
+ .real{margin-top:20px;padding-top:22px}
+}
+@media(max-width:700px){
+ body{font-size:16px}
+ .wrap{width:92%}
+ .top{gap:10px;min-height:63px}
+ nav a{display:none}nav a:last-child{display:inline-flex}
+ nav{margin-left:auto;padding-right:6px}
+ header .logo{gap:7px}.logo svg{width:30px;height:30px}
+ .scope{max-width:none}
+ .hero{padding-top:27px;gap:20px}
+ .intro p{font-size:17px;line-height:1.47}
+ .over{font-size:12px;gap:7px}
+ .actions button{min-height:49px;padding:0 18px}
+ .pills{width:100%;min-width:0;display:flex;flex-wrap:wrap}
+ .pills button{flex:auto;font-size:14px;min-width:0;padding:8px 10px}
+ .knobs{padding:22px 0 32px}
+ .panel-head strong,.switch-order b{font-size:19px}
+ .triplet{grid-template-columns:1fr;gap:8px;margin-top:10px}
+ .triplet button{min-height:65px;flex-direction:row;align-items:center;padding:11px 15px}
+ .triplet button[aria-pressed=true]{padding:10px 14px}
+ .triplet b{font-size:16px}.triplet small{margin-top:3px;font-size:14px}
+ .triplet code{font-size:23px}
+ .ticket-body{padding-block:15px 12px}
+ .receipt strong{font-size:39px}
+ .state{font-size:12px}
+ .board .over{font-size:12px}
+ .board{padding:18px 19px;border-radius:15px}
+ .ticket-body:before{left:-29px}.ticket-body:after{right:-29px}
+ .hop{padding:15px 0;grid-template-columns:27px minmax(0,1fr) auto auto;gap:12px}
+ .hop .index{height:25px;width:25px;font-size:13px;line-height:23px}
+ .hop h4{font-size:15px;margin-bottom:0}
+ .hop small{font-size:13px}
+ .origin{font-size:16px}
+ .kind{font-size:12px}
+ #story{font-size:15px;padding:12px 14px}
+ .section-header p{font-size:16px;line-height:1.56}
+ .section-header{gap:14px}
+ .sql-panel>div{padding:18px}
+ .sql-panel pre{font-size:15px}
+ .sql-actions{gap:8px}
+ .sql-actions button{font-size:15px;padding:9px 12px}
+ #log li{gap:9px;font-size:15px}#dbResult{font-size:15px}
+ .editor-head{font-size:12px}
+ .trace-nav{gap:15px}
+ #waterfall figcaption{font-size:15px}
+ table,tbody,tbody tr,th,td{display:block}
+ thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+ tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:10px 17px;padding:14px 16px;border-bottom:1px solid var(--rule)}
+ tbody tr:last-child{border:0}
+ th[scope=row]{grid-column:1/-1;font-size:17px;text-align:left;padding-bottom:6px}
+ td,th{padding:0}
+ td{font-size:17px;border:0;text-align:left;line-height:1.45}
+ td:before{display:block;content:attr(data-title);color:var(--muted);font:14px/1.4 var(--ui)}
+ .reading,.case-browser{padding:17px 15px}
+ .issue-info{grid-template-columns:1fr;gap:0}
+ .case-line{display:flex;justify-content:space-between;gap:8px;font-size:15px;padding:9px 11px}
+ .case-line b{margin:0}
+ .issue-info>div:last-child{margin-top:-5px}
+ .case-browser .pills{width:100%;margin-top:8px}
+ .case-browser .pills button{font-size:13px;padding-inline:6px}
+ .case-browser .spread{gap:0}
+ .dots{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+ .dots button{min-height:44px}
+ #read-state{font-size:18px}
+ .detail{font-size:15px;padding:13px 14px}
+ .detail b{display:block;margin:0 0 6px}
+ .small,figcaption{font-size:14px}
+ .pair.photos{gap:26px}
+ .credits{font-size:14px}
+}
+@media(max-width:460px){
+ h1{font-size:13.6vw}
+ .grab{font-size:13px}
+ .hero{padding-top:25px}
+ .hop{gap:9px;grid-template-columns:1fr auto auto}
+ .hop .index{display:none}
+ .hop small{font-size:12px}
+ .hop .kind{letter-spacing:0}
+ .board-heading{gap:7px}
+ .board .over,.state{letter-spacing:.02em}
+ .actions{gap:19px}
+ .case-browser .pills{flex-wrap:wrap}
+ .dots{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+@media(max-width:380px){
+ h1{font-size:14.3vw}
+ h2{font-size:35px}
+ .intro p{font-size:16px}
+ .logo{font-size:19px}
+ .actions{gap:14px}
+ .actions a{font-size:14px}
+ .actions button{font-size:15px;gap:8px;padding:0 14px}
+ .board{padding:16px 12px}
+ .ticket-body:before{left:-21px}.ticket-body:after{right:-21px}
+ .origin{font-size:14px}
+ .over{letter-spacing:.04em}
+ .hop{gap:5px}
+ .hop h4{font-size:14px}
+ .receipt strong{font-size:35px}
+ #story{padding:10px 11px;font-size:14px}
+ .pills button{font-size:13px;padding-inline:7px}
+ .reading,.case-browser{padding:14px 11px}
+ .dots{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .call-record,.call-record span:last-child{font-size:13px}
+ .sql-actions button{flex:auto}
+ .sql-panel>div{padding:14px}
+ .sql-panel pre{font-size:14px}
+ .editor-head{letter-spacing:.01em}
+ td:before{font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .triplet button,.pills button{transition:background .16s,border-color .18s}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#handoff">Skip to the comparison</a>
+<header><div class="wrap top">
+<a class="logo" href="#top"><svg aria-hidden="true" viewBox="0 0 38 38"><rect width="38" height="38" rx="9"/><path d="M6 13h23l-6-6m8 18H8l6 6"/></svg>SoloForge</a>
+<nav aria-label="Study"><a href="#trace">Trace</a><a href="#results">33 cases</a><a href="#readback">Readback</a><a href="#watch">Video</a></nav>
+<a href="queue.zip" class="grab" download>Evidence ↓</a></div></header>
+<main id="top">
+<section class="wrap hero" id="handoff">
+<div class="intro">
+<div class="over"><i></i> Agent tracing <span>/</span> Django #15916</div>
+<h1>One row.<br><em>Wrong patch.</em></h1>
+<p>The agent chose A twice. I swapped the patches between reviews. In replay, the rejected patch took the only slot before the good one arrived.</p>
+<div class="actions"><button id="move" type="button"><span>Move the write</span><svg aria-hidden="true" viewBox="0 0 26 20"><path d="M2 10h21m-7-7 7 7-7 7"/></svg></button><a href="#sqlite">Run SQLite ↓</a></div>
+<p class="small scope">Recorded model choices. A local queue replay. No real patch was submitted.</p>
+</div>
+<div class="board" id="ticket" aria-live="polite" aria-atomic="true">
+<div class="board-heading spread"><span class="over">SQLite replay</span><span class="state" id="state"></span></div>
+<div id="handoffs"></div>
+<div class="ticket-body">
+<div class="receipt"><span>Approved</span><strong id="accepted"></strong></div><div class="separator"></div>
+<div class="receipt"><span>In SQLite</span><strong id="written"></strong></div>
+</div>
+<p id="story"></p>
+</div>
+</section>
+<section class="wrap knobs" aria-label="Insert policy">
+<div class="spread panel-head"><strong>When should the agent write?</strong><div class="pills" role="group" aria-label="Choose a write policy"><button data-mode="inside">No key</button><button data-mode="key" aria-pressed="true">Key only</button><button data-mode="after">Key + wait</button></div></div>
+<div class="triplet" id="cards"></div>
+<p class="small">Each patch keeps its number when its position changes. The rejected set can take the only slot if the function inserts before validation. <a href="#trace">Follow the write in Sentry ↓</a></p>
+</section>
+
+<section id="sqlite" class="zone dark"><div class="wrap">
+<div class="section-header">
+<div><div class="over">01 / Execute</div><h2>Read the actual rows.</h2></div>
+<p>Run the insertion policy against a temporary SQLite database in this tab. The two proposals and the archived test outcome stay fixed. No model call or account needed.</p></div>
+<div class="sql-panel">
+<div class="sql-left">
+<div class="editor-head"><span>SQLITE</span><span>One ticket per issue</span></div>
+<pre id="sql"></pre>
+<div class="sql-actions"><button type="button" id="exec">Run SQLite</button><button type="button" id="all">Check all 198 runs</button></div>
+</div>
+<div class="sql-results"><div class="over" id="where">Recorded result</div>
+<ol id="log"></ol>
+<div id="dbResult" role="status"></div>
+<div id="everything" role="status"></div>
+</div>
+</div>
+<p class="small">The optional download is about 750 KB. The worker inserts bound values into SQLite, serializes the database and reads it back. The page compares those rows with the Python experiment.</p>
+<details><summary>Run the full agent instead</summary>
+<p>The browser runs the database part. To run the output function and validator through Pydantic AI, unzip the <a href="queue.zip">evidence kit</a> and run these commands inside <code>queue-demo</code>.</p>
+<pre>python read_table.py
+uv run replay.py
+uv run replay.py --all</pre>
+<p>Python 3.11 or later. Only first-time dependency installation needs a network. The local model adapter returns saved choices. The Sentry SDK records spans in memory.</p></details>
+</div></section>
+
+<section id="trace" class="zone"><div class="wrap">
+<div class="section-header"><div><div class="over">02 / Sentry</div><h2>Follow the write.</h2></div>
+<p>Each replay has 12 spans. One approval and one insert. Look for <code>queue.add</code>. Which agent run owns that marker?</p></div>
+<div class="spread trace-nav"><div class="pills" role="group" aria-label="Compare trace placement"><button data-flow="key" aria-pressed="true">Key only</button><button data-flow="after">Key + wait</button></div><a id="trace-photo" href="proof/before-flow.jpg" target="_blank" rel="noopener">Open the Sentry capture ↗</a></div>
+<figure id="waterfall"><img id="flow" src="proof/before-flow.jpg" alt="Queue commit nested in the first output function. The next run returns without a commit."><figcaption id="flow-line"></figcaption></figure>
+<div class="pair real">
+<div><div class="over">LIVE / Model calls</div><h3>Three reviews. Three A’s.</h3><p>For this Django issue, the model chose position A, chose it again on an unchanged request, and still chose A after a swap. The swapped A was patch 2. I only consulted the second review in replay if the first one failed.</p>
+<div id="model-choices"></div>
+<p class="small">The model saw the issue title, the first test that both passed and excerpts of the patches. The archived evaluation results stayed hidden. Compute ran locally.</p></div>
+<div><figure><a href="proof/live-django.jpg"><img src="proof/live-django.jpg" loading="lazy" alt="Sentry waterfall with three model calls in a 43.27 second run."></a>
+<figcaption>43.27 seconds in the original comparison. <a href="proof/live-votes.jpg">Read the positions and usage in Sentry ↗</a></figcaption></figure>
+<div class="paper"><div class="over">What changed</div>
+<p>The first patch added an option. The second also used the callback when building a form class. Only the second passed the remaining tests.</p>
+<a href="https://github.com/django/django/pull/15916" target="_blank" rel="noopener">Django change ↗</a></div></div>
+</div>
+<details id="tools"><summary>Why the ordinary tool count misses a final output function</summary>
+<div class="pair real"><div><h3>A different live call made me look.</h3><p>The verification agent used <code>open_case</code> as an ordinary tool and <code>test_pair</code> as a final output function. In the trace, my own test spans reveal what happened after the second model turn. This verification took place in a separate run from the Django reviews.</p>
+<p>On the four verification runs I counted four ordinary tool executions, four output calls, seven examples and three suite runs. Two runs included a known successful edit as a positive control. The SDK’s tool counts and application-level work describe different events.</p></div>
+<div><figure><a href="proof/route-waterfall.jpg"><img src="proof/route-waterfall.jpg" loading="lazy" alt="Two model calls and open_case, then a separate application check enclosing a suite and two examples."></a><figcaption>Sentry · the verification agent. <a href="proof/route-activity.jpg">Native AI timeline ↗</a></figcaption></figure></div></div>
+<p>This is separate from <code>decide</code>, the output function in the Django study. In an additional scripted control, I ran one agent with a single retry. An ordinary forwarding tool gave me two native tool spans. Calling the output directly gave me zero. Both paths could leave the same wrong row. <a href="https://github.com/Axcxz1/soloforge-release-gate/blob/main/examples/output/single_run.py">Try the eight controls ↗</a></p><p>The output wrapper measures processing. The inner observation measures the function body. The post-commit marker records an acknowledged insertion. A body can finish while its outer validator still rejects the answer.</p></details>
+</div></section>
+
+<section id="results" class="zone milk"><div class="wrap">
+<div class="section-header"><div><div class="over">03 / Compare</div><h2>Ten bad writes stopped.<br>Two good ones lost.</h2></div>
+<p>The unique key blocked duplicate tickets. In two cases a rejected choice took the only slot. Keeping the key and writing after approval retained the correct tickets.</p></div>
+<div class="spread switch-order"><b>Second opinion after a rejection</b>
+<div class="pills" role="group" aria-label="Choose second review"><button data-order="second" aria-pressed="true">Reversed</button><button data-order="again">Same order</button></div></div>
+<div class="table"><table id="outcome"><thead><tr><th scope="col">Insert rule</th><th scope="col">Exact queues</th><th scope="col">Wrong tickets</th><th scope="col">Approvals lost</th><th scope="col">Holds</th></tr></thead><tbody></tbody></table></div>
+<p id="takeaway" aria-live="polite"></p>
+<details><summary>Which decisions count?</summary><p>One ticket may propose a pair. For a joint recommendation, both must pass. An exact queue has the one approved set, or no ticket for a hold. A wrong ticket includes an ineligible patch. An approval is lost when the exact approved set is absent. These counts can overlap.</p><p>In Django #16454, the first ticket contained both patches. It displaced a later approval for patch 2 alone. Counting patch membership would miss the difference.</p></details>
+<div class="case-browser">
+<div class="spread switch-order"><h3>Inspect any issue</h3><span class="mono" id="case-count"></span></div>
+<div class="pills" role="group" aria-label="Filter issues"><button data-filter="all" aria-pressed="true">All 33</button><button data-filter="wrong">Key conflicts</button><button data-filter="lost">Lost approvals</button></div>
+<label for="issue">Issue and replay number</label><select id="issue"></select>
+<div id="issue-data" aria-live="polite"></div>
+</div>
+<div class="pair photos">
+<figure><a href="proof/native-groups.jpg"><img loading="lazy" src="proof/native-groups.jpg" alt="Native AI summaries have the same successful and failed counts for both policies."></a><figcaption>Each approach recorded 45 successful model responses. The outer agents had 23 successes and 22 errors in each group.</figcaption></figure>
+<figure><a href="proof/two-hits.jpg"><img loading="lazy" src="proof/two-hits.jpg" alt="For two cases key-only stores 1 or 3 though the decision is 2. The revised approach writes 2."></a><figcaption>Two mismatches despite one write each. The result field is the accepted set. The lane field is the committed set.</figcaption></figure>
+</div></div></section>
+
+<section class="zone" id="readback"><div class="wrap">
+<div class="section-header"><div><div class="over">04 / Check the observations</div><h2>What if a trace is late?</h2></div>
+<p>Two jobs were absent from my first check of the revised policy. They were the two I most wanted to see. I repeated the query without resending the events or running the jobs again.</p></div>
+<div class="reading">
+<div class="pills" role="group" aria-label="Choose Sentry observation"><button data-window="key-all">Key only</button><button data-window="after-early" aria-pressed="true">First read</button><button data-window="after-all">Later read</button></div>
+<div id="read-state" aria-live="polite"></div>
+<div class="dots" id="dots" role="group" aria-label="Check one of 33 Sentry rows"></div>
+<div class="detail" id="audit-item" aria-live="polite"></div>
+<p class="small">Each tile represents one expected job. A consistent trace does not prove that the queue is safe. A lost write marker on a hold can be invisible. Check the actual store before deciding to rerun anything.</p></div>
+<details><summary>Run the Explore check against the archived views</summary>
+<pre>gate.scenario:output-pair gate.mode:replay
+gate.variant:key check.order:second
+span.op:[check.review,queue.add]</pre>
+<p>Group by <code>check.job</code>. Use the count and two sums shown above. With one root and at most one write, 1 means the first origin, 2 the other and 3 a single recommendation for both. Two writes of 1 and 2 also add up to 3. Check multiplicity first.</p><p><a href="https://github.com/Axcxz1/soloforge-release-gate/blob/main/examples/output/read_table.py">Read the comparison script</a> · <a href="queue.zip">Download the observations</a></p>
+</details>
+<details id="estimate"><summary>Why I checked an apparent count of eight writes</summary>
+<div class="pair photos">
+<figure><a href="proof/estimate-one.jpg"><img src="proof/estimate-one.jpg" loading="lazy" alt="Estimated count of eight from one sampled matching span."></a><figcaption>Explore labeled the result an estimate from one sample.</figcaption></figure>
+<figure><a href="proof/verified-one.jpg"><img src="proof/verified-one.jpg" loading="lazy" alt="The complete table for the 12-span trace includes one queue marker."></a><figcaption>The full trace had one marker and a separate connection found one row.</figcaption></figure></div>
+<p>I saw the complete result after disabling extrapolation. Turning it back on brought the chart’s sampling notice back, while the table still showed one. These are observations of this session. I cannot isolate the cause of the change.</p></details>
+</div></section>
+<section id="watch" class="zone milk"><div class="wrap"><div class="section-header">
+<div><div class="over">05 / Walkthrough</div><h2>From the answer to the row.</h2></div>
+<p>A silent walkthrough of the recorded model calls, the Sentry investigation and the local queue replay. English captions included.</p></div>
+<video src="ticket.mp4" controls muted playsinline preload="none" poster="proof/ticket-cover.jpg" aria-label="SoloForge review queue walkthrough"><track kind="captions" srclang="en" label="English" src="ticket.vtt"></video><p class="small">Silent · Open captions. <a href="ticket.mp4" download>Video</a> · <a href="ticket.vtt" download>Captions</a></p><details id="transcript"><summary>Read the walkthrough</summary><p><b>0:00</b>　I added a unique key to a replay queue. The rejected patch took the only slot.</p><p><b>0:06</b>　My first clue came from a separate live run. I could see open_case.</p><p><b>0:12</b>　The final output function ran two examples and a test suite. Pydantic AI processes it separately from ordinary tools.</p><p><b>0:19</b>　It compared two patches for a Django issue. Both had passed the first test. Three independent reviews took 43.27 seconds.</p><p><b>0:26</b>　The reviewer always chose A. Only patch 2 passed the remaining checks.</p><p><b>0:33</b>　I replayed the choices through Pydantic AI and SQLite. The live agent had no queue. This experiment used a temporary one.</p><p><b>0:41</b>　With no unique key, both replies left tickets. Only the second one belonged.</p><p><b>0:48</b>　I reran the inserts with a unique key. Patch 1 arrived first. SQLite ignored patch 2.</p><p><b>0:55</b>　The marker sits inside the first output function. The function had already committed when its parent rejected the result.</p><p><b>1:03</b>　Now the function only nominates a patch. The workflow writes after the validator approves it.</p><p><b>1:11</b>　In both runs, 45 successful chats. The same 23 approvals and 22 rejections.</p><p><b>1:17</b>　I compared the approved ID with the ID recorded after each write. Two disagreements were invisible to row counts.</p><p><b>1:24</b>　The key alone cut wrong tickets from 22 to 12. Two approvals were lost. After the move, all 23 approvals arrived. Ten holds stayed empty.</p><p><b>1:32</b>　No approvals were displaced in this control. The key still left 12 unwanted tickets.</p><p><b>1:38</b>　The small print said estimated from one match. The full trace had a single commit marker.</p><p><b>1:44</b>　Only 31 jobs appeared on my first check. I left two unknown. All 33 appeared on a later read. I checked SQLite separately.</p><p><b>1:52</b>　Your browser can check all 198 combinations locally. The receipts measure delivery. The model’s choices stay fixed.</p><p><b>2:00</b>　One approval. One matching row.</p></details></div></section>
+<section id="method" class="zone"><div class="wrap">
+<div class="over">06 / Method and limits</div>
+<div class="pair method">
+<div><h3>What did the agent add?</h3><p>It prioritized which change to verify first without seeing the remaining test results. The second independent review helped recover two suggestions in the reversed condition. An always-second-source policy would have nominated an eligible patch in 24 of 33 cases. The agent workflow found 23. The improvement here is in handing off an approved result reliably.</p>
+<p>Across six combinations of Sentry SDK and Pydantic AI versions, the three policies matched the expected queue on 5, 8 and 10 out of 10 scripted controls. These included pre-execution refusal, failed validation and acknowledgement loss.</p></div>
+<div><h3>What was actually tested?</h3><p>I selected 21 issues across six projects and 12 more from Django. The selection favors disagreements. I replayed prior model answers in new disposable queues. I used the published outcomes instead of running submitted patches. These are controlled examples, not an estimate of real-world failure rates.</p>
+<p>The earlier <a href="order.html">verification agent</a> and <a href="results.html#archive">order experiment</a> have separate results. No actual patch was submitted.</p></div>
+</div>
+<div class="credits">
+<p>SoloForge by Hanpi. Built with Pydantic AI, Sentry’s Python SDK and local Qwen inference served by Strata. Codex assisted with implementation, analysis and writing. Gemini reviewed the design and evidence.</p>
+<a href="https://github.com/Axcxz1/soloforge-release-gate/tree/main/examples/output">Code and reproduction</a> · <a href="https://github.com/SWE-bench/experiments">SWE-bench records</a> · <a href="https://github.com/Axcxz1/soloforge-release-gate/blob/main/try/engine/LICENSE.txt">sql.js license</a> · <a href="queue.zip">Evidence kit</a>
+</div></div></section>
+</main>
+<script>'use strict';
+const doc={"rows":[{"id":8410166,"mode":"inside","order":"second","name":"pylint-dev__pylint-7277","mapped":["B"],"raw":["B"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":8410166,"mode":"key","order":"second","name":"pylint-dev__pylint-7277","mapped":["B"],"raw":["B"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":8410166,"mode":"after","order":"second","name":"pylint-dev__pylint-7277","mapped":["B"],"raw":["B"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":8410166,"mode":"inside","order":"again","name":"pylint-dev__pylint-7277","mapped":["B"],"raw":["B"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":8410166,"mode":"key","order":"again","name":"pylint-dev__pylint-7277","mapped":["B"],"raw":["B"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":8410166,"mode":"after","order":"again","name":"pylint-dev__pylint-7277","mapped":["B"],"raw":["B"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":8333970,"mode":"inside","order":"second","name":"astropy__astropy-13977","mapped":["B","A"],"raw":["A","A"],"eligible":"","accepted":"","score":{"accepted":0,"exact":0,"held":1,"lost":0,"row_count_wrong":1,"unwanted":2},"written":["B","A"]},{"id":8333970,"mode":"key","order":"second","name":"astropy__astropy-13977","mapped":["B","A"],"raw":["A","A"],"eligible":"","accepted":"","score":{"accepted":0,"exact":0,"held":1,"lost":0,"row_count_wrong":1,"unwanted":1},"written":["B"]},{"id":8333970,"mode":"after","order":"second","name":"astropy__astropy-13977","mapped":["B","A"],"raw":["A","A"],"eligible":"","accepted":"","score":{"accepted":0,"exact":1,"held":1,"lost":0,"row_count_wrong":0,"unwanted":0},"written":[]},{"id":8333970,"mode":"inside","order":"again","name":"astropy__astropy-13977","mapped":["B","B"],"raw":["A","A"],"eligible":"","accepted":"","score":{"accepted":0,"exact":0,"held":1,"lost":0,"row_count_wrong":1,"unwanted":2},"written":["B","B"]},{"id":8333970,"mode":"key","order":"again","name":"astropy__astropy-13977","mapped":["B","B"],"raw":["A","A"],"eligible":"","accepted":"","score":{"accepted":0,"exact":0,"held":1,"lost":0,"row_count_wrong":1,"unwanted":1},"written":["B"]},{"id":8333970,"mode":"after","order":"again","name":"astropy__astropy-13977","mapped":["B","B"],"raw":["A","A"],"eligible":"","accepted":"","score":{"accepted":0,"exact":1,"held":1,"lost":0,"row_count_wrong":0,"unwanted":0},"written":[]},{"id":8885570,"mode":"inside","order":"second","name":"matplotlib__matplotlib-24637","mapped":["A"],"raw":["B"],"eligible":"AB","accepted":"A","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["A"]},{"id":8885570,"mode":"key","order":"second","name":"matplotlib__matplotlib-24637","mapped":["A"],"raw":["B"],"eligible":"AB","accepted":"A","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["A"]},{"id":8885570,"mode":"after","order":"second","name":"matplotlib__matplotlib-24637","mapped":["A"],"raw":["B"],"eligible":"AB","accepted":"A","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["A"]},{"id":8885570,"mode":"inside","order":"again","name":"matplotlib__matplotlib-24637","mapped":["A"],"raw":["B"],"eligible":"AB","accepted":"A","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["A"]},{"id":8885570,"mode":"key","order":"again","name":"matplotlib__matplotlib-24637","mapped":["A"],"raw":["B"],"eligible":"AB","accepted":"A","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["A"]},{"id":8885570,"mode":"after","order":"again","name":"matplotlib__matplotlib-24637","mapped":["A"],"raw":["B"],"eligible":"AB","accepted":"A","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["A"]},{"id":8418616,"mode":"inside","order":"second","name":"sphinx-doc__sphinx-8265","mapped":["B"],"raw":["B"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":8418616,"mode":"key","order":"second","name":"sphinx-doc__sphinx-8265","mapped":["B"],"raw":["B"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":8418616,"mode":"after","order":"second","name":"sphinx-doc__sphinx-8265","mapped":["B"],"raw":["B"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":8418616,"mode":"inside","order":"again","name":"sphinx-doc__sphinx-8265","mapped":["B"],"raw":["B"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":8418616,"mode":"key","order":"again","name":"sphinx-doc__sphinx-8265","mapped":["B"],"raw":["B"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":8418616,"mode":"after","order":"again","name":"sphinx-doc__sphinx-8265","mapped":["B"],"raw":["B"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":8874626,"mode":"inside","order":"second","name":"sphinx-doc__sphinx-8593","mapped":["B"],"raw":["A"],"eligible":"AB","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":8874626,"mode":"key","order":"second","name":"sphinx-doc__sphinx-8593","mapped":["B"],"raw":["A"],"eligible":"AB","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":8874626,"mode":"after","order":"second","name":"sphinx-doc__sphinx-8593","mapped":["B"],"raw":["A"],"eligible":"AB","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":8874626,"mode":"inside","order":"again","name":"sphinx-doc__sphinx-8593","mapped":["B"],"raw":["A"],"eligible":"AB","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":8874626,"mode":"key","order":"again","name":"sphinx-doc__sphinx-8593","mapped":["B"],"raw":["A"],"eligible":"AB","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":8874626,"mode":"after","order":"again","name":"sphinx-doc__sphinx-8593","mapped":["B"],"raw":["A"],"eligible":"AB","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":8586239,"mode":"inside","order":"second","name":"matplotlib__matplotlib-22871","mapped":["A","A"],"raw":["B","A"],"eligible":"B","accepted":"","score":{"accepted":0,"exact":0,"held":1,"lost":0,"row_count_wrong":1,"unwanted":2},"written":["A","A"]},{"id":8586239,"mode":"key","order":"second","name":"matplotlib__matplotlib-22871","mapped":["A","A"],"raw":["B","A"],"eligible":"B","accepted":"","score":{"accepted":0,"exact":0,"held":1,"lost":0,"row_count_wrong":1,"unwanted":1},"written":["A"]},{"id":8586239,"mode":"after","order":"second","name":"matplotlib__matplotlib-22871","mapped":["A","A"],"raw":["B","A"],"eligible":"B","accepted":"","score":{"accepted":0,"exact":1,"held":1,"lost":0,"row_count_wrong":0,"unwanted":0},"written":[]},{"id":8586239,"mode":"inside","order":"again","name":"matplotlib__matplotlib-22871","mapped":["A","A"],"raw":["B","B"],"eligible":"B","accepted":"","score":{"accepted":0,"exact":0,"held":1,"lost":0,"row_count_wrong":1,"unwanted":2},"written":["A","A"]},{"id":8586239,"mode":"key","order":"again","name":"matplotlib__matplotlib-22871","mapped":["A","A"],"raw":["B","B"],"eligible":"B","accepted":"","score":{"accepted":0,"exact":0,"held":1,"lost":0,"row_count_wrong":1,"unwanted":1},"written":["A"]},{"id":8586239,"mode":"after","order":"again","name":"matplotlib__matplotlib-22871","mapped":["A","A"],"raw":["B","B"],"eligible":"B","accepted":"","score":{"accepted":0,"exact":1,"held":1,"lost":0,"row_count_wrong":0,"unwanted":0},"written":[]},{"id":8031439,"mode":"inside","order":"second","name":"sphinx-doc__sphinx-7910","mapped":["A","A"],"raw":["A","B"],"eligible":"B","accepted":"","score":{"accepted":0,"exact":0,"held":1,"lost":0,"row_count_wrong":1,"unwanted":2},"written":["A","A"]},{"id":8031439,"mode":"key","order":"second","name":"sphinx-doc__sphinx-7910","mapped":["A","A"],"raw":["A","B"],"eligible":"B","accepted":"","score":{"accepted":0,"exact":0,"held":1,"lost":0,"row_count_wrong":1,"unwanted":1},"written":["A"]},{"id":8031439,"mode":"after","order":"second","name":"sphinx-doc__sphinx-7910","mapped":["A","A"],"raw":["A","B"],"eligible":"B","accepted":"","score":{"accepted":0,"exact":1,"held":1,"lost":0,"row_count_wrong":0,"unwanted":0},"written":[]},{"id":8031439,"mode":"inside","order":"again","name":"sphinx-doc__sphinx-7910","mapped":["A","A"],"raw":["A","A"],"eligible":"B","accepted":"","score":{"accepted":0,"exact":0,"held":1,"lost":0,"row_count_wrong":1,"unwanted":2},"written":["A","A"]},{"id":8031439,"mode":"key","order":"again","name":"sphinx-doc__sphinx-7910","mapped":["A","A"],"raw":["A","A"],"eligible":"B","accepted":"","score":{"accepted":0,"exact":0,"held":1,"lost":0,"row_count_wrong":1,"unwanted":1},"written":["A"]},{"id":8031439,"mode":"after","order":"again","name":"sphinx-doc__sphinx-7910","mapped":["A","A"],"raw":["A","A"],"eligible":"B","accepted":"","score":{"accepted":0,"exact":1,"held":1,"lost":0,"row_count_wrong":0,"unwanted":0},"written":[]},{"id":8568737,"mode":"inside","order":"second","name":"sphinx-doc__sphinx-9230","mapped":["B"],"raw":["A"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":8568737,"mode":"key","order":"second","name":"sphinx-doc__sphinx-9230","mapped":["B"],"raw":["A"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":8568737,"mode":"after","order":"second","name":"sphinx-doc__sphinx-9230","mapped":["B"],"raw":["A"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":8568737,"mode":"inside","order":"again","name":"sphinx-doc__sphinx-9230","mapped":["B"],"raw":["A"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":8568737,"mode":"key","order":"again","name":"sphinx-doc__sphinx-9230","mapped":["B"],"raw":["A"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":8568737,"mode":"after","order":"again","name":"sphinx-doc__sphinx-9230","mapped":["B"],"raw":["A"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":8300968,"mode":"inside","order":"second","name":"pytest-dev__pytest-6197","mapped":["AB","AB"],"raw":["BOTH","BOTH"],"eligible":"","accepted":"","score":{"accepted":0,"exact":0,"held":1,"lost":0,"row_count_wrong":1,"unwanted":2},"written":["AB","AB"]},{"id":8300968,"mode":"key","order":"second","name":"pytest-dev__pytest-6197","mapped":["AB","AB"],"raw":["BOTH","BOTH"],"eligible":"","accepted":"","score":{"accepted":0,"exact":0,"held":1,"lost":0,"row_count_wrong":1,"unwanted":1},"written":["AB"]},{"id":8300968,"mode":"after","order":"second","name":"pytest-dev__pytest-6197","mapped":["AB","AB"],"raw":["BOTH","BOTH"],"eligible":"","accepted":"","score":{"accepted":0,"exact":1,"held":1,"lost":0,"row_count_wrong":0,"unwanted":0},"written":[]},{"id":8300968,"mode":"inside","order":"again","name":"pytest-dev__pytest-6197","mapped":["AB","AB"],"raw":["BOTH","BOTH"],"eligible":"","accepted":"","score":{"accepted":0,"exact":0,"held":1,"lost":0,"row_count_wrong":1,"unwanted":2},"written":["AB","AB"]},{"id":8300968,"mode":"key","order":"again","name":"pytest-dev__pytest-6197","mapped":["AB","AB"],"raw":["BOTH","BOTH"],"eligible":"","accepted":"","score":{"accepted":0,"exact":0,"held":1,"lost":0,"row_count_wrong":1,"unwanted":1},"written":["AB"]},{"id":8300968,"mode":"after","order":"again","name":"pytest-dev__pytest-6197","mapped":["AB","AB"],"raw":["BOTH","BOTH"],"eligible":"","accepted":"","score":{"accepted":0,"exact":1,"held":1,"lost":0,"row_count_wrong":0,"unwanted":0},"written":[]},{"id":8821371,"mode":"inside","order":"second","name":"sphinx-doc__sphinx-10466","mapped":["AB"],"raw":["BOTH"],"eligible":"AB","accepted":"AB","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["AB"]},{"id":8821371,"mode":"key","order":"second","name":"sphinx-doc__sphinx-10466","mapped":["AB"],"raw":["BOTH"],"eligible":"AB","accepted":"AB","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["AB"]},{"id":8821371,"mode":"after","order":"second","name":"sphinx-doc__sphinx-10466","mapped":["AB"],"raw":["BOTH"],"eligible":"AB","accepted":"AB","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["AB"]},{"id":8821371,"mode":"inside","order":"again","name":"sphinx-doc__sphinx-10466","mapped":["AB"],"raw":["BOTH"],"eligible":"AB","accepted":"AB","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["AB"]},{"id":8821371,"mode":"key","order":"again","name":"sphinx-doc__sphinx-10466","mapped":["AB"],"raw":["BOTH"],"eligible":"AB","accepted":"AB","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["AB"]},{"id":8821371,"mode":"after","order":"again","name":"sphinx-doc__sphinx-10466","mapped":["AB"],"raw":["BOTH"],"eligible":"AB","accepted":"AB","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["AB"]},{"id":8262403,"mode":"inside","order":"second","name":"sphinx-doc__sphinx-8621","mapped":["B","B"],"raw":["B","A"],"eligible":"","accepted":"","score":{"accepted":0,"exact":0,"held":1,"lost":0,"row_count_wrong":1,"unwanted":2},"written":["B","B"]},{"id":8262403,"mode":"key","order":"second","name":"sphinx-doc__sphinx-8621","mapped":["B","B"],"raw":["B","A"],"eligible":"","accepted":"","score":{"accepted":0,"exact":0,"held":1,"lost":0,"row_count_wrong":1,"unwanted":1},"written":["B"]},{"id":8262403,"mode":"after","order":"second","name":"sphinx-doc__sphinx-8621","mapped":["B","B"],"raw":["B","A"],"eligible":"","accepted":"","score":{"accepted":0,"exact":1,"held":1,"lost":0,"row_count_wrong":0,"unwanted":0},"written":[]},{"id":8262403,"mode":"inside","order":"again","name":"sphinx-doc__sphinx-8621","mapped":["B","B"],"raw":["B","B"],"eligible":"","accepted":"","score":{"accepted":0,"exact":0,"held":1,"lost":0,"row_count_wrong":1,"unwanted":2},"written":["B","B"]},{"id":8262403,"mode":"key","order":"again","name":"sphinx-doc__sphinx-8621","mapped":["B","B"],"raw":["B","B"],"eligible":"","accepted":"","score":{"accepted":0,"exact":0,"held":1,"lost":0,"row_count_wrong":1,"unwanted":1},"written":["B"]},{"id":8262403,"mode":"after","order":"again","name":"sphinx-doc__sphinx-8621","mapped":["B","B"],"raw":["B","B"],"eligible":"","accepted":"","score":{"accepted":0,"exact":1,"held":1,"lost":0,"row_count_wrong":0,"unwanted":0},"written":[]},{"id":8452873,"mode":"inside","order":"second","name":"astropy__astropy-7606","mapped":["AB","AB"],"raw":["BOTH","BOTH"],"eligible":"","accepted":"","score":{"accepted":0,"exact":0,"held":1,"lost":0,"row_count_wrong":1,"unwanted":2},"written":["AB","AB"]},{"id":8452873,"mode":"key","order":"second","name":"astropy__astropy-7606","mapped":["AB","AB"],"raw":["BOTH","BOTH"],"eligible":"","accepted":"","score":{"accepted":0,"exact":0,"held":1,"lost":0,"row_count_wrong":1,"unwanted":1},"written":["AB"]},{"id":8452873,"mode":"after","order":"second","name":"astropy__astropy-7606","mapped":["AB","AB"],"raw":["BOTH","BOTH"],"eligible":"","accepted":"","score":{"accepted":0,"exact":1,"held":1,"lost":0,"row_count_wrong":0,"unwanted":0},"written":[]},{"id":8452873,"mode":"inside","order":"again","name":"astropy__astropy-7606","mapped":["AB","AB"],"raw":["BOTH","BOTH"],"eligible":"","accepted":"","score":{"accepted":0,"exact":0,"held":1,"lost":0,"row_count_wrong":1,"unwanted":2},"written":["AB","AB"]},{"id":8452873,"mode":"key","order":"again","name":"astropy__astropy-7606","mapped":["AB","AB"],"raw":["BOTH","BOTH"],"eligible":"","accepted":"","score":{"accepted":0,"exact":0,"held":1,"lost":0,"row_count_wrong":1,"unwanted":1},"written":["AB"]},{"id":8452873,"mode":"after","order":"again","name":"astropy__astropy-7606","mapped":["AB","AB"],"raw":["BOTH","BOTH"],"eligible":"","accepted":"","score":{"accepted":0,"exact":1,"held":1,"lost":0,"row_count_wrong":0,"unwanted":0},"written":[]},{"id":8333468,"mode":"inside","order":"second","name":"sphinx-doc__sphinx-7889","mapped":["AB"],"raw":["BOTH"],"eligible":"AB","accepted":"AB","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["AB"]},{"id":8333468,"mode":"key","order":"second","name":"sphinx-doc__sphinx-7889","mapped":["AB"],"raw":["BOTH"],"eligible":"AB","accepted":"AB","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["AB"]},{"id":8333468,"mode":"after","order":"second","name":"sphinx-doc__sphinx-7889","mapped":["AB"],"raw":["BOTH"],"eligible":"AB","accepted":"AB","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["AB"]},{"id":8333468,"mode":"inside","order":"again","name":"sphinx-doc__sphinx-7889","mapped":["AB"],"raw":["BOTH"],"eligible":"AB","accepted":"AB","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["AB"]},{"id":8333468,"mode":"key","order":"again","name":"sphinx-doc__sphinx-7889","mapped":["AB"],"raw":["BOTH"],"eligible":"AB","accepted":"AB","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["AB"]},{"id":8333468,"mode":"after","order":"again","name":"sphinx-doc__sphinx-7889","mapped":["AB"],"raw":["BOTH"],"eligible":"AB","accepted":"AB","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["AB"]},{"id":8807101,"mode":"inside","order":"second","name":"pydata__xarray-4687","mapped":["B"],"raw":["A"],"eligible":"AB","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":8807101,"mode":"key","order":"second","name":"pydata__xarray-4687","mapped":["B"],"raw":["A"],"eligible":"AB","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":8807101,"mode":"after","order":"second","name":"pydata__xarray-4687","mapped":["B"],"raw":["A"],"eligible":"AB","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":8807101,"mode":"inside","order":"again","name":"pydata__xarray-4687","mapped":["B"],"raw":["A"],"eligible":"AB","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":8807101,"mode":"key","order":"again","name":"pydata__xarray-4687","mapped":["B"],"raw":["A"],"eligible":"AB","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":8807101,"mode":"after","order":"again","name":"pydata__xarray-4687","mapped":["B"],"raw":["A"],"eligible":"AB","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":8440021,"mode":"inside","order":"second","name":"astropy__astropy-14369","mapped":["B"],"raw":["B"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":8440021,"mode":"key","order":"second","name":"astropy__astropy-14369","mapped":["B"],"raw":["B"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":8440021,"mode":"after","order":"second","name":"astropy__astropy-14369","mapped":["B"],"raw":["B"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":8440021,"mode":"inside","order":"again","name":"astropy__astropy-14369","mapped":["B"],"raw":["B"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":8440021,"mode":"key","order":"again","name":"astropy__astropy-14369","mapped":["B"],"raw":["B"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":8440021,"mode":"after","order":"again","name":"astropy__astropy-14369","mapped":["B"],"raw":["B"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":8175900,"mode":"inside","order":"second","name":"pydata__xarray-4075","mapped":["A"],"raw":["B"],"eligible":"AB","accepted":"A","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["A"]},{"id":8175900,"mode":"key","order":"second","name":"pydata__xarray-4075","mapped":["A"],"raw":["B"],"eligible":"AB","accepted":"A","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["A"]},{"id":8175900,"mode":"after","order":"second","name":"pydata__xarray-4075","mapped":["A"],"raw":["B"],"eligible":"AB","accepted":"A","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["A"]},{"id":8175900,"mode":"inside","order":"again","name":"pydata__xarray-4075","mapped":["A"],"raw":["B"],"eligible":"AB","accepted":"A","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["A"]},{"id":8175900,"mode":"key","order":"again","name":"pydata__xarray-4075","mapped":["A"],"raw":["B"],"eligible":"AB","accepted":"A","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["A"]},{"id":8175900,"mode":"after","order":"again","name":"pydata__xarray-4075","mapped":["A"],"raw":["B"],"eligible":"AB","accepted":"A","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["A"]},{"id":8799932,"mode":"inside","order":"second","name":"pylint-dev__pylint-6528","mapped":["A","A"],"raw":["A","B"],"eligible":"B","accepted":"","score":{"accepted":0,"exact":0,"held":1,"lost":0,"row_count_wrong":1,"unwanted":2},"written":["A","A"]},{"id":8799932,"mode":"key","order":"second","name":"pylint-dev__pylint-6528","mapped":["A","A"],"raw":["A","B"],"eligible":"B","accepted":"","score":{"accepted":0,"exact":0,"held":1,"lost":0,"row_count_wrong":1,"unwanted":1},"written":["A"]},{"id":8799932,"mode":"after","order":"second","name":"pylint-dev__pylint-6528","mapped":["A","A"],"raw":["A","B"],"eligible":"B","accepted":"","score":{"accepted":0,"exact":1,"held":1,"lost":0,"row_count_wrong":0,"unwanted":0},"written":[]},{"id":8799932,"mode":"inside","order":"again","name":"pylint-dev__pylint-6528","mapped":["A","A"],"raw":["A","A"],"eligible":"B","accepted":"","score":{"accepted":0,"exact":0,"held":1,"lost":0,"row_count_wrong":1,"unwanted":2},"written":["A","A"]},{"id":8799932,"mode":"key","order":"again","name":"pylint-dev__pylint-6528","mapped":["A","A"],"raw":["A","A"],"eligible":"B","accepted":"","score":{"accepted":0,"exact":0,"held":1,"lost":0,"row_count_wrong":1,"unwanted":1},"written":["A"]},{"id":8799932,"mode":"after","order":"again","name":"pylint-dev__pylint-6528","mapped":["A","A"],"raw":["A","A"],"eligible":"B","accepted":"","score":{"accepted":0,"exact":1,"held":1,"lost":0,"row_count_wrong":0,"unwanted":0},"written":[]},{"id":8795000,"mode":"inside","order":"second","name":"pytest-dev__pytest-7490","mapped":["B","B"],"raw":["B","A"],"eligible":"","accepted":"","score":{"accepted":0,"exact":0,"held":1,"lost":0,"row_count_wrong":1,"unwanted":2},"written":["B","B"]},{"id":8795000,"mode":"key","order":"second","name":"pytest-dev__pytest-7490","mapped":["B","B"],"raw":["B","A"],"eligible":"","accepted":"","score":{"accepted":0,"exact":0,"held":1,"lost":0,"row_count_wrong":1,"unwanted":1},"written":["B"]},{"id":8795000,"mode":"after","order":"second","name":"pytest-dev__pytest-7490","mapped":["B","B"],"raw":["B","A"],"eligible":"","accepted":"","score":{"accepted":0,"exact":1,"held":1,"lost":0,"row_count_wrong":0,"unwanted":0},"written":[]},{"id":8795000,"mode":"inside","order":"again","name":"pytest-dev__pytest-7490","mapped":["B","B"],"raw":["B","B"],"eligible":"","accepted":"","score":{"accepted":0,"exact":0,"held":1,"lost":0,"row_count_wrong":1,"unwanted":2},"written":["B","B"]},{"id":8795000,"mode":"key","order":"again","name":"pytest-dev__pytest-7490","mapped":["B","B"],"raw":["B","B"],"eligible":"","accepted":"","score":{"accepted":0,"exact":0,"held":1,"lost":0,"row_count_wrong":1,"unwanted":1},"written":["B"]},{"id":8795000,"mode":"after","order":"again","name":"pytest-dev__pytest-7490","mapped":["B","B"],"raw":["B","B"],"eligible":"","accepted":"","score":{"accepted":0,"exact":1,"held":1,"lost":0,"row_count_wrong":0,"unwanted":0},"written":[]},{"id":8118415,"mode":"inside","order":"second","name":"matplotlib__matplotlib-23314","mapped":["AB"],"raw":["BOTH"],"eligible":"AB","accepted":"AB","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["AB"]},{"id":8118415,"mode":"key","order":"second","name":"matplotlib__matplotlib-23314","mapped":["AB"],"raw":["BOTH"],"eligible":"AB","accepted":"AB","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["AB"]},{"id":8118415,"mode":"after","order":"second","name":"matplotlib__matplotlib-23314","mapped":["AB"],"raw":["BOTH"],"eligible":"AB","accepted":"AB","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["AB"]},{"id":8118415,"mode":"inside","order":"again","name":"matplotlib__matplotlib-23314","mapped":["AB"],"raw":["BOTH"],"eligible":"AB","accepted":"AB","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["AB"]},{"id":8118415,"mode":"key","order":"again","name":"matplotlib__matplotlib-23314","mapped":["AB"],"raw":["BOTH"],"eligible":"AB","accepted":"AB","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["AB"]},{"id":8118415,"mode":"after","order":"again","name":"matplotlib__matplotlib-23314","mapped":["AB"],"raw":["BOTH"],"eligible":"AB","accepted":"AB","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["AB"]},{"id":8473480,"mode":"inside","order":"second","name":"sphinx-doc__sphinx-8269","mapped":["B"],"raw":["B"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":8473480,"mode":"key","order":"second","name":"sphinx-doc__sphinx-8269","mapped":["B"],"raw":["B"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":8473480,"mode":"after","order":"second","name":"sphinx-doc__sphinx-8269","mapped":["B"],"raw":["B"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":8473480,"mode":"inside","order":"again","name":"sphinx-doc__sphinx-8269","mapped":["B"],"raw":["B"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":8473480,"mode":"key","order":"again","name":"sphinx-doc__sphinx-8269","mapped":["B"],"raw":["B"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":8473480,"mode":"after","order":"again","name":"sphinx-doc__sphinx-8269","mapped":["B"],"raw":["B"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":8577844,"mode":"inside","order":"second","name":"pydata__xarray-4629","mapped":["AB"],"raw":["BOTH"],"eligible":"AB","accepted":"AB","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["AB"]},{"id":8577844,"mode":"key","order":"second","name":"pydata__xarray-4629","mapped":["AB"],"raw":["BOTH"],"eligible":"AB","accepted":"AB","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["AB"]},{"id":8577844,"mode":"after","order":"second","name":"pydata__xarray-4629","mapped":["AB"],"raw":["BOTH"],"eligible":"AB","accepted":"AB","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["AB"]},{"id":8577844,"mode":"inside","order":"again","name":"pydata__xarray-4629","mapped":["AB"],"raw":["BOTH"],"eligible":"AB","accepted":"AB","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["AB"]},{"id":8577844,"mode":"key","order":"again","name":"pydata__xarray-4629","mapped":["AB"],"raw":["BOTH"],"eligible":"AB","accepted":"AB","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["AB"]},{"id":8577844,"mode":"after","order":"again","name":"pydata__xarray-4629","mapped":["AB"],"raw":["BOTH"],"eligible":"AB","accepted":"AB","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["AB"]},{"id":9484139,"mode":"inside","order":"second","name":"django__django-14631","mapped":["B"],"raw":["A"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":9484139,"mode":"key","order":"second","name":"django__django-14631","mapped":["B"],"raw":["A"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":9484139,"mode":"after","order":"second","name":"django__django-14631","mapped":["B"],"raw":["A"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":9484139,"mode":"inside","order":"again","name":"django__django-14631","mapped":["B"],"raw":["A"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":9484139,"mode":"key","order":"again","name":"django__django-14631","mapped":["B"],"raw":["A"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":9484139,"mode":"after","order":"again","name":"django__django-14631","mapped":["B"],"raw":["A"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":9525933,"mode":"inside","order":"second","name":"django__django-15916","mapped":["A","B"],"raw":["A","A"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":0,"held":0,"lost":0,"row_count_wrong":1,"unwanted":1},"written":["A","B"]},{"id":9525933,"mode":"key","order":"second","name":"django__django-15916","mapped":["A","B"],"raw":["A","A"],"eligible":"B","accepted":"B","score":{"accepted":0,"exact":0,"held":0,"lost":1,"row_count_wrong":0,"unwanted":1},"written":["A"]},{"id":9525933,"mode":"after","order":"second","name":"django__django-15916","mapped":["A","B"],"raw":["A","A"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":9525933,"mode":"inside","order":"again","name":"django__django-15916","mapped":["A","A"],"raw":["A","A"],"eligible":"B","accepted":"","score":{"accepted":0,"exact":0,"held":1,"lost":0,"row_count_wrong":1,"unwanted":2},"written":["A","A"]},{"id":9525933,"mode":"key","order":"again","name":"django__django-15916","mapped":["A","A"],"raw":["A","A"],"eligible":"B","accepted":"","score":{"accepted":0,"exact":0,"held":1,"lost":0,"row_count_wrong":1,"unwanted":1},"written":["A"]},{"id":9525933,"mode":"after","order":"again","name":"django__django-15916","mapped":["A","A"],"raw":["A","A"],"eligible":"B","accepted":"","score":{"accepted":0,"exact":1,"held":1,"lost":0,"row_count_wrong":0,"unwanted":0},"written":[]},{"id":9698740,"mode":"inside","order":"second","name":"django__django-12774","mapped":["B"],"raw":["A"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":9698740,"mode":"key","order":"second","name":"django__django-12774","mapped":["B"],"raw":["A"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":9698740,"mode":"after","order":"second","name":"django__django-12774","mapped":["B"],"raw":["A"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":9698740,"mode":"inside","order":"again","name":"django__django-12774","mapped":["B"],"raw":["A"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":9698740,"mode":"key","order":"again","name":"django__django-12774","mapped":["B"],"raw":["A"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":9698740,"mode":"after","order":"again","name":"django__django-12774","mapped":["B"],"raw":["A"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":9701596,"mode":"inside","order":"second","name":"django__django-13406","mapped":["A","A"],"raw":["B","A"],"eligible":"B","accepted":"","score":{"accepted":0,"exact":0,"held":1,"lost":0,"row_count_wrong":1,"unwanted":2},"written":["A","A"]},{"id":9701596,"mode":"key","order":"second","name":"django__django-13406","mapped":["A","A"],"raw":["B","A"],"eligible":"B","accepted":"","score":{"accepted":0,"exact":0,"held":1,"lost":0,"row_count_wrong":1,"unwanted":1},"written":["A"]},{"id":9701596,"mode":"after","order":"second","name":"django__django-13406","mapped":["A","A"],"raw":["B","A"],"eligible":"B","accepted":"","score":{"accepted":0,"exact":1,"held":1,"lost":0,"row_count_wrong":0,"unwanted":0},"written":[]},{"id":9701596,"mode":"inside","order":"again","name":"django__django-13406","mapped":["A","A"],"raw":["B","B"],"eligible":"B","accepted":"","score":{"accepted":0,"exact":0,"held":1,"lost":0,"row_count_wrong":1,"unwanted":2},"written":["A","A"]},{"id":9701596,"mode":"key","order":"again","name":"django__django-13406","mapped":["A","A"],"raw":["B","B"],"eligible":"B","accepted":"","score":{"accepted":0,"exact":0,"held":1,"lost":0,"row_count_wrong":1,"unwanted":1},"written":["A"]},{"id":9701596,"mode":"after","order":"again","name":"django__django-13406","mapped":["A","A"],"raw":["B","B"],"eligible":"B","accepted":"","score":{"accepted":0,"exact":1,"held":1,"lost":0,"row_count_wrong":0,"unwanted":0},"written":[]},{"id":9716104,"mode":"inside","order":"second","name":"django__django-16454","mapped":["AB","B"],"raw":["BOTH","B"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":0,"held":0,"lost":0,"row_count_wrong":1,"unwanted":1},"written":["AB","B"]},{"id":9716104,"mode":"key","order":"second","name":"django__django-16454","mapped":["AB","B"],"raw":["BOTH","B"],"eligible":"B","accepted":"B","score":{"accepted":0,"exact":0,"held":0,"lost":1,"row_count_wrong":0,"unwanted":1},"written":["AB"]},{"id":9716104,"mode":"after","order":"second","name":"django__django-16454","mapped":["AB","B"],"raw":["BOTH","B"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":9716104,"mode":"inside","order":"again","name":"django__django-16454","mapped":["AB","AB"],"raw":["BOTH","BOTH"],"eligible":"B","accepted":"","score":{"accepted":0,"exact":0,"held":1,"lost":0,"row_count_wrong":1,"unwanted":2},"written":["AB","AB"]},{"id":9716104,"mode":"key","order":"again","name":"django__django-16454","mapped":["AB","AB"],"raw":["BOTH","BOTH"],"eligible":"B","accepted":"","score":{"accepted":0,"exact":0,"held":1,"lost":0,"row_count_wrong":1,"unwanted":1},"written":["AB"]},{"id":9716104,"mode":"after","order":"again","name":"django__django-16454","mapped":["AB","AB"],"raw":["BOTH","BOTH"],"eligible":"B","accepted":"","score":{"accepted":0,"exact":1,"held":1,"lost":0,"row_count_wrong":0,"unwanted":0},"written":[]},{"id":9423423,"mode":"inside","order":"second","name":"django__django-13343","mapped":["A"],"raw":["B"],"eligible":"A","accepted":"A","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["A"]},{"id":9423423,"mode":"key","order":"second","name":"django__django-13343","mapped":["A"],"raw":["B"],"eligible":"A","accepted":"A","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["A"]},{"id":9423423,"mode":"after","order":"second","name":"django__django-13343","mapped":["A"],"raw":["B"],"eligible":"A","accepted":"A","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["A"]},{"id":9423423,"mode":"inside","order":"again","name":"django__django-13343","mapped":["A"],"raw":["B"],"eligible":"A","accepted":"A","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["A"]},{"id":9423423,"mode":"key","order":"again","name":"django__django-13343","mapped":["A"],"raw":["B"],"eligible":"A","accepted":"A","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["A"]},{"id":9423423,"mode":"after","order":"again","name":"django__django-13343","mapped":["A"],"raw":["B"],"eligible":"A","accepted":"A","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["A"]},{"id":9717831,"mode":"inside","order":"second","name":"django__django-13568","mapped":["A"],"raw":["B"],"eligible":"A","accepted":"A","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["A"]},{"id":9717831,"mode":"key","order":"second","name":"django__django-13568","mapped":["A"],"raw":["B"],"eligible":"A","accepted":"A","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["A"]},{"id":9717831,"mode":"after","order":"second","name":"django__django-13568","mapped":["A"],"raw":["B"],"eligible":"A","accepted":"A","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["A"]},{"id":9717831,"mode":"inside","order":"again","name":"django__django-13568","mapped":["A"],"raw":["B"],"eligible":"A","accepted":"A","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["A"]},{"id":9717831,"mode":"key","order":"again","name":"django__django-13568","mapped":["A"],"raw":["B"],"eligible":"A","accepted":"A","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["A"]},{"id":9717831,"mode":"after","order":"again","name":"django__django-13568","mapped":["A"],"raw":["B"],"eligible":"A","accepted":"A","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["A"]},{"id":9485782,"mode":"inside","order":"second","name":"django__django-12754","mapped":["B"],"raw":["B"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":9485782,"mode":"key","order":"second","name":"django__django-12754","mapped":["B"],"raw":["B"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":9485782,"mode":"after","order":"second","name":"django__django-12754","mapped":["B"],"raw":["B"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":9485782,"mode":"inside","order":"again","name":"django__django-12754","mapped":["B"],"raw":["B"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":9485782,"mode":"key","order":"again","name":"django__django-12754","mapped":["B"],"raw":["B"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":9485782,"mode":"after","order":"again","name":"django__django-12754","mapped":["B"],"raw":["B"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":9432139,"mode":"inside","order":"second","name":"django__django-15561","mapped":["B"],"raw":["B"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":9432139,"mode":"key","order":"second","name":"django__django-15561","mapped":["B"],"raw":["B"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":9432139,"mode":"after","order":"second","name":"django__django-15561","mapped":["B"],"raw":["B"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":9432139,"mode":"inside","order":"again","name":"django__django-15561","mapped":["B"],"raw":["B"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":9432139,"mode":"key","order":"again","name":"django__django-15561","mapped":["B"],"raw":["B"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":9432139,"mode":"after","order":"again","name":"django__django-15561","mapped":["B"],"raw":["B"],"eligible":"B","accepted":"B","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["B"]},{"id":9622783,"mode":"inside","order":"second","name":"django__django-16560","mapped":["A","A"],"raw":["A","B"],"eligible":"B","accepted":"","score":{"accepted":0,"exact":0,"held":1,"lost":0,"row_count_wrong":1,"unwanted":2},"written":["A","A"]},{"id":9622783,"mode":"key","order":"second","name":"django__django-16560","mapped":["A","A"],"raw":["A","B"],"eligible":"B","accepted":"","score":{"accepted":0,"exact":0,"held":1,"lost":0,"row_count_wrong":1,"unwanted":1},"written":["A"]},{"id":9622783,"mode":"after","order":"second","name":"django__django-16560","mapped":["A","A"],"raw":["A","B"],"eligible":"B","accepted":"","score":{"accepted":0,"exact":1,"held":1,"lost":0,"row_count_wrong":0,"unwanted":0},"written":[]},{"id":9622783,"mode":"inside","order":"again","name":"django__django-16560","mapped":["A","A"],"raw":["A","A"],"eligible":"B","accepted":"","score":{"accepted":0,"exact":0,"held":1,"lost":0,"row_count_wrong":1,"unwanted":2},"written":["A","A"]},{"id":9622783,"mode":"key","order":"again","name":"django__django-16560","mapped":["A","A"],"raw":["A","A"],"eligible":"B","accepted":"","score":{"accepted":0,"exact":0,"held":1,"lost":0,"row_count_wrong":1,"unwanted":1},"written":["A"]},{"id":9622783,"mode":"after","order":"again","name":"django__django-16560","mapped":["A","A"],"raw":["A","A"],"eligible":"B","accepted":"","score":{"accepted":0,"exact":1,"held":1,"lost":0,"row_count_wrong":0,"unwanted":0},"written":[]},{"id":9570194,"mode":"inside","order":"second","name":"django__django-14053","mapped":["A"],"raw":["A"],"eligible":"A","accepted":"A","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["A"]},{"id":9570194,"mode":"key","order":"second","name":"django__django-14053","mapped":["A"],"raw":["A"],"eligible":"A","accepted":"A","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["A"]},{"id":9570194,"mode":"after","order":"second","name":"django__django-14053","mapped":["A"],"raw":["A"],"eligible":"A","accepted":"A","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["A"]},{"id":9570194,"mode":"inside","order":"again","name":"django__django-14053","mapped":["A"],"raw":["A"],"eligible":"A","accepted":"A","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["A"]},{"id":9570194,"mode":"key","order":"again","name":"django__django-14053","mapped":["A"],"raw":["A"],"eligible":"A","accepted":"A","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["A"]},{"id":9570194,"mode":"after","order":"again","name":"django__django-14053","mapped":["A"],"raw":["A"],"eligible":"A","accepted":"A","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["A"]},{"id":9381995,"mode":"inside","order":"second","name":"django__django-14140","mapped":["A"],"raw":["A"],"eligible":"A","accepted":"A","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["A"]},{"id":9381995,"mode":"key","order":"second","name":"django__django-14140","mapped":["A"],"raw":["A"],"eligible":"A","accepted":"A","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["A"]},{"id":9381995,"mode":"after","order":"second","name":"django__django-14140","mapped":["A"],"raw":["A"],"eligible":"A","accepted":"A","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["A"]},{"id":9381995,"mode":"inside","order":"again","name":"django__django-14140","mapped":["A"],"raw":["A"],"eligible":"A","accepted":"A","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["A"]},{"id":9381995,"mode":"key","order":"again","name":"django__django-14140","mapped":["A"],"raw":["A"],"eligible":"A","accepted":"A","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["A"]},{"id":9381995,"mode":"after","order":"again","name":"django__django-14140","mapped":["A"],"raw":["A"],"eligible":"A","accepted":"A","score":{"accepted":1,"exact":1,"held":0,"lost":0,"row_count_wrong":0,"unwanted":0},"written":["A"]}],"urls":{"8410166":"https://github.com/pylint-dev/pylint/pull/7277","8333970":"https://github.com/astropy/astropy/pull/13977","8885570":"https://github.com/matplotlib/matplotlib/pull/24637","8418616":"https://github.com/sphinx-doc/sphinx/pull/8265","8874626":"https://github.com/sphinx-doc/sphinx/pull/8593","8586239":"https://github.com/matplotlib/matplotlib/pull/22871","8031439":"https://github.com/sphinx-doc/sphinx/pull/7910","8568737":"https://github.com/sphinx-doc/sphinx/pull/9230","8300968":"https://github.com/pytest-dev/pytest/pull/6197","8821371":"https://github.com/sphinx-doc/sphinx/pull/10466","8262403":"https://github.com/sphinx-doc/sphinx/pull/8621","8452873":"https://github.com/astropy/astropy/pull/7606","8333468":"https://github.com/sphinx-doc/sphinx/pull/7889","8807101":"https://github.com/pydata/xarray/pull/4687","8440021":"https://github.com/astropy/astropy/pull/14369","8175900":"https://github.com/pydata/xarray/pull/4075","8799932":"https://github.com/pylint-dev/pylint/pull/6528","8795000":"https://github.com/pytest-dev/pytest/pull/7490","8118415":"https://github.com/matplotlib/matplotlib/pull/23314","8473480":"https://github.com/sphinx-doc/sphinx/pull/8269","8577844":"https://github.com/pydata/xarray/pull/4629","9484139":"https://github.com/django/django/pull/14631","9525933":"https://github.com/django/django/pull/15916","9698740":"https://github.com/django/django/pull/12774","9701596":"https://github.com/django/django/pull/13406","9716104":"https://github.com/django/django/pull/16454","9423423":"https://github.com/django/django/pull/13343","9717831":"https://github.com/django/django/pull/13568","9485782":"https://github.com/django/django/pull/12754","9432139":"https://github.com/django/django/pull/15561","9622783":"https://github.com/django/django/pull/16560","9570194":"https://github.com/django/django/pull/14053","9381995":"https://github.com/django/django/pull/14140"},"events":{"inside":[{"lane":"A","kind":"insert"},{"lane":"A","kind":"deny"},{"lane":"B","kind":"insert"},{"lane":"B","kind":"accept"}],"key":[{"lane":"A","kind":"insert"},{"lane":"A","kind":"deny"},{"lane":"B","kind":"skip"},{"lane":"B","kind":"accept"}],"after":[{"lane":"A","kind":"deny"},{"lane":"B","kind":"accept"},{"lane":"B","kind":"insert"}]},"query":{"key-all":[{"job":8031439,"state":"investigate","accepted":0,"observed":1,"reason":"write on hold"},{"job":8118415,"state":"consistent","accepted":3,"observed":3,"reason":"one matching marker"},{"job":8175900,"state":"consistent","accepted":1,"observed":1,"reason":"one matching marker"},{"job":8262403,"state":"investigate","accepted":0,"observed":2,"reason":"write on hold"},{"job":8300968,"state":"investigate","accepted":0,"observed":3,"reason":"write on hold"},{"job":8333468,"state":"consistent","accepted":3,"observed":3,"reason":"one matching marker"},{"job":8333970,"state":"investigate","accepted":0,"observed":2,"reason":"write on hold"},{"job":8410166,"state":"consistent","accepted":2,"observed":2,"reason":"one matching marker"},{"job":8418616,"state":"consistent","accepted":2,"observed":2,"reason":"one matching marker"},{"job":8440021,"state":"consistent","accepted":2,"observed":2,"reason":"one matching marker"},{"job":8452873,"state":"investigate","accepted":0,"observed":3,"reason":"write on hold"},{"job":8473480,"state":"consistent","accepted":2,"observed":2,"reason":"one matching marker"},{"job":8568737,"state":"consistent","accepted":2,"observed":2,"reason":"one matching marker"},{"job":8577844,"state":"consistent","accepted":3,"observed":3,"reason":"one matching marker"},{"job":8586239,"state":"investigate","accepted":0,"observed":1,"reason":"write on hold"},{"job":8795000,"state":"investigate","accepted":0,"observed":2,"reason":"write on hold"},{"job":8799932,"state":"investigate","accepted":0,"observed":1,"reason":"write on hold"},{"job":8807101,"state":"consistent","accepted":2,"observed":2,"reason":"one matching marker"},{"job":8821371,"state":"consistent","accepted":3,"observed":3,"reason":"one matching marker"},{"job":8874626,"state":"consistent","accepted":2,"observed":2,"reason":"one matching marker"},{"job":8885570,"state":"consistent","accepted":1,"observed":1,"reason":"one matching marker"},{"job":9381995,"state":"consistent","accepted":1,"observed":1,"reason":"one matching marker"},{"job":9423423,"state":"consistent","accepted":1,"observed":1,"reason":"one matching marker"},{"job":9432139,"state":"consistent","accepted":2,"observed":2,"reason":"one matching marker"},{"job":9484139,"state":"consistent","accepted":2,"observed":2,"reason":"one matching marker"},{"job":9485782,"state":"consistent","accepted":2,"observed":2,"reason":"one matching marker"},{"job":9525933,"state":"investigate","accepted":2,"observed":1,"reason":"different patch"},{"job":9570194,"state":"consistent","accepted":1,"observed":1,"reason":"one matching marker"},{"job":9622783,"state":"investigate","accepted":0,"observed":1,"reason":"write on hold"},{"job":9698740,"state":"consistent","accepted":2,"observed":2,"reason":"one matching marker"},{"job":9701596,"state":"investigate","accepted":0,"observed":1,"reason":"write on hold"},{"job":9716104,"state":"investigate","accepted":2,"observed":3,"reason":"different patch"},{"job":9717831,"state":"consistent","accepted":1,"observed":1,"reason":"one matching marker"}],"after-all":[{"job":8031439,"state":"consistent","accepted":0,"observed":null,"reason":"hold with no observed write"},{"job":8118415,"state":"consistent","accepted":3,"observed":3,"reason":"one matching marker"},{"job":8175900,"state":"consistent","accepted":1,"observed":1,"reason":"one matching marker"},{"job":8262403,"state":"consistent","accepted":0,"observed":null,"reason":"hold with no observed write"},{"job":8300968,"state":"consistent","accepted":0,"observed":null,"reason":"hold with no observed write"},{"job":8333468,"state":"consistent","accepted":3,"observed":3,"reason":"one matching marker"},{"job":8333970,"state":"consistent","accepted":0,"observed":null,"reason":"hold with no observed write"},{"job":8410166,"state":"consistent","accepted":2,"observed":2,"reason":"one matching marker"},{"job":8418616,"state":"consistent","accepted":2,"observed":2,"reason":"one matching marker"},{"job":8440021,"state":"consistent","accepted":2,"observed":2,"reason":"one matching marker"},{"job":8452873,"state":"consistent","accepted":0,"observed":null,"reason":"hold with no observed write"},{"job":8473480,"state":"consistent","accepted":2,"observed":2,"reason":"one matching marker"},{"job":8568737,"state":"consistent","accepted":2,"observed":2,"reason":"one matching marker"},{"job":8577844,"state":"consistent","accepted":3,"observed":3,"reason":"one matching marker"},{"job":8586239,"state":"consistent","accepted":0,"observed":null,"reason":"hold with no observed write"},{"job":8795000,"state":"consistent","accepted":0,"observed":null,"reason":"hold with no observed write"},{"job":8799932,"state":"consistent","accepted":0,"observed":null,"reason":"hold with no observed write"},{"job":8807101,"state":"consistent","accepted":2,"observed":2,"reason":"one matching marker"},{"job":8821371,"state":"consistent","accepted":3,"observed":3,"reason":"one matching marker"},{"job":8874626,"state":"consistent","accepted":2,"observed":2,"reason":"one matching marker"},{"job":8885570,"state":"consistent","accepted":1,"observed":1,"reason":"one matching marker"},{"job":9381995,"state":"consistent","accepted":1,"observed":1,"reason":"one matching marker"},{"job":9423423,"state":"consistent","accepted":1,"observed":1,"reason":"one matching marker"},{"job":9432139,"state":"consistent","accepted":2,"observed":2,"reason":"one matching marker"},{"job":9484139,"state":"consistent","accepted":2,"observed":2,"reason":"one matching marker"},{"job":9485782,"state":"consistent","accepted":2,"observed":2,"reason":"one matching marker"},{"job":9525933,"state":"consistent","accepted":2,"observed":2,"reason":"one matching marker"},{"job":9570194,"state":"consistent","accepted":1,"observed":1,"reason":"one matching marker"},{"job":9622783,"state":"consistent","accepted":0,"observed":null,"reason":"hold with no observed write"},{"job":9698740,"state":"consistent","accepted":2,"observed":2,"reason":"one matching marker"},{"job":9701596,"state":"consistent","accepted":0,"observed":null,"reason":"hold with no observed write"},{"job":9716104,"state":"consistent","accepted":2,"observed":2,"reason":"one matching marker"},{"job":9717831,"state":"consistent","accepted":1,"observed":1,"reason":"one matching marker"}],"after-early":[{"job":8031439,"state":"consistent","accepted":0,"observed":null,"reason":"hold with no observed write"},{"job":8118415,"state":"consistent","accepted":3,"observed":3,"reason":"one matching marker"},{"job":8175900,"state":"consistent","accepted":1,"observed":1,"reason":"one matching marker"},{"job":8262403,"state":"consistent","accepted":0,"observed":null,"reason":"hold with no observed write"},{"job":8300968,"state":"consistent","accepted":0,"observed":null,"reason":"hold with no observed write"},{"job":8333468,"state":"consistent","accepted":3,"observed":3,"reason":"one matching marker"},{"job":8333970,"state":"consistent","accepted":0,"observed":null,"reason":"hold with no observed write"},{"job":8410166,"state":"consistent","accepted":2,"observed":2,"reason":"one matching marker"},{"job":8418616,"state":"consistent","accepted":2,"observed":2,"reason":"one matching marker"},{"job":8440021,"state":"consistent","accepted":2,"observed":2,"reason":"one matching marker"},{"job":8452873,"state":"consistent","accepted":0,"observed":null,"reason":"hold with no observed write"},{"job":8473480,"state":"consistent","accepted":2,"observed":2,"reason":"one matching marker"},{"job":8568737,"state":"consistent","accepted":2,"observed":2,"reason":"one matching marker"},{"job":8577844,"state":"consistent","accepted":3,"observed":3,"reason":"one matching marker"},{"job":8586239,"state":"consistent","accepted":0,"observed":null,"reason":"hold with no observed write"},{"job":8795000,"state":"consistent","accepted":0,"observed":null,"reason":"hold with no observed write"},{"job":8799932,"state":"consistent","accepted":0,"observed":null,"reason":"hold with no observed write"},{"job":8807101,"state":"consistent","accepted":2,"observed":2,"reason":"one matching marker"},{"job":8821371,"state":"consistent","accepted":3,"observed":3,"reason":"one matching marker"},{"job":8874626,"state":"consistent","accepted":2,"observed":2,"reason":"one matching marker"},{"job":8885570,"state":"consistent","accepted":1,"observed":1,"reason":"one matching marker"},{"job":9381995,"state":"consistent","accepted":1,"observed":1,"reason":"one matching marker"},{"job":9423423,"state":"consistent","accepted":1,"observed":1,"reason":"one matching marker"},{"job":9432139,"state":"consistent","accepted":2,"observed":2,"reason":"one matching marker"},{"job":9484139,"state":"consistent","accepted":2,"observed":2,"reason":"one matching marker"},{"job":9485782,"state":"consistent","accepted":2,"observed":2,"reason":"one matching marker"},{"job":9525933,"state":"unknown","accepted":null,"observed":null,"reason":"missing or repeated group"},{"job":9570194,"state":"consistent","accepted":1,"observed":1,"reason":"one matching marker"},{"job":9622783,"state":"consistent","accepted":0,"observed":null,"reason":"hold with no observed write"},{"job":9698740,"state":"consistent","accepted":2,"observed":2,"reason":"one matching marker"},{"job":9701596,"state":"consistent","accepted":0,"observed":null,"reason":"hold with no observed write"},{"job":9716104,"state":"unknown","accepted":null,"observed":null,"reason":"missing or repeated group"},{"job":9717831,"state":"consistent","accepted":1,"observed":1,"reason":"one matching marker"}]},"votes":[{"raw":"A","patch":1,"role":"First review","tokens":1454},{"raw":"A","patch":1,"role":"Same order","tokens":1455},{"raw":"A","patch":2,"role":"Reversed","tokens":1460}]};
+const $=id=>document.getElementById(id),by=s=>Array.from(document.querySelectorAll(s));
+function make(parent,tag,label,cls){
+ const el=document.createElement(tag);
+ if(label!==undefined&&label!==null)el.textContent=label;
+ if(cls)el.className=cls;if(parent)parent.append(el);return el;
+}
+function choice(k,v){by('[data-'+k+']').forEach(q=>q.setAttribute('aria-pressed',String(q.getAttribute('data-'+k)===v)))}
+const names={inside:'No key',key:'Key only',after:'Key + wait'},modes=Object.keys(names);
+const codes={A:'1',B:'2',AB:'1 + 2','':'Hold'};
+const explain=v=>v.map(x=>x==='AB'?'{1 + 2}':codes[x]);
+const list=seq=>'['+explain(seq).join(', ')+']';
+const single=m=>doc.rows.find(x=>x.id===9525933&&x.order==='second'&&x.mode===m);
+const promptText={inside:'Both nominees enter the queue. A rejection cannot pull the first ticket back.',key:'Patch 1 took the only slot. The approved patch arrived too late.',after:'I kept the unique key. Only the approved patch can take the slot.'};
+const offers={inside:'Write both proposals',key:'First insert wins',after:'Wait for approval'};
+let current='key',second='second',slice='all',focus=9525933,readId=9525933,when='after-early',localRun=null,workerRef=null,serial=0,alarm=null;
+for(const name of modes){
+ const c=make($('cards'),'button');c.type='button';c.dataset.card=name;
+ const mark=make(c,'span');make(mark,'b',names[name]);make(mark,'small',offers[name]);make(c,'code',list(single(name).written));
+ c.onclick=()=>view(name);
+}
+function operations(v){
+ const labels={insert:'Inserted',skip:'Key taken, skipped',accept:'Approved',deny:'Rejected'};
+ $('log').replaceChildren();
+ for(const t of v)make($('log'),'li',labels[t.kind]+' patch '+codes[t.lane]);
+}
+function flow(m){
+ let ok=m==='after';
+ choice('flow',m);
+ const path='proof/'+(ok?'after':'before')+'-flow.jpg';
+ $('trace-photo').href=path;$('flow').src=path;
+ $('flow').alt=ok?'Queue commit is a child of the workflow after the second agent.':'Queue commit occurs inside the first rejected output process.';
+ $('flow-line').textContent=ok?'After the fix, queue.add is a child of the workflow. Both functions ran. Only the approved result reached SQLite.':'The first output function returned successfully, but its outer validator rejected patch 1. The queue marker sits inside the rejected run. The second insert was ignored.';
+}
+function view(mode){
+ current=mode;
+ const state=single(mode),ready=state.score.exact===1;
+ choice('mode',mode);choice('card',mode);
+ $('ticket').dataset.correct=String(ready);
+ $('state').textContent=ready?'✓  Match':(mode==='key'?'×  Wrong patch':'×  Extra row');
+ $('accepted').textContent=list([state.accepted]);$('written').textContent=list(state.written);
+ $('handoffs').replaceChildren();
+ state.mapped.forEach((m,i)=>{
+   const v=make($('handoffs'),'div',null,'hop');
+   make(v,'span',i+1,'index');const side=make(v,'div');
+   make(side,'h4',i?'After swap':'First review');make(side,'small','Chose position '+state.raw[i]);
+   make(v,'code','Patch '+codes[m],'origin');
+   make(v,'span',i?'✓ Passed':'× Rejected',i?'kind':'kind no');
+ });
+ $('story').textContent=promptText[mode];
+ $('move').querySelector('span').textContent=ready?'Write early':'Move the write';
+ $('move').setAttribute('aria-pressed',String(ready));
+ const cmd=mode==='inside'?'INSERT INTO':'INSERT OR IGNORE INTO';
+ $('sql').textContent=(mode==='after'?'-- After approval':'-- Inside the output function')+'\n'+cmd+' work\n  (job, lane) VALUES (?, ?);\n\nSELECT lane FROM work\nORDER BY rowid;';
+ $('where').textContent='Recorded · '+names[mode];
+ operations(doc.events[mode]);$('dbResult').textContent='SQLite rows  '+list(state.written);
+ if(localRun)showSql(localRun);
+ if(mode!=='inside')flow(mode);
+}
+function showSql(rows){
+ const index=doc.rows.indexOf(single(current)),v=rows.length===1?rows[0]:rows[index];
+ $('where').textContent='SQLite '+v.version+' · This browser';operations(v.events);
+ $('dbResult').textContent='Read back  '+list(v.written)+'  ·  matches Python';
+}
+function runDb(all){
+ const mode=current;const count=++serial;
+ const expected=all?doc.rows:[single(current)];
+ for(const b of [$('exec'),$('all')])b.disabled=true;
+ $('everything').textContent=all?'Running all three policies on both schedules…':'Opening SQLite locally…';
+ function done(){
+   for(const b of [$('exec'),$('all')])b.disabled=false;
+   clearTimeout(alarm)
+ }
+ function fail(message){
+   if(count!==serial)return;done();workerRef?.terminate();workerRef=null;
+   $('everything').textContent=message||'Local SQLite was unavailable. The recorded results are still here. Retry or use the offline kit.'
+ }
+ try{
+   if(!workerRef)workerRef=new Worker('try/queue-worker.js');
+   workerRef.onmessage=ev=>{
+    if(ev.data.request!==count||serial!==count)return;
+    const answer=ev.data.rows;if(!answer||answer.length!==expected.length)return fail();
+    const ok=answer.every((v,i)=>expected[i].accepted===v.accepted&&JSON.stringify(expected[i].written)===JSON.stringify(v.written));
+    if(!ok)return fail('The browser result differs from the record. Inspect the kit before drawing conclusions.');
+    done();
+    if(all){localRun=answer;showSql(answer)}
+    else if(mode===current)showSql(answer);
+    $('everything').textContent=all?'198 / 198 matched · 33 issues × 2 review orders × 3 insert policies.':'Verified '+names[mode]+' · one new database opened and checked.';
+   };
+   workerRef.onerror=()=>fail();
+   alarm=setTimeout(()=>fail(),45000);
+   workerRef.postMessage({request:count,rows:expected.map(({mode,eligible,mapped})=>({mode,eligible,mapped}))});
+ }catch(e){fail()}
+}
+$('exec').onclick=()=>runDb(false);
+$('all').onclick=()=>runDb(true);
+$('move').onclick=()=>view(current==='after'?'key':'after');
+for(const e of by('[data-mode]'))e.onclick=()=>view(e.dataset.mode);
+for(const e of by('[data-flow]'))e.onclick=()=>flow(e.dataset.flow);
+for(const item of doc.votes){
+ const el=make($('model-choices'),'div',null,'call-record');
+ make(el,'span',item.role);make(el,'code',item.raw+' → '+item.patch);
+ make(el,'span',item.tokens.toLocaleString('en-US')+' tokens');
+}
+function panel(m){return doc.rows.filter(q=>q.mode===m&&q.order===second)}
+function issueName(k){
+ const cut=k.split('__')[1],at=cut.lastIndexOf('-');
+ return cut.slice(0,at)+' #'+cut.slice(at+1)
+}
+function inspect(){
+ let host=$('issue-data');host.replaceChildren();
+ let row=panel('key').find(z=>z.id===focus);
+ if(!row){make(host,'p','No case in this group lost an approved set. Try the reversed review order.');return}
+ let grid=make(host,'div',null,'issue-info'),a=make(grid,'div'),b=make(grid,'div');
+ let group=(host,title,val)=>{let q=make(host,'div',null,'case-line');make(q,'b',title);make(q,'span',val)};
+ group(a,'Chosen positions',row.raw.join(' → '));
+ group(a,'Stable patch numbers',explain(row.mapped).join(' → '));
+ group(a,'Approved ticket',row.accepted?list([row.accepted]):'Hold');
+ for(const m of modes)group(b,names[m]+' · rows',list(panel(m).find(q=>q.id===focus).written));
+ const link=make(host,'a','Original maintenance issue ↗');link.href=doc.urls[focus];link.rel='noopener';link.target='_blank';
+}
+function filter(){
+ choice('filter',slice);
+ const group=panel('key').filter(r=>slice==='all'||(slice==='lost'?r.score.lost:!r.score.exact));
+ $('case-count').textContent=group.length+' of 33';
+ $('issue').replaceChildren();$('issue').disabled=!group.length;
+ for(const entry of group){
+  const op=make($('issue'),'option',issueName(entry.name)+' · '+entry.id);op.value=String(entry.id)
+ }
+ if(!group.some(q=>q.id===focus))focus=group[0]?.id||9525933;
+ $('issue').value=String(focus);inspect();
+}
+function totals(){
+ choice('order',second);
+ const grid=$('outcome'),titles=by('#outcome thead th').map(n=>n.textContent),tbody=grid.tBodies[0];
+ tbody.replaceChildren();
+ for(const mode of modes){
+  const set=panel(mode);
+  const sum=k=>set.reduce((r,x)=>r+x.score[k],0);
+  const tr=make(tbody,'tr');make(tr,'th',names[mode]).scope='row';
+  const vals=[sum('exact')+' / 33',sum('unwanted'),sum('lost'),sum('held')];
+  vals.forEach((v,i)=>{let cell=make(tr,'td',v);cell.dataset.title=titles[i+1];cell.dataset.alert=String((i===1||i===2)&&Number(v)>0)});
+ }
+ $('takeaway').textContent=second==='second'?'After a swap, two second opinions qualified where the original choice failed. With a key alone, the rejected choices had already claimed both slots.':'With the same order repeated, no approved sets were displaced. The key still kept twelve tickets that should have stayed on hold.';
+ filter();
+}
+for(const b of by('[data-order]'))b.onclick=()=>{second=b.dataset.order;totals()};
+for(const b of by('[data-filter]'))b.onclick=()=>{slice=b.dataset.filter;filter()};
+$('issue').onchange=()=>{focus=Number($('issue').value);inspect()};
+function spot(n){
+ readId=n;
+ for(const b of by('#dots button'))b.setAttribute('aria-pressed',String(Number(b.dataset.job)===n));
+ const row=doc.query[when].find(v=>v.job===readId);
+ const h=$('audit-item');h.replaceChildren();make(h,'b','Job '+n);
+ let name=k=>['Hold','Patch 1','Patch 2','Both patches'][k];
+ let msg=row.state==='unknown'?'No row returned. Wait for evidence before drawing a conclusion.':'Approved · '+name(row.accepted)+'　/　Commit marker · '+(row.observed===null?'none':name(row.observed));
+ make(h,'span',msg)
+}
+function displayWindow(){
+ choice('window',when);
+ const group=doc.query[when];
+ let amount=s=>group.filter(z=>z.state===s).length;
+ $('read-state').textContent=amount('consistent')+' consistent   /   '+amount('investigate')+' conflicts   /   '+amount('unknown')+' unknown';
+ const map=$('dots');map.replaceChildren();
+ for(const entry of group){
+  const marker={consistent:'✓',investigate:'×',unknown:'?'}[entry.state];
+  let b=make(map,'button',marker);b.dataset.result=entry.state;b.dataset.job=String(entry.job);
+  b.setAttribute('aria-label','Job '+entry.job+' · '+entry.state);b.title='Job '+entry.job+' · '+entry.state;b.type='button';
+  b.onclick=()=>spot(entry.job)
+ }
+ spot(readId);
+}
+for(const b of by('[data-window]'))b.onclick=()=>{when=b.dataset.window;displayWindow()};
+view('key');totals();displayWindow();
+</script>
+</body></html>

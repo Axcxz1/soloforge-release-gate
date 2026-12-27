@@ -1,0 +1,86 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.000
+I added a unique key to a replay queue. The rejected patch took the only slot.
+
+00:00:06.000 --> 00:00:12.000
+My first clue came from a separate live run. I could see open_case.
+
+00:00:12.000 --> 00:00:15.500
+The final output function ran two examples and a test suite.
+
+00:00:15.500 --> 00:00:19.000
+Pydantic AI processes it separately from ordinary tools.
+
+00:00:19.000 --> 00:00:23.000
+It compared two patches for a Django issue. Both had passed the first test.
+
+00:00:23.000 --> 00:00:26.500
+Three independent reviews took 43.27 seconds.
+
+00:00:26.500 --> 00:00:33.500
+The reviewer always chose A. Only patch 2 passed the remaining checks.
+
+00:00:33.500 --> 00:00:37.000
+I replayed the choices through Pydantic AI and SQLite.
+
+00:00:37.000 --> 00:00:41.000
+The live agent had no queue. This experiment used a temporary one.
+
+00:00:41.000 --> 00:00:48.000
+With no unique key, both replies left tickets. Only the second one belonged.
+
+00:00:48.000 --> 00:00:51.000
+I reran the inserts with a unique key.
+
+00:00:51.000 --> 00:00:55.500
+Patch 1 arrived first. SQLite ignored patch 2.
+
+00:00:55.500 --> 00:00:59.000
+The marker sits inside the first output function.
+
+00:00:59.000 --> 00:01:03.500
+The function had already committed when its parent rejected the result.
+
+00:01:03.500 --> 00:01:06.500
+Now the function only nominates a patch.
+
+00:01:06.500 --> 00:01:11.000
+The workflow writes after the validator approves it.
+
+00:01:11.000 --> 00:01:17.000
+In both runs, 45 successful chats. The same 23 approvals and 22 rejections.
+
+00:01:17.000 --> 00:01:21.000
+I compared the approved ID with the ID recorded after each write.
+
+00:01:21.000 --> 00:01:24.500
+Two disagreements were invisible to row counts.
+
+00:01:24.500 --> 00:01:28.500
+The key alone cut wrong tickets from 22 to 12. Two approvals were lost.
+
+00:01:28.500 --> 00:01:32.500
+After the move, all 23 approvals arrived. Ten holds stayed empty.
+
+00:01:32.500 --> 00:01:38.500
+No approvals were displaced in this control. The key still left 12 unwanted tickets.
+
+00:01:38.500 --> 00:01:44.500
+The small print said estimated from one match. The full trace had a single commit marker.
+
+00:01:44.500 --> 00:01:48.500
+Only 31 jobs appeared on my first check. I left two unknown.
+
+00:01:48.500 --> 00:01:52.500
+All 33 appeared on a later read. I checked SQLite separately.
+
+00:01:52.500 --> 00:01:56.000
+Your browser can check all 198 combinations locally.
+
+00:01:56.000 --> 00:02:00.000
+The receipts measure delivery. The model’s choices stay fixed.
+
+00:02:00.000 --> 00:02:05.000
+One approval. One matching row.
+
