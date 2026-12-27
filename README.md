@@ -1,4 +1,39 @@
-# SoloForge · Move the 9
+# SoloForge · The wrong patch
+
+**[Try it in the browser](https://axcxz1.github.io/soloforge-release-gate/hold.html)** · [Watch the 2-minute film](https://axcxz1.github.io/soloforge-release-gate/hold.mp4) · [Compare real Sentry readbacks](https://axcxz1.github.io/soloforge-release-gate/hold.html#receipts) · [Get the evidence](https://axcxz1.github.io/soloforge-release-gate/live-review.zip)
+
+A reviewer picked A, got a rejection and switched to B. One unique key kept A in SQLite. A successful agent run can still leave its rejected answer in the queue.
+
+I used a local Qwen model with native function calls, Pydantic AI and Sentry Agent Tracing. The agent read public code excerpts. A validator checked each nomination against its archived SWE-bench result. I ran three isolated queue policies inside each live review. No submitted patch was executed and no ticket went to a maintainer.
+
+1. [Move the write](https://axcxz1.github.io/soloforge-release-gate/hold.html#ticket) and see which patch survives.
+2. [Follow the call](https://axcxz1.github.io/soloforge-release-gate/hold.html#source) from the AI timeline to the output function in the full waterfall.
+3. [Reopen the queues](https://axcxz1.github.io/soloforge-release-gate/hold.html#runs) for 32 reviews of 16 issues. The early key left 9 wrong patches and 4 tickets on holds. The late queue delivered all 27 approvals and left all 5 holds empty.
+4. [Compare a simpler rule](https://axcxz1.github.io/soloforge-release-gate/hold.html#cost). Dropping the model retry reproduced every decision on that sample. With a fixed source order, checking the other option when needed found one more approval with the same 44 reads.
+5. [Check a separate set of 30 tasks](https://axcxz1.github.io/soloforge-release-gate/hold.html#later). The last 18 were a test of a secondary prediction. All 30 stay visible, including the stronger fixed-source result.
+
+## Run the handoff locally
+
+From the repository root, with Python 3.11 or newer, run
+
+```sh
+python -m zipfile -e live-review.zip .
+cd live-review
+python verify_all.py
+cd native
+python detect.py
+uv run recheck.py
+```
+
+The Python checks use the standard library. The final replay uses uv to install pinned dependencies. No model or Sentry login is needed. The [source guide](examples/hold/README.md) explains the scripts and [method notes](examples/hold/METHOD.md) describe assumptions and failure cases.
+
+![Sentry Explore for 64 database rechecks. Early insertion leaves 13 incorrect deliveries. Late insertion preserves all 32 decisions.](proof/hold-receipts.jpg)
+
+## Earlier studies
+
+The earlier [queue replay](https://axcxz1.github.io/soloforge-release-gate/queue.html) helped motivate the live review. Other examples below use different workloads. Their numbers stay separate.
+
+### Move the 9
 
 A repair passed seven upstream tests. Moving one digit exposed a regression. The agent had also proposed a working fix, but my checker refused to test it.
 

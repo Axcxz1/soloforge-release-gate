@@ -1,0 +1,30 @@
+--- app/workflow.py
++++ reviewed.py
+@@ -62,7 +62,7 @@
+     if saved:
+         with measure('handoff.'+mode,'Ticket committed',lane=num):pass
+     return saved
+-async def review(card,flip,sink,grader,provide,*,observe=True,active=False,pulse=None):
++async def review(card,flip,sink,grader,provide,*,observe=True,active=False,pulse=None,interrupted=lambda n:False):
+     job=card['number'];review_id=job*2+flip
+     orientation=bool(card['flip'])^bool(flip)
+     clock=time.monotonic()
+@@ -108,8 +108,6 @@
+             assert len(shown)==1 and len(picks)<2
+             v=channel(candidate,orientation)
+             picks.append(v);orders.append(candidate)
+-            if v:
+-                record('inside',v);record('key',v)
+             return dict(id=v,display=candidate)
+         # A JSON-only model adapter puts the requested action into one typed tool call.
+         app=Agent(FunctionModel(model,model_name='codex-cli'),name='Patch review',
+@@ -123,6 +121,9 @@
+             decision=grader(n)
+             checks.append([n,decision])
+             with sdk.start_span(name='Check archived outcome',attributes={'sentry.op':'handoff.validate','check.picked':n,'check.passed':int(decision)}):
++                if not decision and interrupted(n):
++                    # The validator abstains without presenting a failed test as a reason for another model turn.
++                    return dict(id=0,display='PENDING TEST EVIDENCE')
+                 if not decision:
+                     seen.add(raw['display'])
+                     raise ModelRetry('This nomination failed its recorded checks. Review the remaining option or return HOLD.')

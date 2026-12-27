@@ -1,0 +1,83 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.000
+Patch B passed all ten checks. My queue still held the failed patch.
+
+00:00:07.000 --> 00:00:11.000
+The reviewer read two changes to an Astropy table reader.
+
+00:00:11.000 --> 00:00:15.500
+The validator looked up the original SWE-bench results for its choice.
+
+00:00:15.500 --> 00:00:20.000
+Sentry showed Qwen reading the pair. Where were the two nominations?
+
+00:00:20.000 --> 00:00:24.500
+I’d registered the nomination as a final output function in Pydantic AI.
+
+00:00:24.500 --> 00:00:29.000
+I traced the function body and its enclosing validation step separately.
+
+00:00:29.000 --> 00:00:33.500
+The first insert had committed before the validator rejected A.
+
+00:00:33.500 --> 00:00:37.500
+The agent could hold or nominate B. It chose B, and B passed.
+
+00:00:37.500 --> 00:00:41.500
+The unique key was taken. The insert for B changed no rows.
+
+00:00:41.500 --> 00:00:46.000
+I removed the key and both patches landed in the queue.
+
+00:00:46.000 --> 00:00:50.000
+Adding the key back kept only A. One record. Still wrong.
+
+00:00:50.000 --> 00:00:54.500
+In the live run, three isolated databases followed the same proposals.
+
+00:00:54.500 --> 00:00:59.000
+I reopened each one. Only the late queue stored B alone.
+
+00:00:59.000 --> 00:01:03.000
+A is source 2. B is source 1. The late queue contains only 1.
+
+00:01:03.000 --> 00:01:06.500
+I also disabled my observer. The decision stayed the same.
+
+00:01:06.500 --> 00:01:11.000
+Across 16 issues in both orders, the output function never threw.
+
+00:01:11.000 --> 00:01:15.500
+Yet 17 proposals failed validation. Four reviews exhausted both options.
+
+00:01:15.500 --> 00:01:19.500
+I filtered for a second nomination and a nonzero approval.
+
+00:01:19.500 --> 00:01:24.500
+For those nine reviews, the early queue kept the rejected patch.
+
+00:01:24.500 --> 00:01:31.500
+The same query on the late queue showed nine matching pairs.
+
+00:01:31.500 --> 00:01:35.500
+A missing span cannot prove an empty queue.
+
+00:01:35.500 --> 00:01:40.500
+All 27 approvals arrived. All five holds stayed empty with the late write.
+
+00:01:40.500 --> 00:01:45.500
+Thirteen retries consumed 23,535 tokens and 220 seconds of model time.
+
+00:01:45.500 --> 00:01:50.500
+Directly checking the remaining patch reproduced all 32 final decisions.
+
+00:01:50.500 --> 00:01:55.000
+A fixed order found 28 approvals with the same 44 lookups.
+
+00:01:55.000 --> 00:01:59.500
+This is a comparison on the same archive. No new tests ran.
+
+00:01:59.500 --> 00:02:06.500
+Wherever I use an agent, I check what the next person will actually receive.
+

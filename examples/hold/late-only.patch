@@ -1,0 +1,17 @@
+--- app/direct.py
++++ repaired.py
+@@ -1,4 +1,4 @@
+-"""Live code review, with three isolated SQLite policies following one model path.
++"""Post-study reference. Keep the original shadow DBs empty and write only after approval.
+ Never run any supplied patch. No proposal leaves its temporary databases.
+ """
+ from pathlib import Path
+@@ -91,8 +91,6 @@
+             assert len(shown)==1 and len(picks)<2
+             v=channel(candidate,orientation)
+             picks.append(v);orders.append(candidate);calls.append(['nominate',candidate])
+-            if v:
+-                record('inside',v);record('key',v)
+             return dict(id=v,display=candidate)
+         app=Agent(engine,name='Native patch review',instructions=ROLE,
+             tools=[Tool(read_pair,sequential=True)],

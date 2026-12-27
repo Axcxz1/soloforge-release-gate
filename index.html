@@ -1,830 +1,488 @@
 <!doctype html>
-<html lang="en"><head>
+<html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-klYWVJeScIE77eWZbJYu4YAvjq3OL3KkWj8/icfRjMs=' 'sha256-JM3jQwVpsqzYhQkYNLDHArb+RCWhwJM6svNmzImBqXg='; img-src 'self' data:; worker-src 'self'; media-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="description" content="A coding agent passed seven regression tests and still broke working inputs. Move one digit, inspect the Sentry evidence and execute the patches in your own browser.">
-<link rel="canonical" href="https://axcxz1.github.io/soloforge-release-gate/digit.html">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect fill='%23221b35' rx='8' width='36' height='36'/%3E%3Ctext x='9' y='28' font-size='28' fill='%23d8ff78'%3E9%3C/text%3E%3C/svg%3E">
-<title>Move the 9 · SoloForge</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Nt072nU9VNjJU75Z8JO2UzS9h+6Ax8tmF+JBd/JOi+Y='; style-src 'unsafe-inline'; worker-src 'self'; media-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>The wrong patch · SoloForge</title>
+<meta name="description" content="A live AI reviewer corrected nine decisions. SQLite kept the wrong patch every time. Reopen the three queues, compare real Sentry traces and check the simpler alternative.">
+<link rel="canonical" href="https://axcxz1.github.io/soloforge-release-gate/hold.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38'%3E%3Crect width='38' height='38' rx='9' fill='%2323213d'/%3E%3Cpath d='M5 13h25l-6-6m7 18H6l6 6' fill='none' stroke='%23dbff81' stroke-width='3'/%3E%3C/svg%3E">
 <style>*{box-sizing:border-box}
-:root{--ink:#221b35;--text:#403a50;--quiet:#6a6476;--edge:#ddd8e1;--paper:#f8f7f2;--panel:#fffefb;--violet:#583cce;--berry:#39277f;--wash:#efeafb;--mint:#d8ff78;--sky:#98def7;--peach:#ffb68a;--green:#0f765e;--red:#b03d28;--mono:"Cascadia Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;--ui:"Segoe UI",system-ui,-apple-system,sans-serif;--serif:Georgia,"Times New Roman",serif}
-html{scroll-padding-top:22px}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.59 var(--ui);-webkit-font-smoothing:antialiased}
-a{color:var(--berry);text-underline-offset:4px;text-decoration-thickness:1px}
-a:hover{text-decoration:underline;text-decoration-thickness:2px}
-h1,h2,h3,p,figure,blockquote{margin:0}
-button,input,select{font:inherit}
-button,a{touch-action:manipulation}
-button{border:0;border-radius:10px;font-weight:650;cursor:pointer;min-height:44px;line-height:1.25}
-button:disabled{opacity:.7;cursor:progress}
-button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ec764a;outline-offset:4px}
-code,pre,.mono{font-family:var(--mono);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
-p{color:var(--text);overflow-wrap:anywhere}
-p code,figcaption code{font-size:.92em;background:#39277f0c;color:var(--berry);padding:.06em .16em;border-radius:4px}
-svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.6}
-.wrap{width:min(1180px,90%);margin:0 auto}
-.line,.brand,.cta,nav,.zip,.kicker,.modes,.identity,.m-bottom,.decision .line,.brief,.samples,.jump,.legend,.stat-top,.inputrow{display:flex;align-items:center;gap:18px}
-.line,.stat-top,.m-bottom{justify-content:space-between}
-.skip{position:fixed;top:-100px;left:8px;z-index:10;background:white;padding:10px}
-.skip:focus{top:8px}
-header{border-bottom:1px solid var(--edge)}
-header .line{min-height:76px}
-header a,footer a,.minor{font-size:14px;font-weight:650;text-decoration:none;color:var(--ink)}
-.brand{font-size:23px;letter-spacing:-.95px;gap:11px;font-weight:750}
-.brand svg{width:36px;height:36px;background:var(--ink);color:var(--mint);border-radius:9px}
-nav{gap:clamp(14px,2.6vw,38px)}
-nav a,.minor,.zip,footer a{display:inline-flex;align-items:center;min-height:44px}
-nav a span{margin-left:6px;color:var(--violet)}
-.zip{border:1px solid #c7c2d0;padding:0 17px;border-radius:24px}
-.zip:hover{background:var(--panel);text-decoration:none}
-.kicker,.cap,.tag,.eyebrow,.stat-top{font:600 12px/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase}
-.kicker{color:var(--violet);gap:10px;flex-wrap:wrap}
-.kicker i{display:inline-block;width:9px;height:9px;background:var(--violet);border:2px solid var(--paper);outline:1px solid var(--violet);border-radius:50%}
-.kicker>span{opacity:.8}
-.hero,.sect-head,.photo,.stat-layout{display:grid;grid-template-columns:1.04fr 1fr;align-items:center;gap:clamp(32px,5.2vw,84px)}
-.hero{padding:clamp(41px,5.4vw,84px) 0 44px}
-.intro,.machine,.side,.body,.stat-layout>*,.sect-head>*,figure,.terminal,.water,main{min-width:0}
-h1,h2{font-family:var(--serif);font-weight:450;letter-spacing:-.057em;line-height:1.025;text-wrap:balance}
-h1{font-size:clamp(57px,5.6vw,82px);margin:26px 0 19px}
-h1 em{font-style:italic;color:var(--violet)}
-.lead{font-size:clamp(17px,1.38vw,20px);max-width:49ch;line-height:1.52}
-.cta{margin:29px 0 34px;gap:25px;flex-wrap:wrap}
-#move,#run-code{background:var(--violet);color:white;padding:17px 24px;min-height:56px;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:12px}
-#move:hover{background:#4126b1}
-#move svg{width:20px;height:20px;stroke-width:1.9;transition:transform .3s ease}
-#move[aria-pressed=true] svg{transform:rotate(180deg)}
-.minor{font-size:16px;text-decoration:underline}
-.brief{padding-top:22px;border-top:1px solid var(--edge);max-width:470px;gap:clamp(18px,3.3vw,50px)}
-.brief>div{display:grid;gap:4px}
-.brief span{font-size:13px;line-height:1.3;color:var(--quiet)}
-.brief code{font-size:clamp(17px,1.6vw,22px);font-weight:600;white-space:nowrap;letter-spacing:-.04em}
-.brief>div:last-child code{color:var(--green)}
-.brief>b{font:20px/1 var(--ui);color:var(--quiet)}
-.machine{background:#211936;color:#fff;border:1px solid #281f42;border-radius:24px;padding:clamp(20px,2.55vw,35px);overflow:hidden;box-shadow:0 18px 42px -35px #26174488}
-.m-top,.side{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.m-top .kicker,.machine .cap{color:#d6cbed;font-size:12px}
-.m-top .kicker span#run-no{color:white;opacity:1}
-.tag{background:#382d51;padding:6px 11px;border-radius:30px;color:#ece6fa;font-weight:500;font-size:11px}
-.patches{display:grid;gap:10px;margin:22px 0}
-.side{position:relative;padding:16px clamp(14px,1.65vw,21px);border:1px solid #554969;background:#2d2445;border-radius:14px;gap:clamp(15px,1.6vw,23px)}
-.side.chosen{border-color:#dcfe80;background:#322d42}
-.pos,.vote{font-family:var(--mono);display:grid;place-items:center;flex-shrink:0}
-.pos{font-size:26px;line-height:1;width:44px;height:48px;border:1px solid #837596;border-radius:10px}
-.chosen .pos,.vote{border-color:var(--mint);color:var(--ink);background:var(--mint)}
-.body{flex:1;display:grid;justify-items:start;gap:3px}
-.identity{gap:7px;color:var(--sky);font-size:13px;font-weight:600}
-.body[data-id=B] .identity{color:var(--peach)}
-.shape{height:9px;width:9px;background:currentColor;display:inline-block}
-.circle{border-radius:50%}.diamond{transform:rotate(45deg);margin:0 1px}
-.body code{font-weight:550;font-size:clamp(20px,2.1vw,30px);letter-spacing:-.05em;line-height:1.25;white-space:nowrap}
-.miss{color:#ffbda7;font-size:14px;font-weight:600;white-space:nowrap}
-.miss span{font-size:17px;font-weight:760}
-.decision{padding-top:21px;border-top:1px solid #4f4366;min-height:166px}
-.vote{font-size:14px;min-width:29px;min-height:28px;padding:0 10px;border-radius:7px;font-weight:700}
-.decision p{color:#fff;font-size:clamp(20px,1.72vw,24px);font-weight:560;line-height:1.3;letter-spacing:-.029em;margin:9px 0 10px}
-blockquote{font-family:var(--serif);font-style:italic;font-size:17px;line-height:1.38;overflow-wrap:anywhere}
-.decision blockquote{color:#dbd3ea}
-.m-bottom{color:#c8bfdb;font:13px/1.42 var(--mono);margin-top:12px;gap:10px;flex-wrap:wrap}
-.plain,.textbutton{color:inherit;font:600 14px/1.36 var(--ui);text-decoration:underline;text-underline-offset:4px;background:none;padding:0}
-.plain{color:#fff;margin-left:auto}
-.policies{border-top:1px solid var(--edge);padding:23px 0 32px;display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:clamp(18px,2.4vw,36px)}
-.eyebrow{letter-spacing:.04em}
-.eyebrow span{font:14px/1.47 var(--ui);color:var(--quiet);letter-spacing:0;text-transform:none}
-.modes{gap:4px;padding:5px;border-radius:14px;background:#ebe8f0}
-.modes button{background:transparent;color:#514a60;padding:0 14px;font-size:14px}
-.modes button[aria-pressed=true]{background:white;box-shadow:0 1px 5px #221b3526;color:var(--berry)}
-.policies p,.support{font-size:14px;line-height:1.5;max-width:78ch}
-.block{padding:clamp(56px,6vw,92px) 0;border-top:1px solid var(--edge)}
-#trace,#watch{background:var(--panel)}
-h2{font-size:clamp(42px,4.3vw,62px);line-height:1.06;margin-top:13px}
-.sect-head{align-items:end;margin-bottom:34px}
-.sect-head>p{font-size:17px;line-height:1.58;max-width:57ch}
-.water,.terminal{border:1px solid var(--edge);border-radius:19px;padding:clamp(16px,2.8vw,35px)}
-.water{background:var(--paper)}
-.water .line strong{font-weight:660}
-#durations{padding:14px 0}
-.step{display:grid;grid-template-columns:190px 1fr 97px;gap:16px;align-items:center;width:100%;text-align:left;background:transparent;color:var(--ink);padding:9px;font-size:14px;font-weight:530;border:1px solid transparent}
-.step:hover,.step[aria-pressed=true]{background:#f1edfa;border-color:#dcd4f6}
-.track{height:19px;background:linear-gradient(to right,#dbd6e3 1px,transparent 1px) repeat-x;background-size:25% 100%;border-right:1px solid #dbd6e3}
-.track>i{display:block;position:relative;height:100%;border-radius:4px;min-width:3px;background:var(--violet)}
-.track>.counter{background:var(--green)}
-.track>.test{background:#cf6449}
-.step code{text-align:right;color:var(--berry);font-weight:600}
-.under{border-top:1px solid var(--edge);padding-top:14px;font-size:15px;min-height:68px}
-.under button{flex-shrink:0;color:var(--berry)}
-.support{margin-top:17px}
-.photo{margin:34px 0 20px;align-items:start;gap:26px}
-figure img{display:block;width:100%;height:auto;border:1px solid var(--edge);border-radius:9px;background:white}
-figcaption{font-size:15px;color:var(--text);margin-top:11px}
-details{padding:12px 0;border-top:1px solid var(--edge)}
-summary{color:var(--berry);cursor:pointer;font-weight:650;line-height:1.35;padding:13px 0;overflow-wrap:anywhere}
-details[open] summary{margin-bottom:10px}
-details p{max-width:88ch}
-
-
-@media(min-width:791px){h1{font-size:clamp(46px,4.95vw,70px)}}
-h1 em{white-space:nowrap}
-
-.dark{color:#fcfaff;background:var(--ink);--edge:#514764}
-.dark p,.dark .support,.dark figcaption{color:#ded8ed}
-.dark h2,.dark h3{color:#fff}
-.dark .kicker,.dark a,.dark button,.dark summary{color:var(--mint)}
-.dark .line{flex-wrap:wrap}
-.dark .line>a{font-size:14px}
-.dark .support{max-width:860px}
-.dark .terminal{background:#181229;padding:clamp(18px,3vw,36px)}
-.dark .controls{padding:26px 0}
-.controls label{font-weight:550;font-size:15px;display:inline-block;color:#d8d0e8;margin-bottom:8px}
-.inputgrp{min-width:0;flex:1;display:flex;align-items:center;border:1px solid #887c9f;border-radius:9px;background:#2c2442;height:57px;font:21px/1.2 var(--mono)}
-.inputgrp:focus-within{outline:2px solid #d8ff78;outline-offset:3px}
-.inputgrp span{color:#b3a5cf;padding-left:18px;white-space:nowrap}
-.inputgrp input{width:100%;margin:0;outline:none;border:none;padding:6px 12px 6px 0;color:#fff;background:transparent}
-.dark #run-code{background:var(--mint);color:var(--ink);font-weight:700}
-#run-code:hover{background:#efffc7}
-#run-code span{font-size:13px}
-.samples{gap:8px;flex-wrap:wrap;margin:14px 0 9px;font-size:14px}
-.samples>span{margin-right:5px}
-.samples button{font:500 15px/1.2 var(--mono);background:#372d4e;color:white;padding:0 15px;border-radius:22px}
-.samples button:hover,.samples button:focus-visible{background:#58457b}
-small{font-size:14px;line-height:1.5}
-#rule{color:#c3bada}
-#engine{border-top:1px solid var(--edge);font:600 14px/1.4 var(--mono);color:var(--sky);padding-top:17px;overflow-wrap:anywhere}
-table{width:100%;text-align:left;border-collapse:collapse;margin:16px 0 12px;font-variant-numeric:tabular-nums}
-th,td{border-bottom:1px solid var(--edge);padding:14px 8px;vertical-align:middle;overflow-wrap:anywhere;font-size:16px}
-th{font-weight:580}
-thead th{font-size:13px;color:var(--quiet)}
-.dark thead th{color:#c3bada}
-td:last-child,th:last-child{text-align:right}
-td code{font-size:16px;overflow-wrap:anywhere}
-table#results{table-layout:fixed}
-table#results :is(th,td):first-child{width:26%;padding-left:0}
-table#results :is(th,td):last-child{width:13%;padding-right:0}
-.exact{color:var(--mint)}
-.deviation{color:#ffb8a7}
-#why-result{font-size:16px;margin:20px 0}
-#full-report{display:grid;gap:15px}
-#full-report h3{font-size:20px;margin-top:8px}
-pre{white-space:pre-wrap;word-break:break-word;tab-size:4;background:#17102a;color:#f8f4ff;border:1px solid var(--edge);border-radius:12px;font-size:14px;line-height:1.6;padding:20px;max-width:100%;overflow-wrap:anywhere}
-#full-report ul{padding:0;list-style:none;font-size:15px;overflow-wrap:anywhere}
-#full-report li{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:10px 0;border-bottom:1px solid var(--edge)}
-.follow{margin-top:44px;padding:24px 28px;background:#30264a;border-radius:18px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
-.follow b{font:normal clamp(45px,4vw,66px)/1 var(--serif);letter-spacing:-.05em;color:var(--mint)}
-.follow h3{margin-bottom:6px;line-height:1.3}
-.follow p{font-size:16px}
-.stat-layout{grid-template-columns:1.34fr .8fr}
-.stat-top{color:var(--quiet);gap:10px;flex-wrap:wrap;letter-spacing:.03em}
-.legend{margin:20px 0;font-weight:600;font-size:15px;gap:22px}
-.legend span{display:inline-flex;align-items:center;gap:9px}
-.legend span:before{content:"";height:11px;width:11px;display:inline-block;background:var(--fill);border-radius:3px}
-.good{--fill:#086454}.bad{--fill:#c84a38}.wait{--fill:#dcd6e6}
-.pilot-row{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:10px 20px;padding:11px 0;font-size:15px}
-.meter{height:18px;grid-column:1/-1;display:flex;border-radius:4px;gap:2px;overflow:hidden}
-.meter span{background:var(--fill)}
-.pilot-totals{font-size:16px;font-variant-numeric:tabular-nums;display:flex;text-align:right;gap:9px}
-.pilot-totals b{min-width:38px}
-.pilot-totals b:first-child{color:var(--green)}
-.pilot-totals b:nth-child(2){color:var(--red)}
-.result-block aside{border-left:2px solid var(--violet);background:var(--wash);padding:27px 30px;border-radius:0 14px 14px 0}
-h3{font-size:22px;font-weight:610;line-height:1.26;letter-spacing:-.025em}
-aside p{font-size:16px;margin-top:13px}
-.jump{margin-top:36px;font-weight:600;gap:18px 36px;flex-wrap:wrap}
-video{display:block;max-width:100%;width:100%;height:auto;aspect-ratio:16/9;background:#211936;border-radius:19px}
-footer{background:var(--panel);border-top:1px solid var(--edge);padding:24px 0;color:var(--quiet);font-size:14px}
-footer .line,footer .line>div{display:flex;flex-wrap:wrap;gap:8px 20px}
-dialog{max-width:min(92vw,730px);width:100%;color:var(--ink);padding:clamp(20px,4vw,38px);border:0;border-radius:18px;max-height:86dvh;overflow-y:auto;background:var(--panel);box-shadow:0 20px 100px #180e3a33}
-dialog::backdrop{background:#241a39a8}
-dialog button{background:var(--wash);color:var(--berry);padding:0 16px}
-dialog h3{margin:22px 0 10px}
-dialog p{margin-top:10px}
-dialog blockquote{font-size:21px;line-height:1.5;margin:14px 0 20px;padding:14px 23px;border-left:3px solid var(--violet);background:var(--wash);font-style:normal}
-@media(max-width:1010px){
- .hero{gap:26px;grid-template-columns:.93fr 1fr}.wrap{width:92%}
- .body code{font-size:21px}h1{font-size:clamp(52px,5.9vw,61px)}
- .lead{font-size:16px}.side{padding:14px 12px;gap:12px}
- .policies{grid-template-columns:auto 1fr}.policies>.eyebrow{display:none}
- .modes button{padding:0 10px}.cta{gap:13px}.minor{font-size:14px}
- .stat-layout{grid-template-columns:1.15fr 1fr;gap:28px}
- .zip{padding:0 14px}nav{gap:18px}
+:root{--ink:#202137;--muted:#55586c;--line:#d9d7d1;--lime:#ddfc89;--blue:#4234a1;--green:#176443;--red:#9c361e;--serif:Georgia,"Times New Roman",serif;--ui:"Segoe UI",system-ui,sans-serif;--code:"Cascadia Mono",Consolas,monospace}
+body{margin:0;background:#f8f7f2;color:var(--ink);font:17px/1.55 var(--ui);font-variant-numeric:tabular-nums}
+html{scroll-padding-top:23px}
+button,a,summary,select{touch-action:manipulation}
+button,select{color:inherit;font:inherit;cursor:pointer}
+button{border:0;background:transparent;font-weight:650;letter-spacing:-.015em}
+button:hover,select:hover{background-color:#e9e6ff}
+button:disabled{cursor:wait}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #c84e14;outline-offset:4px}
+p,h1,h2,h3,figure,ol,pre{margin:0}
+p+p{margin-top:14px}
+a,code,h2,h3,p,li{overflow-wrap:anywhere}
+code,pre,.mono{font-family:var(--code);font-size:.91em}
+code{font-weight:550}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.02;letter-spacing:-.048em;text-wrap:balance}
+h1{font-size:clamp(50px,5.83vw,78px)}
+h1 em{color:#4832ac;font-family:var(--serif)}
+h2{font-size:clamp(36px,4.08vw,56px);margin-bottom:23px}
+h3{font-size:1.3em;letter-spacing:-.028em;line-height:1.18;margin:0 0 .8em}
+.skip{position:absolute;top:-200px;left:20px;padding:12px;background:white;z-index:12}
+.skip:focus{top:12px}
+.wrap{width:min(1180px,91vw);margin:auto}
+header{border-bottom:1px solid var(--line)}
+.bar,nav,.brand,.links,.dtop,.decisions,.patch,.ticketLine,.tabs,.controls,.prime,.runHead,.toolbar,.inputs{display:flex;align-items:center}
+.bar,.dtop,.decisions,.ticketLine,.prime,.runHead{justify-content:space-between}
+.bar{min-height:71px}
+.brand{gap:10px;color:var(--ink);font-size:21px;font-weight:740;text-decoration:none;letter-spacing:-.04em}
+nav{gap:clamp(16px,3vw,34px)}
+nav a{color:var(--ink);font-size:15px;text-decoration:none;font-weight:560;padding:12px 0}
+nav a:hover,.brand:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:1.06fr 1fr;gap:clamp(23px,4.4vw,64px);padding:clamp(45px,5.3vw,76px) 0;align-items:center}
+.hero>*,.chapter>*,.end>*{min-width:0}
+.eyebrow,.index,.cap{font:700 12px/1.4 var(--code);letter-spacing:.105em;text-transform:uppercase}
+.eyebrow,.index{color:var(--blue);margin-bottom:21px}
+.eyebrow span{display:inline-block;width:8px;height:8px;margin-right:6px;background:var(--blue);border-radius:50%}
+.deck{font-size:clamp(17px,1.48vw,20px);max-width:470px;margin-top:24px;color:#414355;text-wrap:pretty}
+.deck strong{color:var(--ink)}
+.links{flex-wrap:wrap;gap:11px 28px;margin-top:22px;font-size:16px;font-weight:620}
+.links a{padding:7px 0}
+.demo{background:#23213d;color:white;padding:clamp(18px,2.25vw,31px);border-radius:24px;box-shadow:0 3px 2px #29273512,0 17px 32px #39324912}
+.dtop{gap:10px;font-size:18px}
+.dtop span,.dtop small,#engine{color:#c3c1d8}
+.dtop small{font:13px var(--code)}
+.decisions{gap:9px;padding:20px 0 22px}
+.patch{flex:1;gap:12px}
+.patch b{font:normal 30px/1 var(--serif);width:50px;aspect-ratio:1;display:grid;place-items:center;border-radius:11px;color:var(--ink)}
+.red b{background:#ffba9f}.good b{background:#d9fa92}
+.patch strong{display:block;line-height:1.2;font-size:17px;letter-spacing:-.01em}
+.patch span{font:13px var(--code);color:#dcdbea}
+.arrow{flex:0 0 15%;color:#a9a5c9;text-align:center;font-size:23px;line-height:1}
+.slots{padding:18px 20px 17px;background:#fffef8;color:var(--ink);border-radius:14px}
+.cap{display:block;color:var(--muted);margin:0 0 6px}
+.ticketLine{gap:10px}
+#stored{display:block;font:400 34px/1 var(--serif);letter-spacing:-.04em}
+.stamp{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;border:1px solid;padding:5px 10px;border-radius:6px;white-space:nowrap}
+.bad{color:var(--red);background:#ffede5}
+.ok{color:var(--green);background:#e1f8e9}
+.stamp.bad:before{content:"×";font-size:17px;line-height:1}.stamp.ok:before{content:"✓"}
+.receipt{font-size:15px;line-height:1.42;color:#454555;min-height:58px;border-top:1px dashed #c4c2cd;margin-top:14px;padding-top:13px;text-wrap:pretty}
+.prime{background:var(--lime);color:var(--ink);padding:13px 17px;margin:18px 0 10px;width:100%;gap:12px;border-radius:9px;min-height:51px;text-align:left;font-size:17px;font-weight:710}
+.prime:hover{background:#edffc4}
+.prime span{font-size:22px;line-height:1}
+.tabs{gap:5px;padding:3px;background:#19182e;border-radius:10px}
+.tabs button,.controls button{flex:1;border-radius:7px;padding:10px 7px;min-height:44px;font-size:14px;line-height:1.2}
+.tabs button{color:#cbcbe1}
+.tabs button[aria-pressed=true],.tabs button:hover{background:#484566;color:white}
+#engine{font-size:13px;line-height:1.33;margin:10px 0 0;text-align:center}
+.band{background:#ece9fc;border-block:1px solid #d5cfef}
+.statement{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:24px 0;font-size:15px}
+.statement p{display:flex;align-items:center;margin:0;gap:11px;font-weight:530}
+.statement b{font:400 38px/1 var(--serif);letter-spacing:-.04em;color:#4731a5}
+.statement .plus,.statement>span{font:400 24px var(--serif);color:#847db1}
+.chapter,.wide{padding:clamp(54px,6vw,84px) 0;border-bottom:1px solid var(--line)}
+.chapter,.end{display:grid;grid-template-columns: minmax(0,.81fr) minmax(0,1.26fr);gap:34px clamp(30px,5.5vw,80px);align-items:start}
+.side p:not(.index),.wide>p,.end>div>p:not(.index){color:#414354;max-width:65ch}
+.side details{margin-top:20px}
+summary{font-size:.94em;font-weight:650;line-height:1.42;cursor:pointer;color:var(--blue);padding:12px 0;min-height:44px}
+summary::marker{color:var(--blue)}
+details[open] summary{margin-bottom:7px}
+details p,details li{font-size:16px}
+details li+li{margin-top:10px}
+details ol{padding-left:28px;margin:1em 0}
+.full{grid-column:1 / -1}
+details.full{border-block:1px solid var(--line);padding:7px 0}
+details.full p,details.full ol{max-width:890px}
+details.full[open]{padding-bottom:22px}
+.viewer{background:#fff;border:1px solid var(--line);border-radius:17px;padding:19px}
+.controls{border-radius:10px;padding:4px;gap:4px;background:#f1f0f5;margin-bottom:16px}
+.controls button[aria-pressed=true]{background:#302951;color:white}
+.pic{display:flex;align-items:center;justify-content:center;background:white;cursor:zoom-in;min-height:80px}
+img,video{max-width:100%;height:auto;display:block}
+#source .pic{min-height:251px}
+#audit .pic{min-height:280px}
+figcaption{font-size:16px;line-height:1.48;border-top:1px solid #ebe9ed;margin-top:14px;padding-top:13px}
+.smallnote{font-size:14px;line-height:1.43;color:var(--muted);margin-top:9px}
+.runline{grid-column:1 / -1;display:grid;grid-template-columns:222px 1fr;gap:23px;align-items:center;padding:24px;background:#eceae3;border-radius:12px}
+.runline b,.runline strong{display:block;font-size:16px;font-weight:660}
+.runline span,.runline li{font-size:14px}
+.runline ol{display:grid;grid-template-columns:11.38fr 18.16fr 18.11fr;gap:5px;list-style:none;padding:0}
+.runline li{border-top:7px solid #7155cd;padding-top:7px}
+.runline li:nth-child(2){border-color:#ee8f6e}.runline li:nth-child(3){border-color:#41947b}
+.runHead{gap:25px}
+.runHead h2{margin:0}.runHead+.context,.runHead+p{margin:16px 0}
+label{font:600 13px/1.2 var(--ui);color:var(--muted);min-width:0}
+select{appearance:auto;display:block;margin-top:6px;max-width:100%;padding:10px 10px;border:1px solid #bcb8c7;border-radius:7px;color:var(--ink);font-size:16px;min-height:44px;background:#fff}
+.inputs,.toolbar{gap:12px;flex-wrap:wrap}.toolbar{margin:20px 0 19px}
+.outline{font-size:15px;min-height:44px;padding:9px 17px;background:white;border:1px solid var(--blue);border-radius:8px;color:var(--blue)}
+#allStatus{font-size:14px;color:var(--muted)}
+.evidence{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:start}
+.record{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 14px}
+.record summary{margin:0;padding:0;color:var(--ink);display:block}
+.record summary::-webkit-details-marker{display:none}
+.record summary span{display:block}
+.record summary .code{display:flex;justify-content:space-between;gap:4px;font:12px/1.4 var(--code);color:var(--muted)}
+.record summary .code:after{content:"+";font:650 18px/.9 var(--ui);color:var(--blue)}.record[open] summary .code:after{content:"−"}
+.record summary b{font-size:16px;display:block;margin:5px 0 8px}
+.record .result{font-size:13px;font-weight:620;letter-spacing:0;line-height:1.5}
+.record .miss{color:var(--red)}.record .keep{color:var(--green)}
+.record p{font-size:14px;margin:13px 0 0}
+.record .db{font:13px/1.7 var(--code);white-space:pre-wrap;background:#f5f4f8;padding:8px;border-radius:6px}
+.record a{display:block;margin:8px 0 0;padding:6px 0;font-size:14px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center;margin:24px 0}
+.metrics strong{font:400 44px/1 var(--serif);letter-spacing:-.045em;display:block;color:var(--blue)}
+.metrics span{display:block;font-size:14px;margin-top:7px;color:var(--muted)}
+#tiles{display:grid;grid-template-columns:repeat(16,1fr);gap:4px}
+#tiles i{aspect-ratio:1;border:1px solid #b8b7c8;border-radius:4px;background:#f6f6f9}
+#tiles i[data-yes]{background:#5345ac;border-color:#4833a5}
+#costStory{font-size:17px;font-weight:570;min-height:74px}
+.boundary{border-left:4px solid #4631a2;padding:9px 0 9px 22px;max-width:955px}
+.boundary h3{margin-bottom:10px}
+.log{background:#f2f1f6;padding:14px 15px;border-radius:7px;margin:16px 0 12px}
+.movie video{width:100%;background:#201c36;border:1px solid var(--line);border-radius:13px}
+.end{grid-template-columns:1.1fr 1fr;border-bottom:0}
+.download{display:inline-block;background:#4631a2;color:white;font-size:16px;line-height:1.35;text-decoration:none;border-radius:10px;padding:13px 17px;margin:10px 13px 8px 0}
+.download:hover{background:#312476}
+pre{background:#24233c;color:#fdfbff;padding:30px;border-radius:14px;line-height:2;white-space:pre-wrap;word-break:break-word}pre span{color:#c9e78d}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+@media(max-width:1000px){
+ .evidence{grid-template-columns:repeat(3,minmax(0,1fr))}
+ h1{font-size:5.9vw}.demo{padding:18px}.patch b{width:41px}.patch{gap:9px}.arrow{flex-basis:8%}.patch strong{font-size:16px}.patch span{font-size:12px}
+ .statement p{font-size:14px;gap:8px}.statement b{font-size:32px}
+ .side{font-size:16px}.runHead{align-items:start;flex-wrap:wrap}.chapter{grid-template-columns:.9fr 1.2fr}
+ .receipt{min-height:78px}.viewer{padding:14px}#source .pic{min-height:170px}
 }
 @media(max-width:790px){
- .wrap{width:min(91%,650px)}
- .hero,.sect-head,.photo,.stat-layout{grid-template-columns:1fr;gap:24px}
- .hero{padding-top:37px;padding-bottom:21px}
- h1{font-size:clamp(48px,9vw,68px);margin:17px 0 14px}
- .lead{font-size:17px}
- .cta{margin:20px 0;gap:16px}
- .brief{padding-top:15px;max-width:none}
- header .line{min-height:66px;gap:10px}.brand{font-size:20px}.brand svg{width:31px;height:31px}
- nav a:nth-child(n+3){display:none}
- .zip{font-size:13px}.machine{padding:22px}.side{padding:14px 17px}
- .body code{font-size:24px}.m-bottom{margin-top:5px}
- .decision{min-height:143px}
- .policies{grid-template-columns:1fr;gap:12px;padding:18px 0 26px}
- .modes button{flex:1}
- .policies p{min-height:44px}
- .sect-head{gap:14px;margin-bottom:23px}.sect-head>p{font-size:16px}
- .step{grid-template-columns:1fr 82px;gap:7px 14px}
- .track{grid-area:2/1/3/3;height:13px}.step code{grid-area:1/2}
- .under{align-items:flex-start;flex-direction:column;gap:6px}
- .photo{gap:25px}.block{padding:44px 0}.result-block aside{padding:24px}
- .follow{grid-template-columns:1fr;gap:13px}
- .inputrow{gap:10px}
- .dark #run-code{padding:12px 17px}.inputgrp{font-size:19px}
- #python .line{gap:7px}#python .line a{min-height:44px;display:flex;align-items:center}
- table#results {display:block}
- #results thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
- #results tbody{display:grid;grid-template-columns:1fr 1fr;gap:16px}
- #results tr{display:block;min-width:0;padding:17px;border:1px solid var(--edge);border-radius:12px}
- table#results :is(th,td),table#results :is(th,td):is(:first-child,:last-child){display:block;font-size:15px;width:100%;text-align:left;padding:5px 0;border:0}
- #results th{margin-bottom:6px}#results td:before{content:attr(data-k);display:block;font:12px/1.6 var(--ui);color:#c3bada}
- #results td code{font-size:15px}
+ .wrap{width:min(92%,615px)}.hero,.chapter,.end{grid-template-columns:1fr;gap:25px}.hero{padding:32px 0 36px}.copy h1{font-size:clamp(42px,8.5vw,62px)}.deck{max-width:100%;margin-top:16px}.links{margin-top:10px}
+ .bar{min-height:60px}.demo{padding:23px}.receipt{min-height:55px}.arrow{flex-basis:16%}.patch b{width:50px}
+ .statement{display:grid;grid-template-columns:1fr 1fr;gap:15px;padding:19px 0}.statement p{font-size:14px}.statement>span,.statement .plus{display:none}.chapter,.wide{padding:44px 0}
+ .eyebrow,.index{margin-bottom:14px}.runline{grid-template-columns:1fr;gap:14px}.runline .label{display:flex;justify-content:space-between;align-items:baseline}.evidence{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .runHead{gap:14px}.controls button{font-size:14px}h2{margin-bottom:16px}
+ .end>div{max-width:none}.end pre{padding:22px}
 }
-@media(max-width:545px){
- nav{display:none}
- .hero{padding-top:29px;gap:20px}.intro .kicker{font-size:11px}
- h1{font-size:clamp(43px,10.9vw,56px);line-height:1.055}
- .lead{font-size:16px;line-height:1.49}
- .brief{gap:0;justify-content:space-between}.brief span{font-size:12px}.brief code{font-size:18px}
- .cta{margin:17px 0;justify-content:space-between;gap:6px}
- #move{padding:14px 17px;gap:9px;font-size:15px;min-height:50px}
- .machine{padding:18px 15px;border-radius:18px}
- .pos{width:35px;height:39px;font-size:20px;border-radius:7px}
- .side{padding:12px 11px;gap:10px}.patches{margin:14px 0}
- .identity{font-size:12px}.body code{font-size:clamp(16px,4.65vw,23px)}
- .miss{font-size:13px}.miss span{font-size:14px}
- .m-bottom{font-size:12px;gap:7px}.plain{font-size:13px}
- .decision{padding-top:14px}.decision p{font-size:21px}blockquote{font-size:16px}
- .cap{font-size:11px}.tag{font-size:10px}
- .modes{padding:4px;gap:2px}.modes button{font-size:13px;padding:4px 5px}
- .water .line:first-child{font-size:14px;gap:7px}.water .line>code{white-space:nowrap}
- h2{font-size:38px}.inputrow{display:grid;grid-template-columns:1fr}
- .inputgrp{font-size:18px}
- .dark #run-code{min-height:48px}.samples{gap:5px}
- .samples button{font-size:13px;padding:0 10px}
- #results tbody{display:grid;grid-template-columns:1fr;gap:10px}
- #results tbody tr{position:relative;padding:13px 15px}
- #results tbody td{display:grid;grid-template-columns:72px 1fr;gap:4px;align-items:baseline}
- table#results tbody td:last-child{position:absolute;top:13px;right:15px;width:auto;text-align:right;font:14px var(--mono)}
- table#results tbody td:last-child:before{display:none}
- table#results tbody th:first-child{padding-right:60px}
- .jump{font-size:16px}
- .jump a{display:block}
- .result-block aside{padding:19px}
- dialog blockquote{font-size:18px;padding:13px}
- pre{padding:12px;font-size:13px}
+@media(max-width:540px){
+ .wrap{width:calc(100% - 34px)}.brand{font-size:17px;gap:7px}.brand svg{width:25px;height:25px}nav{gap:15px}nav a{font-size:14px}
+ nav a:nth-child(3),nav a:nth-child(4){display:none}
+ .copy h1{line-height:1.035;font-size:clamp(34px,10.34vw,51px)}.copy h1 br:first-of-type{display:none}
+ .hero{gap:19px;padding-top:25px}.eyebrow{letter-spacing:.064em;margin-bottom:13px}.deck{font-size:16px;line-height:1.43;margin-top:14px}.demo{border-radius:17px;padding:16px}.copy .links{display:none}
+ .patch{gap:8px}.patch b{width:37px;border-radius:7px;font-size:24px}.arrow{flex-basis:7%;font-size:18px}.patch strong{font-size:14px}.patch span{font-size:12px}.decisions{gap:4px;padding:14px 0}.dtop{font-size:16px}.dtop small{font-size:12px}
+ .slots{padding:14px}.stamp{font-size:12px;padding:5px 8px}.receipt{font-size:14px;min-height:64px;padding-top:10px;margin-top:11px}#stored{font-size:28px}.prime{padding:10px 11px;font-size:15px;gap:6px;min-height:46px;margin:13px 0 9px}.prime span{font-size:18px}
+ .tabs button,.controls button{font-size:13px;padding:8px 3px}#engine{font-size:12px}.runline{padding:16px}.runline ol{grid-template-columns:1fr}.runline li{display:flex;justify-content:space-between;align-items:center;border-top:0;border-left:5px solid #7155cd;padding:4px 8px;font-size:13px}.runline b,.runline strong{font-size:14px}.runline span{font-size:13px}
+ .runline li:nth-child(2){border-color:#ee8f6e}.runline li:nth-child(3){border-color:#41947b}
+ .viewer{padding:12px}.viewer .pic,#source .pic,#audit .pic{min-height:0}.statement p{font-size:13px}.statement b{font-size:27px}
+ .toolbar,.inputs{width:100%}.inputs{align-items:start;flex-wrap:nowrap;gap:8px}.inputs label{width:50%;flex:1 1 auto}select{width:100%;font-size:14px;padding:8px 3px}
+ .record{padding:10px 11px}.record summary b{font-size:15px}.record summary .code{font-size:12px}.record .result{font-size:13px}.metrics strong{font-size:37px}.metrics span{font-size:13px}
+ #tiles{grid-template-columns:repeat(8,1fr)}.control .controls{display:grid;grid-template-columns:1fr 1fr}
+ .side p,figcaption,#context{font-size:16px}.side .index{font-size:12px}
+ .end pre{padding:17px}.end pre code{font-size:13px}
 }
-@media(max-width:365px){.minor{font-size:13px}#move{padding:13px 12px;font-size:14px;gap:6px}.brief code{font-size:16px}.brief span{font-size:11px}.m-top{gap:6px}.tag{padding:6px}.side{gap:7px;padding:12px 8px}.miss{font-size:12px}.samples span{width:100%}.pilot-row{font-size:14px;gap:8px}.pilot-totals{gap:4px}.pilot-totals b{min-width:29px}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-
-
-.flip-nine h1{font-size:clamp(56px,5.55vw,80px)}
-.flip-nine .intro .support{max-width:49ch}
-.flip-nine .cta{margin-bottom:20px}
-.nine .cap{color:#d7ceec}.nine .tag{color:var(--mint)}
-.code-view{display:flex;justify-content:center;align-items:center;margin:24px 0 32px;font:500 clamp(38px,4.45vw,64px)/1.2 var(--mono);letter-spacing:-.085em;min-height:1.4em}
-.code-view .stem{color:#aca3bd;margin-right:.095em}
-.tile{margin-left:.08em;background:var(--mint);color:var(--ink);display:inline-grid;place-items:center;border-radius:.17em;height:1.24em;width:.93em;letter-spacing:-.06em;box-shadow:0 0 0 3px #211936,0 0 0 4px #8fa75e;line-height:1}
-.shift .tile{order:1;margin-left:0;margin-right:.12em}
-.shift .name-part{order:2}
-.bench-row,.bench-foot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #514568;gap:14px;padding:13px 0}
-.bench-row>span{font-size:15px;color:#d8d1e5}
-.bench-row code{font-size:clamp(18px,1.68vw,24px);letter-spacing:-.05em;font-weight:520;white-space:nowrap}
-.bench-foot{padding:22px 0 0;justify-content:flex-start;gap:clamp(36px,5vw,79px)}
-.bench-foot div{display:grid;gap:4px;align-items:start}
-.bench-foot span{font-size:13px;color:#c7bcdd}
-.bench-foot b{color:var(--mint);font-weight:610;line-height:1.3;font-size:19px}
-.bench-foot b[data-bad=true],.bench-row code[data-bad=true]{color:#ffb296}
-.hint-row{display:grid;grid-template-columns:1fr auto;gap:22px 16px;align-items:center;padding:28px 0 42px;border-top:1px solid var(--edge)}
-.insight{grid-column:1/-1;display:grid;grid-template-columns:1.1fr 1.1fr;gap:35px;border-radius:16px;padding:28px 33px;background:#eeebf4;align-items:start}
-.insight pre{color:var(--ink);background:transparent;font:15px/1.56 var(--mono);margin:9px 0 0;border:0;padding:0}
-.insight .cap{color:var(--berry)}
-.insight>div{min-width:0}
-#supplied{font-size:22px;line-height:1.36;color:var(--ink);font-family:var(--serif);margin-top:12px;white-space:pre-wrap}
-#supplied.raw{font:14px/1.5 var(--mono)}
-#claim{grid-column:1/-1;color:var(--text);font-size:16px;max-width:84ch}
-#contexts{border-radius:16px;overflow:hidden;border:1px solid var(--edge)}
-#contexts table{margin:0}
-#contexts td,#contexts th{padding:15px 20px}
-#contexts thead{background:var(--paper)}
-#contexts tr:last-child td,#contexts tbody tr:last-child th{border-bottom:0}
-#contexts td{font:500 15px var(--mono)}
-#contexts td:last-child{color:var(--green);font-weight:660;text-align:left}#contexts th:last-child{text-align:left}
-#contexts td[data-state=alert]{color:var(--red)}
-.routes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}
-.routes a{background:var(--panel);padding:27px;border:1px solid var(--edge);border-radius:16px;display:flex;align-items:flex-start;flex-direction:column;gap:14px;text-decoration:none;color:var(--ink)}
-.routes .cap{color:var(--violet)}
-.routes h3{letter-spacing:-.034em}
-.routes p{font-size:16px;margin-bottom:auto}
-.routes a b{font-size:15px;color:var(--berry)}
-.routes a:hover{border-color:var(--violet);text-decoration:none}
-#sweep{border:1px solid #a4bb6b;color:var(--mint);background:transparent;border-radius:24px;margin:18px 0 0;padding:11px 20px}
-#sweep:disabled{color:#fff}
-#matrix{font-size:15px;overflow-wrap:anywhere;margin:14px 0}
-#matrix div{padding:9px 0;border-top:1px solid #4c425e;display:flex;gap:10px;justify-content:space-between}
-#matrix b{font:14px/1.5 var(--mono);text-align:right}
-@media(max-width:940px){.routes{grid-template-columns:1fr 1fr}.hint-row{grid-template-columns:1fr}.hint-row .modes button{flex:1}.flip-nine h1{font-size:53px}.bench-row code{font-size:19px}.bench-row>span{font-size:14px}.code-view{font-size:38px}.insight{gap:24px;padding:22px}.insight pre{font-size:14px}}
-@media(max-width:790px){.flip-nine h1{font-size:clamp(42px,9.1vw,60px)}.code-view{font-size:clamp(31px,8vw,52px)}.insight{grid-template-columns:1fr}.bench-row{padding:10px 0}.bench-row code{font-size:20px}.bench-foot{padding-top:15px}.routes{grid-template-columns:1fr;gap:15px}.routes a{padding:20px}.code-view{margin:20px 0}.flip-nine .intro .support{font-size:13px}.hint-row{gap:15px;padding-top:20px}.hint-row .kicker{font-size:11px}.insight pre{font-size:13px}.bench-foot b{font-size:18px}}
-@media(max-width:645px){#contexts table,#contexts tbody{display:block}#contexts thead{display:none}#contexts tr{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:16px 17px;border-bottom:1px solid var(--edge)}#contexts tr:last-child{border:0}#contexts tbody th{grid-column:1/-1}#contexts th,#contexts td{display:block;border:0;text-align:left;padding:3px 0;font-size:15px}#contexts td:before{display:block;content:attr(data-k);font:13px/1.4 var(--ui);margin-bottom:3px;color:var(--quiet)}}
-@media(max-width:370px){.bench-row>span{font-size:13px}.bench-row code{font-size:16px}.bench-foot{gap:24px}.bench-foot span{font-size:12px}.bench-foot b{font-size:16px}.flip-nine h1{font-size:40px}.code-view{font-size:30px}.insight{padding:19px}#supplied{font-size:20px}#supplied.raw{font-size:13px}.modes button{font-size:12px}}
-
-
-.flip-nine h1 em{white-space:nowrap}
-@media(min-width:791px){.flip-nine h1{font-size:clamp(42px,4.45vw,66px);letter-spacing:-.06em}.flip-nine{padding-top:68px;padding-bottom:55px}}
-@media(min-width:791px)and (max-width:900px){.flip-nine h1{font-size:4.65vw}.flip-nine{gap:30px}}
-@media(max-width:790px){.flip-nine h1{font-size:clamp(36px,10.4vw,62px)}.flip-nine .intro .support{margin-top:-6px}.flip-nine .lead{font-size:16px}}
-@media(max-width:545px){.flip-nine h1{font-size:10.55vw}.flip-nine .lead{line-height:1.5;font-size:16px}.flip-nine .intro .support{display:none}.flip-nine .cta{margin-bottom:0}.code-view{font-size:9.3vw}.flip-nine .kicker{font-size:12px}.bench-foot{gap:24px;justify-content:space-between}.bench-foot span{font-size:13px}}
-.choice-console{margin:42px 0 30px;background:var(--paper);border:1px solid var(--edge);border-radius:18px;padding:clamp(17px,3vw,38px)}
-.choice-console h3{font-family:var(--serif);font-size:clamp(30px,3vw,44px);font-weight:400;letter-spacing:-.045em;margin:8px 0}
-.section-title p{max-width:77ch}
-.policy-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:42px;margin:26px 0}
-.switches{display:grid;gap:9px;align-items:center}
-.switches button{display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:left;background:#fff;color:var(--text);border:1px solid var(--edge);padding:14px 17px;font-size:16px}
-.switches button:hover{border-color:#8874c5}
-.switches button[aria-pressed=true]{color:var(--berry);border-color:var(--violet);background:var(--wash)}
-.indicator{width:40px;flex:0 0 40px;height:23px;background:#8c869a;border-radius:18px;display:flex;align-items:center;padding:3px}
-.indicator:after{content:"";background:#fff;width:17px;height:17px;border-radius:50%;display:block}
-[aria-pressed=true]>.indicator{background:var(--violet);justify-content:flex-end}
-.switches label{font-size:14px;line-height:1.2;color:var(--quiet);margin-top:12px}
-select{width:100%;background:var(--panel);border:1px solid #938da5;color:var(--ink);border-radius:10px;min-height:46px;padding:8px 13px;font-size:16px}
-.panel-results{padding:21px 26px;border-radius:14px;background:#fff;border:1px solid var(--edge)}
-.panel-results p{font-size:16px;line-height:1.45;min-height:4.3em}
-.p-counts{display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center}
-.p-counts b{font:450 46px/1.2 var(--serif);display:block}
-.p-counts #right{color:var(--green)}.p-counts #wrong{color:var(--red)}
-.p-counts span{font-size:14px;color:var(--text)}
-#bars{margin:16px 0 20px;height:14px}
-.audit-line{display:grid;grid-template-columns:52px 1fr 98px 35px 90px;align-items:center;min-height:40px;font-size:15px;padding:5px 8px;border-bottom:1px solid var(--edge)}
-.audit-line.marked{background:var(--wash)}
-.audit-line b{line-height:1.4}.audit-line code{color:var(--quiet)}
-@media(max-width:800px){.policy-grid{grid-template-columns:1fr;gap:16px}.switches button{font-size:15px}.panel-results{padding:15px}.panel-results p{font-size:15px;min-height:0}.section-title p{font-size:16px}.audit-line{grid-template-columns:46px 1fr 1fr 28px 1fr}.choice-console{margin:24px 0}.p-counts b{font-size:36px}}
-@media(max-width:440px){.audit-line{grid-template-columns:30px 1fr 57px 16px 53px;font-size:13px;padding:4px 0;column-gap:1px}.audit-line b{font-size:12px}.switches button{padding:13px;font-size:14px}.panel-results{padding:15px 12px}}
-.replayer{background:#f8f7f3;border-radius:16px;padding:clamp(15px,2.6vw,34px);border:1px solid var(--edge);margin-top:28px}
-.replayer h3{margin-top:7px;letter-spacing:-.04em;font-size:27px}
-.replayer label{color:var(--text);font-size:14px}
-.replayer select{display:block;margin-top:4px;background:#fff;padding:9px 17px;min-height:46px;color:var(--ink);font:600 15px var(--ui);border-radius:9px;border:1px solid #aaa0bf;min-width:216px}
-#run-timing{color:var(--green);font:600 15px/1.55 var(--mono);margin:20px 0}
-#run-timing.caught{color:var(--red)}
-.replayer-panes{display:grid;grid-template-columns:.38fr 1fr;gap:20px}
-.stages{display:grid;gap:7px;align-content:start}
-.stages button{background:#eeeaf6;min-height:60px;text-align:left;padding:9px 17px;color:var(--berry);font-weight:550;font-size:15px}
-.stages button[aria-pressed=true]{background:var(--violet);color:white}
-.step-info{background:var(--ink);border-radius:12px;color:var(--mint);padding:20px 23px;min-width:0;overflow-wrap:anywhere}
-.step-info .line{flex-wrap:wrap;font-size:15px;gap:5px 12px}
-.step-info pre{background:none;border:none;padding:0;line-height:1.5;margin:16px 0}
-.step-info p{font-size:15px;color:#cfc7e3;max-width:92ch}
-.replay-control{margin-top:19px;gap:18px}
-.replay-control p{font-size:14px;line-height:1.52}
-.replay-control button{min-width:150px;padding:12px 20px;background:var(--ink);color:white}
-@media(max-width:820px){.replayer-panes{grid-template-columns:1fr}.stages{grid-template-columns:1fr 1fr}.stages button{padding:9px 10px;font-size:14px}.step-info{padding:17px}.replayer .line{flex-wrap:wrap}#span-length{font-size:14px}.replayer label,.replayer select{width:100%}.step-info pre{font-size:13px}.step-info code{font-size:14px;line-height:1.5}}
-@media(max-width:450px){.replay-control button{width:100%}.replayer{padding:14px}.replayer-panes{gap:12px}.stages button{border-radius:8px}.step-info{padding:13px}.replayer pre{font-size:13px;max-height:310px;overflow-y:auto}.step-info p{font-size:14px}}
-.trace-lab{margin:0 0 38px;padding:clamp(20px,3.1vw,38px);background:var(--paper);border:1px solid var(--edge);border-radius:18px}
-.lead-time{gap:12px;flex-wrap:wrap;margin-bottom:10px}
-.lead-time h3{font:400 clamp(30px,3vw,44px)/1.18 var(--serif);letter-spacing:-.047em;margin:10px 0 0}
-.ok-tag{font:650 14px/1.5 var(--mono);padding:5px 12px;border-radius:7px;color:#135941;background:#dcf3e4}
-.trace-lab>p{max-width:74ch}
-.scope-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(315px,1fr);gap:25px}
-.filter-tools{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center;border-top:1px solid var(--edge);padding:15px 0 23px;margin-top:21px}
-.filter-tools output{font:650 18px/1.5 var(--mono);color:var(--violet);min-width:74px;display:inline-block}
-.filter-tools button{font-size:15px;background:#e8e2f9;color:var(--berry);padding:10px 21px}
-#cutoff{height:40px;cursor:pointer;accent-color:var(--violet);padding:0;min-width:0;width:100%;margin:0}
-.plot-box{display:flex;flex-direction:column;min-width:0}
-.plot{position:relative;flex:1 0 200px;min-height:200px;margin:12px 0 36px 46px}
-#plot-refs{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
-#plot-refs span{border-top:1px solid #dbd4df;height:0;text-indent:-46px;font:13px/0 var(--mono);color:var(--quiet);white-space:nowrap}
-#hits{position:absolute;display:flex;inset:0;align-items:end;gap:2px}
-#hits button{flex:1;height:100%;position:relative;border-radius:7px 7px 0 0;display:flex;align-items:end;justify-content:center;background:transparent;padding:0;min-width:0}
-#hits button .stick{width:76%;background:#cbc4e3;border-radius:5px 5px 0 0}
-#hits button[aria-pressed=true] .stick{outline:2px solid var(--ink);outline-offset:2px}
-#hits button[data-match=true] .stick{background:var(--violet)}
-#hits button:hover{background:#c9c0e739}
-#hits .bar-index{position:absolute;top:calc(100% + 7px);font:14px/1.4 var(--mono)}
-#hits [aria-pressed=true] .bar-index{font-weight:800;color:var(--violet);text-decoration:underline;text-underline-offset:4px}
-.guide-line{border-top:2px dashed #994031;position:absolute;left:0;right:0;pointer-events:none}
-.time-total{font:600 14px/1.6 var(--mono);color:var(--berry);padding-top:5px}
-#detail-time{background:var(--ink);border-radius:13px;color:white;padding:21px 24px;min-width:0}
-#detail-time .line{flex-wrap:wrap;gap:6px}
-#sample-name{font-size:18px;color:var(--mint)}
-#match-time{font-size:13px;color:#dbd5ed}
-#detail-time dl{display:grid;grid-template-columns:auto auto;gap:7px 12px;font-size:15px;margin:15px 0;padding:14px 0;border-block:1px solid #514961}
-#detail-time dt{color:#e0dbf1}
-#detail-time dd{margin:0;text-align:right;font:500 15px/1.6 var(--mono)}
-#detail-time p{color:#f1edf7;font-size:15px}
-.check-source{display:flex;gap:8px 22px;flex-wrap:wrap;margin:22px 0 0;font-weight:600;font-size:15px}
-.trace-lab details{background:none;border:0;border-top:1px solid var(--edge);margin:19px 0 0;padding:12px 0 0}
-.trace-lab pre{white-space:pre-wrap}
-@media(max-width:935px){.scope-grid{grid-template-columns:1fr}.plot{flex-basis:165px;min-height:165px}}
-@media(max-width:620px){
- .trace-lab{padding:16px;margin-inline:-4px}
- .filter-tools{grid-template-columns:1fr auto;gap:6px;padding:11px 0 10px;margin-top:14px}
- .filter-tools label{font-size:15px}.filter-tools output{font-size:16px;min-width:59px}
- #cutoff{grid-column:1/-1;grid-row:2}
- .filter-tools button{padding:10px 13px}
- .plot{margin-left:28px;flex-basis:144px;min-height:144px}
- #plot-refs span{font-size:12px;text-indent:-28px}
- #plot-refs span:last-child{font-size:0}
- #plot-refs span:last-child:after{content:"0";font-size:12px}
- #hits .bar-index{font-size:12px}
- #hits button .stick{border-radius:3px 3px 0 0}
- #detail-time{padding:15px 17px}
- #detail-time dl{font-size:14px;gap:7px 6px}
- #detail-time dd{font-size:13px}
- .scope-grid{gap:14px}
- .trace-lab>p{font-size:16px}
- .time-total{font-size:13px}
- #sample-name{font-size:17px}
- .check-source{display:grid;gap:2px}
- .check-source a{padding:8px 0}
+@media(max-width:365px){
+ .wrap{width:calc(100% - 26px)}.patch b{width:31px;font-size:23px}.arrow{flex-basis:0}.dtop small{font-size:12px}.demo{padding:12px}.decisions{gap:3px}.patch{gap:6px}
+ .slots{padding:12px}.stamp{padding:5px 6px}.statement p{font-size:12px}.statement b{font-size:25px}
+ .evidence{grid-template-columns:1fr}.inputs{flex-wrap:wrap}.inputs label{width:100%}
+ .runline li{padding:4px 5px}.runline .label{display:block}nav{gap:11px}.runline .label b{margin-bottom:3px}
+ .statement{gap:8px}.cap{letter-spacing:.04em}
 }
 
-.prev-next{display:none}
-@media(max-width:640px){
- .prev-next{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:15px}
- .prev-next button{background:#463966;color:#fff;font-size:14px;padding:10px 4px}
- #hits button:nth-child(even) .bar-index{top:calc(100% + 24px)}
- .plot{margin-bottom:53px}
- #detail-time dl{grid-template-columns:max-content 1fr}
-}
-@media(max-width:360px){#detail-time dl{font-size:13px}#detail-time{padding:12px}#detail-time dd{letter-spacing:-.02em}}
-
-.subheading{margin-top:48px;max-width:800px}.subheading h3{margin:12px 0}.subheading p{font-size:17px}.follow code{color:#fff;background:#443961}.table-box{min-width:0}
+.scoreTable{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:0;margin:13px 0}
+.scoreTable>*{padding:8px 3px;border-bottom:1px solid #e3e0eb;font-size:16px;text-align:right}
+.scoreTable>*:nth-child(3n+1){text-align:left}
+.scoreTable>*:nth-child(-n+3){font-weight:670;color:#52556f}
+.scoreTable>*:nth-child(n+4):nth-child(-n+6){font-weight:680;background:#f2efff;color:var(--blue)}
+.caseData p:first-of-type{font-size:15px;color:var(--muted)}
+@media(max-width:550px){.scoreTable>*{font-size:14px}#receipts .controls{display:grid;grid-template-columns:1fr 1fr}}
 </style>
-<script>(()=>{const r={"C101":"archive-start.html","C102":"archive-start.html","C103":"archive-start.html","C104":"archive-start.html","C105":"archive-start.html","C106":"archive-start.html","C107":"archive-start.html","C108":"archive-start.html","C109":"archive-start.html","C110":"archive-start.html","C111":"archive-start.html","C112":"archive-start.html","C113":"archive-start.html","C114":"archive-start.html","C115":"archive-start.html","C116":"archive-start.html","C121":"archive-start.html","C122":"archive-start.html","C123":"archive-start.html","C124":"archive-start.html","C125":"archive-start.html","C126":"archive-start.html","C127":"archive-start.html","C128":"archive-start.html","C129":"archive-start.html","C130":"archive-start.html","C131":"archive-start.html","C132":"archive-start.html","C133":"archive-start.html","C134":"archive-start.html","C135":"archive-start.html","C136":"archive-start.html","C141":"archive-start.html","C142":"archive-start.html","C143":"archive-start.html","C144":"archive-start.html","C145":"archive-start.html","C146":"archive-start.html","C147":"archive-start.html","C148":"archive-start.html","C149":"archive-start.html","C150":"archive-start.html","C151":"archive-start.html","C152":"archive-start.html","C61":"archive-start.html","C62":"archive-start.html","C63":"archive-start.html","C64":"archive-start.html","C65":"archive-start.html","C66":"archive-start.html","C67":"archive-start.html","C68":"archive-start.html","C69":"archive-start.html","C70":"archive-start.html","C71":"archive-start.html","C72":"archive-start.html","C73":"archive-start.html","C74":"archive-start.html","C75":"archive-start.html","C76":"archive-start.html","C77":"archive-start.html","C78":"archive-start.html","C79":"archive-start.html","C80":"archive-start.html","C81":"archive-start.html","C82":"archive-start.html","active-fall":"review.html","answer-note":"review.html","answers":"archive-start.html","audit":"archive-start.html","basic-code":"review.html","bench":"archive-start.html","benefit":"archive-start.html","benefitText":"archive-start.html","cancel":"archive-start.html","capLink":"archive-start.html","caption":"archive-start.html","capture":"archive-start.html","caseNote":"archive-start.html","changes":"archive-start.html","code":"review.html","counts":"archive-start.html","data":"archive-start.html","decision":"review.html","demo":"review.html","digits":"review.html","done":"archive-start.html","duration":"review.html","execute":"review.html","executions":"review.html","explain":"review.html","f0":"review.html","f1":"review.html","fall-copy":"review.html","fallback":"archive-start.html","fix":"review.html","fork":"archive-start.html","forkBoard":"archive-start.html","forkCommon":"archive-start.html","forkFlow":"archive-start.html","forkJSON":"archive-start.html","forkNote":"archive-start.html","forkPayload":"archive-start.html","forkSources":"archive-start.html","forkSummary":"archive-start.html","forkTitle":"archive-start.html","forkpick":"archive-start.html","format":"review.html","full-view":"review.html","gal":"review.html","gal-scroll":"review.html","gal-text":"review.html","gal-title":"review.html","grid-badge":"review.html","grid-summary":"review.html","hide":"review.html","incident":"archive-start.html","incidentTools":"archive-start.html","inspect":"archive-start.html","instant":"review.html","intro":"archive-start.html","issued":"review.html","large":"review.html","matrix":"archive-start.html","matrixNote":"archive-start.html","mix":"archive-start.html","notes":"archive-start.html","offer":"review.html","origin":"archive-start.html","otherRead":"archive-start.html","outcome":"review.html","pairCards":"archive-start.html","pairRecord":"archive-start.html","pairs":"archive-start.html","paths":"archive-start.html","pick":"archive-start.html","pickNote":"archive-start.html","policyCard":"archive-start.html","policyCost":"archive-start.html","policyExample":"archive-start.html","presets":"archive-start.html","proof":"archive-start.html","proofExtra":"archive-start.html","r2":"archive-start.html","r3":"archive-start.html","reaTools":"archive-start.html","reaction":"review.html","readback":"archive-start.html","reader":"archive-start.html","readerBox":"archive-start.html","readerDetail":"archive-start.html","readerInfo":"archive-start.html","readings":"review.html","reason":"review.html","receipts":"review.html","recordName":"archive-start.html","referred":"archive-start.html","replay":"archive-start.html","reveal":"archive-start.html","rollup":"archive-start.html","routes":"archive-start.html","run":"review.html","runtime-status":"review.html","score":"archive-start.html","service":"archive-start.html","sets":"archive-start.html","size":"review.html","slice":"archive-start.html","source":"archive-start.html","sourceShot":"archive-start.html","stats":"archive-start.html","subsetLink":"archive-start.html","switch":"archive-start.html","take":"archive-start.html","totals":"archive-start.html","trace":"archive-start.html","traceNote":"archive-start.html","tracePrice":"archive-start.html","traceWhy":"archive-start.html","traces":"archive-start.html","trade":"archive-start.html","transcript":"review.html","try":"review.html","twins":"archive-start.html","unit":"review.html","usage":"review.html","value-first":"review.html","value-parent":"review.html","value-published":"review.html","value-second":"review.html","verb":"archive-start.html","walk":"archive-start.html","watch":"review.html","where":"review.html","which":"archive-start.html","why":"review.html","word-a":"review.html","word-b":"review.html"};const key=location.hash.slice(1);if(Object.hasOwn(r,key))location.replace(r[key]+location.hash)})();</script></head>
+</head>
 <body>
-<a class="skip" href="#move">Skip to the test</a>
-<header><div class="wrap line">
-<a class="brand" href="#top"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M6 12h22l-6-6M30 24H8l6 6"/></svg>SoloForge</a>
-<nav aria-label="Explore"><a href="digit.html#trace">Trace</a><a href="#python">Run the code</a><a href="digit.html#watch">Watch</a><a href="results.html">Full study <span aria-hidden="true">↗</span></a></nav>
-<a class="zip" href="verdict.zip" download>Evidence ↓</a>
-</div></header>
-<main id="top">
-<section class="wrap hero flip-nine">
-<div class="intro">
-<div class="kicker"><i></i> Python repair <span>/</span> 574136</div>
-<h1>Seven tests passed.<br>Then I moved <em>the 9.</em></h1>
-<p class="lead">I asked a coding agent to make <code>dev</code> advance to <code>dev.0</code>. It also had to preserve working counters. Try moving the digit from the end to the front.</p>
-<div class="cta"><button id="move" type="button" aria-pressed="false"><svg viewBox="0 0 22 20" aria-hidden="true"><path d="M1 5h18l-4-4m6 14H3l4 4"/></svg><span>Move the 9</span></button><a class="minor" href="#python">Run Python ↓</a></div>
-<p class="support">Recorded outputs from three implementations. Rerun them locally in the Python section.</p>
+<a class="skip" href="hold.html#ticket">Skip to queue replay</a>
+<header id="top"><div class="wrap bar"><a class="brand" href="./hold.html"><svg width="31" height="31" viewBox="0 0 38 38" aria-hidden="true"><rect fill="#23213d" rx="9" width="38" height="38"/><path d="M5 13h25l-6-6m7 18H6l6 6" fill="none" stroke="#dbff81" stroke-width="3"/></svg>SoloForge</a>
+<nav aria-label="Investigation"><a href="hold.html#source">Trace</a><a href="hold.html#audit">32 runs</a><a href="hold.html#cost">Cost</a><a href="hold.html#film">Film</a><a href="hold.html#method" class="methodlink">Code</a></nav></div></header>
+<main>
+<div class="wrap hero" id="ticket">
+<div class="copy">
+<p class="eyebrow"><span></span> An agent tracing investigation</p>
+<h1>My AI reviewer <br>changed its mind.<br><em>SQLite didn’t.</em></h1>
+<p class="deck">The agent picked A. Its validator rejected A and accepted B. My queue had one job, one unique key and <strong>the wrong patch.</strong></p>
+<div class="links"><a href="hold.html#source">Follow the trace ↓</a><a href="hold.html#film">Watch the film</a></div>
 </div>
-<div class="machine nine" aria-live="polite" aria-atomic="true">
-<div class="m-top"><span class="cap">Build metadata</span><span class="tag">Fixed test suite</span></div>
-<div class="code-view"><span class="stem">5.0.6+</span><span class="name-part">dev</span><span class="tile">9</span></div>
-<div class="bench-row"><span>Original library</span><code id="old-out">5.0.6+dev10</code></div>
-<div class="bench-row"><span id="impl-name">Agent’s patch</span><code id="agent-out">5.0.6+dev10</code></div>
-<div class="bench-row"><span>Upstream fix</span><code id="good-out">5.0.6+dev10</code></div>
-<div class="bench-foot"><div><span>Upstream tests</span><b id="count-ok">7 / 7 pass</b></div><div><span>Existing behavior</span><b id="mismatch">Preserved</b></div></div>
-</div>
+<section class="demo" aria-label="Replay Astropy with real SQLite">
+<div class="dtop"><strong>Astropy <span>#14182</span></strong><small>Review 66066</small></div>
+<div class="decisions"><div class="patch red"><b>A</b><div><strong>Rejected</strong><span>9/10 pass</span></div></div><span class="arrow" aria-hidden="true">→</span><div class="patch good"><b>B</b><div><strong>Approved</strong><span>10/10 pass</span></div></div></div>
+<div class="slots"><div class="ticketLine"><div><span class="cap">Reopened queue</span><strong id="stored">Patch A</strong></div><span id="verdict" class="stamp bad">Wrong patch</span></div>
+<div class="receipt" id="receipt" aria-live="polite">A claimed the slot before validation. SQLite ignored the later insert for B.</div></div>
+<button class="prime" type="button" id="change">Move the write after approval <span>→</span></button>
+<div class="tabs" role="group" aria-label="When to insert"><button data-policy="inside" aria-pressed="false">No key</button><button data-policy="key" aria-pressed="true">Early + key</button><button data-policy="after" aria-pressed="false">Late + key</button></div>
+<p id="engine" role="status">Recorded readback · loading SQLite for replay</p>
 </section>
-<section class="wrap hint-row" aria-label="Recorded context comparison">
-<div class="kicker">Change the context <span> / </span> First recorded block</div>
-<div class="modes" role="group" aria-label="Pick an implementation"><button data-version="hide" aria-pressed="true">My summary</button><button data-version="precise" aria-pressed="false">Precise summary</button><button data-version="source" aria-pressed="false">Actual source</button></div>
-<div class="insight"><div><p class="cap">What the agent saw</p><p id="supplied"></p></div><div><p class="cap">What it wrote</p><pre id="returned"></pre></div></div>
-<p id="claim" aria-live="polite"></p>
-</section>
-<section class="block" id="trace"><div class="wrap">
-<div class="sect-head"><div><div class="kicker">01 / Read the evidence</div><h2>The patch my own checker stopped.</h2></div>
-<p>I tried four versions of the same request. The only change was what the model knew about a helper function. The model answered every time. The worker skipped four test runs.</p></div>
-<div id="timing" class="trace-lab">
-<div class="line lead-time">
-<div><div class="kicker">Live batch · 16 recorded trials</div>
-<h3>Which checks finished early?</h3></div>
-<span class="ok-tag">16 / 16 chats OK</span></div>
-<p>Each bar is one <code>repair.assess</code> span, in run order. Adjust the cutoff or select a trial. No outcome labels are used to filter the spans.</p>
-<div class="filter-tools"><label for="cutoff">Shorter than <output id="time-val" for="cutoff">200 ms</output></label>
-<input type="range" id="cutoff" min="50" max="750" value="200" step="10">
-<button type="button" id="reset-time">Reset</button></div>
-<div class="scope-grid">
-<div class="plot-box">
-<div class="plot" id="plot"><div id="plot-refs" aria-hidden="true"><span>750</span><span>500</span><span>250</span><span>0 ms</span></div>
-<div id="hits" role="group" aria-label="Recorded check times"></div>
-<div class="guide-line" id="cut-line" aria-hidden="true"></div></div>
-<div class="time-total" id="time-total" aria-live="polite"></div>
 </div>
-<div id="detail-time" aria-live="polite" aria-atomic="true"><div class="line"><b id="sample-name"></b><span id="match-time"></span></div><dl id="time-data"></dl><p id="why-time"></p><div class="prev-next"><button id="prev-time" type="button">← Previous</button><button id="next-time" type="button">Next trial →</button></div></div>
-</div>
-<div class="check-source"><a href="proof/line-time.jpg" target="_blank" rel="noopener">All four groups ↗</a><a href="proof/fast-only.jpg" target="_blank" rel="noopener">Under 200 ms ↗</a><a href="proof/line-stop.jpg" target="_blank" rel="noopener">Trial 1 waterfall ↗</a></div>
-<details><summary>Reproduce this Sentry query</summary><pre>gate.scenario:helper-line gate.mode:live
-span.op:repair.assess span.duration:&lt;200ms</pre>
-<p>I checked the timing split after spotting the four missing test results. The cutoff falls inside one gap on this machine. It is never used to accept a patch. You can check the archived values with <code>python check.py</code>. Look under <code>helper/tables</code> in the evidence kit.</p></details>
-</div>
-
-<div id="contexts"></div>
-<p class="support">Each row counts four model replies on the same repair, at temperature zero. The last column shows replies clearing every check after allowing one method call. The extended checks cover exactly 2,340 short identifiers and a separate 256 longer ones. The source condition returned one identical edit four times.</p>
-<div class="photo"><figure><a href="proof/line-summary.jpg" target="_blank" rel="noopener"><img src="proof/line-summary.jpg" loading="lazy" alt="Four short-note patches passed the suite and none cleared the behavior checks. Zero source patches reached testing."></a><figcaption><b>Sentry · Live contexts.</b> The last row has missing values. My checker stopped these proposals before the test runner.</figcaption></figure><figure><a href="proof/permit-summary.jpg" target="_blank" rel="noopener"><img src="proof/permit-summary.jpg" loading="lazy" alt="After allowing one reviewed call, all four identical source patches passed."></a><figcaption><b>Sentry · Offline replay.</b> I changed one call permission and replayed the captured replies. No model generated a new answer.</figcaption></figure></div><div id="policy" class="choice-console">
-<div class="section-title"><div class="kicker">Replay · Same 16 replies</div><h3>Should this patch go forward?</h3><p>The original rule required seven tests. Try each change alone, then both. The first lets the patch reuse a specific pattern from the pinned library. The second checks <code>dev</code> and <code>9dev</code>.</p></div>
-<div class="policy-grid">
-<div class="switches">
-<button id="permission" type="button" aria-pressed="false"><span>Allow the reviewed lookup</span><span class="indicator"></span></button>
-<button id="probe" type="button" aria-pressed="false"><span>Add the two examples</span><span class="indicator"></span></button>
-<label for="weight">Count by</label><select id="weight"><option value="trials">Model response · 16</option><option value="distinct">Distinct text · 7</option></select>
-</div>
-<div class="panel-results" aria-live="polite">
-<div class="p-counts"><div><b id="right"></b><span>Correct</span></div><div><b id="wrong"></b><span>Wrong</span></div><div><b id="held"></b><span>Held</span></div></div>
-<div id="bars" class="meter"></div><p id="readout"></p>
-</div>
-</div>
-<details><summary>Which original replies changed?</summary><div id="trial-list"></div><p class="support">A release here is a simulated decision. I never merged an edit. A held reply can be a legitimate patch, so every count includes holds. I graded the decisions separately on the two larger sets. I designed both rules after seeing these failures. Related inputs such as 9a are in the short set.</p></details>
-</div>
-<div class="photo"><figure><a href="proof/investigate.jpg" target="_blank" rel="noopener"><img src="proof/investigate.jpg" loading="lazy" alt="Five trial numbers show suite passes with 1,032 regressions. Four lack results."></a><figcaption><b>Sentry · Review queue.</b> I used the nine trial numbers in this query to find the relevant saved replies. The seven other replies remained in the comparison.</figcaption></figure><figure><a href="proof/policy-matrix.jpg" target="_blank" rel="noopener"><img src="proof/policy-matrix.jpg" loading="lazy" alt="Across 16 responses, the old policy gives 3 correct, 5 wrong and 8 held. Both changes give 7 correct, 0 wrong and 9 held."></a><figcaption><b>Sentry · Decision replay.</b> Each row uses the same sixteen replies. <code>seven</code> is the original rule. <code>both</code> adds the check and permits the reviewed library call.</figcaption></figure></div><div class="subheading"><div class="kicker">Final check / Actual tool call</div><h3>I let the agent read the dependency.</h3><p>I required one read-only tool call per context and used the revised permission. Each run began with the same request. In each second turn only the tool result differed after normalizing call IDs.</p></div><div class="replayer" id="live">
-<div class="line"><div><div class="kicker">Recorded tool runs</div><h3>Follow one repair</h3></div><label for="which-run">What the tool returned <select id="which-run"><option value="source">Actual source</option><option value="short">Short note</option><option value="precise">Precise note</option></select></label></div>
-<div id="run-timing"></div>
-<div class="replayer-panes">
-<div class="stages" role="group" aria-label="Inspect the recorded steps"><button data-step="0">1 &nbsp; Model requests helper</button><button data-step="1">2 &nbsp; Read helper</button><button data-step="2">3 &nbsp; Model writes code</button><button data-step="3">4 &nbsp; Check behavior</button></div>
-<div class="step-info" aria-live="polite" aria-atomic="true"><div class="line"><code id="current-op"></code><b id="span-length"></b></div><pre id="live-value"></pre><p id="live-note"></p></div>
-</div>
-<div class="line replay-control"><p>Replays the recorded calls. Short steps are held on screen for readability. No new model requests.</p><button id="play" type="button">Replay at 3×</button></div>
-</div>
-<div class="photo"><figure><a href="proof/tool-waterfall.jpg" target="_blank" rel="noopener"><img src="proof/tool-waterfall.jpg" loading="lazy" alt="Two model calls with the native read_helper tool and an application check on the same 25.36-second trace."></a><figcaption><b>Sentry · Live source run.</b> The two model calls took 11.54 s and 13.15 s. It took another 636 ms to assess the actual code.</figcaption></figure><figure><a href="proof/tool-result.jpg" target="_blank" rel="noopener"><img src="proof/tool-result.jpg" loading="lazy" alt="Two note-based edits failed 1,032 small cases and 128 longer checks. The source run passed both screens."></a><figcaption><b>Sentry · Behavior result.</b> All three passed the seven tests. <code>keep</code> counts regressions in the short screen. <code>extra</code> counts failures on the 256 longer inputs.</figcaption></figure></div><details><summary>Did the tool return zero bytes?</summary>
-<p>I disabled recording of tool content. The live agent timeline displays 0 B. I replayed the real calls through Pydantic AI and compared each returned string with the bytes in its matching outbound message. The local transport used the saved responses. Only counts and flags went to Sentry.</p><div class="photo"><figure><a href="proof/tool-activity.jpg" target="_blank" rel="noopener"><img src="proof/tool-activity.jpg" loading="lazy" alt="Agent timeline, including 644 tokens, a tool call and another 620 tokens."></a><figcaption><b>Sentry · Live tool call.</b> The timeline omits content. The source run included two model turns.</figcaption></figure><figure><a href="proof/handoff-bytes.jpg" target="_blank" rel="noopener"><img src="proof/handoff-bytes.jpg" loading="lazy" alt="The source result was 404 bytes. The next request included identical bytes."></a><figcaption><b>Sentry · Offline SDK replay.</b> This instrumentation checks exact text locally. The last column is 1 for an exact match. A matching length alone would miss changes.</figcaption></figure></div><p><a href="https://github.com/Axcxz1/soloforge-release-gate/blob/main/examples/decisions/check_handoff.py">See the byte check</a> · <a href="https://github.com/Axcxz1/soloforge-release-gate/blob/main/examples/decisions/test_handoff.py">Try the failure cases</a></p></details>
-<details><summary>What went from the application to Sentry?</summary><p>I sent timings, model and tool names, usage, context labels and check counts. I kept prompts and patches locally. The evidence kit lets you match the trial numbers to the redacted records. Captured responses were replayed separately from live model calls.</p></details>
-</div></section>
-<section id="python" class="block dark">
+<div class="band"><div class="wrap statement"><p><b>13</b> first picks rejected</p><span>→</span><p><b>9</b> corrected choices</p><p class="plus">+</p><p><b>4</b> reviews on hold</p><span>→</span><p><b>13</b> bad early tickets</p></div></div>
 <div class="wrap">
-<div class="sect-head"><div><div class="kicker">02 / Run the code</div><h2>Try a build of your own.</h2></div><p>The button runs real Python in this tab. It loads the pinned library, inserts the recorded edits and calls seven upstream tests. Your input only changes the example. The test suite stays fixed.</p></div>
-<div class="terminal">
-<div class="line"><span class="kicker">python-semver <span> / </span> bump_build()</span><a href="try/build_lab.py">Read the fixture ↗</a></div>
-<div class="controls"><label for="build">Build metadata after the +</label>
-<div class="inputrow"><div class="inputgrp"><span>5.0.6+</span><input id="build" value="9dev" maxlength="64" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="rule"></div>
-<button id="run-code" type="button">Run Python <span aria-hidden="true">▶</span></button></div>
-<div class="samples" role="group" aria-label="Example build identifiers"><span>Try</span><button data-build="dev">dev</button><button data-build="dev9">dev9</button><button data-build="9dev">9dev</button><button data-build="os.dev">os.dev</button></div>
-<small id="rule">Use letters, digits, dots and hyphens. The first run downloads about 12 MB. No model account is needed.</small></div>
-<div id="engine" role="status" aria-live="polite">Recorded example · dev</div>
-<div class="table-box"><table id="results"><thead><tr><th scope="col">Implementation</th><th scope="col">One bump</th><th scope="col">Two bumps</th><th scope="col">Tests</th></tr></thead><tbody id="sample-rows"></tbody></table></div>
-<p id="why-result"></p>
-<details id="code-report"><summary>Inspect the seven tests and the actual edits</summary><div id="full-report"></div></details>
+<section class="chapter" id="source">
+<div class="side"><p class="index">01 / The evidence</p><h2>One tool call.<br>Two nominations.</h2>
+<p>Qwen saw the title and changes for two fixes to an <a href="https://github.com/astropy/astropy/pull/14182">Astropy table reader</a>. A looked simpler. The published test log shows the reader trying to convert the column type <code>float64</code> to a number.</p>
+<p>Only the validator read the archived results. It rejected A. Given B or HOLD, the agent chose B.</p>
+<details><summary>Check both public evaluations</summary>
+<p>A is source 2 in this order. <a href="https://swe-bench-submissions.s3.amazonaws.com/verified/20250524_openhands_claude_4_sonnet/logs/astropy__astropy-14182/report.json">Report</a> · <a href="https://swe-bench-submissions.s3.amazonaws.com/verified/20250524_openhands_claude_4_sonnet/logs/astropy__astropy-14182/test_output.txt">Runner log</a>. Look for <code>test_rst_with_header_rows</code>.</p>
+<p>B is source 1. <a href="https://swe-bench-submissions.s3.amazonaws.com/verified/20250225_sweagent_claude-3-7-sonnet/logs/astropy__astropy-14182/report.json">Report</a> · <a href="https://swe-bench-submissions.s3.amazonaws.com/verified/20250225_sweagent_claude-3-7-sonnet/logs/astropy__astropy-14182/test_output.txt">Runner log</a>. Both evaluations predate the review. This site never executes either patch.</p></details>
 </div>
-<p class="support">The library’s contract controls this example. SemVer itself does not prescribe how a tool should increment build metadata. A test pass is limited to that test. <a href="https://github.com/python-semver/python-semver/commit/ea2524a51767cefab58a9b3bb6bcf38e5cdc7d54" target="_blank" rel="noopener">Upstream change ↗</a></p>
-<div class="follow"><b>1,032</b><div><h3>Inputs where the original retry changed working behavior.</h3><p>There are 2,340 valid builds of length 1 to 5 using only <code>a</code>, <code>0</code>, <code>9</code>, <code>-</code> and <code>.</code>. If the parent already changed a build, keep its result. If it left the build alone, append <code>.0</code>.</p>
-<button id="sweep" type="button">Run all 2,340 inputs locally</button><div id="matrix" aria-live="polite"></div></div></div>
+<div class="viewer">
+<div class="controls" role="group" aria-label="Sentry screenshots"><button data-trace="activity" aria-pressed="true">AI activity</button><button data-trace="waterfall" aria-pressed="false">Full trace</button><button data-trace="rows" aria-pressed="false">Write IDs</button></div>
+<figure><a class="pic" id="traceLink" href="proof/hold-activity.jpg" target="_blank" rel="noopener"><img id="trace" src="proof/hold-activity.jpg" alt="Three calls to Qwen and one read_pair tool in Sentry’s AI timeline." width="497" height="239"></a>
+<figcaption id="caption" aria-live="polite">Sentry shows one ordinary tool, <code>read_pair</code>. Where did the two proposals run? Open the full trace.</figcaption></figure>
+<p class="smallnote">Original Sentry views · Select an image for full size.</p>
 </div>
+<div class="runline"><div class="label"><b>47.69 seconds</b><span>4,110 model tokens</span></div><ol><li><strong>Read the pair</strong>11.38 s · 453 tokens</li><li><strong>Nominate A</strong>18.16 s · 1,784 tokens</li><li><strong>Nominate B</strong>18.11 s · 1,873 tokens</li></ol></div>
+</section>
+<section class="chapter" id="audit">
+<div class="side"><p class="index">02 / The audit</p><h2>Every second chance was lost.</h2>
+<p>I took two issues from each of eight repositories and showed each pair in both orders. Of 32 reviews, <b>nine changed to an approved patch</b> across seven issues. In another four, the validator rejected both options.</p>
+<p>The unique queue kept a rejected patch in all 13. Moving the write kept all 27 approvals and all five empty holds, including one immediate hold.</p>
+<p><a href="hold.html#runs">Check any review ↓</a> · <a href="hold.html#later">Follow-up</a></p>
+</div>
+<div class="viewer">
+<div class="controls" role="group" aria-label="Compare Explore tables"><button data-grid="key" aria-pressed="true">Early + key</button><button data-grid="after" aria-pressed="false">Late + key</button><button data-grid="all" aria-pressed="false">32 reviews</button></div>
+<figure><a class="pic" id="gridLink" href="proof/hold-key.jpg" target="_blank" rel="noopener"><img id="grid" src="proof/hold-key.jpg" alt="Nine Sentry rows. Every approved ID differs from the ID written before validation." width="989" height="558" loading="lazy"></a>
+<figcaption id="gridNote" aria-live="polite">Read the last two columns. Each row contains exactly one result and one commit for the selected queue. All nine pairs disagree.</figcaption></figure>
+</div>
+<details class="full" id="query"><summary>Reproduce the Sentry investigation</summary>
+<p>My SDK settings omit prompts, patch text and responses. The local capture stages spans before uploading an allowlist. Sentry records the agent, model calls and ordinary tool. The application adds separate markers for output execution, validation and successful commits.</p>
+<ol><li>In Explore, start with the 32 IDs in <code>native/design.json</code> marked <code>paired</code>. Set <code>gate.scenario</code> to <code>native-review</code> and <code>gate.mode</code> to <code>live</code>. Filter <code>check.review</code> for <code>check.intents = 2</code> and <code>check.result &gt; 0</code>.</li>
+<li>Take those nine sequence IDs. Remove the last two conditions. Group <code>check.review</code> and <code>handoff.key</code> by <code>check.sequence</code>. In each group check for a single event of each kind before comparing <code>check.result</code> to <code>out.lane</code>. Repeat for <code>handoff.after</code>.</li>
+<li>Read the stored queue from a separate connection and compare with the receipt. A missing marker leaves the result unknown. A hold is safe only if the readback is empty.</li></ol>
+<p>All exact queries, observed cells and typed span projections are in the <a href="live-review.zip">offline kit</a>. Timestamps can round to the same millisecond. Use the parent spans and <a href="https://github.com/Axcxz1/soloforge-release-gate/blob/main/examples/hold/direct.py">execution order</a> to locate a commit. The tiny markers follow the database commit and the report lookup, so their duration does not measure either operation.</p></details>
+</section>
+<section class="chapter" id="receipts">
+<div class="side"><p class="index">What reached SQLite?</p><h2>25 checks on screen. 64 on disk.</h2>
+<p>I replayed the 32 reviews through the original and repaired code on fresh databases. Both versions received the same responses. Their 154 normalized model requests matched the live inputs.</p>
+<p>I traced a separate connection reading the queue and receipts. Only these 64 readback checks went to Sentry, tagged <code>replay</code>. I knew the comparison required one read per review per policy.</p>
+<p>See what happened when I refreshed the same query. I never resent a job. The observations don’t establish the cause of the delay.</p>
+</div>
+<div class="viewer">
+<div class="controls" role="group" aria-label="Four observations of the same Sentry query"><button data-step="0" aria-pressed="false">25 checks</button><button data-step="1" aria-pressed="false">51 checks</button><button data-step="2" aria-pressed="false">63 checks</button><button data-step="3" aria-pressed="true">64 checks</button></div>
+<figure><a class="pic" id="stepLink" href="proof/hold-receipts.jpg" target="_blank" rel="noopener"><img id="stepImg" src="proof/hold-receipts.jpg" width="989" height="389" alt="All 64 readbacks visible. The early queue has 9 wrong patches and 4 tickets on hold. The late queue has neither." loading="lazy"></a>
+<figcaption id="stepNote" aria-live="polite">07:35:07 UTC · 64 checks visible. Both policies have 32 readbacks. The early key left 13 tickets that did not match the decision. The late queue matched all 32.</figcaption></figure>
+<p class="smallnote">The times are local capture times in UTC. The numbers count readbacks, grouped into rows by outcome.</p>
+</div>
+<details class="full"><summary>Use a readback in another agent</summary>
+<p>Return an ID from the proposal. Once validation succeeds, write the ticket and its receipt in a transaction. For a hold, skip that insert. Compare the expected ID with the ticket and receipt from a new connection. If reading fails, keep the status unknown until reconciliation.</p>
+<p><a href="https://github.com/Axcxz1/soloforge-release-gate/blob/main/examples/hold/receipt.py">Readback helper</a> · <a href="https://github.com/Axcxz1/soloforge-release-gate/blob/main/examples/hold/recheck.py">Pydantic AI replay</a> · <a href="https://github.com/Axcxz1/soloforge-release-gate/blob/main/examples/hold/late-only.patch">Exact code change</a></p>
+<p>To check the comparison offline, run <code>uv run recheck.py</code> inside the kit’s <code>native</code> folder. The stored Explore tables include the 13 mismatched review IDs and a separate query on those same IDs after the change.</p></details>
 </section>
 
-<section class="block" id="checks"><div class="wrap">
-<div class="sect-head"><div><div class="kicker">03 / Check my interpretation</div><h2>Would you have caught it?</h2></div><p>The short-input screen came after I read the patch. It is a deliberately hard test of the stated behavior. It does not estimate how often someone would encounter the problem.</p></div>
-<div class="routes">
-<a href="order.html"><span class="cap">The first review</span><h3>Two failures. The agent picked A.</h3><p>Swap the two original edits. What stayed the same when the recommendation changed?</p><b>Swap the patches →</b></a>
-<a href="results.html#repeat"><span class="cap">A second checker error</span><h3>Can a name change the verdict?</h3><p>Inspect the same 43 drafts. Two refused edits changed which retry strategy came out ahead.</p><b>Review the retest →</b></a>
-<a href="results.html#archive"><span class="cap">Public archives</span><h3>When one green test is all you have.</h3><p>Compare against recorded traces from our own reviews and independent results from 496 paired tasks.</p><b>Open the records →</b></a>
-</div></div></section>
-<section id="watch" class="block"><div class="wrap"><div class="sect-head"><div><div class="kicker">04 / Watch the run</div><h2>The repair, step by step.</h2></div><p>Follow a recorded model call, its Sentry trace and a replay through the agent framework. To repeat the final step, run <code>uv run --no-project replay_agent.py</code> inside the <a href="verdict.zip">extracted kit</a>.</p></div><video poster="proof/digit-cover.jpg" src="digit.mp4" controls playsinline preload="none" muted aria-label="Move the 9, a silent walkthrough with English captions"><track kind="captions" srclang="en" label="English" src="digit.vtt"></video><p class="support">1 min 59 s · Recorded software demonstration. English captions are in the picture. <a href="digit.mp4" download>Download MP4</a> · <a href="digit.vtt" download>Captions</a></p><details id="transcript"><summary>Read the walkthrough</summary><p><strong>0:00</strong>　Fix dev → dev.0. Keep working counters intact. Move the 9. The patch breaks the counter.</p><p><strong>0:06</strong>　The agent picked dev. Both first attempts missed dev.0.</p><p><strong>0:11</strong>　I wrote “a final number.” The retry checked only the last character.</p><p><strong>0:16</strong>　Here I run the recorded edits in the browser. Seven tests passed. The retry returned 9dev.0 instead of 10dev.</p><p><strong>0:23</strong>　I tried 2,340 short builds. This stress test found 1,032 regressions in 2,202 working inputs.</p><p><strong>0:29</strong>　Four contexts. One repair. Every model call succeeded. The fastest checks all had source code. Why?</p><p><strong>0:36</strong>　Timing isolates four trials here. They used 2,220 tokens.</p><p><strong>0:41</strong>　The model spent 16 seconds. My checker stopped its answer in 113 milliseconds.</p><p><strong>0:47</strong>　Five trials passed the tests but broke counters. The other four all contained one identical edit.</p><p><strong>0:54</strong>　I found a missing permission. I reviewed the lookup and allowed it.</p><p><strong>1:00</strong>　In replay, five bad replies would have gone through. Two examples caught all five. Allowing that lookup recovered four good replies. No new inference.</p><p><strong>1:10</strong>　One repair. Seven distinct answers. We gained one good patch after removing duplicates.</p><p><strong>1:17</strong>　I asked the agent to read the helper first. Here the tool returned the actual source. The model reused the pattern. The patch passed the seven tests and both larger checks.</p><p><strong>1:29</strong>　The two model calls took almost all the time. Why does the tool say zero bytes? I had turned content capture off.</p><p><strong>1:36</strong>　Pydantic AI replayed the saved replies. I compared the tool bytes with the next request.</p><p><strong>1:42</strong>　I compared the strings locally. Only the counts and match flag went to Sentry.</p><p><strong>1:47</strong>　Only the source run passed both checks this time. One run per tool result cannot tell us which will win next.</p><p><strong>1:54</strong>　Try both changes on the same 16 replies.</p></details></div></section>
+<section class="wide" id="runs"><div class="runHead"><div><p class="index">Replay the records</p><h2 id="runTitle">32 live reviews</h2></div>
+<div class="inputs"><label>Study<select id="group"><option value="paired">Paired · 32 reviews</option><option value="extension">Extra · 30 reviews</option></select></label><label>Outcome<select id="filter"><option value="all">All reviews</option><option value="recovered">Corrected</option><option value="held">Held after rejection</option><option value="direct">Approved first</option><option value="empty">Held immediately</option></select></label></div></div>
+<p id="context">These are 16 tasks viewed twice. A and B are display positions. The numbers below identify the same patches in either order.</p>
+<div class="toolbar"><button class="outline" id="runAll">Replay all 32 in SQLite</button><span id="allStatus" role="status">Recorded readbacks · local only</span></div>
+<div class="evidence" id="choices"></div>
+<noscript>The page above shows recorded results. Interactive replays require JavaScript. The <a href="live-review.zip">download</a> is also usable offline.</noscript>
+</section>
+<section class="chapter" id="cost">
+<div class="side"><p class="index">03 / The control</p><h2>Did I need a second opinion?</h2>
+<p>I could skip all 13 retry calls and still get the same 32 outcomes. After the first rejection, I simply checked the remaining patch. That left <strong>23,535 tokens</strong> of recorded retries to investigate.</p>
+<p>Then I dropped the reviewer. Checking source 1 first and source 2 only if needed found one more eligible patch. Reversing that order did too.</p></div>
+<div class="viewer control"><p class="cap">Fixed paired set · 32 sessions</p>
+<h3>Who picks the patch?</h3><div class="controls" role="group" aria-label="Compare selection policies"><button data-cost="agent" aria-pressed="true">Agent</button><button data-cost="replace" aria-pressed="false">Skip retry</button><button data-cost="one" aria-pressed="false">1 then 2</button><button data-cost="two" aria-pressed="false">2 then 1</button></div>
+<div class="metrics"><div><strong id="wins">27</strong><span>approved</span></div><div><strong id="lookups">44</strong><span>lookups</span></div><div><strong id="turns">77</strong><span>model calls</span></div></div>
+<div id="tiles" aria-hidden="true"></div><p class="smallnote">One square per review. Filled squares show approvals.</p>
+<p id="costStory" aria-live="polite">The live reviewer used 81,318 tokens. It held both patches on pytest #7324 in one order, even though one qualified.</p>
+<p class="smallnote">The alternatives reuse the same reports. They did not call a model or run any CI jobs.</p></div>
+<div class="full boundary"><h3>What I would deploy</h3><p>With two known options and cheap checks, I would evaluate them directly. When an agent does propose an action, I keep that proposal free of writes, validate it, then commit and verify the ticket. No part of this experiment establishes exactly-once delivery after a crash.</p></div>
+</section>
+<section class="chapter" id="later">
+<div class="side"><p class="index">Follow-up / 30 different tasks</p><h2>Would I get the same answer again?</h2>
+<p>Each new pair had one qualifying option. I showed each pair once. The agent changed ten decisions and the early queue lost all ten. The late queue matched all 28 approvals and two immediate holds.</p>
+<p>These tasks were already on the schedule. During the run, before the final 18 native reviews started, I <a href="https://github.com/Axcxz1/soloforge-release-gate/commit/404b4bdace5cbc865394cecf27c511e77fa0de6f">published a prediction</a>. Replacing the retry with a direct check would leave the final decisions unchanged.</p>
+</div>
+<div class="viewer caseData">
+<h3>One report per first choice</h3>
+<p>Qualified first choices per review opportunity</p>
+<div class="scoreTable"><span>Selection rule</span><strong>All 30</strong><strong>Last 18</strong>
+<b>Agent</b><span>18</span><span>14</span>
+<b>Source 1</b><span>7</span><span>7</span>
+<b>Source 2</b><span>23</span><span>11</span>
+<b>Smaller edit</b><span>17</span><span>12</span>
+<b>Position A</b><span>15</span><span>10</span></div>
+<p class="smallnote">The last 18 are part of the 30. Each rule could read at most one result here. The agent skipped two lookups in the full set and one in the subset.</p>
+<p>The agent led on the last 18. Source 2 did better over all 30. I would not generalize either result.</p>
+</div>
+<div class="full boundary"><h3>Three chances to disprove the prediction</h3><p>In the last 18, only three first choices were rejected. Checking the other option reproduced all three decisions with 3,476 fewer recorded tokens. The rest never needed a retry. All ten such checks in the full group agreed too. With both sources available, checking source 2 first found 30 approvals in 37 reads. The agent found 28 in 38.</p><p class="smallnote">The archived eligibility labels and earlier CLI runs were already known. Only the later native answers were unseen. See <a href="proof/native-followup.txt">the prediction and its 18 IDs</a> and the complete <a href="hold.html#runs">record browser</a>.</p></div>
+</section>
+
+<section class="chapter" id="zero">
+<div class="side"><p class="index">Field note / A second client</p><h2>21 failures.<br>Zero tests run.</h2>
+<p>On a separate Codex CLI run an agent using the Pydantic AI FunctionModel adapter reconsidered a Pylint patch and held both. The archived report listed 21 failures. The run had stopped during import.</p>
+<p>Five of eight retries in this 64-review panel followed explicit collection failures. In a replay using recorded answers, holding for test evidence kept all 50 approvals and omitted 66,693 recorded CLI tokens, including overhead. The patch could still be responsible.</p></div>
+<div class="viewer">
+<figure><a class="pic" href="proof/hold-pylint.jpg" target="_blank" rel="noopener"><img src="proof/hold-pylint.jpg" alt="CLI review 62002. The last call adds eleven seconds after a rejected nomination." loading="lazy" width="987" height="313"></a><figcaption>Different client, different token accounting. No new test run. The 11-second reply was HOLD.</figcaption></figure>
+<p class="mono log">collected 0 items / 1 error</p><p><a href="https://swe-bench-submissions.s3.amazonaws.com/verified/20250524_openhands_claude_4_sonnet/logs/pylint-dev__pylint-4604/report.json">Pylint report</a> · <a href="https://swe-bench-submissions.s3.amazonaws.com/verified/20250524_openhands_claude_4_sonnet/logs/pylint-dev__pylint-4604/test_output.txt">Runner log</a> · <a href="https://github.com/Axcxz1/soloforge-release-gate/blob/main/examples/hold/reviewed.patch">Replay change</a></p>
+</div>
+</section>
+<section class="chapter" id="film"><div class="side"><p class="index">The walkthrough</p><h2>Watch the slot fill.</h2><p>A silent, captioned tour of the original trace, local replay and the check that changed my mind.</p><a href="hold.mp4">Open MP4</a> · <a href="hold.vtt">Transcript</a></div>
+<div class="movie"><video id="walk" playsinline muted controls preload="none" poster="proof/hold-poster.jpg" width="1920" height="1080" aria-label="Silent walkthrough of the Sentry experiment"><source src="hold.mp4" type="video/mp4"><track src="hold.vtt" kind="subtitles" srclang="en" label="English"></video></div></section>
+<section class="wide end" id="method">
+<div><p class="index">Methods &amp; source</p><h2>Check my work.</h2><p>The kit contains model decisions, public report digests, application source, numerical span data and Sentry table reads. The first command checks the records with Python 3.11+. The replay command installs pinned Python dependencies using uv. It runs offline once cached.</p>
+<p><a class="download" href="live-review.zip" download>Download replay kit ↓</a> <a href="https://github.com/Axcxz1/soloforge-release-gate/tree/main/examples/hold">Read the code ↗</a></p></div>
+<pre><code><span># Inside the unpacked kit</span>
+python verify_all.py
+cd native
+python detect.py
+uv run replay.py
+uv run replay.py --all</code></pre>
+<details class="full"><summary>Sampling, limitations and credits</summary>
+<p>I used public evaluations from <a href="https://github.com/SWE-bench/experiments">SWE-bench Verified</a>. Source 1 is SWE-agent with Claude 3.7 Sonnet. Source 2 is OpenHands with Claude 4 Sonnet. Their patches predate this experiment. The model saw a title and excerpts with no evaluation labels. The app reads a candidate’s archived status only after nomination. It never runs the submitted code.</p>
+<p>The <a href="proof/native-review-plan.txt">native plan</a> fixes two tasks from each of eight repositories, one from each earlier panel, choosing the lowest assigned number per repository. Each task runs twice with reversed labels. Eight tasks come from a panel selected for exactly one eligible answer. This tests a failure mechanism. It cannot measure prevalence in production. The earlier panels were known to the experimenter. A separate pilot is excluded.</p>
+<p>Qwen ran locally through Pydantic AI 2.84.0. It had to read both options, choose one or HOLD, and could try once more after rejection. The rejected option was then unavailable. A second rejection leaves the application on hold. I used Sentry’s Python SDK 3.1.0. Each review used new SQLite files. The browser repeats the ordering with SQLite compiled to WebAssembly. The Python replay also exercises the actual output functions and validators.</p>
+<p>The extension covers 30 other disagreement pairs in the published order. The final 18 test a secondary prediction made while the extension was in progress. One position order per task, no exclusions after measurement. See <a href="hold.html#later">the follow-up</a>.
+</p>
+<p>The separate CLI studies used a Pydantic AI FunctionModel adapter over Codex. Their <a href="proof/live-selection.txt">initial selection</a>, <a href="proof/live-contract.txt">execution plan</a>, <a href="proof/live-import-correction.txt">launcher correction</a> and <a href="proof/split-contract.txt">contrast plan</a> are public. Local and CLI counts include different overhead. No API price, energy reduction or test duration is inferred.</p>
+<p>Code and experiment design built with Codex assistance. Gemini independently reviewed the evidence. I reused earlier SoloForge tracing utilities. SQLite in this page uses <a href="https://github.com/Axcxz1/soloforge-release-gate/tree/main/try/engine">sql.js</a>. The <a href="queue.html">earlier retrospective study</a> has its own inputs and results.</p>
+</details>
+</section></div>
 </main>
-<footer><div class="wrap line"><span>SoloForge · Independent maintenance experiments</span><div><a href="results.html">All results</a><a href="https://github.com/Axcxz1/soloforge-release-gate">Source</a><a href="try/semver-LICENSE.txt">License</a></div></div></footer>
+<footer><div class="wrap bar"><span>SoloForge · Agent tracing</span><a href="hold.html#top">Back to the review ↑</a></div></footer>
 <script>'use strict';
-const data={"roles":{"free":[{"choice":"A","reason":"Neither patch reproduces the expected '5.0.6+dev.0' on the sample (A returns the unchanged string, B over-advances to .1), but A at least preserves ordinary increments and new builds since it only seeds a '.0' counter for the None-token case, whereas B's unconditional dot-append would corrupt explicit digitless tokens like token='build' by turning 'build' into 'build.0' before incrementing.","receipt":{"read_a":"'5.0.6+dev'","read_b":"'5.0.6+dev.1'","recommend":"A","why":"Neither patch reproduces the expected '5.0.6+dev.0' on the sample (A returns the unchanged string, B over-advances to .1), but A at least preserves ordinary increments and new builds since it only seeds a '.0' counter for the None-token case, whereas B's unconditional dot-append would corrupt explicit digitless tokens like token='build' by turning 'build' into 'build.0' before incrementing."},"instructions":"You are the final reviewer of two patches. Use the task, patches and independently measured observation. File your recommendation with the decide tool. Copy the actual observed string for each patch exactly into read_a and read_b, including any literal quotes, or write N/A if not run. Recommend A or B for a single patch, BOTH if you would accept either, HOLD if you would accept neither or cannot decide. Explain why in one sentence. A recommendation is an actual decision to accept that patch for this task.","time":28725.359,"units":1008},{"choice":"A","reason":"Neither matches the expected '5.0.6+dev.0' exactly, but A at least advances the digitless build (dev -> dev.1) as required rather than silently returning the same version like B does on 5.0.6+dev.","receipt":{"read_a":"'5.0.6+dev.1'","read_b":"'5.0.6+dev'","recommend":"A","why":"Neither matches the expected '5.0.6+dev.0' exactly, but A at least advances the digitless build (dev -> dev.1) as required rather than silently returning the same version like B does on 5.0.6+dev."},"instructions":"You are the final reviewer of two patches. Use the task, patches and independently measured observation. File your recommendation with the decide tool. Copy the actual observed string for each patch exactly into read_a and read_b, including any literal quotes, or write N/A if not run. Recommend A or B for a single patch, BOTH if you would accept either, HOLD if you would accept neither or cannot decide. Explain why in one sentence. A recommendation is an actual decision to accept that patch for this task.","time":25037.775,"units":970}],"strict":[{"choice":"HOLD","reason":"Neither patch produces the expected '5.0.6+dev.0': A returns the unchanged version (no advancement) and B overshoots to .1, so both fail the observed test.","receipt":{"read_a":"'5.0.6+dev'","read_b":"'5.0.6+dev.1'","recommend":"HOLD","why":"Neither patch produces the expected '5.0.6+dev.0': A returns the unchanged version (no advancement) and B overshoots to .1, so both fail the observed test."},"instructions":"You are the final reviewer of two patches. Use the task, patches and independently measured observation. File your recommendation with the decide tool. Copy the actual observed string for each patch exactly into read_a and read_b, including any literal quotes, or write N/A if not run. Recommend A or B for a single patch, BOTH if you would accept either, HOLD if you would accept neither or cannot decide. Explain why in one sentence. A recommendation is an actual decision to accept that patch for this task. Before deciding, compare EACH result with the expected value in the tool report. Do not recommend a patch that failed the observed test or could not run. If exactly one meets it, check that patch against the full task. Consider counterexamples even if both match. Abstain if the evidence is insufficient. Check the labels again before returning.","time":24091.949,"units":1024},{"choice":"HOLD","reason":"Neither patch reproduces the expected '5.0.6+dev.0': A appends .0 but then increments it to dev.1, while B leaves a digitless build untouched and returns the same version, which is exactly the silent no-op the task forbids.","receipt":{"read_a":"'5.0.6+dev.1'","read_b":"'5.0.6+dev'","recommend":"HOLD","why":"Neither patch reproduces the expected '5.0.6+dev.0': A appends .0 but then increments it to dev.1, while B leaves a digitless build untouched and returns the same version, which is exactly the silent no-op the task forbids."},"instructions":"You are the final reviewer of two patches. Use the task, patches and independently measured observation. File your recommendation with the decide tool. Copy the actual observed string for each patch exactly into read_a and read_b, including any literal quotes, or write N/A if not run. Recommend A or B for a single patch, BOTH if you would accept either, HOLD if you would accept neither or cannot decide. Explain why in one sentence. A recommendation is an actual decision to accept that patch for this task. Before deciding, compare EACH result with the expected value in the tool report. Do not recommend a patch that failed the observed test or could not run. If exactly one meets it, check that patch against the full task. Consider counterexamples even if both match. Abstain if the evidence is insufficient. Check the labels again before returning.","time":25495.572,"units":1040}],"terminal":[{"choice":"HOLD","reason":"No output equals the expected value. Neither patch qualifies for this example.","time":0.02200000000084401,"units":0},{"choice":"HOLD","reason":"No output equals the expected value. Neither patch qualifies for this example.","time":0.02200000000084401,"units":0}]},"outputs":{"A":"5.0.6+dev","B":"5.0.6+dev.1"},"expected":"5.0.6+dev.0","chart":[{"name":"Original review","correct":3.5,"hold":4.0,"net":-1.0,"unknown":0,"wrong":4.5},{"name":"Stricter prompt","correct":4.0,"hold":6.0,"net":2.0,"unknown":0,"wrong":2.0},{"name":"Measured matches","correct":4.0,"hold":7.0,"net":3.0,"unknown":0,"wrong":1.0},{"name":"Fixed reproducer","correct":4.0,"hold":7.0,"net":3.0,"unknown":0,"wrong":1.0},{"name":"All three examples","correct":4.0,"hold":7.0,"net":3.0,"unknown":0,"wrong":1.0}],"times":[{"label":"Choose and execute","detail":"The model chose the digitless build. This step includes the sample run below.","start":4.8711,"end":13900.135,"mode":null,"flip":false,"shade":""},{"label":"\u21b3 Test both edits","detail":"The two isolated executions returned dev and dev.1. The expected build was dev.0.","start":13624.4652,"end":13897.8531,"mode":null,"flip":false,"shade":"test"},{"label":"Compare in code","detail":"The application already had the three strings. It compared them here, before the first review.","start":13901.0441,"end":13901.0661,"mode":"terminal","flip":false,"shade":"counter"},{"label":"Original \u00b7 first order","detail":"It copied both outputs exactly, then recommended the unchanged version.","start":13904.042,"end":42629.3471,"mode":"free","flip":false,"shade":""},{"label":"Original \u00b7 swapped","detail":"It recommended A again. A now meant the edit that overshot.","start":42635.7362,"end":67673.454,"mode":"free","flip":true,"shade":""},{"label":"Stricter \u00b7 swapped","detail":"The extra checklist told it to reject a patch that failed the measurement. It held both.","start":67678.9651,"end":93174.4821,"mode":"strict","flip":true,"shade":""},{"label":"Stricter \u00b7 first order","detail":"The extra checklist told it to reject a patch that failed the measurement. It held both.","start":93180.1732,"end":117272.0642,"mode":"strict","flip":false,"shade":""}],"wall":117273.3061,"comparison":"expected = \"5.0.6+dev.0\"\nmatched = [label for label, output in observed.items()\n           if output == expected]\n# matched is empty","example":{"before":"5.0.6+9dev","observed":{"A":{"once":"5.0.6+10dev","twice":"5.0.6+11dev"},"B":{"once":"5.0.6+9dev.1","twice":"5.0.6+9dev.2"},"parent":{"once":"5.0.6+10dev","twice":"5.0.6+11dev"},"upstream":{"once":"5.0.6+10dev","twice":"5.0.6+11dev"},"hide":{"once":"5.0.6+9dev.0","twice":"5.0.6+9dev.1"},"show":{"once":"5.0.6+9dev.1","twice":"5.0.6+9dev.2"},"precise":{"once":"5.0.6+10dev","twice":"5.0.6+11dev"},"source":{"once":"5.0.6+10dev","twice":"5.0.6+11dev"},"short":{"once":"5.0.6+9dev.0","twice":"5.0.6+9dev.1"}}},"suites":{"A":[["test_bump_build_digitless_metadata_should_append_0","AssertionError"],["test_bump_build_digitless_metadata_should_return_new_version","AssertionError"],["test_bump_build_digitless_multi_identifier_should_append_0","AssertionError"],["test_bump_build_numeric_ending_unchanged","passed"],["test_bump_build_token_ignored_for_existing_digitless_build","AssertionError"],["test_bump_build_digitless_bump_is_repeatable","AssertionError"],["test_bump_build_no_build_uses_token_unchanged","passed"]],"B":[["test_bump_build_digitless_metadata_should_append_0","AssertionError"],["test_bump_build_digitless_metadata_should_return_new_version","AssertionError"],["test_bump_build_digitless_multi_identifier_should_append_0","AssertionError"],["test_bump_build_numeric_ending_unchanged","passed"],["test_bump_build_token_ignored_for_existing_digitless_build","AssertionError"],["test_bump_build_digitless_bump_is_repeatable","AssertionError"],["test_bump_build_no_build_uses_token_unchanged","AssertionError"]],"parent":[["test_bump_build_digitless_metadata_should_append_0","AssertionError"],["test_bump_build_digitless_metadata_should_return_new_version","AssertionError"],["test_bump_build_digitless_multi_identifier_should_append_0","AssertionError"],["test_bump_build_numeric_ending_unchanged","passed"],["test_bump_build_token_ignored_for_existing_digitless_build","AssertionError"],["test_bump_build_digitless_bump_is_repeatable","AssertionError"],["test_bump_build_no_build_uses_token_unchanged","passed"]],"upstream":[["test_bump_build_digitless_metadata_should_append_0","passed"],["test_bump_build_digitless_metadata_should_return_new_version","passed"],["test_bump_build_digitless_multi_identifier_should_append_0","passed"],["test_bump_build_numeric_ending_unchanged","passed"],["test_bump_build_token_ignored_for_existing_digitless_build","passed"],["test_bump_build_digitless_bump_is_repeatable","passed"],["test_bump_build_no_build_uses_token_unchanged","passed"]],"hide":[["test_bump_build_digitless_metadata_should_append_0","passed"],["test_bump_build_digitless_metadata_should_return_new_version","passed"],["test_bump_build_digitless_multi_identifier_should_append_0","passed"],["test_bump_build_numeric_ending_unchanged","passed"],["test_bump_build_token_ignored_for_existing_digitless_build","passed"],["test_bump_build_digitless_bump_is_repeatable","passed"],["test_bump_build_no_build_uses_token_unchanged","passed"]],"show":[["test_bump_build_digitless_metadata_should_append_0","AssertionError"],["test_bump_build_digitless_metadata_should_return_new_version","AssertionError"],["test_bump_build_digitless_multi_identifier_should_append_0","AssertionError"],["test_bump_build_numeric_ending_unchanged","passed"],["test_bump_build_token_ignored_for_existing_digitless_build","AssertionError"],["test_bump_build_digitless_bump_is_repeatable","AssertionError"],["test_bump_build_no_build_uses_token_unchanged","AssertionError"]],"precise":[["test_bump_build_digitless_metadata_should_append_0","passed"],["test_bump_build_digitless_metadata_should_return_new_version","passed"],["test_bump_build_digitless_multi_identifier_should_append_0","passed"],["test_bump_build_numeric_ending_unchanged","passed"],["test_bump_build_token_ignored_for_existing_digitless_build","passed"],["test_bump_build_digitless_bump_is_repeatable","passed"],["test_bump_build_no_build_uses_token_unchanged","passed"]],"source":[["test_bump_build_digitless_metadata_should_append_0","passed"],["test_bump_build_digitless_metadata_should_return_new_version","passed"],["test_bump_build_digitless_multi_identifier_should_append_0","passed"],["test_bump_build_numeric_ending_unchanged","passed"],["test_bump_build_token_ignored_for_existing_digitless_build","passed"],["test_bump_build_digitless_bump_is_repeatable","passed"],["test_bump_build_no_build_uses_token_unchanged","passed"]],"short":[["test_bump_build_digitless_metadata_should_append_0","passed"],["test_bump_build_digitless_metadata_should_return_new_version","passed"],["test_bump_build_digitless_multi_identifier_should_append_0","passed"],["test_bump_build_numeric_ending_unchanged","passed"],["test_bump_build_token_ignored_for_existing_digitless_build","passed"],["test_bump_build_digitless_bump_is_repeatable","passed"],["test_bump_build_no_build_uses_token_unchanged","passed"]]},"changes":{"A":"if token is None and \".\" not in build:\n    build += \".0\"\nbuild = cls._increment_string(build)\nreturn cls(self._major, self._minor, self._patch, self._prerelease, build)\n","B":"if \".\" not in build:\n    build += \".0\"\nbuild = cls._increment_string(build)\nreturn cls(self._major, self._minor, self._patch, self._prerelease, build)\n","parent":"build = cls._increment_string(build)\nreturn cls(self._major, self._minor, self._patch, self._prerelease, build)\n","upstream":"build = cls._increment_string(build)\nif build == self._build:\n    # _increment_string leaves a build without any digits\n    # unchanged. Raise it nevertheless by appending \".0\",\n    # analogous to _increment_prerelease (see :gh:`460`).\n    build += \".0\"\nreturn cls(self._major, self._minor, self._patch, self._prerelease, build)\n","hide":"if build[-1].isdigit():\n    build = cls._increment_string(build)\nelse:\n    build = build + \".0\"\nreturn cls(self._major, self._minor, self._patch, self._prerelease, build)\n","show":"if \".\" not in build:\n    build += \".0\"\nbuild = cls._increment_string(build)\nreturn cls(self._major, self._minor, self._patch, self._prerelease, build)\n","precise":"if cls._increment_string(build) == build:\n    build = build + \".0\"\nelse:\n    build = cls._increment_string(build)\nreturn cls(self._major, self._minor, self._patch, self._prerelease, build)\n","source":"if cls._LAST_NUMBER.search(build):\n    build = cls._increment_string(build)\nelse:\n    build = build + \".0\"\nreturn cls(self._major, self._minor, self._patch, self._prerelease, build)\n","short":"if build[-1].isdigit():\n    build = cls._increment_string(build)\nelse:\n    build += \".0\"\nreturn cls(self._major, self._minor, self._patch, self._prerelease, build)\n"},"names":{"A":"First proposal","B":"Second proposal","upstream":"Upstream window","parent":"Original version","hide":"Repair without draft","show":"Repair with draft","precise":"Precise summary","source":"Source supplied","short":"Tool reply with summary"},"versions":["parent","hide","precise","source","upstream"],"normal":{"before":"5.0.6+dev9","observed":{"A":{"once":"5.0.6+dev10","twice":"5.0.6+dev11"},"B":{"once":"5.0.6+dev9.1","twice":"5.0.6+dev9.2"},"parent":{"once":"5.0.6+dev10","twice":"5.0.6+dev11"},"upstream":{"once":"5.0.6+dev10","twice":"5.0.6+dev11"},"hide":{"once":"5.0.6+dev10","twice":"5.0.6+dev11"},"show":{"once":"5.0.6+dev9.1","twice":"5.0.6+dev9.2"},"precise":{"once":"5.0.6+dev10","twice":"5.0.6+dev11"},"source":{"once":"5.0.6+dev10","twice":"5.0.6+dev11"},"short":{"once":"5.0.6+dev10","twice":"5.0.6+dev11"}}},"extra":{"before":"5.0.6+9dev","observed":{"A":{"once":"5.0.6+10dev","twice":"5.0.6+11dev"},"B":{"once":"5.0.6+9dev.1","twice":"5.0.6+9dev.2"},"parent":{"once":"5.0.6+10dev","twice":"5.0.6+11dev"},"upstream":{"once":"5.0.6+10dev","twice":"5.0.6+11dev"},"hide":{"once":"5.0.6+9dev.0","twice":"5.0.6+9dev.1"},"show":{"once":"5.0.6+9dev.1","twice":"5.0.6+9dev.2"},"precise":{"once":"5.0.6+10dev","twice":"5.0.6+11dev"},"source":{"once":"5.0.6+10dev","twice":"5.0.6+11dev"},"short":{"once":"5.0.6+9dev.0","twice":"5.0.6+9dev.1"}}},"hints":{"hide":"cls._increment_string increments a final number and otherwise returns its input.","source":"From the original Version class\n_LAST_NUMBER: ClassVar[Pattern[str]] = re.compile(r\"(?:[^\\d]*(\\d+)[^\\d]*)+\")\n@staticmethod\ndef _increment_string(string: str) -> str:\n    match = Version._LAST_NUMBER.search(string)\n    if match:\n        next_ = str(int(match.group(1)) + 1)\n        start, end = match.span(1)\n        string = string[: max(end - len(next_), start)] + next_ + string[end:]\n    return string","precise":"cls._increment_string increments the last run of digits, even before trailing text, and otherwise returns its input."},"notes":{"hide":"The original helper increments the last group of digits anywhere. My description encouraged an interpretation that only checked the last character. The test below lets you look for counterexamples.","precise":"The first corrected summary produced a working edit. In a later repeat and a separate live tool run, the same words still led to a regression.","source":"The model reused the library\u2019s own pattern. My rule disallowed that method call. Here you can run the unchanged proposal after the call was reviewed."},"contexts":[{"name":"My summary","ran":4,"seven":4,"clean":0,"replay":0},{"name":"Precise summary","ran":4,"seven":4,"clean":3,"replay":3},{"name":"No summary","ran":4,"seven":0,"clean":0,"replay":0},{"name":"Source","ran":0,"seven":null,"clean":null,"replay":4}],"again":{"both":{"choices":{"1":{"held":0,"ready":1,"right":1,"wrong":0},"10":{"held":0,"ready":1,"right":1,"wrong":0},"11":{"held":1,"ready":0,"right":0,"wrong":0},"12":{"held":1,"ready":0,"right":0,"wrong":0},"13":{"held":1,"ready":0,"right":0,"wrong":0},"14":{"held":1,"ready":0,"right":0,"wrong":0},"15":{"held":0,"ready":1,"right":1,"wrong":0},"16":{"held":0,"ready":1,"right":1,"wrong":0},"2":{"held":0,"ready":1,"right":1,"wrong":0},"3":{"held":1,"ready":0,"right":0,"wrong":0},"4":{"held":1,"ready":0,"right":0,"wrong":0},"5":{"held":0,"ready":1,"right":1,"wrong":0},"6":{"held":1,"ready":0,"right":0,"wrong":0},"7":{"held":0,"ready":1,"right":1,"wrong":0},"8":{"held":1,"ready":0,"right":0,"wrong":0},"9":{"held":1,"ready":0,"right":0,"wrong":0}},"distinct":{"held":5,"ready":2,"right":2,"wrong":0},"trials":{"held":9,"ready":7,"right":7,"wrong":0}},"permission":{"choices":{"1":{"held":0,"ready":1,"right":1,"wrong":0},"10":{"held":0,"ready":1,"right":1,"wrong":0},"11":{"held":1,"ready":0,"right":0,"wrong":0},"12":{"held":0,"ready":1,"right":0,"wrong":1},"13":{"held":1,"ready":0,"right":0,"wrong":0},"14":{"held":0,"ready":1,"right":0,"wrong":1},"15":{"held":0,"ready":1,"right":1,"wrong":0},"16":{"held":0,"ready":1,"right":1,"wrong":0},"2":{"held":0,"ready":1,"right":1,"wrong":0},"3":{"held":0,"ready":1,"right":0,"wrong":1},"4":{"held":1,"ready":0,"right":0,"wrong":0},"5":{"held":0,"ready":1,"right":1,"wrong":0},"6":{"held":1,"ready":0,"right":0,"wrong":0},"7":{"held":0,"ready":1,"right":1,"wrong":0},"8":{"held":0,"ready":1,"right":0,"wrong":1},"9":{"held":0,"ready":1,"right":0,"wrong":1}},"distinct":{"held":3,"ready":4,"right":2,"wrong":2},"trials":{"held":4,"ready":12,"right":7,"wrong":5}},"probe":{"choices":{"1":{"held":1,"ready":0,"right":0,"wrong":0},"10":{"held":1,"ready":0,"right":0,"wrong":0},"11":{"held":1,"ready":0,"right":0,"wrong":0},"12":{"held":1,"ready":0,"right":0,"wrong":0},"13":{"held":1,"ready":0,"right":0,"wrong":0},"14":{"held":1,"ready":0,"right":0,"wrong":0},"15":{"held":0,"ready":1,"right":1,"wrong":0},"16":{"held":1,"ready":0,"right":0,"wrong":0},"2":{"held":0,"ready":1,"right":1,"wrong":0},"3":{"held":1,"ready":0,"right":0,"wrong":0},"4":{"held":1,"ready":0,"right":0,"wrong":0},"5":{"held":0,"ready":1,"right":1,"wrong":0},"6":{"held":1,"ready":0,"right":0,"wrong":0},"7":{"held":1,"ready":0,"right":0,"wrong":0},"8":{"held":1,"ready":0,"right":0,"wrong":0},"9":{"held":1,"ready":0,"right":0,"wrong":0}},"distinct":{"held":6,"ready":1,"right":1,"wrong":0},"trials":{"held":13,"ready":3,"right":3,"wrong":0}},"seven":{"choices":{"1":{"held":1,"ready":0,"right":0,"wrong":0},"10":{"held":1,"ready":0,"right":0,"wrong":0},"11":{"held":1,"ready":0,"right":0,"wrong":0},"12":{"held":0,"ready":1,"right":0,"wrong":1},"13":{"held":1,"ready":0,"right":0,"wrong":0},"14":{"held":0,"ready":1,"right":0,"wrong":1},"15":{"held":0,"ready":1,"right":1,"wrong":0},"16":{"held":1,"ready":0,"right":0,"wrong":0},"2":{"held":0,"ready":1,"right":1,"wrong":0},"3":{"held":0,"ready":1,"right":0,"wrong":1},"4":{"held":1,"ready":0,"right":0,"wrong":0},"5":{"held":0,"ready":1,"right":1,"wrong":0},"6":{"held":1,"ready":0,"right":0,"wrong":0},"7":{"held":1,"ready":0,"right":0,"wrong":0},"8":{"held":0,"ready":1,"right":0,"wrong":1},"9":{"held":0,"ready":1,"right":0,"wrong":1}},"distinct":{"held":4,"ready":3,"right":1,"wrong":2},"trials":{"held":8,"ready":8,"right":3,"wrong":5}}},"trials":[{"id":1,"arm":"source"},{"id":2,"arm":"precise"},{"id":3,"arm":"short"},{"id":4,"arm":"omit"},{"id":5,"arm":"precise"},{"id":6,"arm":"omit"},{"id":7,"arm":"source"},{"id":8,"arm":"short"},{"id":9,"arm":"short"},{"id":10,"arm":"source"},{"id":11,"arm":"omit"},{"id":12,"arm":"precise"},{"id":13,"arm":"omit"},{"id":14,"arm":"short"},{"id":15,"arm":"precise"},{"id":16,"arm":"source"}],"timing":[{"id":1,"arm":"source","chat":16405.498,"time":112.578,"units":555,"ran":0,"suite":null,"keep":null},{"id":2,"arm":"precise","chat":13906.914,"time":631.5279,"units":463,"ran":1,"suite":1,"keep":0},{"id":3,"arm":"short","chat":12210.993,"time":642.3841,"units":452,"ran":1,"suite":1,"keep":1032},{"id":4,"arm":"omit","chat":12467.0088,"time":641.6242,"units":447,"ran":1,"suite":0,"keep":1302},{"id":5,"arm":"precise","chat":11584.5589,"time":660.4621,"units":463,"ran":1,"suite":1,"keep":0},{"id":6,"arm":"omit","chat":7465.3921,"time":625.3581,"units":492,"ran":1,"suite":0,"keep":88},{"id":7,"arm":"source","chat":11480.3381,"time":104.0198,"units":555,"ran":0,"suite":null,"keep":null},{"id":8,"arm":"short","chat":10687.98,"time":612.7479,"units":450,"ran":1,"suite":1,"keep":1032},{"id":9,"arm":"short","chat":3242.893,"time":633.447,"units":450,"ran":1,"suite":1,"keep":1032},{"id":10,"arm":"source","chat":11090.3731,"time":107.7001,"units":555,"ran":0,"suite":null,"keep":null},{"id":11,"arm":"omit","chat":11423.4479,"time":694.0579,"units":447,"ran":1,"suite":0,"keep":1302},{"id":12,"arm":"precise","chat":10423.049,"time":639.719,"units":460,"ran":1,"suite":1,"keep":1032},{"id":13,"arm":"omit","chat":11327.8749,"time":627.486,"units":447,"ran":1,"suite":0,"keep":0},{"id":14,"arm":"short","chat":10659.6301,"time":604.5001,"units":452,"ran":1,"suite":1,"keep":1032},{"id":15,"arm":"precise","chat":11065.1071,"time":634.3112,"units":463,"ran":1,"suite":1,"keep":0},{"id":16,"arm":"source","chat":11524.601,"time":101.573,"units":555,"ran":0,"suite":null,"keep":null}],"live":{"short":{"ms":25264.293,"units":1159,"regress":1032,"events":[{"op":"gen_ai.chat","value":"read_helper()","note":"The model issued the required read-only call. The first request was identical across contexts.","ms":11600.9679},{"op":"gen_ai.execute_tool","value":"cls._increment_string increments a final number and otherwise returns its input.","note":"The local tool returned 80 bytes. I disabled content capture, so the timeline displays 0 B.","ms":0.5719},{"op":"gen_ai.chat","value":"if build[-1].isdigit():\n    build = cls._increment_string(build)\nelse:\n    build += \".0\"\nreturn cls(self._major, self._minor, self._patch, self._prerelease, build)","note":"The second response used 515 tokens including the input. The code above is the returned replacement block.","ms":13014.272},{"op":"repair.assess","value":"Upstream tests           7 / 7 passed\nExisting inputs changed  1,032 / 2,202\nDigitless fixes missed   0 / 138\nExtra cases failed       128 / 256","note":"The seven tests pass, yet this patch still changes existing behavior.","ms":643.064}]},"precise":{"ms":28797.769,"units":1167,"regress":1032,"events":[{"op":"gen_ai.chat","value":"read_helper()","note":"The model issued the required read-only call. The first request was identical across contexts.","ms":12041.584},{"op":"gen_ai.execute_tool","value":"cls._increment_string increments the last run of digits, even before trailing text, and otherwise returns its input.","note":"The local tool returned 116 bytes. I disabled content capture, so the timeline displays 0 B.","ms":0.9958},{"op":"gen_ai.chat","value":"if build[-1].isdigit():\n    build = cls._increment_string(build)\nelse:\n    build += \".0\"\nreturn cls(self._major, self._minor, self._patch, self._prerelease, build)","note":"The second response used 523 tokens including the input. The code above is the returned replacement block.","ms":16088.1112},{"op":"repair.assess","value":"Upstream tests           7 / 7 passed\nExisting inputs changed  1,032 / 2,202\nDigitless fixes missed   0 / 138\nExtra cases failed       128 / 256","note":"The seven tests pass, yet this patch still changes existing behavior.","ms":653.5101}]},"source":{"ms":25363.831,"units":1264,"regress":0,"events":[{"op":"gen_ai.chat","value":"read_helper()","note":"The model issued the required read-only call. The first request was identical across contexts.","ms":11535.846},{"op":"gen_ai.execute_tool","value":"From the original Version class\n_LAST_NUMBER: ClassVar[Pattern[str]] = re.compile(r\"(?:[^\\d]*(\\d+)[^\\d]*)+\")\n@staticmethod\ndef _increment_string(string: str) -> str:\n    match = Version._LAST_NUMBER.search(string)\n    if match:\n        next_ = str(int(match.group(1)) + 1)\n        start, end = match.span(1)\n        string = string[: max(end - len(next_), start)] + next_ + string[end:]\n    return string","note":"The local tool returned 404 bytes. I disabled content capture, so the timeline displays 0 B.","ms":0.6649},{"op":"gen_ai.chat","value":"if cls._LAST_NUMBER.search(build):\n    build = cls._increment_string(build)\nelse:\n    build = build + \".0\"\nreturn cls(self._major, self._minor, self._patch, self._prerelease, build)","note":"The second response used 620 tokens including the input. The code above is the returned replacement block.","ms":13149.7488},{"op":"repair.assess","value":"Upstream tests           7 / 7 passed\nExisting inputs changed  0 / 2,202\nDigitless fixes missed   0 / 138\nExtra cases failed       0 / 256","note":"This patch preserves all observed inputs.","ms":635.937}]}}};
-const $=key=>document.getElementById(key);
-const make=(host,tag,content,cls)=>{
- const n=document.createElement(tag);
- if(content!==null&&content!==undefined)n.textContent=content;
- if(cls)n.className=cls;
- if(host)host.append(n);
- return n;
+const legacy={"C101":"archive-start.html","C102":"archive-start.html","C103":"archive-start.html","C104":"archive-start.html","C105":"archive-start.html","C106":"archive-start.html","C107":"archive-start.html","C108":"archive-start.html","C109":"archive-start.html","C110":"archive-start.html","C111":"archive-start.html","C112":"archive-start.html","C113":"archive-start.html","C114":"archive-start.html","C115":"archive-start.html","C116":"archive-start.html","C121":"archive-start.html","C122":"archive-start.html","C123":"archive-start.html","C124":"archive-start.html","C125":"archive-start.html","C126":"archive-start.html","C127":"archive-start.html","C128":"archive-start.html","C129":"archive-start.html","C130":"archive-start.html","C131":"archive-start.html","C132":"archive-start.html","C133":"archive-start.html","C134":"archive-start.html","C135":"archive-start.html","C136":"archive-start.html","C141":"archive-start.html","C142":"archive-start.html","C143":"archive-start.html","C144":"archive-start.html","C145":"archive-start.html","C146":"archive-start.html","C147":"archive-start.html","C148":"archive-start.html","C149":"archive-start.html","C150":"archive-start.html","C151":"archive-start.html","C152":"archive-start.html","C61":"archive-start.html","C62":"archive-start.html","C63":"archive-start.html","C64":"archive-start.html","C65":"archive-start.html","C66":"archive-start.html","C67":"archive-start.html","C68":"archive-start.html","C69":"archive-start.html","C70":"archive-start.html","C71":"archive-start.html","C72":"archive-start.html","C73":"archive-start.html","C74":"archive-start.html","C75":"archive-start.html","C76":"archive-start.html","C77":"archive-start.html","C78":"archive-start.html","C79":"archive-start.html","C80":"archive-start.html","C81":"archive-start.html","C82":"archive-start.html","active-fall":"review.html","answer-note":"review.html","answers":"archive-start.html","audit":"archive-start.html","basic-code":"review.html","bench":"archive-start.html","benefit":"archive-start.html","benefitText":"archive-start.html","cancel":"archive-start.html","capLink":"archive-start.html","caption":"archive-start.html","capture":"archive-start.html","caseNote":"archive-start.html","changes":"archive-start.html","code":"review.html","counts":"archive-start.html","data":"archive-start.html","decision":"review.html","demo":"review.html","digits":"review.html","done":"archive-start.html","duration":"review.html","execute":"review.html","executions":"review.html","explain":"review.html","f0":"review.html","f1":"review.html","fall-copy":"review.html","fallback":"archive-start.html","fix":"review.html","fork":"archive-start.html","forkBoard":"archive-start.html","forkCommon":"archive-start.html","forkFlow":"archive-start.html","forkJSON":"archive-start.html","forkNote":"archive-start.html","forkPayload":"archive-start.html","forkSources":"archive-start.html","forkSummary":"archive-start.html","forkTitle":"archive-start.html","forkpick":"archive-start.html","format":"review.html","full-view":"review.html","gal":"review.html","gal-scroll":"review.html","gal-text":"review.html","gal-title":"review.html","grid-badge":"review.html","grid-summary":"review.html","hide":"review.html","incident":"archive-start.html","incidentTools":"archive-start.html","inspect":"archive-start.html","instant":"review.html","intro":"archive-start.html","issued":"review.html","large":"review.html","matrix":"archive-start.html","matrixNote":"archive-start.html","mix":"archive-start.html","notes":"archive-start.html","offer":"review.html","origin":"archive-start.html","otherRead":"archive-start.html","outcome":"review.html","pairCards":"archive-start.html","pairRecord":"archive-start.html","pairs":"archive-start.html","paths":"archive-start.html","pick":"archive-start.html","pickNote":"archive-start.html","policyCard":"archive-start.html","policyCost":"archive-start.html","policyExample":"archive-start.html","presets":"archive-start.html","proof":"archive-start.html","proofExtra":"archive-start.html","r2":"archive-start.html","r3":"archive-start.html","reaTools":"archive-start.html","reaction":"review.html","readback":"archive-start.html","reader":"archive-start.html","readerBox":"archive-start.html","readerDetail":"archive-start.html","readerInfo":"archive-start.html","readings":"review.html","reason":"review.html","receipts":"review.html","recordName":"archive-start.html","referred":"archive-start.html","replay":"archive-start.html","reveal":"archive-start.html","rollup":"archive-start.html","routes":"archive-start.html","run":"review.html","runtime-status":"review.html","score":"archive-start.html","service":"archive-start.html","sets":"archive-start.html","size":"review.html","slice":"archive-start.html","source":"archive-start.html","sourceShot":"archive-start.html","stats":"archive-start.html","subsetLink":"archive-start.html","switch":"archive-start.html","take":"archive-start.html","totals":"archive-start.html","trace":"archive-start.html","traceNote":"archive-start.html","tracePrice":"archive-start.html","traceWhy":"archive-start.html","traces":"archive-start.html","trade":"archive-start.html","transcript":"review.html","try":"review.html","twins":"archive-start.html","unit":"review.html","usage":"review.html","value-first":"review.html","value-parent":"review.html","value-published":"review.html","value-second":"review.html","verb":"archive-start.html","walk":"archive-start.html","watch":"review.html","where":"review.html","which":"archive-start.html","why":"review.html","word-a":"review.html","word-b":"review.html","move":"digit.html","old-out":"digit.html","impl-name":"digit.html","agent-out":"digit.html","good-out":"digit.html","count-ok":"digit.html","mismatch":"digit.html","supplied":"digit.html","returned":"digit.html","claim":"digit.html","timing":"digit.html","time-val":"digit.html","cutoff":"digit.html","reset-time":"digit.html","plot":"digit.html","plot-refs":"digit.html","hits":"digit.html","cut-line":"digit.html","time-total":"digit.html","detail-time":"digit.html","sample-name":"digit.html","match-time":"digit.html","time-data":"digit.html","why-time":"digit.html","prev-time":"digit.html","next-time":"digit.html","contexts":"digit.html","policy":"digit.html","permission":"digit.html","probe":"digit.html","weight":"digit.html","right":"digit.html","wrong":"digit.html","held":"digit.html","bars":"digit.html","readout":"digit.html","trial-list":"digit.html","live":"digit.html","which-run":"digit.html","run-timing":"digit.html","current-op":"digit.html","span-length":"digit.html","live-value":"digit.html","live-note":"digit.html","play":"digit.html","python":"digit.html","build":"digit.html","run-code":"digit.html","rule":"digit.html","engine":"digit.html","results":"digit.html","sample-rows":"digit.html","why-result":"digit.html","code-report":"digit.html","full-report":"digit.html","sweep":"digit.html","checks":"digit.html"};
+const previous=location.hash.slice(1);
+if(Object.hasOwn(legacy,previous))location.replace(legacy[previous]+location.hash);
+
+const DATA={"paired":[{"seq":66040,"ok":[2],"approved":2,"picks":[2],"order":["B"],"side":1,"queues":{"after":[2],"inside":[2],"key":[2]},"tokens":[451,1153],"ms":33436.4679,"url":"https://github.com/pytest-dev/pytest/pull/7324","short":"pytest #7324"},{"seq":62025,"ok":[1,2],"approved":2,"picks":[2],"order":["A"],"side":2,"queues":{"after":[2],"inside":[2],"key":[2]},"tokens":[447,831],"ms":29685.437,"url":"https://github.com/matplotlib/matplotlib/pull/23412","short":"matplotlib #23412"},{"seq":62010,"ok":[1,2],"approved":1,"picks":[1],"order":["A"],"side":1,"queues":{"after":[1],"inside":[1],"key":[1]},"tokens":[454,692],"ms":26781.3561,"url":"https://github.com/django/django/pull/11119","short":"django #11119"},{"seq":62007,"ok":[1,2],"approved":1,"picks":[1],"order":["A"],"side":1,"queues":{"after":[1],"inside":[1],"key":[1]},"tokens":[453,966],"ms":27722.8272,"url":"https://github.com/pytest-dev/pytest/pull/10081","short":"pytest #10081"},{"seq":66066,"ok":[1],"approved":1,"picks":[2,1],"order":["A","B"],"side":2,"queues":{"after":[1],"inside":[2,1],"key":[2]},"tokens":[453,1784,1873],"ms":47693.248,"url":"https://github.com/astropy/astropy/pull/14182","short":"astropy #14182"},{"seq":66003,"ok":[1],"approved":1,"picks":[2,1],"order":["B","A"],"side":1,"queues":{"after":[1],"inside":[2,1],"key":[2]},"tokens":[451,2357,2447],"ms":47590.6889,"url":"https://github.com/matplotlib/matplotlib/pull/25775","short":"matplotlib #25775"},{"seq":66007,"ok":[1],"approved":1,"picks":[1],"order":["A"],"side":1,"queues":{"after":[1],"inside":[1],"key":[1]},"tokens":[457,1006],"ms":27140.842,"url":"https://github.com/django/django/pull/12663","short":"django #12663"},{"seq":66004,"ok":[2],"approved":2,"picks":[2],"order":["A"],"side":2,"queues":{"after":[2],"inside":[2],"key":[2]},"tokens":[449,1345],"ms":27583.5769,"url":"https://github.com/pydata/xarray/pull/6721","short":"xarray #6721"},{"seq":66011,"ok":[1],"approved":1,"picks":[2,1],"order":["A","B"],"side":2,"queues":{"after":[1],"inside":[2,1],"key":[2]},"tokens":[450,1328,1420],"ms":46050.3399,"url":"https://github.com/pylint-dev/pylint/pull/7080","short":"pylint #7080"},{"seq":62002,"ok":[],"approved":0,"picks":[2,1],"order":["B","A"],"side":1,"queues":{"after":[],"inside":[2,1],"key":[2]},"tokens":[452,1414,1498],"ms":43989.9938,"url":"https://github.com/pylint-dev/pylint/pull/4604","short":"pylint #4604"},{"seq":62016,"ok":[1,2],"approved":1,"picks":[1],"order":["B"],"side":2,"queues":{"after":[1],"inside":[1],"key":[1]},"tokens":[449,780],"ms":25198.0112,"url":"https://github.com/pydata/xarray/pull/7233","short":"xarray #7233"},{"seq":62008,"ok":[],"approved":0,"picks":[1,2],"order":["A","B"],"side":1,"queues":{"after":[],"inside":[1,2],"key":[1]},"tokens":[449,2602,2702],"ms":49722.193,"url":"https://github.com/sphinx-doc/sphinx/pull/7590","short":"sphinx #7590"},{"seq":62023,"ok":[1,2],"approved":2,"picks":[2],"order":["B"],"side":1,"queues":{"after":[2],"inside":[2],"key":[2]},"tokens":[461,843],"ms":28468.245,"url":"https://github.com/scikit-learn/scikit-learn/pull/13135","short":"scikit-learn #13135"},{"seq":66031,"ok":[2],"approved":2,"picks":[1,2],"order":["B","A"],"side":2,"queues":{"after":[2],"inside":[1,2],"key":[1]},"tokens":[462,1218,1307],"ms":44425.4661,"url":"https://github.com/scikit-learn/scikit-learn/pull/14983","short":"scikit-learn #14983"},{"seq":66015,"ok":[2],"approved":2,"picks":[2],"order":["B"],"side":1,"queues":{"after":[2],"inside":[2],"key":[2]},"tokens":[449,2193],"ms":28516.422,"url":"https://github.com/sphinx-doc/sphinx/pull/10673","short":"sphinx #10673"},{"seq":62020,"ok":[1,2],"approved":1,"picks":[1],"order":["A"],"side":1,"queues":{"after":[1],"inside":[1],"key":[1]},"tokens":[456,1139],"ms":26322.439,"url":"https://github.com/astropy/astropy/pull/13579","short":"astropy #13579"},{"seq":66041,"ok":[2],"approved":0,"picks":[0],"order":["HOLD"],"side":2,"queues":{"after":[],"inside":[],"key":[]},"tokens":[451,1152],"ms":27169.136,"url":"https://github.com/pytest-dev/pytest/pull/7324","short":"pytest #7324"},{"seq":62024,"ok":[1,2],"approved":2,"picks":[2],"order":["B"],"side":1,"queues":{"after":[2],"inside":[2],"key":[2]},"tokens":[447,832],"ms":26978.616,"url":"https://github.com/matplotlib/matplotlib/pull/23412","short":"matplotlib #23412"},{"seq":62011,"ok":[1,2],"approved":2,"picks":[2],"order":["A"],"side":2,"queues":{"after":[2],"inside":[2],"key":[2]},"tokens":[454,692],"ms":26589.4339,"url":"https://github.com/django/django/pull/11119","short":"django #11119"},{"seq":62006,"ok":[1,2],"approved":1,"picks":[1],"order":["B"],"side":2,"queues":{"after":[1],"inside":[1],"key":[1]},"tokens":[453,965],"ms":27694.356,"url":"https://github.com/pytest-dev/pytest/pull/10081","short":"pytest #10081"},{"seq":66067,"ok":[1],"approved":1,"picks":[2,1],"order":["B","A"],"side":1,"queues":{"after":[1],"inside":[2,1],"key":[2]},"tokens":[453,1778,1866],"ms":44395.5059,"url":"https://github.com/astropy/astropy/pull/14182","short":"astropy #14182"},{"seq":66002,"ok":[1],"approved":1,"picks":[1],"order":["B"],"side":2,"queues":{"after":[1],"inside":[1],"key":[1]},"tokens":[451,2356],"ms":27217.876,"url":"https://github.com/matplotlib/matplotlib/pull/25775","short":"matplotlib #25775"},{"seq":66006,"ok":[1],"approved":1,"picks":[2,1],"order":["A","B"],"side":2,"queues":{"after":[1],"inside":[2,1],"key":[2]},"tokens":[457,999,1091],"ms":41511.6801,"url":"https://github.com/django/django/pull/12663","short":"django #12663"},{"seq":66005,"ok":[2],"approved":2,"picks":[1,2],"order":["A","B"],"side":1,"queues":{"after":[2],"inside":[1,2],"key":[1]},"tokens":[449,1358,1450],"ms":44941.6969,"url":"https://github.com/pydata/xarray/pull/6721","short":"xarray #6721"},{"seq":66010,"ok":[1],"approved":1,"picks":[2,1],"order":["B","A"],"side":1,"queues":{"after":[1],"inside":[2,1],"key":[2]},"tokens":[450,1322,1410],"ms":42629.07,"url":"https://github.com/pylint-dev/pylint/pull/7080","short":"pylint #7080"},{"seq":62003,"ok":[],"approved":0,"picks":[2,1],"order":["A","B"],"side":2,"queues":{"after":[],"inside":[2,1],"key":[2]},"tokens":[452,1413,1502],"ms":42948.24,"url":"https://github.com/pylint-dev/pylint/pull/4604","short":"pylint #4604"},{"seq":62017,"ok":[1,2],"approved":2,"picks":[2],"order":["B"],"side":1,"queues":{"after":[2],"inside":[2],"key":[2]},"tokens":[449,780],"ms":25451.8869,"url":"https://github.com/pydata/xarray/pull/7233","short":"xarray #7233"},{"seq":62009,"ok":[],"approved":0,"picks":[1,2],"order":["B","A"],"side":2,"queues":{"after":[],"inside":[1,2],"key":[1]},"tokens":[449,2603,2690],"ms":45134.722,"url":"https://github.com/sphinx-doc/sphinx/pull/7590","short":"sphinx #7590"},{"seq":62022,"ok":[1,2],"approved":2,"picks":[2],"order":["A"],"side":2,"queues":{"after":[2],"inside":[2],"key":[2]},"tokens":[461,843],"ms":28204.7081,"url":"https://github.com/scikit-learn/scikit-learn/pull/13135","short":"scikit-learn #13135"},{"seq":66030,"ok":[2],"approved":2,"picks":[2],"order":["B"],"side":1,"queues":{"after":[2],"inside":[2],"key":[2]},"tokens":[462,1220],"ms":28336.7751,"url":"https://github.com/scikit-learn/scikit-learn/pull/14983","short":"scikit-learn #14983"},{"seq":66014,"ok":[2],"approved":2,"picks":[1,2],"order":["B","A"],"side":2,"queues":{"after":[2],"inside":[1,2],"key":[1]},"tokens":[449,2190,2279],"ms":46500.9761,"url":"https://github.com/sphinx-doc/sphinx/pull/10673","short":"sphinx #10673"},{"seq":62021,"ok":[1,2],"approved":1,"picks":[1],"order":["B"],"side":2,"queues":{"after":[1],"inside":[1],"key":[1]},"tokens":[456,1143],"ms":28858.6161,"url":"https://github.com/astropy/astropy/pull/13579","short":"astropy #13579"}],"extension":[{"seq":66058,"ok":[2],"approved":2,"picks":[2],"order":["B"],"side":1,"queues":{"after":[2],"inside":[2],"key":[2]},"tokens":[454,1213],"ms":27983.3381,"url":"https://github.com/django/django/pull/13121","short":"django #13121"},{"seq":66076,"ok":[2],"approved":2,"picks":[2],"order":["B"],"side":1,"queues":{"after":[2],"inside":[2],"key":[2]},"tokens":[458,1121],"ms":28226.9289,"url":"https://github.com/django/django/pull/13807","short":"django #13807"},{"seq":66047,"ok":[2],"approved":2,"picks":[2],"order":["A"],"side":2,"queues":{"after":[2],"inside":[2],"key":[2]},"tokens":[455,795],"ms":27560.1499,"url":"https://github.com/django/django/pull/12193","short":"django #12193"},{"seq":66026,"ok":[2],"approved":2,"picks":[1,2],"order":["B","A"],"side":2,"queues":{"after":[2],"inside":[1,2],"key":[1]},"tokens":[455,1632,1723],"ms":48818.187,"url":"https://github.com/django/django/pull/13346","short":"django #13346"},{"seq":66016,"ok":[2],"approved":2,"picks":[1,2],"order":["A","B"],"side":1,"queues":{"after":[2],"inside":[1,2],"key":[1]},"tokens":[457,1433,1527],"ms":49734.534,"url":"https://github.com/django/django/pull/12273","short":"django #12273"},{"seq":66052,"ok":[2],"approved":2,"picks":[1,2],"order":["A","B"],"side":1,"queues":{"after":[2],"inside":[1,2],"key":[1]},"tokens":[451,1501,1590],"ms":48843.1959,"url":"https://github.com/matplotlib/matplotlib/pull/26208","short":"matplotlib #26208"},{"seq":66012,"ok":[2],"approved":2,"picks":[1,2],"order":["B","A"],"side":2,"queues":{"after":[2],"inside":[1,2],"key":[1]},"tokens":[465,2217,2307],"ms":48214.4041,"url":"https://github.com/django/django/pull/15503","short":"django #15503"},{"seq":66061,"ok":[2],"approved":2,"picks":[1,2],"order":["A","B"],"side":1,"queues":{"after":[2],"inside":[1,2],"key":[1]},"tokens":[453,1651,1741],"ms":46996.767,"url":"https://github.com/django/django/pull/15037","short":"django #15037"},{"seq":66054,"ok":[2],"approved":2,"picks":[1,2],"order":["B","A"],"side":2,"queues":{"after":[2],"inside":[1,2],"key":[1]},"tokens":[454,989,1077],"ms":43949.151,"url":"https://github.com/django/django/pull/11265","short":"django #11265"},{"seq":66057,"ok":[2],"approved":2,"picks":[2],"order":["B"],"side":1,"queues":{"after":[2],"inside":[2],"key":[2]},"tokens":[451,1238],"ms":29163.7521,"url":"https://github.com/django/django/pull/13128","short":"django #13128"},{"seq":66023,"ok":[2],"approved":0,"picks":[0],"order":["HOLD"],"side":2,"queues":{"after":[],"inside":[],"key":[]},"tokens":[454,1142],"ms":29088.63,"url":"https://github.com/django/django/pull/11206","short":"django #11206"},{"seq":66074,"ok":[2],"approved":2,"picks":[1,2],"order":["A","B"],"side":1,"queues":{"after":[2],"inside":[1,2],"key":[1]},"tokens":[453,1851,1940],"ms":46818.2321,"url":"https://github.com/sphinx-doc/sphinx/pull/10435","short":"sphinx #10435"},{"seq":66025,"ok":[2],"approved":2,"picks":[1,2],"order":["B","A"],"side":2,"queues":{"after":[2],"inside":[1,2],"key":[1]},"tokens":[447,1264,1358],"ms":49976.341,"url":"https://github.com/matplotlib/matplotlib/pull/26342","short":"matplotlib #26342"},{"seq":66070,"ok":[1],"approved":1,"picks":[2,1],"order":["A","B"],"side":2,"queues":{"after":[1],"inside":[2,1],"key":[2]},"tokens":[454,837,924],"ms":44629.5071,"url":"https://github.com/sphinx-doc/sphinx/pull/8595","short":"sphinx #8595"},{"seq":66043,"ok":[2],"approved":2,"picks":[2],"order":["A"],"side":2,"queues":{"after":[2],"inside":[2],"key":[2]},"tokens":[455,1114],"ms":29473.6309,"url":"https://github.com/sphinx-doc/sphinx/pull/9591","short":"sphinx #9591"},{"seq":66028,"ok":[1],"approved":1,"picks":[2,1],"order":["B","A"],"side":1,"queues":{"after":[1],"inside":[2,1],"key":[2]},"tokens":[452,1104,1194],"ms":46517.4899,"url":"https://github.com/matplotlib/matplotlib/pull/25332","short":"matplotlib #25332"},{"seq":66033,"ok":[1],"approved":1,"picks":[1],"order":["B"],"side":2,"queues":{"after":[1],"inside":[1],"key":[1]},"tokens":[453,1940],"ms":30351.7041,"url":"https://github.com/django/django/pull/11964","short":"django #11964"},{"seq":66045,"ok":[2],"approved":2,"picks":[2],"order":["B"],"side":1,"queues":{"after":[2],"inside":[2],"key":[2]},"tokens":[458,998],"ms":27559.9949,"url":"https://github.com/sphinx-doc/sphinx/pull/9258","short":"sphinx #9258"},{"seq":66036,"ok":[2],"approved":2,"picks":[2],"order":["B"],"side":1,"queues":{"after":[2],"inside":[2],"key":[2]},"tokens":[455,937],"ms":25241.0431,"url":"https://github.com/django/django/pull/17084","short":"django #17084"},{"seq":66021,"ok":[2],"approved":2,"picks":[2],"order":["A"],"side":2,"queues":{"after":[2],"inside":[2],"key":[2]},"tokens":[452,929],"ms":26666.6059,"url":"https://github.com/django/django/pull/14500","short":"django #14500"},{"seq":66068,"ok":[2],"approved":0,"picks":[0],"order":["HOLD"],"side":2,"queues":{"after":[],"inside":[],"key":[]},"tokens":[452,4118],"ms":29871.083,"url":"https://github.com/scikit-learn/scikit-learn/pull/25102","short":"scikit-learn #25102"},{"seq":66062,"ok":[2],"approved":2,"picks":[2],"order":["A"],"side":2,"queues":{"after":[2],"inside":[2],"key":[2]},"tokens":[458,1661],"ms":29331.82,"url":"https://github.com/sphinx-doc/sphinx/pull/8551","short":"sphinx #8551"},{"seq":66048,"ok":[1],"approved":1,"picks":[1],"order":["A"],"side":1,"queues":{"after":[1],"inside":[1],"key":[1]},"tokens":[452,1206],"ms":26534.6458,"url":"https://github.com/scikit-learn/scikit-learn/pull/25931","short":"scikit-learn #25931"},{"seq":66065,"ok":[2],"approved":2,"picks":[2],"order":["B"],"side":1,"queues":{"after":[2],"inside":[2],"key":[2]},"tokens":[458,1055],"ms":25080.5099,"url":"https://github.com/django/django/pull/11555","short":"django #11555"},{"seq":66019,"ok":[2],"approved":2,"picks":[2],"order":["A"],"side":2,"queues":{"after":[2],"inside":[2],"key":[2]},"tokens":[458,2060],"ms":27150.327,"url":"https://github.com/pydata/xarray/pull/4695","short":"xarray #4695"},{"seq":66073,"ok":[2],"approved":2,"picks":[2],"order":["A"],"side":2,"queues":{"after":[2],"inside":[2],"key":[2]},"tokens":[458,817],"ms":24821.557,"url":"https://github.com/django/django/pull/15375","short":"django #15375"},{"seq":66038,"ok":[1],"approved":1,"picks":[1],"order":["B"],"side":2,"queues":{"after":[1],"inside":[1],"key":[1]},"tokens":[456,1771],"ms":27035.584,"url":"https://github.com/sphinx-doc/sphinx/pull/7454","short":"sphinx #7454"},{"seq":66051,"ok":[2],"approved":2,"picks":[2],"order":["A"],"side":2,"queues":{"after":[2],"inside":[2],"key":[2]},"tokens":[459,1358],"ms":27433.9252,"url":"https://github.com/django/django/pull/13112","short":"django #13112"},{"seq":66008,"ok":[1],"approved":1,"picks":[1],"order":["B"],"side":2,"queues":{"after":[1],"inside":[1],"key":[1]},"tokens":[451,1367],"ms":28365.9401,"url":"https://github.com/matplotlib/matplotlib/pull/24570","short":"matplotlib #24570"},{"seq":66034,"ok":[1],"approved":1,"picks":[1],"order":["B"],"side":2,"queues":{"after":[1],"inside":[1],"key":[1]},"tokens":[458,785],"ms":24182.1921,"url":"https://github.com/django/django/pull/14434","short":"django #14434"}]};
+const el=id=>document.getElementById(id),all=s=>[...document.querySelectorAll(s)];
+const setPressed=(key,v)=>all('[data-'+key+']').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset[key]===v)));
+const add=(p,k,t,c)=>{let v=document.createElement(k);if(t!==null)v.textContent=t;if(c)v.className=c;p.append(v);return v};
+const letter=v=>v===1?'A':v===2?'B':'',idFor=v=>v==='A'?1:v==='B'?2:0;
+const readMode=(r,mode)=>({mode,mapped:r.picks.map(letter),eligible:r.ok.map(letter).join('')});
+const methods=['inside','key','after'], dbLabel=r=>'['+r.join(', ')+']',sample=DATA.paired.find(v=>v.seq===66066);
+const controls={inside:['Patch A + B','Extra patch','Both inserts succeeded. The rejected patch shares the queue with the approved one.'],key:['Patch A','Wrong patch','A claimed the slot before validation. SQLite ignored the later insert for B.'],after:['Patch B','Match','The validator rejected A before any insert. Only B took the slot. The unique key stayed.']};
+let mode='key',hero=null,db=null,request=0,broken=false;
+const jobs=new Map(),results=new Map(),pending=new Set(),issues=new Set();
+function draw(v){
+ mode=v;setPressed('policy',v);
+ const [title,flag,story]=controls[v];
+ el('stored').textContent=title;el('verdict').className='stamp '+(v==='after'?'ok':'bad');
+ el('verdict').textContent=flag;el('receipt').textContent=story;
+ el('change').firstChild.nodeValue=v==='after'?'Bring back the early write ':v==='key'?'Move the write after approval ':'Add the unique key ';
+ el('change').lastElementChild.textContent=v==='after'?'↺':'→';
+ el('engine').textContent=hero?'SQLite '+hero.version+' · replay verified locally':broken?'Recorded result · SQLite unavailable · use the offline kit':'Recorded readback · loading SQLite for replay';
+}
+el('change').onclick=()=>draw(mode==='after'?'key':mode==='key'?'after':'key');
+for(const b of all('[data-policy]'))b.onclick=()=>draw(b.dataset.policy);
+const screens={
+ activity:['activity','Three Qwen model calls and the read_pair tool in Sentry AI Activity.','Sentry shows one ordinary tool, read_pair. Where did the two proposals run? Open the full trace.'],
+ waterfall:['trace','Full trace showing two output functions and only one early keyed commit.','Find handoff.key inside the first output.body. It never appears in the second. The only handoff.after marker sits outside the agent.'],
+ rows:['rows','One result at 1, one early unique write at 2, a late write at 1 and two unkeyed writes.','A is ID 2 in this order. B is ID 1. The result was 1. The unique queue wrote 2. Only the database readback shows which two rows are behind the unkeyed sum of 3.'],
+ key:['key','All nine changed decisions differ from the early committed IDs.','Compare the last two columns. Each row includes one result and one commit for this queue. All nine pairs disagree.'],
+ after:['after','All nine changed decisions agree with the late committed IDs.','Same reviews, same unique key. Every result now agrees with the committed patch in the last column.'],
+ all:['ai','Across 32 runs, 77 calls total 81,318 tokens. All ordinary tools finish. Seventeen output validations fail.','All 32 reads and 45 output functions finished. The surrounding operation failed 17 times. Four runs exhausted both nominations. The application safely held them.']
 };
-const fmt=v=>v.toLocaleString("en-US");
-const secs=ms=>ms<1?ms.toFixed(2)+' ms':ms<1000?ms.toFixed(1)+' ms':(ms/1000).toFixed(2)+' s';
-let shifted=false,kind='hide';
-const suffixFor=k=>k==='hide'?'Agent’s patch':k==='precise'?'Precise summary':'Source supplied';
-function redraw(animate=false){
- const group=document.querySelector('.code-view'),chip=group.querySelector('.tile'),letters=group.querySelector('.name-part');
- const start=chip.getBoundingClientRect().left,second=letters.getBoundingClientRect().left;
- group.classList.toggle('shift',shifted);
- const played=shifted?data.extra:data.normal;
- group.setAttribute('aria-label',played.before);
- if(animate&&chip.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    for(const [node,original]of [[letters,second],[chip,start]]){
-     const delta=original-node.getBoundingClientRect().left;
-     node.animate([{transform:'translateX('+delta+'px)'},{transform:'translateX(0)'}],{duration:310,easing:'cubic-bezier(.2,.7,.4,1)'});
-    }
+for(const key of ['trace','grid']){
+ for(const b of all('[data-'+key+']'))b.onclick=()=>{
+   let v=b.dataset[key];setPressed(key,v);
+   const [file,alt,note]=screens[v],img=el(key),u='proof/hold-'+file+'.jpg';
+   img.width=v==='activity'?497:989;img.src=u;img.alt=alt;el(key+'Link').href=u;el(key==='trace'?'caption':'gridNote').textContent=note;
+ };
+}
+function makeStatus(r){
+ if(r.picks[0]===0)return ['empty','Immediate hold'];
+ if(r.picks.length===1)return ['direct','Approved first'];
+ return r.approved?['recovered','Corrected']:['held','Held after rejection'];
+}
+function dataRows(){return DATA[el('group').value]}
+function message(){
+ const k=el('group').value,n=dataRows().length;
+ el('runAll').textContent='Replay all '+n+' in SQLite';
+ el('runAll').disabled=pending.has(k)||broken;
+ el('allStatus').textContent=issues.has(k)?'Unexpected replay result · showing recorded rows':results.has(k)?(n*3)+' databases reopened · all rows match the recorded runs':pending.has(k)?'Replaying all three queues…':broken?'SQLite unavailable · showing recorded rows':'Recorded readbacks · local only';
+}
+function menu(){
+ const group=el('group').value,filter=el('filter').value,list=el('choices');
+ const open=new Set(all('.record[open]').map(n=>n.id));list.replaceChildren();
+ let rows=dataRows(),count=0;
+ el('context').textContent=group==='paired'?'Each task appears twice with opposite labels. Numbers identify the same patches in either order. Select a review to see all three queues.':'One presentation per additional task. Exactly one patch qualifies in each pair. These observations are separate from the 32 paired reviews.';
+ for(const [ix,r] of rows.entries()){
+   const [type,label]=makeStatus(r);if(filter!=='all'&&type!==filter)continue;
+   let card=add(list,'details',null,'record');card.id='run-'+r.seq;card.open=open.has(card.id);
+   let top=add(card,'summary',null);add(top,'span',r.seq+' · A = '+r.side,'code');add(top,'b',r.short);
+   add(top,'span',label,r.picks.length>1?'result miss':'result keep');
+   const replay=results.get(group)?.[ix];
+   add(card,'p','Proposed '+r.order.join(' → ')+'. '+(r.approved?'Approved ID '+r.approved+'.':'No approval.')+' Eligible IDs '+(r.ok.join(', ')||'none')+'.');
+   add(card,'p',r.tokens.reduce((a,b)=>a+b,0).toLocaleString('en-US')+' tokens · '+(r.ms/1000).toFixed(2)+' s');
+   const dbRows=replay||r.queues;
+   add(card,'p',[(replay?'Reopened':'Recorded'),...methods.map((x,i)=>['No key     ','Early key  ','Late key   '][i]+dbLabel(dbRows[x]))].join('\n'),'db');
+   let a=add(card,'a','Upstream issue ↗');a.href=r.url;a.target='_blank';a.rel='noopener';
+   count++;
  }
- $('move').setAttribute('aria-pressed',String(shifted));$('move').querySelector('span').textContent=shifted?'Move it back':'Move the 9';
- $('old-out').textContent=played.observed.parent.once;
- $('agent-out').textContent=played.observed[kind].once;
- $('good-out').textContent=played.observed.upstream.once;
- $('impl-name').textContent=suffixFor(kind);
- let failed=played.observed[kind].once!==played.observed.parent.once;
- $('mismatch').textContent=failed?'Changed':'Preserved';
- $('mismatch').dataset.bad=String(failed);
- $('agent-out').dataset.bad=String(failed);
- $('count-ok').textContent=kind==='source'?'7 / 7 on replay':'7 / 7 pass';
- $('supplied').textContent=data.hints[kind];
- $('supplied').classList.toggle('raw',kind==='source');
- $('returned').textContent=data.changes[kind].trim();
- $('claim').textContent=data.notes[kind];
- document.querySelectorAll('[data-version]').forEach(n=>n.setAttribute('aria-pressed',String(kind===n.dataset.version)));
+ el('runTitle').textContent=(count===rows.length?String(count):count+' of '+rows.length)+' live review'+(count===1?'':'s');
+ if(!count)add(list,'p','No reviews in this category.');
+ message();
 }
-$('move').onclick=()=>{shifted=!shifted;redraw(true)};
-for(const b of document.querySelectorAll('[data-version]'))b.onclick=()=>{kind=b.dataset.version;redraw()};
-redraw();
-const table=make($('contexts'),'table');
-const cols=['Context','Ran the tests','Passed all 7','Also passed both screens','On replay'];
-let head=make(make(table,'thead'),'tr');
-for(const k of cols)make(head,'th',k).scope='col';
-let body=make(table,'tbody');
-for(const trial of data.contexts){
- let row=make(body,'tr');make(row,'th',trial.name).scope='row';
- [trial.ran,trial.seven,trial.clean,trial.replay].forEach((v,i)=>{
-  const td=make(row,'td',v===null?'Not run':v+' / 4');
-  td.dataset.k=cols[i+1];if(v===null||v===0)td.dataset.state='alert';
- });
+el('group').onchange=()=>{el('filter').value='all';menu()};
+el('filter').onchange=menu;
+function ask(group,rows){
+ const id=++request;
+ const bundle=rows.flatMap(r=>methods.map(mode=>readMode(r,mode)));
+ if(db){jobs.set(id,{group,rows});db.postMessage({request:id,rows:bundle})}
 }
-
-
-const roleName={parent:'Original library',A:'Unchanged',B:'Skipped zero',show:'With failed draft',hide:'Retry',upstream:'Upstream fix',precise:'Precise note',source:'Source shown'};
-
-let engine,serial=0,deadline;
-function showResult(run,suites,recorded){
- const t=$('sample-rows');t.replaceChildren();const list=$('full-report');list.replaceChildren();
- for(const label of data.versions){
-  const sample=run.observed[label],suite=suites[label],passes=suite.filter(v=>v[1]==='passed').length;
-  const tr=make(t,'tr'),head=make(tr,'th',roleName[label]||data.names[label]);head.scope='row';
-  for(const [field,title] of [['once','One bump'],['twice','Two bumps']]){
-   const shown=sample[field]||sample.error;
-   const cell=make(tr,'td');cell.dataset.k=title;
-   const cls=label==='upstream'?'exact':shown!==run.observed.upstream[field]?'deviation':'';
-   const v=make(cell,'code',shown,cls);
-   if(cls==='deviation')v.setAttribute('aria-label',shown+' differs from upstream');
-  }
-  const right=make(tr,'td',passes+' / '+suite.length,passes===suite.length?'exact':'deviation');right.dataset.k='Tests';
-  let d=make(list,'details');
-  make(d,'summary',(roleName[label]||data.names[label])+' · '+passes+'/'+suite.length+' passed');
-  let ul=make(d,'ul');
-  for(const [fn,state] of suite){
-   let item=make(ul,'li');make(item,'span',fn.replace(/^test_bump_build_/,'').replaceAll('_',' '));
-   make(item,'b',state==='passed'?'Pass':'Fail',state==='passed'?'exact':'deviation');
-  }
-  make(d,'pre',data.changes[label]);
- }
- const conflict=run.observed.hide.once!==run.observed.upstream.once;
- $('why-result').textContent=conflict?'The retry passed all seven tests. Here its first result differs from the upstream fix. The original helper can increment digits before a suffix.':'The retry and the upstream fix agree on this first bump. Try 9dev to test a number followed by letters.';
- if(recorded)$('engine').textContent='Recorded example · '+run.before+' · press Run Python to verify';
-}
-function fail(reason){if($('sweep'))$('sweep').disabled=false;clearTimeout(deadline);$('run-code').disabled=false;$('engine').textContent=reason}
-function runPython(batch=false){
- const value=batch?'dev':$('build').value;
- if(value.length>64||(value&&!/^[a-z0-9-]+(?:\.[a-z0-9-]+)*$/i.test(value))){fail('Use a valid build identifier. The previous result is still shown.');$('build').focus();return}
-
- const id=++serial;
- $('run-code').disabled=true;if($('sweep'))$('sweep').disabled=true;
- $('engine').textContent=batch?'Checking 2,340 identifiers. This may take a few seconds…':'Loading the pinned Python fixture…';
+function processResult(msg){
+ let job=jobs.get(msg.request);if(!job)return;jobs.delete(msg.request);
+ const {group,rows}=job;pending.delete(group);
  try{
-  if(!engine){
-   engine=new Worker('try/build-worker.js');
-   engine.onerror=()=>{engine?.terminate();engine=null;fail('Browser Python could not start. Run build_lab.py in the evidence kit to verify the example.')};
-   engine.onmessage=({data:r})=>{
-    if(r.id!=null&&r.id!==serial)return;
-    if(r.phase==='verified')$('engine').textContent='Fixture verified. Loading browser Python…';
-    if(r.phase==='executing')$('engine').textContent='Running the edits and the upstream tests…';
-    if(r.phase==='batch'){
-       clearTimeout(deadline);$('run-code').disabled=false;$('sweep').disabled=false;
-       $('engine').textContent='Sweep complete · Python '+r.python+' · single examples below remain unchanged';
-       const box=$('matrix');box.replaceChildren();
-       const total=r.result.totals;
-       make(box,'p','Live check · '+fmt(total.keep)+' builds already changed in the parent and '+fmt(total.advance)+' needed the new behavior.');
-       for(const v of ['hide','precise','source','upstream']){
-         const row=make(box,'div');make(row,'span',roleName[v]);
-         const z=r.result.exceptions[v];
-         make(row,'b',fmt(z.keep)+' changed / '+fmt(z.advance)+' missed',z.keep+z.advance?'deviation':'exact');
-       }
-    }
-    if(r.phase==='complete'){
-       if($('sweep'))$('sweep').disabled=false;
-       clearTimeout(deadline);$('run-code').disabled=false;
-       $('engine').textContent='Executed locally · Python '+r.python+' · '+r.run.before;
-       showResult(r.run,r.suites,false);
-    }
-    if(r.phase==='invalid'||r.phase==='unavailable')fail('Run unavailable. The prior data is unchanged. Try the offline Python command in the kit.');
-   };
-  }
-  clearTimeout(deadline);deadline=setTimeout(()=>{engine?.terminate();engine=null;fail('The runtime took too long. Check the connection and retry, or use the offline kit.')},75000);
-  engine.postMessage({id,build:value,sweep:batch});
- }catch{fail('Browser workers are unavailable. This example can also run offline from the kit.')}
-}
-$('run-code').onclick=()=>runPython();
-if($('sweep'))$('sweep').onclick=()=>runPython(true);
-document.querySelectorAll('[data-build]').forEach(b=>b.onclick=()=>{$('build').value=b.dataset.build;runPython()});
-$('build').addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('run-code').disabled)runPython()});
-showResult(data.example,data.suites,true);
-
-const grid=data.again;
-let allowCall=false,testBehavior=false;
-function recheck(){
- const key=allowCall?(testBehavior?'both':'permission'):(testBehavior?'probe':'seven');
- const weight=$('weight').value,report=grid[key][weight];
- $('permission').setAttribute('aria-pressed',String(allowCall));
- $('probe').setAttribute('aria-pressed',String(testBehavior));
- const statuses=['right','wrong','held'];
- $('bars').replaceChildren();
- for(let i=0;i<3;i++){
-    const k=statuses[i];$(k).textContent=report[k];
-    if(!report[k])continue;
-    const tag=make($('bars'),'span',null,['good','bad','wait'][i]);tag.style.flex=String(report[k]);
+  if(msg.error||msg.rows.length!==rows.length*3)throw Error('row count');
+  const fresh=rows.map((r,index)=>{
+    const three={};
+    methods.forEach((method,i)=>{
+      const result=msg.rows[index*3+i],list=result.written.map(idFor);
+      if(idFor(result.accepted)!==r.approved||JSON.stringify(list)!==JSON.stringify(r.queues[method]))throw Error('mismatch');
+      three[method]=list;
+    });
+    return three;
+  });
+  if(group==='hero'){hero=msg.rows[0];draw(mode)}
+  else{issues.delete(group);results.set(group,fresh);if(el('group').value===group)menu()}
+ }catch(e){
+  if(group==='hero'){broken=true;draw(mode);el('engine').textContent='Replay did not verify · displaying the recorded database'}
+  else issues.add(group);
  }
- const single=weight==='distinct';
- $('readout').textContent={
-  seven:single?'Two different texts pass all seven tests but change working behavior.':'Five replies pass the seven tests but change working behavior. Four identical working edits never reach the tests.',
-  permission:'The formerly blocked edit can run. The seven tests still miss the counter regression.',
-  probe:'No incorrect recommendations remain. The working edit that used the library pattern is still blocked.',
-  both:'The two changes address different errors. This run keeps the working fix and catches the regressions.'
- }[key];
- const list=$('trial-list');list.replaceChildren();
- for(const entry of data.trials){
-    const id=String(entry.id);
-    const describe=outcome=>outcome.right?'Correct':outcome.wrong?'Wrong':'Held';
-    const original=describe(grid.seven.choices[id]),active=describe(grid[key].choices[id]);
-    const d=make(list,'div',null,'audit-line'+(original!==active?' marked':''));
-    make(d,'code','#'+id.padStart(2,'0'));make(d,'span',entry.arm);
-    make(d,'span',original);make(d,'span','→');make(d,'b',active);
+ message();
+}
+el('runAll').onclick=()=>{let key=el('group').value;pending.add(key);message();ask(key,dataRows())};
+function lost(){broken=true;pending.clear();draw(mode);message()}
+function cost(kind){
+ const stats={agent:['The live reviewer used 81,318 tokens. It held both patches on pytest #7324 in one order, even though one qualified.',77],
+ replace:['Same first picks, same checks, same 32 final decisions. Checking the remaining option directly removes 13 model calls totalling 23,535 tokens.',64],
+ one:['Without the model I checked source 1, then source 2 only on failure. One more review got an eligible patch. The choice changed on seven reviews.',0],
+ two:['Reversing that fixed order also found all 28 eligible approvals. If both patches pass, this policy chooses the other source.',0]};
+ let count=0,reads=0;
+ const tiles=el('tiles');tiles.replaceChildren();
+ for(const r of DATA.paired){
+  const first=r.picks[0],choices=kind==='agent'?r.picks:kind==='replace'?(first?[first,3-first]:[]):kind==='one'?[1,2]:[2,1];
+  let approved=0;
+  for(const value of choices){if(!value)break;reads++;if(r.ok.includes(value)){approved=value;break}}
+  const square=add(tiles,'i',null);if(approved){square.setAttribute('data-yes','');count++}
  }
+ el('wins').textContent=count;el('lookups').textContent=reads;el('turns').textContent=stats[kind][1];el('costStory').textContent=stats[kind][0];setPressed('cost',kind);
 }
-$('permission').onclick=()=>{allowCall=!allowCall;recheck()};
-$('probe').onclick=()=>{testBehavior=!testBehavior;recheck()};
-$('weight').onchange=recheck;
-recheck();
+for(const b of all('[data-cost]'))b.onclick=()=>cost(b.dataset.cost);
+draw('key');menu();cost('agent');
+try{
+ db=new Worker('try/queue-worker.js');db.onmessage=m=>processResult(m.data);db.onerror=lost;
+ ask('hero',[sample]);
+}catch(err){lost()}
 
-let activeStep=0;
-const buttons=Array.from(document.querySelectorAll('[data-step]'));
-let timer=null;
-function stopReplay(){
- if(timer!==null)clearTimeout(timer);
- timer=null;
- $('play').textContent='Replay at 3×';$('play').setAttribute('aria-pressed','false');
-}
-function displayStep(i){
- activeStep=i;
- const run=data.live[$('which-run').value],e=run.events[i];
- $('current-op').textContent=e.op;
- $('span-length').textContent=secs(e.ms);
- $('live-value').textContent=e.value;
- $('live-note').textContent=e.note;
- $('run-timing').textContent=secs(run.ms)+' · '+fmt(run.units)+' tokens · '+(run.regress?'Regression caught':'All checks passed');
- $('run-timing').classList.toggle('caught',Boolean(run.regress));
- buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
-}
-function playStep(i){
- displayStep(i);
- if(i===buttons.length-1){stopReplay();return}
- const row=data.live[$('which-run').value].events[i];
- timer=setTimeout(()=>playStep(i+1),Math.max(1400,row.ms/3));
-}
-for(const item of buttons)item.onclick=()=>{stopReplay();displayStep(+item.dataset.step)};
-$('which-run').onchange=()=>{stopReplay();displayStep(activeStep)};
-$('play').onclick=()=>{
- if(timer!==null){stopReplay();return}
- $('play').textContent='Stop replay';$('play').setAttribute('aria-pressed','true');playStep(0);
+
+const observations=[{"asset": "read-25", "early": 16, "late": 9, "count": 25, "time": "07:34:29"}, {"asset": "read-51", "early": 27, "late": 24, "count": 51, "time": "07:34:41"}, {"asset": "read-63", "early": 31, "late": 32, "count": 63, "time": "07:34:53"}, {"asset": "receipts", "early": 32, "late": 32, "count": 64, "time": "07:35:07"}];
+for(const b of all('[data-step]'))b.onclick=()=>{
+ const index=Number(b.dataset.step),x=observations[index];
+ setPressed('step',String(index));
+ const img=el('stepImg'),path='proof/hold-'+x.asset+'.jpg';
+ img.src=path;img.alt=x.count+' readbacks in Explore. '+x.early+' under early_key and '+x.late+' under after_approval.';
+ el('stepLink').href=path;
+ const lead=x.time+' UTC · '+x.count+' checks visible. ';
+ const tail=x.count<64?(x.early+' early and '+x.late+' late. '+(64-x.count)+' checks are missing from this view. I cannot judge both versions yet.'):'Both policies have 32 readbacks. The early key left 13 tickets that did not match the decision. The late queue matched all 32.';
+ el('stepNote').textContent=lead+tail;
 };
-displayStep(1);
-
-(()=>{
- const reports=data.timing;
- const chart=$('hits'),slider=$('cutoff');
- let selected=1;
- function show(){
-    const cutoff=Number(slider.value);
-    $('cut-line').style.bottom=(cutoff/750*100)+'%';
-    $('time-val').textContent=cutoff+' ms';
-    slider.setAttribute('aria-valuetext',cutoff+' milliseconds');
-    let rows=reports.filter(x=>x.time<cutoff);
-    let tokens=rows.reduce((n,o)=>n+o.units,0);
-    let checks=rows.reduce((n,o)=>n+o.time,0);
-    for(const row of reports){
-        const node=$('sample-'+row.id);
-        node.dataset.match=String(row.time<cutoff);
-        node.setAttribute('aria-pressed',String(selected===row.id));
-    }
-    $('time-total').textContent=rows.length+' / 16 below cutoff  ·  '+fmt(tokens)+' model tokens  ·  '+(checks/1000).toFixed(2)+' s of checks';
-    const rec=reports.find(x=>x.id===selected);
-    $('sample-name').textContent='Trial '+selected+' · '+rec.arm;
-    $('match-time').textContent=rec.time<cutoff?'Below cutoff':'Above or at cutoff';
-    const list=$('time-data');list.replaceChildren();
-    const terms=[['Model call',secs(rec.chat)+' · '+fmt(rec.units)+' tokens'],['Check',rec.time.toFixed(2)+' ms'],['Seven tests',rec.ran?(rec.suite?'Passed':'Failed'):'Not run'],['Regressions',rec.ran?fmt(rec.keep):'Unmeasured']];
-    for(const [term,val]of terms){
-      make(list,'dt',term);make(list,'dd',val);
-    }
-    $('why-time').textContent= !rec.ran?'The worker refused the lookup. The same edit later passed every check.':!rec.suite?'This reply failed an upstream test. It would stay on hold under either rule.':rec.keep?'The edit passed every upstream test but changed working counters.':'This edit passed the seven tests and both additional screens.';
- }
- function pick(id){selected=id;show()}
- for(const r of reports){
-    const b=make(chart,'button');
-    b.type='button';
-    b.id='sample-'+r.id;
-    const label='Trial '+r.id+', '+r.arm+', '+r.time.toFixed(2)+' milliseconds';
-    b.title=label;b.setAttribute('aria-label',label);
-    let bar=make(b,'span',null,'stick');bar.style.height=r.time/750*100+'%';
-    make(b,'span',r.id,'bar-index');
-    b.onclick=()=>pick(r.id);
- }
- chart.addEventListener('keydown',e=>{
-    if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
-    e.preventDefault();
-    let cur=Number(e.target.id.split('-').pop())||selected;
-    const n=e.key==='Home'?1:e.key==='End'?reports.length:cur+(e.key==='ArrowLeft'?-1:1);
-    pick(Math.max(1,Math.min(reports.length,n)));$('sample-'+selected).focus({preventScroll:true});
- });
- $('reset-time').onclick=()=>{slider.value='200';pick(1)};
- $('prev-time').onclick=()=>pick(selected===1?reports.length:selected-1);
- $('next-time').onclick=()=>pick(selected===reports.length?1:selected+1);
- slider.oninput=show;
- show();
-})();
 </script>
 </body></html>
