@@ -1,0 +1,11 @@
+--- a/tabulate/__init__.py
++++ b/tabulate/__init__.py
+@@ -1701,7 +1701,7 @@
+                     if cell is None
+                     else (
+                         str(cell)
+-                        if cell == "" or _isnumber(cell)
++                        if cell == "" or _isnumber(cell) or _isbool(cell)
+                         else str(_type(cell, numparse)(cell))
+                     )
+                 )

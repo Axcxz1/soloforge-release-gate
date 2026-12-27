@@ -1,4 +1,10 @@
-# SoloForge · The wrong patch
+# SoloForge · My AI tester’s only false alarm was a real bug
+
+[Run the released Python code](https://axcxz1.github.io/soloforge-release-gate/false.html) · [Replay the agent](https://axcxz1.github.io/soloforge-release-gate/false.html#recheck) · [Verify an alert](https://axcxz1.github.io/soloforge-release-gate/false.html#alerts) · [Source and study design](examples/false-lab/README.md) · [Download the complete lab](https://axcxz1.github.io/soloforge-release-gate/false.zip)
+
+The test writer found a disagreement on the version I trusted. A separate, blinded check reproduced it on the published release. The same example also exposed a delivery problem. The worker had acknowledged a different example before the reviewer chose its evidence.
+
+## Earlier study · The wrong patch
 
 [New worker and test-design lab](https://axcxz1.github.io/soloforge-release-gate/pickup.html) · [Eight live pickups and the anonymous test inputs](examples/pickup/README.md) · [Download the standalone verifier](https://axcxz1.github.io/soloforge-release-gate/pickup.zip)
 

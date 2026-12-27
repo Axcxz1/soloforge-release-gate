@@ -1,488 +1,295 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Nt072nU9VNjJU75Z8JO2UzS9h+6Ax8tmF+JBd/JOi+Y='; style-src 'unsafe-inline'; worker-src 'self'; media-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
-<title>The wrong patch · SoloForge</title>
-<meta name="description" content="A live AI reviewer corrected nine decisions. SQLite kept the wrong patch every time. Reopen the three queues, compare real Sentry traces and check the simpler alternative.">
-<link rel="canonical" href="https://axcxz1.github.io/soloforge-release-gate/hold.html">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38'%3E%3Crect width='38' height='38' rx='9' fill='%2323213d'/%3E%3Cpath d='M5 13h25l-6-6m7 18H6l6 6' fill='none' stroke='%23dbff81' stroke-width='3'/%3E%3C/svg%3E">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6jJ78KM3IGyHvYmfyKFT6e7f66LC5abA8/K5612n5eQ='; style-src 'unsafe-inline'; worker-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>The false alarm · SoloForge</title><meta name="description" content="Run the Python release that turned False into True. Inspect the original agent tests, follow a JetStream delivery and test a Sentry alert with a missing receipt.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38'%3E%3Crect width='38' height='38' rx='9' fill='%23152f2a'/%3E%3Cpath d='M5 13h25l-6-6m7 18H6l6 6' fill='none' stroke='%23ddf594' stroke-width='3'/%3E%3C/svg%3E">
 <style>*{box-sizing:border-box}
-:root{--ink:#202137;--muted:#55586c;--line:#d9d7d1;--lime:#ddfc89;--blue:#4234a1;--green:#176443;--red:#9c361e;--serif:Georgia,"Times New Roman",serif;--ui:"Segoe UI",system-ui,sans-serif;--code:"Cascadia Mono",Consolas,monospace}
-body{margin:0;background:#f8f7f2;color:var(--ink);font:17px/1.55 var(--ui);font-variant-numeric:tabular-nums}
-html{scroll-padding-top:23px}
-button,a,summary,select{touch-action:manipulation}
-button,select{color:inherit;font:inherit;cursor:pointer}
-button{border:0;background:transparent;font-weight:650;letter-spacing:-.015em}
-button:hover,select:hover{background-color:#e9e6ff}
-button:disabled{cursor:wait}
-a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:4px}
-a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:3px solid #c84e14;outline-offset:4px}
-p,h1,h2,h3,figure,ol,pre{margin:0}
-p+p{margin-top:14px}
-a,code,h2,h3,p,li{overflow-wrap:anywhere}
-code,pre,.mono{font-family:var(--code);font-size:.91em}
-code{font-weight:550}
-h1,h2{font-family:var(--serif);font-weight:400;line-height:1.02;letter-spacing:-.048em;text-wrap:balance}
-h1{font-size:clamp(50px,5.83vw,78px)}
-h1 em{color:#4832ac;font-family:var(--serif)}
-h2{font-size:clamp(36px,4.08vw,56px);margin-bottom:23px}
-h3{font-size:1.3em;letter-spacing:-.028em;line-height:1.18;margin:0 0 .8em}
-.skip{position:absolute;top:-200px;left:20px;padding:12px;background:white;z-index:12}
-.skip:focus{top:12px}
-.wrap{width:min(1180px,91vw);margin:auto}
+:root{--ink:#152f2a;--mut:#536661;--green:#0c644e;--lime:#ddf594;--wash:#e7f2ec;--paper:#f7f8f1;--line:#ced7cf;--bad:#9a3625;--pink:#ffeadf;--amber:#795007;--code:Consolas,"SFMono-Regular","Liberation Mono",monospace;--book:Georgia,"Times New Roman",serif}
+html{scroll-padding-top:18px}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.53 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit;min-width:0;min-height:46px;max-width:100%}button,select,summary,a{cursor:pointer;touch-action:manipulation}a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:4px}a:hover{text-decoration-thickness:2px}button{padding:10px 16px;border:1px solid transparent;font-size:15px;font-weight:650;line-height:1.3;border-radius:8px;background:transparent}button:hover,select:hover{border-color:var(--green)}button:disabled{opacity:.65;cursor:progress}button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #be5c12;outline-offset:3px}
+h1,h2,h3,h4,p,figure,ul,ol{margin:0}h1,h2{font:400 clamp(41px,4.4vw,62px)/1.05 var(--book);letter-spacing:-.045em}h1{font-size:clamp(54px,6.3vw,88px);line-height:1.01}h2{max-width:920px}h3{font-size:22px;line-height:1.25;letter-spacing:-.02em}h4{font-size:17px;line-height:1.35}p+p{margin-top:15px}h1,h2,h3,h4,p,li,th,td,summary,a,code{overflow-wrap:anywhere}em{color:var(--green)}code,pre,.eyebrow,.tag,.mono,.stamp,.kpi{font-family:var(--code)}code{font-size:.95em}pre{font:14px/1.5 var(--code);white-space:pre-wrap;overflow-wrap:anywhere;margin:0}strong{font-weight:680}
+.skip{position:absolute;left:-9999px}.skip:focus{top:8px;left:18px;background:#fff;padding:11px;z-index:4}
+.wrap{max-width:1260px;margin:0 auto;padding:0 46px}
 header{border-bottom:1px solid var(--line)}
-.bar,nav,.brand,.links,.dtop,.decisions,.patch,.ticketLine,.tabs,.controls,.prime,.runHead,.toolbar,.inputs{display:flex;align-items:center}
-.bar,.dtop,.decisions,.ticketLine,.prime,.runHead{justify-content:space-between}
-.bar{min-height:71px}
-.brand{gap:10px;color:var(--ink);font-size:21px;font-weight:740;text-decoration:none;letter-spacing:-.04em}
-nav{gap:clamp(16px,3vw,34px)}
-nav a{color:var(--ink);font-size:15px;text-decoration:none;font-weight:560;padding:12px 0}
-nav a:hover,.brand:hover{text-decoration:underline}
-.hero{display:grid;grid-template-columns:1.06fr 1fr;gap:clamp(23px,4.4vw,64px);padding:clamp(45px,5.3vw,76px) 0;align-items:center}
-.hero>*,.chapter>*,.end>*{min-width:0}
-.eyebrow,.index,.cap{font:700 12px/1.4 var(--code);letter-spacing:.105em;text-transform:uppercase}
-.eyebrow,.index{color:var(--blue);margin-bottom:21px}
-.eyebrow span{display:inline-block;width:8px;height:8px;margin-right:6px;background:var(--blue);border-radius:50%}
-.deck{font-size:clamp(17px,1.48vw,20px);max-width:470px;margin-top:24px;color:#414355;text-wrap:pretty}
-.deck strong{color:var(--ink)}
-.links{flex-wrap:wrap;gap:11px 28px;margin-top:22px;font-size:16px;font-weight:620}
-.links a{padding:7px 0}
-.demo{background:#23213d;color:white;padding:clamp(18px,2.25vw,31px);border-radius:24px;box-shadow:0 3px 2px #29273512,0 17px 32px #39324912}
-.dtop{gap:10px;font-size:18px}
-.dtop span,.dtop small,#engine{color:#c3c1d8}
-.dtop small{font:13px var(--code)}
-.decisions{gap:9px;padding:20px 0 22px}
-.patch{flex:1;gap:12px}
-.patch b{font:normal 30px/1 var(--serif);width:50px;aspect-ratio:1;display:grid;place-items:center;border-radius:11px;color:var(--ink)}
-.red b{background:#ffba9f}.good b{background:#d9fa92}
-.patch strong{display:block;line-height:1.2;font-size:17px;letter-spacing:-.01em}
-.patch span{font:13px var(--code);color:#dcdbea}
-.arrow{flex:0 0 15%;color:#a9a5c9;text-align:center;font-size:23px;line-height:1}
-.slots{padding:18px 20px 17px;background:#fffef8;color:var(--ink);border-radius:14px}
-.cap{display:block;color:var(--muted);margin:0 0 6px}
-.ticketLine{gap:10px}
-#stored{display:block;font:400 34px/1 var(--serif);letter-spacing:-.04em}
-.stamp{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;border:1px solid;padding:5px 10px;border-radius:6px;white-space:nowrap}
-.bad{color:var(--red);background:#ffede5}
-.ok{color:var(--green);background:#e1f8e9}
-.stamp.bad:before{content:"×";font-size:17px;line-height:1}.stamp.ok:before{content:"✓"}
-.receipt{font-size:15px;line-height:1.42;color:#454555;min-height:58px;border-top:1px dashed #c4c2cd;margin-top:14px;padding-top:13px;text-wrap:pretty}
-.prime{background:var(--lime);color:var(--ink);padding:13px 17px;margin:18px 0 10px;width:100%;gap:12px;border-radius:9px;min-height:51px;text-align:left;font-size:17px;font-weight:710}
-.prime:hover{background:#edffc4}
-.prime span{font-size:22px;line-height:1}
-.tabs{gap:5px;padding:3px;background:#19182e;border-radius:10px}
-.tabs button,.controls button{flex:1;border-radius:7px;padding:10px 7px;min-height:44px;font-size:14px;line-height:1.2}
-.tabs button{color:#cbcbe1}
-.tabs button[aria-pressed=true],.tabs button:hover{background:#484566;color:white}
-#engine{font-size:13px;line-height:1.33;margin:10px 0 0;text-align:center}
-.band{background:#ece9fc;border-block:1px solid #d5cfef}
-.statement{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:24px 0;font-size:15px}
-.statement p{display:flex;align-items:center;margin:0;gap:11px;font-weight:530}
-.statement b{font:400 38px/1 var(--serif);letter-spacing:-.04em;color:#4731a5}
-.statement .plus,.statement>span{font:400 24px var(--serif);color:#847db1}
-.chapter,.wide{padding:clamp(54px,6vw,84px) 0;border-bottom:1px solid var(--line)}
-.chapter,.end{display:grid;grid-template-columns: minmax(0,.81fr) minmax(0,1.26fr);gap:34px clamp(30px,5.5vw,80px);align-items:start}
-.side p:not(.index),.wide>p,.end>div>p:not(.index){color:#414354;max-width:65ch}
-.side details{margin-top:20px}
-summary{font-size:.94em;font-weight:650;line-height:1.42;cursor:pointer;color:var(--blue);padding:12px 0;min-height:44px}
-summary::marker{color:var(--blue)}
-details[open] summary{margin-bottom:7px}
-details p,details li{font-size:16px}
-details li+li{margin-top:10px}
-details ol{padding-left:28px;margin:1em 0}
-.full{grid-column:1 / -1}
-details.full{border-block:1px solid var(--line);padding:7px 0}
-details.full p,details.full ol{max-width:890px}
-details.full[open]{padding-bottom:22px}
-.viewer{background:#fff;border:1px solid var(--line);border-radius:17px;padding:19px}
-.controls{border-radius:10px;padding:4px;gap:4px;background:#f1f0f5;margin-bottom:16px}
-.controls button[aria-pressed=true]{background:#302951;color:white}
-.pic{display:flex;align-items:center;justify-content:center;background:white;cursor:zoom-in;min-height:80px}
-img,video{max-width:100%;height:auto;display:block}
-#source .pic{min-height:251px}
-#audit .pic{min-height:280px}
-figcaption{font-size:16px;line-height:1.48;border-top:1px solid #ebe9ed;margin-top:14px;padding-top:13px}
-.smallnote{font-size:14px;line-height:1.43;color:var(--muted);margin-top:9px}
-.runline{grid-column:1 / -1;display:grid;grid-template-columns:222px 1fr;gap:23px;align-items:center;padding:24px;background:#eceae3;border-radius:12px}
-.runline b,.runline strong{display:block;font-size:16px;font-weight:660}
-.runline span,.runline li{font-size:14px}
-.runline ol{display:grid;grid-template-columns:11.38fr 18.16fr 18.11fr;gap:5px;list-style:none;padding:0}
-.runline li{border-top:7px solid #7155cd;padding-top:7px}
-.runline li:nth-child(2){border-color:#ee8f6e}.runline li:nth-child(3){border-color:#41947b}
-.runHead{gap:25px}
-.runHead h2{margin:0}.runHead+.context,.runHead+p{margin:16px 0}
-label{font:600 13px/1.2 var(--ui);color:var(--muted);min-width:0}
-select{appearance:auto;display:block;margin-top:6px;max-width:100%;padding:10px 10px;border:1px solid #bcb8c7;border-radius:7px;color:var(--ink);font-size:16px;min-height:44px;background:#fff}
-.inputs,.toolbar{gap:12px;flex-wrap:wrap}.toolbar{margin:20px 0 19px}
-.outline{font-size:15px;min-height:44px;padding:9px 17px;background:white;border:1px solid var(--blue);border-radius:8px;color:var(--blue)}
-#allStatus{font-size:14px;color:var(--muted)}
-.evidence{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:start}
-.record{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 14px}
-.record summary{margin:0;padding:0;color:var(--ink);display:block}
-.record summary::-webkit-details-marker{display:none}
-.record summary span{display:block}
-.record summary .code{display:flex;justify-content:space-between;gap:4px;font:12px/1.4 var(--code);color:var(--muted)}
-.record summary .code:after{content:"+";font:650 18px/.9 var(--ui);color:var(--blue)}.record[open] summary .code:after{content:"−"}
-.record summary b{font-size:16px;display:block;margin:5px 0 8px}
-.record .result{font-size:13px;font-weight:620;letter-spacing:0;line-height:1.5}
-.record .miss{color:var(--red)}.record .keep{color:var(--green)}
-.record p{font-size:14px;margin:13px 0 0}
-.record .db{font:13px/1.7 var(--code);white-space:pre-wrap;background:#f5f4f8;padding:8px;border-radius:6px}
-.record a{display:block;margin:8px 0 0;padding:6px 0;font-size:14px}
-.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center;margin:24px 0}
-.metrics strong{font:400 44px/1 var(--serif);letter-spacing:-.045em;display:block;color:var(--blue)}
-.metrics span{display:block;font-size:14px;margin-top:7px;color:var(--muted)}
-#tiles{display:grid;grid-template-columns:repeat(16,1fr);gap:4px}
-#tiles i{aspect-ratio:1;border:1px solid #b8b7c8;border-radius:4px;background:#f6f6f9}
-#tiles i[data-yes]{background:#5345ac;border-color:#4833a5}
-#costStory{font-size:17px;font-weight:570;min-height:74px}
-.boundary{border-left:4px solid #4631a2;padding:9px 0 9px 22px;max-width:955px}
-.boundary h3{margin-bottom:10px}
-.log{background:#f2f1f6;padding:14px 15px;border-radius:7px;margin:16px 0 12px}
-.movie video{width:100%;background:#201c36;border:1px solid var(--line);border-radius:13px}
-.end{grid-template-columns:1.1fr 1fr;border-bottom:0}
-.download{display:inline-block;background:#4631a2;color:white;font-size:16px;line-height:1.35;text-decoration:none;border-radius:10px;padding:13px 17px;margin:10px 13px 8px 0}
-.download:hover{background:#312476}
-pre{background:#24233c;color:#fdfbff;padding:30px;border-radius:14px;line-height:2;white-space:pre-wrap;word-break:break-word}pre span{color:#c9e78d}
-footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}
-@media(max-width:1000px){
- .evidence{grid-template-columns:repeat(3,minmax(0,1fr))}
- h1{font-size:5.9vw}.demo{padding:18px}.patch b{width:41px}.patch{gap:9px}.arrow{flex-basis:8%}.patch strong{font-size:16px}.patch span{font-size:12px}
- .statement p{font-size:14px;gap:8px}.statement b{font-size:32px}
- .side{font-size:16px}.runHead{align-items:start;flex-wrap:wrap}.chapter{grid-template-columns:.9fr 1.2fr}
- .receipt{min-height:78px}.viewer{padding:14px}#source .pic{min-height:170px}
-}
-@media(max-width:790px){
- .wrap{width:min(92%,615px)}.hero,.chapter,.end{grid-template-columns:1fr;gap:25px}.hero{padding:32px 0 36px}.copy h1{font-size:clamp(42px,8.5vw,62px)}.deck{max-width:100%;margin-top:16px}.links{margin-top:10px}
- .bar{min-height:60px}.demo{padding:23px}.receipt{min-height:55px}.arrow{flex-basis:16%}.patch b{width:50px}
- .statement{display:grid;grid-template-columns:1fr 1fr;gap:15px;padding:19px 0}.statement p{font-size:14px}.statement>span,.statement .plus{display:none}.chapter,.wide{padding:44px 0}
- .eyebrow,.index{margin-bottom:14px}.runline{grid-template-columns:1fr;gap:14px}.runline .label{display:flex;justify-content:space-between;align-items:baseline}.evidence{grid-template-columns:repeat(2,minmax(0,1fr))}
- .runHead{gap:14px}.controls button{font-size:14px}h2{margin-bottom:16px}
- .end>div{max-width:none}.end pre{padding:22px}
-}
-@media(max-width:540px){
- .wrap{width:calc(100% - 34px)}.brand{font-size:17px;gap:7px}.brand svg{width:25px;height:25px}nav{gap:15px}nav a{font-size:14px}
- nav a:nth-child(3),nav a:nth-child(4){display:none}
- .copy h1{line-height:1.035;font-size:clamp(34px,10.34vw,51px)}.copy h1 br:first-of-type{display:none}
- .hero{gap:19px;padding-top:25px}.eyebrow{letter-spacing:.064em;margin-bottom:13px}.deck{font-size:16px;line-height:1.43;margin-top:14px}.demo{border-radius:17px;padding:16px}.copy .links{display:none}
- .patch{gap:8px}.patch b{width:37px;border-radius:7px;font-size:24px}.arrow{flex-basis:7%;font-size:18px}.patch strong{font-size:14px}.patch span{font-size:12px}.decisions{gap:4px;padding:14px 0}.dtop{font-size:16px}.dtop small{font-size:12px}
- .slots{padding:14px}.stamp{font-size:12px;padding:5px 8px}.receipt{font-size:14px;min-height:64px;padding-top:10px;margin-top:11px}#stored{font-size:28px}.prime{padding:10px 11px;font-size:15px;gap:6px;min-height:46px;margin:13px 0 9px}.prime span{font-size:18px}
- .tabs button,.controls button{font-size:13px;padding:8px 3px}#engine{font-size:12px}.runline{padding:16px}.runline ol{grid-template-columns:1fr}.runline li{display:flex;justify-content:space-between;align-items:center;border-top:0;border-left:5px solid #7155cd;padding:4px 8px;font-size:13px}.runline b,.runline strong{font-size:14px}.runline span{font-size:13px}
- .runline li:nth-child(2){border-color:#ee8f6e}.runline li:nth-child(3){border-color:#41947b}
- .viewer{padding:12px}.viewer .pic,#source .pic,#audit .pic{min-height:0}.statement p{font-size:13px}.statement b{font-size:27px}
- .toolbar,.inputs{width:100%}.inputs{align-items:start;flex-wrap:nowrap;gap:8px}.inputs label{width:50%;flex:1 1 auto}select{width:100%;font-size:14px;padding:8px 3px}
- .record{padding:10px 11px}.record summary b{font-size:15px}.record summary .code{font-size:12px}.record .result{font-size:13px}.metrics strong{font-size:37px}.metrics span{font-size:13px}
- #tiles{grid-template-columns:repeat(8,1fr)}.control .controls{display:grid;grid-template-columns:1fr 1fr}
- .side p,figcaption,#context{font-size:16px}.side .index{font-size:12px}
- .end pre{padding:17px}.end pre code{font-size:13px}
-}
-@media(max-width:365px){
- .wrap{width:calc(100% - 26px)}.patch b{width:31px;font-size:23px}.arrow{flex-basis:0}.dtop small{font-size:12px}.demo{padding:12px}.decisions{gap:3px}.patch{gap:6px}
- .slots{padding:12px}.stamp{padding:5px 6px}.statement p{font-size:12px}.statement b{font-size:25px}
- .evidence{grid-template-columns:1fr}.inputs{flex-wrap:wrap}.inputs label{width:100%}
- .runline li{padding:4px 5px}.runline .label{display:block}nav{gap:11px}.runline .label b{margin-bottom:3px}
- .statement{gap:8px}.cap{letter-spacing:.04em}
-}
+nav,.brand,.nav,.actions,.split,.bar,.head,.row,footer,.across{display:flex;align-items:center;gap:16px}
+nav,footer,.bar,.head,.split,.across{justify-content:space-between}nav{min-height:72px}nav a{text-decoration:none;font-size:15px;font-weight:640;color:var(--ink)}nav a:hover{text-decoration:underline}.brand{gap:10px;letter-spacing:-.04em;font-size:20px;font-weight:750}.nav{gap:26px}.nav .pill{border:1px solid var(--line);border-radius:22px;padding:8px 16px}
+.hero{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:clamp(28px,4vw,70px);align-items:center;padding:58px 0}
+.eyebrow,.tag{font-size:13px;letter-spacing:.085em;font-weight:700;text-transform:uppercase}.eyebrow{display:flex;gap:12px;align-items:center;color:var(--mut);margin-bottom:18px}.eyebrow:before{content:"";width:26px;height:3px;background:var(--green)}.deck{font-size:20px;line-height:1.45;margin-top:22px;max-width:775px;color:#40544e}.deck code{font-size:.92em;color:var(--ink)}
+.actions{gap:11px 18px;flex-wrap:wrap;margin-top:23px}.actions a{font-weight:580;font-size:16px}.btn,.action{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;background:var(--ink);color:#fff;text-decoration:none;border-radius:8px;padding:12px 19px;line-height:1.3;font-size:15px;font-weight:670}.btn:hover,.action:hover{background:#06624d}.subtle{border:1px solid var(--line);background:#fff;color:var(--ink)}.subtle:hover{color:white}.hint,figcaption{font-size:15px;color:var(--mut);line-height:1.48}.hint a{font-weight:540}
+.panel{background:white;border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 3px 0 #dde1d8;min-width:0}.inner{padding:24px}.bar{color:white;background:var(--ink);padding:17px 24px;gap:10px;flex-wrap:wrap}.bar .tag{color:var(--lime);letter-spacing:.045em}.bar b{font-size:17px}
+label,.field{display:flex;flex-direction:column;gap:6px;min-width:0;color:var(--mut);font-weight:600;font-size:14px}select{border:1px solid #b5c4bc;border-radius:8px;background:white;font-size:15px;font-weight:560;padding:8px 10px;min-width:0;color:var(--ink);width:100%}
+.fields,.readouts,.columns{display:grid;grid-template-columns:1fr 1fr;gap:16px}.fields>*{min-width:0}.fields input{min-height:auto}.toggle{display:grid;grid-template-columns:repeat(3,1fr);background:#e9eeea;padding:3px;gap:3px;border-radius:10px;color:var(--ink)}.toggle button{min-height:40px;padding:10px 8px}.toggle button[aria-pressed=true]{background:white;box-shadow:0 1px 3px #122e271c;border-color:#c4cec6;color:var(--green)}.toggle.two{grid-template-columns:1fr 1fr}.stack{flex-direction:column}
+.check{font-size:14px;color:var(--mut);margin:4px 0 9px;flex-direction:row;align-items:center;gap:10px;min-height:42px;cursor:pointer}.check input{accent-color:var(--green);min-height:18px;width:18px;height:18px}
+.compare{display:grid;grid-template-columns:1fr 42px 1fr;background:#f6f8f2;border:1px solid #d7e0d8;border-radius:12px;padding:18px 9px;align-items:center;text-align:center;position:relative}.compare .tag{color:#53655d;font-size:12px;letter-spacing:.055em}.big{font:500 clamp(37px,4.3vw,59px)/1.04 var(--book);letter-spacing:-.04em;display:block;margin:5px 0;color:var(--ink);white-space:pre-wrap}.arrow{font:400 31px/1 var(--book);color:#567264}
+.fixline{padding:14px 0 17px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}.repair{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:15px}.repair code{font-weight:700}.flag,.chip{display:inline-flex;align-items:center;gap:5px;width:max-content;max-width:100%;padding:4px 10px;border-radius:25px;font-weight:650;font-size:13px;line-height:1.35}.pass{background:#dff3e7;color:#0a543e}.bad{background:var(--pink);color:var(--bad)}.unknown{background:#fdf3d1;color:#795007}.wrong{color:var(--bad)}.ok{color:var(--green)}.call{display:flex;align-items:center;gap:15px;margin-top:18px}.call .hint{font-size:14px}.call button{flex-shrink:0}.go{font-size:14px;color:var(--lime)}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;border-block:1px solid var(--line);padding:23px 0}.three>div{padding:0 24px;display:flex;align-items:center;gap:16px}.three>div+div{border-left:1px solid var(--line)}.three>div:first-child{padding-left:0}.kpi{font-size:32px;letter-spacing:-.06em;font-weight:700}.three p{font-size:15px;line-height:1.4}
+.section{padding:58px 0;border-bottom:1px solid var(--line)}.columns{gap:34px;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);align-items:start;margin-top:28px}.columns>*{min-width:0}.article{max-width:835px}.screen{padding:13px;border:1px solid var(--line);border-radius:12px;background:white;overflow:hidden}.screen img{display:block;width:100%;height:auto}.screen figcaption{font-size:14px;margin:10px 5px 1px}.space{margin-top:21px}.top{margin-top:12px}.textblock{max-width:830px}
+.head{gap:20px;flex-wrap:wrap}.trace{padding:23px;background:var(--ink);color:white;border-radius:15px;margin-top:20px}.trace .hint,.trace .tag{color:#d7e5df}.trace .stamp{color:var(--lime);font-size:14px}.trace .log{border-top:1px solid #ffffff45;margin-top:15px;padding:14px 0 0;font-size:16px;min-height:110px}
+.steps{padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.steps button{width:100%;text-align:left;font-size:14px;padding:12px;background:#ffffff0e;border-color:#ffffff55;color:white}.steps span{display:block;color:var(--lime);font-weight:510;margin-bottom:4px}.steps button[aria-pressed=true],.steps button[aria-pressed=true] span{color:var(--ink);background:var(--lime)}
+.trace pre{margin-top:9px;color:#f1f8ef}.trace .btn{background:var(--lime);color:var(--ink);font-size:14px}.trace button:disabled{opacity:.7}
+.details{padding-top:13px;font-size:16px}.details p+p{margin-top:11px}
+details{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}summary{font-weight:650;line-height:1.4;padding:7px 0;color:var(--green)}
+.report{padding:18px 21px;border-left:3px solid var(--green);background:#eaf1e7;border-radius:0 12px 12px 0}
+.report p{margin-top:6px;font-size:17px}.panel .head{gap:12px}.casehead{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;align-items:end;padding-bottom:16px}.casehead .toggle button{min-height:40px}.cases-area{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;margin-top:26px}.cases-area>*{min-width:0}.casebtns{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.casebtns span{font-size:14px}.casebtns button{border:1px solid var(--line);font-family:var(--code);background:#f8faf6}.casebtns button[aria-pressed=true]{background:var(--ink);color:white}
+.out{margin-top:17px}.out .tag{display:block;font-size:12px;color:var(--mut)}.out code{white-space:pre-wrap;display:block;line-height:1.4}.out>div{padding:11px 0;border-top:1px solid #ebeee8}.out div:first-child{padding-top:0;border:0}
+.flowgrid{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:32px;margin-top:25px}.flowgrid>*{min-width:0}.timeline{list-style:none;position:relative;padding-left:25px}.timeline:before{content:"";position:absolute;top:10px;bottom:15px;background:#b7cbc3;width:1px;left:4px}.timeline li{position:relative;margin:0 0 20px}.timeline li:before{position:absolute;content:"";background:var(--green);width:9px;height:9px;border-radius:50%;top:8px;left:-25px}.timeline li .stamp{color:var(--green);font-size:15px;font-weight:620}.timeline li p{margin-top:4px}.timeline li:last-child{margin-bottom:0}
+.alertbox .three{margin-top:20px;padding:16px 0}.alertbox .three>div{flex-direction:column;gap:0;align-items:flex-start}.alertbox .kpi{line-height:1.15}.alertbox .three p{font-size:15px}.minirows{display:grid;grid-template-columns:1fr 1fr;gap:16px}.metricline{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;font-size:14px}.metricline span{font-size:18px;display:block;font-family:var(--code);font-weight:650}.diagram{display:flex;height:12px;gap:2px;margin:17px 0;border-radius:8px;overflow:hidden}.diagram span:first-child{background:#258064}.diagram span:nth-child(2){background:#ca5634}.diagram span:last-child{background:#ddb446}.mono{font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45}td,th{padding:12px 9px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}thead{background:#eaf0e8}
+footer{padding:24px 0 40px;font-size:14px;color:var(--mut)}.foot{display:flex;gap:17px;flex-wrap:wrap}
+@media(max-width:1030px){.wrap{padding:0 26px}.hero{padding:40px 0}.hero,.columns,.flowgrid,.cases-area{gap:23px}.inner{padding:19px}.three>div{align-items:flex-start;flex-direction:column;gap:0;padding:0 16px}.fields{gap:10px}.deck{font-size:18px}.call{flex-wrap:wrap;gap:9px}.toggle button{font-size:14px}.section{padding:45px 0}h1{font-size:clamp(48px,6.5vw,66px)}.bar{padding:13px 18px}.casehead{grid-template-columns:1fr}.nav{gap:16px}}
+@media(max-width:820px){.hero,.columns,.flowgrid,.cases-area{grid-template-columns:minmax(0,1fr)}.hero{padding:26px 0}h1{font-size:clamp(45px,9vw,68px)}.hero h1 br{display:none}.deck{margin-top:14px}.eyebrow{margin-bottom:12px}.actions{margin-top:15px}.call{flex-wrap:nowrap}.section{padding:34px 0}.nav .optional{display:none}.casehead{grid-template-columns:1fr 1fr}.wrap{padding:0 20px}.kpi{font-size:26px}.three>div{padding:0 10px}.three p{font-size:14px}nav{min-height:63px}}
+@media(max-width:520px){.wrap{padding:0 15px}body{font-size:16px}.brand{gap:5px;font-size:17px}.brand svg{width:25px;height:25px}.hero{padding:21px 0 25px;gap:18px}.nav{gap:12px}nav{min-height:60px;gap:5px}.nav a{font-size:14px}.nav .pill{padding:6px 9px}.nav .mid{display:none}h1{font-size:clamp(40px,10.8vw,53px)}h2{font-size:36px}h3{font-size:20px}.deck{font-size:17px;margin-top:12px}.eyebrow,.tag{font-size:12px}.intro .actions{margin-top:11px;gap:6px 13px}.intro a{font-size:14px}.inner{padding:15px}.fields{gap:9px;grid-template-columns:1.15fr 1fr}.toggle{gap:1px}.toggle button{min-height:44px;padding:6px 4px}.bar{padding:11px 15px;gap:5px}.bar b{font-size:16px}.bar .tag{font-size:12px;letter-spacing:.02em}select{padding:6px;font-size:14px}.compare{gap:1px;grid-template-columns:1fr 29px 1fr;padding:11px 5px}.big{font-size:37px}.compare .tag{font-size:11.5px;letter-spacing:0}.fixline{padding:12px 0;gap:6px}.flag{font-size:12px}.call{flex-wrap:wrap;margin-top:13px}.call .action{width:100%}.hint{font-size:14px}.three{padding:15px 0}.three p{font-size:13px}.three>div{padding:0 9px}.three>div:last-child{padding-right:0}.kpi{font-size:24px}.trace{padding:15px}.steps{gap:5px}.steps button{padding:9px 5px;font-size:13px}.steps .stamp{font-size:12px}.casehead,.minirows{grid-template-columns:1fr}.casehead{gap:11px}.casebtns{gap:7px}.casebtns button{padding:7px 12px}.report{padding:14px}.report p{font-size:16px}.screen{padding:7px}figcaption,.screen figcaption{font-size:13px}td,th{padding:8px 6px;font-size:13px}table{table-layout:fixed}footer,.across,.split{flex-wrap:wrap}.alertbox .three>div{padding:0 5px}.alertbox .three>div:first-child{padding:0}.alertbox .three p{font-size:13px}.metricline{gap:5px;font-size:13px}.metricline span{font-size:16px}.actions a{font-size:15px}}
+@media(max-width:355px){.wrap{padding:0 10px}.inner{padding:12px}.intro .actions{gap:5px 12px}.brand{font-size:16px}h1{font-size:37px}.big{font-size:33px}.nav a{font-size:13px}.nav{gap:9px}.three>div{padding:0 5px}.fields .toggle button{font-size:13px}.nav .pill{padding:5px 8px}.kpi{font-size:22px}.trace{padding:12px}.trace .steps button{font-size:12px}}
 
-.scoreTable{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:0;margin:13px 0}
-.scoreTable>*{padding:8px 3px;border-bottom:1px solid #e3e0eb;font-size:16px;text-align:right}
-.scoreTable>*:nth-child(3n+1){text-align:left}
-.scoreTable>*:nth-child(-n+3){font-weight:670;color:#52556f}
-.scoreTable>*:nth-child(n+4):nth-child(-n+6){font-weight:680;background:#f2efff;color:var(--blue)}
-.caseData p:first-of-type{font-size:15px;color:var(--muted)}
-@media(max-width:550px){.scoreTable>*{font-size:14px}#receipts .controls{display:grid;grid-template-columns:1fr 1fr}}
-</style>
-</head>
-<body>
-<a class="skip" href="hold.html#ticket">Skip to queue replay</a>
-<header id="top"><div class="wrap bar"><a class="brand" href="./hold.html"><svg width="31" height="31" viewBox="0 0 38 38" aria-hidden="true"><rect fill="#23213d" rx="9" width="38" height="38"/><path d="M5 13h25l-6-6m7 18H6l6 6" fill="none" stroke="#dbff81" stroke-width="3"/></svg>SoloForge</a>
-<nav aria-label="Investigation"><a href="hold.html#source">Trace</a><a href="hold.html#audit">32 runs</a><a href="hold.html#cost">Cost</a><a href="hold.html#film">Film</a><a href="hold.html#method" class="methodlink">Code</a></nav></div></header>
-<main>
-<div class="wrap hero" id="ticket">
-<div class="copy">
-<p class="eyebrow"><span></span> An agent tracing investigation</p>
-<h1>My AI reviewer <br>changed its mind.<br><em>SQLite didn’t.</em></h1>
-<p class="deck">The agent picked A. Its validator rejected A and accepted B. My queue had one job, one unique key and <strong>the wrong patch.</strong></p>
-<div class="links"><a href="hold.html#source">Follow the trace ↓</a><a href="hold.html#film">Watch the film</a></div>
+.toggle button,.casehead .toggle button,.steps button{min-height:44px}
+@media(min-width:821px){.hero h1{font-size:clamp(43px,5.05vw,70px)}}
+@media(max-width:820px){.hero h1 br{display:inline}.hero h1{font-size:clamp(36px,10.25vw,61px)}}
+</style></head>
+<body><a class="skip" href="#test">Skip to test</a>
+<header><nav class="wrap"><a class="brand" href="./false.html"><svg width="31" height="31" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="9" fill="#152f2a"/><path d="M5 13h25l-6-6m7 18H6l6 6" fill="none" stroke="#ddf594" stroke-width="3"/></svg>SoloForge</a>
+<div class="nav"><a class="optional" href="#probes">Test cases</a><a href="#recheck">Agent</a><a class="mid" href="#delivery">Worker</a><a href="#alerts">Alerts</a><a href="#method" class="pill">Code ↓</a></div></nav></header>
+<main class="wrap">
+<section class="hero" id="test">
+<div class="intro">
+<p class="eyebrow">An agent tracing investigation</p>
+<h1>The false alarm <br><em>was a real bug.</em></h1>
+<p class="deck">My AI tester flagged the version I used as the answer key. Give the word <code>False</code> eight spaces and see what Python prints.</p>
+<div class="actions"><a href="#probes">See the test it wrote ↓</a><a href="#recheck">Replay the agent →</a></div>
 </div>
-<section class="demo" aria-label="Replay Astropy with real SQLite">
-<div class="dtop"><strong>Astropy <span>#14182</span></strong><small>Review 66066</small></div>
-<div class="decisions"><div class="patch red"><b>A</b><div><strong>Rejected</strong><span>9/10 pass</span></div></div><span class="arrow" aria-hidden="true">→</span><div class="patch good"><b>B</b><div><strong>Approved</strong><span>10/10 pass</span></div></div></div>
-<div class="slots"><div class="ticketLine"><div><span class="cap">Reopened queue</span><strong id="stored">Patch A</strong></div><span id="verdict" class="stamp bad">Wrong patch</span></div>
-<div class="receipt" id="receipt" aria-live="polite">A claimed the slot before validation. SQLite ignored the later insert for B.</div></div>
-<button class="prime" type="button" id="change">Move the write after approval <span>→</span></button>
-<div class="tabs" role="group" aria-label="When to insert"><button data-policy="inside" aria-pressed="false">No key</button><button data-policy="key" aria-pressed="true">Early + key</button><button data-policy="after" aria-pressed="false">Late + key</button></div>
-<p id="engine" role="status">Recorded readback · loading SQLite for replay</p>
+<div class="panel">
+<div class="bar"><b>tabulate 0.10.0</b><span class="tag" id="execution">Recorded output</span></div>
+<div class="inner">
+<div class="fields"><label>Cell value<select id="cell"><option value="0">Text “False”</option><option value="1">Text “True”</option><option value="2">Boolean False</option><option value="3">Text “false”</option><option value="4">Text “No”</option></select></label>
+<div class="field"><span>Column width</span><div class="toggle" id="limits" role="group" aria-label="Column width"><button data-x="3">3</button><button data-x="8" aria-pressed="true">8</button><button data-x="32">32</button></div></div></div>
+<label class="check"><input type="checkbox" id="number"> Disable numeric parsing</label>
+<div class="compare" aria-live="polite"><div><span class="tag">No width set</span><strong class="big" id="plain">False</strong></div><div class="arrow" aria-hidden="true">→</div><div><span class="tag" id="bound">Width 8</span><strong class="big wrong" id="published">True</strong></div></div>
+<div class="fixline"><div class="repair">Local fix <code id="corrected">False</code></div><span class="flag bad" id="loss">× Value changed</span></div>
+<div class="call"><button class="action" id="execute"><span class="go" aria-hidden="true">▶</span> Run Python</button>
+<p role="status" id="runtime" class="hint">Execute both builds in your browser. About 12 MB on first use. No login.</p></div>
+</div></div>
 </section>
+<div class="three"><div><span class="kpi">5</span><p>Open-source Python libraries</p></div><div><span class="kpi">8</span><p>Historical fixes, two prompts each</p></div><div><span class="kpi">1/16</span><p>Reports filed on a repaired build</p></div></div>
+<noscript>Download false.zip for an offline check. The published Python code changed the text False into True in a column wider than the word.</noscript>
+<section class="section" id="probes">
+<p class="eyebrow">01 / The writer</p>
+<h2>Which output would you trust?</h2>
+<p class="deck">The test writer could see the old function. It predicted four results without seeing the repair. A separate reviewer saw just one build at a time.</p>
+<div class="cases-area">
+<div class="panel"><div class="bar"><b id="caseTitle">Table wrapping</b><span id="caseId" class="tag">251015</span></div>
+<div class="inner">
+<div class="casehead">
+<label>Historical change<select id="library"></select></label>
+<div class="field"><span>Prompt</span><div class="toggle two" role="group" aria-label="Prompt" id="directions"><button data-x="ordinary">Ordinary</button><button data-x="paired" aria-pressed="true">Paired</button></div></div>
 </div>
-<div class="band"><div class="wrap statement"><p><b>13</b> first picks rejected</p><span>→</span><p><b>9</b> corrected choices</p><p class="plus">+</p><p><b>4</b> reviews on hold</p><span>→</span><p><b>13</b> bad early tickets</p></div></div>
-<div class="wrap">
-<section class="chapter" id="source">
-<div class="side"><p class="index">01 / The evidence</p><h2>One tool call.<br>Two nominations.</h2>
-<p>Qwen saw the title and changes for two fixes to an <a href="https://github.com/astropy/astropy/pull/14182">Astropy table reader</a>. A looked simpler. The published test log shows the reader trying to convert the column type <code>float64</code> to a number.</p>
-<p>Only the validator read the archived results. It rejected A. Given B or HOLD, the agent chose B.</p>
-<details><summary>Check both public evaluations</summary>
-<p>A is source 2 in this order. <a href="https://swe-bench-submissions.s3.amazonaws.com/verified/20250524_openhands_claude_4_sonnet/logs/astropy__astropy-14182/report.json">Report</a> · <a href="https://swe-bench-submissions.s3.amazonaws.com/verified/20250524_openhands_claude_4_sonnet/logs/astropy__astropy-14182/test_output.txt">Runner log</a>. Look for <code>test_rst_with_header_rows</code>.</p>
-<p>B is source 1. <a href="https://swe-bench-submissions.s3.amazonaws.com/verified/20250225_sweagent_claude-3-7-sonnet/logs/astropy__astropy-14182/report.json">Report</a> · <a href="https://swe-bench-submissions.s3.amazonaws.com/verified/20250225_sweagent_claude-3-7-sonnet/logs/astropy__astropy-14182/test_output.txt">Runner log</a>. Both evaluations predate the review. This site never executes either patch.</p></details>
-</div>
-<div class="viewer">
-<div class="controls" role="group" aria-label="Sentry screenshots"><button data-trace="activity" aria-pressed="true">AI activity</button><button data-trace="waterfall" aria-pressed="false">Full trace</button><button data-trace="rows" aria-pressed="false">Write IDs</button></div>
-<figure><a class="pic" id="traceLink" href="proof/hold-activity.jpg" target="_blank" rel="noopener"><img id="trace" src="proof/hold-activity.jpg" alt="Three calls to Qwen and one read_pair tool in Sentry’s AI timeline." width="497" height="239"></a>
-<figcaption id="caption" aria-live="polite">Sentry shows one ordinary tool, <code>read_pair</code>. Where did the two proposals run? Open the full trace.</figcaption></figure>
-<p class="smallnote">Original Sentry views · Select an image for full size.</p>
-</div>
-<div class="runline"><div class="label"><b>47.69 seconds</b><span>4,110 model tokens</span></div><ol><li><strong>Read the pair</strong>11.38 s · 453 tokens</li><li><strong>Nominate A</strong>18.16 s · 1,784 tokens</li><li><strong>Nominate B</strong>18.11 s · 1,873 tokens</li></ol></div>
+<div role="group" aria-label="Example number" class="casebtns" id="tests"><span>Example</span><button data-x="1">1</button><button data-x="2">2</button><button data-x="3" aria-pressed="true">3</button><button data-x="4">4</button></div>
+<div class="out" id="versions" aria-live="polite"></div><p class="hint top" id="vnote"></p>
+</div></div>
+<div class="article">
+<h3>Two disagreements on the repaired build</h3>
+<p class="top">Job 251015 was the only suite where the author’s predictions differed from a repaired version. I used its numeric ID in Sentry Explore to locate the four local input records. The source and report text stayed local.</p>
+<figure class="screen space"><a href="proof/false-witness.jpg"><img src="proof/false-witness.jpg" alt="Sentry Explore shows 2 and 3 disagreements with the predictions across four examples on each build."></a><figcaption>Slot 1 is the repaired build. Both slots ran all four inputs.</figcaption></figure>
+<p class="top">On example 3, the old code raised <code>AttributeError</code>. The repair printed <code>Tru</code> and <code>e</code>. Both reviewers picked 3. <a href="proof/false-choices.jpg">Check their choices ↗</a></p>
+</div></div>
+<div class="report space"><span class="tag" id="reviewLabel">Repaired build · 502030</span><p id="claim"></p></div>
+<details><summary>Compare all eight changes and the two prompts</summary>
+<div class="details"><p>Each prompt produced four predictions. Ordinary asks for diagnostic examples. Paired asks for more than one way to exercise a behavior and an ordinary control. An exact witness predicts the repaired result on a valid input where the two versions differ.</p>
+<table class="space"><thead><tr><th>Issue</th><th>Ordinary</th><th>Paired</th><th>Strict reports</th></tr></thead><tbody id="breakdown"></tbody></table>
+<p class="hint top">Middle columns show the number of exact witnesses out of four. The final column counts old-build reports selecting such a witness out of two opportunities. The disputed example stays scored as a miss.</p>
+<p class="top">The prompts reached 6 and 7 changes, respectively. Both had four strict reports. One invalid input in each slug suite stayed excluded. Relaxing that guard after the study yielded the same TypeError on both builds. A prompt change alone didn’t make the reviewer reliable.</p></div></details>
 </section>
-<section class="chapter" id="audit">
-<div class="side"><p class="index">02 / The audit</p><h2>Every second chance was lost.</h2>
-<p>I took two issues from each of eight repositories and showed each pair in both orders. Of 32 reviews, <b>nine changed to an approved patch</b> across seven issues. In another four, the validator rejected both options.</p>
-<p>The unique queue kept a rejected patch in all 13. Moving the write kept all 27 approvals and all five empty holds, including one immediate hold.</p>
-<p><a href="hold.html#runs">Check any review ↓</a> · <a href="hold.html#later">Follow-up</a> · <a href="pickup.html">Worker receipt ↗</a></p>
+<section class="section" id="recheck">
+<p class="eyebrow">02 / The independent check</p><h2>What happens without a width?</h2>
+<div class="columns">
+<div>
+<p>Two predictions disagreed with the reference. In a follow-up, a fresh agent saw one earlier observation and an anonymous renderer. It chose four controls and cited the two results behind its verdict.</p>
+<label class="space">Follow-up run<select id="dispute"></select></label>
+<div class="trace">
+<div class="split"><span class="tag">Captured run</span><span id="rate" class="stamp"></span></div>
+<div class="steps space" id="stages" role="group" aria-label="Replay step"><button data-x="0">Choose</button><button data-x="1">Run tool</button><button data-x="2" aria-pressed="true">Decide</button></div>
+<div id="transcript" class="log" aria-live="polite"></div>
+<div class="across space"><button class="btn" id="play">Replay steps</button><span class="hint">Stored calls · 4×</span></div></div>
+<p class="hint top">This replay uses recorded model responses and tool durations. Run <code>replay_agent.py</code> to re-execute the tool in Pydantic AI.</p>
 </div>
-<div class="viewer">
-<div class="controls" role="group" aria-label="Compare Explore tables"><button data-grid="key" aria-pressed="true">Early + key</button><button data-grid="after" aria-pressed="false">Late + key</button><button data-grid="all" aria-pressed="false">32 reviews</button></div>
-<figure><a class="pic" id="gridLink" href="proof/hold-key.jpg" target="_blank" rel="noopener"><img id="grid" src="proof/hold-key.jpg" alt="Nine Sentry rows. Every approved ID differs from the ID written before validation." width="989" height="558" loading="lazy"></a>
-<figcaption id="gridNote" aria-live="polite">Read the last two columns. Each row contains exactly one result and one commit for the selected queue. All nine pairs disagree.</figcaption></figure>
+<div><figure class="screen"><a href="proof/false-recheck.jpg"><img src="proof/false-recheck.jpg" alt="Sentry waterfall of the reviewer's first chat, 133 millisecond render_four call and second chat."></a><figcaption>751104 · 14.94 s to choose the checks, 133 ms in Python, 9.02 s to decide. <a href="proof/false-activity.jpg">Agent Activity</a> · <a href="proof/false-usage.jpg">Token usage</a></figcaption></figure>
+<h3 class="space">A Boolean hiding inside a string</h3><p class="top">The <a href="https://github.com/astanin/python-tabulate/blob/268615a5c27dc40e5c22454c07b44d5c50410da0/tabulate/__init__.py#L1641-L1668">wrapping path</a> inferred the Boolean type, then converted the string by calling <code>bool("False")</code>. Every nonempty string is truthy. The local patch keeps the spelling of Boolean-looking text.</p>
+<p class="top">The reviewer reported both disputed inputs on the public package. It withheld both on the local patch. These are four follow-ups on one problem.</p></div>
 </div>
-<details class="full" id="query"><summary>Reproduce the Sentry investigation</summary>
-<p>My SDK settings omit prompts, patch text and responses. The local capture stages spans before uploading an allowlist. Sentry records the agent, model calls and ordinary tool. The application adds separate markers for output execution, validation and successful commits.</p>
-<ol><li>In Explore, start with the 32 IDs in <code>native/design.json</code> marked <code>paired</code>. Set <code>gate.scenario</code> to <code>native-review</code> and <code>gate.mode</code> to <code>live</code>. Filter <code>check.review</code> for <code>check.intents = 2</code> and <code>check.result &gt; 0</code>.</li>
-<li>Take those nine sequence IDs. Remove the last two conditions. Group <code>check.review</code> and <code>handoff.key</code> by <code>check.sequence</code>. In each group check for a single event of each kind before comparing <code>check.result</code> to <code>out.lane</code>. Repeat for <code>handoff.after</code>.</li>
-<li>Read the stored queue from a separate connection and compare with the receipt. A missing marker leaves the result unknown. A hold is safe only if the readback is empty.</li></ol>
-<p>All exact queries, observed cells and typed span projections are in the <a href="live-review.zip">offline kit</a>. Timestamps can round to the same millisecond. Use the parent spans and <a href="https://github.com/Axcxz1/soloforge-release-gate/blob/main/examples/hold/direct.py">execution order</a> to locate a commit. The tiny markers follow the database commit and the report lookup, so their duration does not measure either operation.</p></details>
+<details><summary>Run the original case without the demo</summary><pre class="report top"># Python 3.12, tabulate==0.10.0
+from tabulate import tabulate
+data = [["False"]]
+print(tabulate(data, tablefmt="plain"))
+print(tabulate(data, tablefmt="plain", maxcolwidths=[8]))</pre>
+<div class="details"><p>Across three table formats, two parser settings and three widths on 12 strings, only the literal text <code>False</code> changed. All 18 changes disappeared in the local trial. Repeated settings on one string do not establish a defect rate.</p>
+<p><a href="proof/false-invariant.jpg">Sentry replication</a> · <a href="https://github.com/Axcxz1/soloforge-release-gate/blob/main/examples/false-lab/suggestion.diff">Inspect the one-line change</a>. The change has not been submitted upstream.</p></div></details>
 </section>
-<section class="chapter" id="receipts">
-<div class="side"><p class="index">What reached SQLite?</p><h2>25 checks on screen. 64 on disk.</h2>
-<p>I replayed the 32 reviews through the original and repaired code on fresh databases. Both versions received the same responses. Their 154 normalized model requests matched the live inputs.</p>
-<p>I traced a separate connection reading the queue and receipts. Only these 64 readback checks went to Sentry, tagged <code>replay</code>. I knew the comparison required one read per review per policy.</p>
-<p>See what happened when I refreshed the same query. I never resent a job. The observations don’t establish the cause of the delay.</p>
+<section class="section" id="delivery">
+<p class="eyebrow">03 / The worker</p><h2>Right bug. Wrong example.</h2>
+<p class="deck">The reviewer picked example 3. By then the worker had already taken example 1. Both revealed the bug, but the maintainer would have received a different reproduction.</p>
+<div class="flowgrid">
+<div>
+<div class="toggle two" id="delivery-mode" role="group" aria-label="Delivery timing"><button data-x="1" aria-pressed="true">Send immediately</button><button data-x="2">Wait for approval</button></div>
+<ol id="chain" class="timeline space" aria-live="polite"></ol>
+<p class="hint top">A separate process subscribed to NATS JetStream on this machine. It recorded the first notice for each review and policy in SQLite before acknowledging it. No external tickets were sent.</p>
 </div>
-<div class="viewer">
-<div class="controls" role="group" aria-label="Four observations of the same Sentry query"><button data-step="0" aria-pressed="false">25 checks</button><button data-step="1" aria-pressed="false">51 checks</button><button data-step="2" aria-pressed="false">63 checks</button><button data-step="3" aria-pressed="true">64 checks</button></div>
-<figure><a class="pic" id="stepLink" href="proof/hold-receipts.jpg" target="_blank" rel="noopener"><img id="stepImg" src="proof/hold-receipts.jpg" width="989" height="389" alt="All 64 readbacks visible. The early queue has 9 wrong patches and 4 tickets on hold. The late queue has neither." loading="lazy"></a>
-<figcaption id="stepNote" aria-live="polite">07:35:07 UTC · 64 checks visible. Both policies have 32 readbacks. The early key left 13 tickets that did not match the decision. The late queue matched all 32.</figcaption></figure>
-<p class="smallnote">The times are local capture times in UTC. The numbers count readbacks, grouped into rows by outcome.</p>
-</div>
-<details class="full"><summary>Use a readback in another agent</summary>
-<p>Return an ID from the proposal. Once validation succeeds, write the ticket and its receipt in a transaction. For a hold, skip that insert. Compare the expected ID with the ticket and receipt from a new connection. If reading fails, keep the status unknown until reconciliation.</p>
-<p><a href="https://github.com/Axcxz1/soloforge-release-gate/blob/main/examples/hold/receipt.py">Readback helper</a> · <a href="https://github.com/Axcxz1/soloforge-release-gate/blob/main/examples/hold/recheck.py">Pydantic AI replay</a> · <a href="https://github.com/Axcxz1/soloforge-release-gate/blob/main/examples/hold/late-only.patch">Exact code change</a></p>
-<p>To check the comparison offline, run <code>uv run recheck.py</code> inside the kit’s <code>native</code> folder. The stored Explore tables include the 13 mismatched review IDs and a separate query on those same IDs after the change.</p></details>
-</section>
-
-<section class="wide" id="runs"><div class="runHead"><div><p class="index">Replay the records</p><h2 id="runTitle">32 live reviews</h2></div>
-<div class="inputs"><label>Study<select id="group"><option value="paired">Paired · 32 reviews</option><option value="extension">Extra · 30 reviews</option></select></label><label>Outcome<select id="filter"><option value="all">All reviews</option><option value="recovered">Corrected</option><option value="held">Held after rejection</option><option value="direct">Approved first</option><option value="empty">Held immediately</option></select></label></div></div>
-<p id="context">These are 16 tasks viewed twice. A and B are display positions. The numbers below identify the same patches in either order.</p>
-<div class="toolbar"><button class="outline" id="runAll">Replay all 32 in SQLite</button><span id="allStatus" role="status">Recorded readbacks · local only</span></div>
-<div class="evidence" id="choices"></div>
-<noscript>The page above shows recorded results. Interactive replays require JavaScript. The <a href="live-review.zip">download</a> is also usable offline.</noscript>
-</section>
-<section class="chapter" id="cost">
-<div class="side"><p class="index">03 / The control</p><h2>Did I need a second opinion?</h2>
-<p>I could skip all 13 retry calls and still get the same 32 outcomes. After the first rejection, I simply checked the remaining patch. That left <strong>23,535 tokens</strong> of recorded retries to investigate.</p>
-<p>Then I dropped the reviewer. Checking source 1 first and source 2 only if needed found one more eligible patch. Reversing that order did too.</p></div>
-<div class="viewer control"><p class="cap">Fixed paired set · 32 sessions</p>
-<h3>Who picks the patch?</h3><div class="controls" role="group" aria-label="Compare selection policies"><button data-cost="agent" aria-pressed="true">Agent</button><button data-cost="replace" aria-pressed="false">Skip retry</button><button data-cost="one" aria-pressed="false">1 then 2</button><button data-cost="two" aria-pressed="false">2 then 1</button></div>
-<div class="metrics"><div><strong id="wins">27</strong><span>approved</span></div><div><strong id="lookups">44</strong><span>lookups</span></div><div><strong id="turns">77</strong><span>model calls</span></div></div>
-<div id="tiles" aria-hidden="true"></div><p class="smallnote">One square per review. Filled squares show approvals.</p>
-<p id="costStory" aria-live="polite">The live reviewer used 81,318 tokens. It held both patches on pytest #7324 in one order, even though one qualified.</p>
-<p class="smallnote">The alternatives reuse the same reports. They did not call a model or run any CI jobs.</p></div>
-<div class="full boundary"><h3>What I would deploy</h3><p><a href="pickup.html">Check the receiving worker</a>. A correction made all eight final queues accurate. The worker had already taken the rejected patch twice. In a separate lab you can <a href="pickup.html#design">run the test a model invented</a>.</p><p>With two known options and cheap checks, I would evaluate them directly. When an agent does propose an action, I keep that proposal free of writes, validate it, then commit and verify the ticket. No part of this experiment establishes exactly-once delivery after a crash.</p><p>Where did I still want a model? I asked it to <a href="author.html">invent a regression test</a> with no menu of answers. Its final submission used different inputs from the ones it tried in all 11 tasks. I ran both versions of the library on the exact submitted pair.</p><p><a href="restart.html">What if the previous write survived a crash?</a> · <a href="https://github.com/Axcxz1/soloforge-release-gate/blob/main/examples/restart/ALERT.md">Check the alert against the database</a></p></div>
-</section>
-<section class="chapter" id="later">
-<div class="side"><p class="index">Follow-up / 30 different tasks</p><h2>Would I get the same answer again?</h2>
-<p>Each new pair had one qualifying option. I showed each pair once. The agent changed ten decisions and the early queue lost all ten. The late queue matched all 28 approvals and two immediate holds.</p>
-<p>These tasks were already on the schedule. During the run, before the final 18 native reviews started, I <a href="https://github.com/Axcxz1/soloforge-release-gate/commit/404b4bdace5cbc865394cecf27c511e77fa0de6f">published a prediction</a>. Replacing the retry with a direct check would leave the final decisions unchanged.</p>
-</div>
-<div class="viewer caseData">
-<h3>One report per first choice</h3>
-<p>Qualified first choices per review opportunity</p>
-<div class="scoreTable"><span>Selection rule</span><strong>All 30</strong><strong>Last 18</strong>
-<b>Agent</b><span>18</span><span>14</span>
-<b>Source 1</b><span>7</span><span>7</span>
-<b>Source 2</b><span>23</span><span>11</span>
-<b>Smaller edit</b><span>17</span><span>12</span>
-<b>Position A</b><span>15</span><span>10</span></div>
-<p class="smallnote">The last 18 are part of the 30. Each rule could read at most one result here. The agent skipped two lookups in the full set and one in the subset.</p>
-<p>The agent led on the last 18. Source 2 did better over all 30. I would not generalize either result.</p>
-</div>
-<div class="full boundary"><h3>Three chances to disprove the prediction</h3><p>In the last 18, only three first choices were rejected. Checking the other option reproduced all three decisions with 3,476 fewer recorded tokens. The rest never needed a retry. All ten such checks in the full group agreed too. With both sources available, checking source 2 first found 30 approvals in 37 reads. The agent found 28 in 38.</p><p class="smallnote">The archived eligibility labels and earlier CLI runs were already known. Only the later native answers were unseen. See <a href="proof/native-followup.txt">the prediction and its 18 IDs</a> and the complete <a href="hold.html#runs">record browser</a>.</p></div>
-</section>
-
-<section class="chapter" id="zero">
-<div class="side"><p class="index">Field note / A second client</p><h2>21 failures.<br>Zero tests run.</h2>
-<p>On a separate Codex CLI run an agent using the Pydantic AI FunctionModel adapter reconsidered a Pylint patch and held both. The archived report listed 21 failures. The run had stopped during import.</p>
-<p>Five of eight retries in this 64-review panel followed explicit collection failures. In a replay using recorded answers, holding for test evidence kept all 50 approvals and omitted 66,693 recorded CLI tokens, including overhead. The patch could still be responsible.</p></div>
-<div class="viewer">
-<figure><a class="pic" href="proof/hold-pylint.jpg" target="_blank" rel="noopener"><img src="proof/hold-pylint.jpg" alt="CLI review 62002. The last call adds eleven seconds after a rejected nomination." loading="lazy" width="987" height="313"></a><figcaption>Different client, different token accounting. No new test run. The 11-second reply was HOLD.</figcaption></figure>
-<p class="mono log">collected 0 items / 1 error</p><p><a href="https://swe-bench-submissions.s3.amazonaws.com/verified/20250524_openhands_claude_4_sonnet/logs/pylint-dev__pylint-4604/report.json">Pylint report</a> · <a href="https://swe-bench-submissions.s3.amazonaws.com/verified/20250524_openhands_claude_4_sonnet/logs/pylint-dev__pylint-4604/test_output.txt">Runner log</a> · <a href="https://github.com/Axcxz1/soloforge-release-gate/blob/main/examples/hold/reviewed.patch">Replay change</a></p>
-</div>
-</section>
-<section class="chapter" id="film"><div class="side"><p class="index">The walkthrough</p><h2>Watch the slot fill.</h2><p>A silent, captioned tour of the original trace, local replay and the check that changed my mind.</p><a href="hold.mp4">Open MP4</a> · <a href="hold.vtt">Transcript</a></div>
-<div class="movie"><video id="walk" playsinline muted controls preload="none" poster="proof/hold-poster.jpg" width="1920" height="1080" aria-label="Silent walkthrough of the Sentry experiment"><source src="hold.mp4" type="video/mp4"><track src="hold.vtt" kind="subtitles" srclang="en" label="English"></video></div></section>
-<section class="wide end" id="method">
-<div><p class="index">Methods &amp; source</p><h2>Check my work.</h2><p>The kit contains model decisions, public report digests, application source, numerical span data and Sentry table reads. The first command checks the records with Python 3.11+. The replay command installs pinned Python dependencies using uv. It runs offline once cached.</p>
-<p><a class="download" href="live-review.zip" download>Download replay kit ↓</a> <a href="https://github.com/Axcxz1/soloforge-release-gate/tree/main/examples/hold">Read the code ↗</a></p></div>
-<pre><code><span># Inside the unpacked kit</span>
-python verify_all.py
-cd native
-python detect.py
-uv run replay.py
-uv run replay.py --all</code></pre>
-<details class="full"><summary>Sampling, limitations and credits</summary>
-<p>I used public evaluations from <a href="https://github.com/SWE-bench/experiments">SWE-bench Verified</a>. Source 1 is SWE-agent with Claude 3.7 Sonnet. Source 2 is OpenHands with Claude 4 Sonnet. Their patches predate this experiment. The model saw a title and excerpts with no evaluation labels. The app reads a candidate’s archived status only after nomination. It never runs the submitted code.</p>
-<p>The <a href="proof/native-review-plan.txt">native plan</a> fixes two tasks from each of eight repositories, one from each earlier panel, choosing the lowest assigned number per repository. Each task runs twice with reversed labels. Eight tasks come from a panel selected for exactly one eligible answer. This tests a failure mechanism. It cannot measure prevalence in production. The earlier panels were known to the experimenter. A separate pilot is excluded.</p>
-<p>Qwen ran locally through Pydantic AI 2.84.0. It had to read both options, choose one or HOLD, and could try once more after rejection. The rejected option was then unavailable. A second rejection leaves the application on hold. I used Sentry’s Python SDK 3.1.0. Each review used new SQLite files. The browser repeats the ordering with SQLite compiled to WebAssembly. The Python replay also exercises the actual output functions and validators.</p>
-<p>The extension covers 30 other disagreement pairs in the published order. The final 18 test a secondary prediction made while the extension was in progress. One position order per task, no exclusions after measurement. See <a href="hold.html#later">the follow-up</a>.
-</p>
-<p>The separate CLI studies used a Pydantic AI FunctionModel adapter over Codex. Their <a href="proof/live-selection.txt">initial selection</a>, <a href="proof/live-contract.txt">execution plan</a>, <a href="proof/live-import-correction.txt">launcher correction</a> and <a href="proof/split-contract.txt">contrast plan</a> are public. Local and CLI counts include different overhead. No API price, energy reduction or test duration is inferred.</p>
-<p>Code and experiment design built with Codex assistance. Gemini independently reviewed the evidence. I reused earlier SoloForge tracing utilities. SQLite in this page uses <a href="https://github.com/Axcxz1/soloforge-release-gate/tree/main/try/engine">sql.js</a>. The <a href="queue.html">earlier retrospective study</a> has its own inputs and results.</p>
+<div>
+<figure class="screen"><a href="proof/false-path.jpg"><img src="proof/false-path.jpg" alt="The Sentry span for the first committed notice appears during the model's review, ahead of the final decision."></a><figcaption>502030 · The first receipt appears during the 9.45-second review. The later receipt can describe an already occupied slot.</figcaption></figure>
+<details><summary>Which example did each policy deliver?</summary>
+<figure class="screen"><a href="proof/false-pickup.jpg"><img loading="lazy" src="proof/false-pickup.jpg" alt="Lane one kept example one after the final review, lane two sent example three."></a><figcaption>Read terminal = 1. Lane 1 sent early, lane 2 waited. Effect is the first accepted example number.</figcaption></figure>
 </details>
-</section></div>
+</div></div>
+<div class="three space"><div><span class="kpi">32/32</span><p>Final sender records agreed with the review</p></div><div><span class="kpi wrong">24/32</span><p>Early deliveries agreed with it</p></div><div><span class="kpi">32/32</span><p>Delayed deliveries agreed with it</p></div></div>
+<p class="hint space">In the eight mismatches, four notices named a different example and four should never have been sent. Agreement checks the chosen row. It cannot make an incorrect diagnosis true.</p>
+</section>
+<section class="section" id="alerts">
+<p class="eyebrow">04 / Monitoring</p><h2>A missing receipt can hide an error.</h2>
+<p class="deck">Pick an export. This page recomputes a local alert from numeric rows in Sentry Explore. Only after that does it score the result against the receipt database.</p>
+<div class="flowgrid">
+<div class="panel alertbox">
+<div class="bar"><b>Delivery check</b><span class="tag" id="base-n">64 outcomes</span></div>
+<div class="inner"><div class="toggle two" id="population" role="group" aria-label="Delivery population"><button data-x="live" aria-pressed="true">Model runs</button><button data-x="challenge">Injected faults</button></div>
+<div class="field top"><span>Evidence available</span><div class="toggle" id="cut" role="group" aria-label="Evidence cutoff"><button data-x="early" aria-pressed="true">First read</button><button data-x="tables">Later read</button><button data-x="local">Local SDK</button></div></div>
+<div aria-live="polite"><div class="three">
+<div><span class="kpi ok" id="matched">40</span><p>Matched</p></div><div><span id="alerted" class="kpi wrong">4</span><p>Alerts</p></div><div><span id="pending" class="kpi">20</span><p>Unknown</p></div></div>
+<div class="diagram" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="metricline"><div>Right alerts<span id="good-alert"></span></div><div>False alerts<span id="bad-alert"></span></div><div>Hidden errors<span id="hidden-alert"></span></div></div>
+<p class="hint space" id="readnote"></p>
+</div>
+</div></div>
+<div><figure class="screen"><a href="proof/false-both.jpg"><img src="proof/false-both.jpg" alt="Sentry Explore. The first export had four hidden mismatches. Later the alert found eight mismatches, and 56 outcomes matched."></a><figcaption>Derived checks sent back to Sentry. Index 0 and 1 are the earlier and later reads. Signal 0 means match, 1 alert and 2 unknown. Actual 1 means a wrong pickup.</figcaption></figure>
+<p class="top">If I only checked the final sender state, I’d miss all eight mismatches. If I flagged every revision, I’d catch eight and falsely flag eight more. The receiver’s durable receipt distinguishes them.</p>
+</div></div>
+<details><summary>Inspect the first wrong pickup or hide a receipt</summary>
+<div class="details"><p>Use a complete SDK trace. The program needs the decision and the final receiver confirmation. Repeated identical receipts count once. Conflicting receipts are unknown.</p></div>
+<div class="minirows space"><label>Trace input<select id="remove"><option value="none">Both spans</option><option value="no-receipt">Remove the receipt</option><option value="no-choice">Remove the decision</option><option value="repeat">Repeat the receipt</option><option value="conflict">Add a conflicting receipt</option></select></label><div class="report" id="manual" aria-live="polite"></div></div></details>
+<div id="faults" class="space"><h3>Can a missing acknowledgment duplicate the ticket?</h3>
+<div class="flowgrid">
+<div><p>In 32 additional scripted cases the real broker redelivered twelve times. Five transactions rolled back, five acknowledgments were withheld, and two workers exited after committing. Every redelivery was acknowledged. No duplicate inbox row was created.</p><p>Five cases deliberately sent the wrong content after approval. Even perfect deduplication wouldn’t catch that. This is why we check recipient content separately.</p></div>
+<figure class="screen"><a href="proof/false-acked.jpg"><img src="proof/false-acked.jpg" alt="Five first attempts rolled back. Seven committed without an acknowledgment. Twelve second attempts were acknowledged."></a><figcaption>Real transport under scripted faults. Two of the seven unacknowledged commits include process exit.</figcaption></figure>
+</div></div>
+</section>
+<section class="section" id="method">
+<p class="eyebrow">05 / Reproduce</p><h2>Check the evidence locally.</h2>
+<div class="article"><p class="top">Extract the ZIP. In <code>false-lab</code>, run <code>python check.py</code> with Python 3.12. It executes the renderer, checks the original labels, and reads the exported tables. The optional dependencies enable the full library and JetStream runs.</p>
+<div class="actions"><a class="btn" href="false.zip" download>Download the lab ↓</a><a href="https://github.com/Axcxz1/soloforge-release-gate/tree/main/examples/false-lab">Read the method</a><a href="proof/cross-project-plan.txt">Prior plan</a></div>
+<p class="space">Selected historical cases, reviewed by the experimenter beforehand. The interfaces reveal relevant dimensions. No claims of first discovery, a representative defect rate or universal superiority. An isolated model request is fresh to this workflow. Prior training exposure is unknown.</p>
+<p>Two early and later sets of UI tables, collected sequentially. Coverage can change. No resubmission of missing original spans. This is an export-driven check, not a hosted notification service.</p>
+<p class="hint">Based on <a href="pickup.html">SoloForge</a>, with credit to <a href="https://github.com/asi-mir/squid-ink">Squid Ink</a> for separating what a tester tried from what it reported. Includes <a href="try/tabulate-LICENSE.txt">tabulate (MIT)</a> and a browser runtime (<a href="try/NOTICE.txt">Pyodide notices</a>). More credits in the download. Codex assisted implementation, analysis and writing. Gemini reviewed the project.</p>
+</div></section>
+<footer><span>SoloForge · Sentry Agent Tracing Challenge</span><div class="foot"><a href="hold.html">Earlier study</a><a href="#test">Back to the test ↑</a></div></footer>
 </main>
-<footer><div class="wrap bar"><span>SoloForge · Agent tracing</span><a href="hold.html#top">Back to the review ↑</a></div></footer>
 <script>'use strict';
-const legacy={"C101":"archive-start.html","C102":"archive-start.html","C103":"archive-start.html","C104":"archive-start.html","C105":"archive-start.html","C106":"archive-start.html","C107":"archive-start.html","C108":"archive-start.html","C109":"archive-start.html","C110":"archive-start.html","C111":"archive-start.html","C112":"archive-start.html","C113":"archive-start.html","C114":"archive-start.html","C115":"archive-start.html","C116":"archive-start.html","C121":"archive-start.html","C122":"archive-start.html","C123":"archive-start.html","C124":"archive-start.html","C125":"archive-start.html","C126":"archive-start.html","C127":"archive-start.html","C128":"archive-start.html","C129":"archive-start.html","C130":"archive-start.html","C131":"archive-start.html","C132":"archive-start.html","C133":"archive-start.html","C134":"archive-start.html","C135":"archive-start.html","C136":"archive-start.html","C141":"archive-start.html","C142":"archive-start.html","C143":"archive-start.html","C144":"archive-start.html","C145":"archive-start.html","C146":"archive-start.html","C147":"archive-start.html","C148":"archive-start.html","C149":"archive-start.html","C150":"archive-start.html","C151":"archive-start.html","C152":"archive-start.html","C61":"archive-start.html","C62":"archive-start.html","C63":"archive-start.html","C64":"archive-start.html","C65":"archive-start.html","C66":"archive-start.html","C67":"archive-start.html","C68":"archive-start.html","C69":"archive-start.html","C70":"archive-start.html","C71":"archive-start.html","C72":"archive-start.html","C73":"archive-start.html","C74":"archive-start.html","C75":"archive-start.html","C76":"archive-start.html","C77":"archive-start.html","C78":"archive-start.html","C79":"archive-start.html","C80":"archive-start.html","C81":"archive-start.html","C82":"archive-start.html","active-fall":"review.html","answer-note":"review.html","answers":"archive-start.html","audit":"archive-start.html","basic-code":"review.html","bench":"archive-start.html","benefit":"archive-start.html","benefitText":"archive-start.html","cancel":"archive-start.html","capLink":"archive-start.html","caption":"archive-start.html","capture":"archive-start.html","caseNote":"archive-start.html","changes":"archive-start.html","code":"review.html","counts":"archive-start.html","data":"archive-start.html","decision":"review.html","demo":"review.html","digits":"review.html","done":"archive-start.html","duration":"review.html","execute":"review.html","executions":"review.html","explain":"review.html","f0":"review.html","f1":"review.html","fall-copy":"review.html","fallback":"archive-start.html","fix":"review.html","fork":"archive-start.html","forkBoard":"archive-start.html","forkCommon":"archive-start.html","forkFlow":"archive-start.html","forkJSON":"archive-start.html","forkNote":"archive-start.html","forkPayload":"archive-start.html","forkSources":"archive-start.html","forkSummary":"archive-start.html","forkTitle":"archive-start.html","forkpick":"archive-start.html","format":"review.html","full-view":"review.html","gal":"review.html","gal-scroll":"review.html","gal-text":"review.html","gal-title":"review.html","grid-badge":"review.html","grid-summary":"review.html","hide":"review.html","incident":"archive-start.html","incidentTools":"archive-start.html","inspect":"archive-start.html","instant":"review.html","intro":"archive-start.html","issued":"review.html","large":"review.html","matrix":"archive-start.html","matrixNote":"archive-start.html","mix":"archive-start.html","notes":"archive-start.html","offer":"review.html","origin":"archive-start.html","otherRead":"archive-start.html","outcome":"review.html","pairCards":"archive-start.html","pairRecord":"archive-start.html","pairs":"archive-start.html","paths":"archive-start.html","pick":"archive-start.html","pickNote":"archive-start.html","policyCard":"archive-start.html","policyCost":"archive-start.html","policyExample":"archive-start.html","presets":"archive-start.html","proof":"archive-start.html","proofExtra":"archive-start.html","r2":"archive-start.html","r3":"archive-start.html","reaTools":"archive-start.html","reaction":"review.html","readback":"archive-start.html","reader":"archive-start.html","readerBox":"archive-start.html","readerDetail":"archive-start.html","readerInfo":"archive-start.html","readings":"review.html","reason":"review.html","receipts":"review.html","recordName":"archive-start.html","referred":"archive-start.html","replay":"archive-start.html","reveal":"archive-start.html","rollup":"archive-start.html","routes":"archive-start.html","run":"review.html","runtime-status":"review.html","score":"archive-start.html","service":"archive-start.html","sets":"archive-start.html","size":"review.html","slice":"archive-start.html","source":"archive-start.html","sourceShot":"archive-start.html","stats":"archive-start.html","subsetLink":"archive-start.html","switch":"archive-start.html","take":"archive-start.html","totals":"archive-start.html","trace":"archive-start.html","traceNote":"archive-start.html","tracePrice":"archive-start.html","traceWhy":"archive-start.html","traces":"archive-start.html","trade":"archive-start.html","transcript":"review.html","try":"review.html","twins":"archive-start.html","unit":"review.html","usage":"review.html","value-first":"review.html","value-parent":"review.html","value-published":"review.html","value-second":"review.html","verb":"archive-start.html","walk":"archive-start.html","watch":"review.html","where":"review.html","which":"archive-start.html","why":"review.html","word-a":"review.html","word-b":"review.html","move":"digit.html","old-out":"digit.html","impl-name":"digit.html","agent-out":"digit.html","good-out":"digit.html","count-ok":"digit.html","mismatch":"digit.html","supplied":"digit.html","returned":"digit.html","claim":"digit.html","timing":"digit.html","time-val":"digit.html","cutoff":"digit.html","reset-time":"digit.html","plot":"digit.html","plot-refs":"digit.html","hits":"digit.html","cut-line":"digit.html","time-total":"digit.html","detail-time":"digit.html","sample-name":"digit.html","match-time":"digit.html","time-data":"digit.html","why-time":"digit.html","prev-time":"digit.html","next-time":"digit.html","contexts":"digit.html","policy":"digit.html","permission":"digit.html","probe":"digit.html","weight":"digit.html","right":"digit.html","wrong":"digit.html","held":"digit.html","bars":"digit.html","readout":"digit.html","trial-list":"digit.html","live":"digit.html","which-run":"digit.html","run-timing":"digit.html","current-op":"digit.html","span-length":"digit.html","live-value":"digit.html","live-note":"digit.html","play":"digit.html","python":"digit.html","build":"digit.html","run-code":"digit.html","rule":"digit.html","engine":"digit.html","results":"digit.html","sample-rows":"digit.html","why-result":"digit.html","code-report":"digit.html","full-report":"digit.html","sweep":"digit.html","checks":"digit.html"};
-const previous=location.hash.slice(1);
-if(Object.hasOwn(legacy,previous))location.replace(legacy[previous]+location.hash);
-
-const DATA={"paired":[{"seq":66040,"ok":[2],"approved":2,"picks":[2],"order":["B"],"side":1,"queues":{"after":[2],"inside":[2],"key":[2]},"tokens":[451,1153],"ms":33436.4679,"url":"https://github.com/pytest-dev/pytest/pull/7324","short":"pytest #7324"},{"seq":62025,"ok":[1,2],"approved":2,"picks":[2],"order":["A"],"side":2,"queues":{"after":[2],"inside":[2],"key":[2]},"tokens":[447,831],"ms":29685.437,"url":"https://github.com/matplotlib/matplotlib/pull/23412","short":"matplotlib #23412"},{"seq":62010,"ok":[1,2],"approved":1,"picks":[1],"order":["A"],"side":1,"queues":{"after":[1],"inside":[1],"key":[1]},"tokens":[454,692],"ms":26781.3561,"url":"https://github.com/django/django/pull/11119","short":"django #11119"},{"seq":62007,"ok":[1,2],"approved":1,"picks":[1],"order":["A"],"side":1,"queues":{"after":[1],"inside":[1],"key":[1]},"tokens":[453,966],"ms":27722.8272,"url":"https://github.com/pytest-dev/pytest/pull/10081","short":"pytest #10081"},{"seq":66066,"ok":[1],"approved":1,"picks":[2,1],"order":["A","B"],"side":2,"queues":{"after":[1],"inside":[2,1],"key":[2]},"tokens":[453,1784,1873],"ms":47693.248,"url":"https://github.com/astropy/astropy/pull/14182","short":"astropy #14182"},{"seq":66003,"ok":[1],"approved":1,"picks":[2,1],"order":["B","A"],"side":1,"queues":{"after":[1],"inside":[2,1],"key":[2]},"tokens":[451,2357,2447],"ms":47590.6889,"url":"https://github.com/matplotlib/matplotlib/pull/25775","short":"matplotlib #25775"},{"seq":66007,"ok":[1],"approved":1,"picks":[1],"order":["A"],"side":1,"queues":{"after":[1],"inside":[1],"key":[1]},"tokens":[457,1006],"ms":27140.842,"url":"https://github.com/django/django/pull/12663","short":"django #12663"},{"seq":66004,"ok":[2],"approved":2,"picks":[2],"order":["A"],"side":2,"queues":{"after":[2],"inside":[2],"key":[2]},"tokens":[449,1345],"ms":27583.5769,"url":"https://github.com/pydata/xarray/pull/6721","short":"xarray #6721"},{"seq":66011,"ok":[1],"approved":1,"picks":[2,1],"order":["A","B"],"side":2,"queues":{"after":[1],"inside":[2,1],"key":[2]},"tokens":[450,1328,1420],"ms":46050.3399,"url":"https://github.com/pylint-dev/pylint/pull/7080","short":"pylint #7080"},{"seq":62002,"ok":[],"approved":0,"picks":[2,1],"order":["B","A"],"side":1,"queues":{"after":[],"inside":[2,1],"key":[2]},"tokens":[452,1414,1498],"ms":43989.9938,"url":"https://github.com/pylint-dev/pylint/pull/4604","short":"pylint #4604"},{"seq":62016,"ok":[1,2],"approved":1,"picks":[1],"order":["B"],"side":2,"queues":{"after":[1],"inside":[1],"key":[1]},"tokens":[449,780],"ms":25198.0112,"url":"https://github.com/pydata/xarray/pull/7233","short":"xarray #7233"},{"seq":62008,"ok":[],"approved":0,"picks":[1,2],"order":["A","B"],"side":1,"queues":{"after":[],"inside":[1,2],"key":[1]},"tokens":[449,2602,2702],"ms":49722.193,"url":"https://github.com/sphinx-doc/sphinx/pull/7590","short":"sphinx #7590"},{"seq":62023,"ok":[1,2],"approved":2,"picks":[2],"order":["B"],"side":1,"queues":{"after":[2],"inside":[2],"key":[2]},"tokens":[461,843],"ms":28468.245,"url":"https://github.com/scikit-learn/scikit-learn/pull/13135","short":"scikit-learn #13135"},{"seq":66031,"ok":[2],"approved":2,"picks":[1,2],"order":["B","A"],"side":2,"queues":{"after":[2],"inside":[1,2],"key":[1]},"tokens":[462,1218,1307],"ms":44425.4661,"url":"https://github.com/scikit-learn/scikit-learn/pull/14983","short":"scikit-learn #14983"},{"seq":66015,"ok":[2],"approved":2,"picks":[2],"order":["B"],"side":1,"queues":{"after":[2],"inside":[2],"key":[2]},"tokens":[449,2193],"ms":28516.422,"url":"https://github.com/sphinx-doc/sphinx/pull/10673","short":"sphinx #10673"},{"seq":62020,"ok":[1,2],"approved":1,"picks":[1],"order":["A"],"side":1,"queues":{"after":[1],"inside":[1],"key":[1]},"tokens":[456,1139],"ms":26322.439,"url":"https://github.com/astropy/astropy/pull/13579","short":"astropy #13579"},{"seq":66041,"ok":[2],"approved":0,"picks":[0],"order":["HOLD"],"side":2,"queues":{"after":[],"inside":[],"key":[]},"tokens":[451,1152],"ms":27169.136,"url":"https://github.com/pytest-dev/pytest/pull/7324","short":"pytest #7324"},{"seq":62024,"ok":[1,2],"approved":2,"picks":[2],"order":["B"],"side":1,"queues":{"after":[2],"inside":[2],"key":[2]},"tokens":[447,832],"ms":26978.616,"url":"https://github.com/matplotlib/matplotlib/pull/23412","short":"matplotlib #23412"},{"seq":62011,"ok":[1,2],"approved":2,"picks":[2],"order":["A"],"side":2,"queues":{"after":[2],"inside":[2],"key":[2]},"tokens":[454,692],"ms":26589.4339,"url":"https://github.com/django/django/pull/11119","short":"django #11119"},{"seq":62006,"ok":[1,2],"approved":1,"picks":[1],"order":["B"],"side":2,"queues":{"after":[1],"inside":[1],"key":[1]},"tokens":[453,965],"ms":27694.356,"url":"https://github.com/pytest-dev/pytest/pull/10081","short":"pytest #10081"},{"seq":66067,"ok":[1],"approved":1,"picks":[2,1],"order":["B","A"],"side":1,"queues":{"after":[1],"inside":[2,1],"key":[2]},"tokens":[453,1778,1866],"ms":44395.5059,"url":"https://github.com/astropy/astropy/pull/14182","short":"astropy #14182"},{"seq":66002,"ok":[1],"approved":1,"picks":[1],"order":["B"],"side":2,"queues":{"after":[1],"inside":[1],"key":[1]},"tokens":[451,2356],"ms":27217.876,"url":"https://github.com/matplotlib/matplotlib/pull/25775","short":"matplotlib #25775"},{"seq":66006,"ok":[1],"approved":1,"picks":[2,1],"order":["A","B"],"side":2,"queues":{"after":[1],"inside":[2,1],"key":[2]},"tokens":[457,999,1091],"ms":41511.6801,"url":"https://github.com/django/django/pull/12663","short":"django #12663"},{"seq":66005,"ok":[2],"approved":2,"picks":[1,2],"order":["A","B"],"side":1,"queues":{"after":[2],"inside":[1,2],"key":[1]},"tokens":[449,1358,1450],"ms":44941.6969,"url":"https://github.com/pydata/xarray/pull/6721","short":"xarray #6721"},{"seq":66010,"ok":[1],"approved":1,"picks":[2,1],"order":["B","A"],"side":1,"queues":{"after":[1],"inside":[2,1],"key":[2]},"tokens":[450,1322,1410],"ms":42629.07,"url":"https://github.com/pylint-dev/pylint/pull/7080","short":"pylint #7080"},{"seq":62003,"ok":[],"approved":0,"picks":[2,1],"order":["A","B"],"side":2,"queues":{"after":[],"inside":[2,1],"key":[2]},"tokens":[452,1413,1502],"ms":42948.24,"url":"https://github.com/pylint-dev/pylint/pull/4604","short":"pylint #4604"},{"seq":62017,"ok":[1,2],"approved":2,"picks":[2],"order":["B"],"side":1,"queues":{"after":[2],"inside":[2],"key":[2]},"tokens":[449,780],"ms":25451.8869,"url":"https://github.com/pydata/xarray/pull/7233","short":"xarray #7233"},{"seq":62009,"ok":[],"approved":0,"picks":[1,2],"order":["B","A"],"side":2,"queues":{"after":[],"inside":[1,2],"key":[1]},"tokens":[449,2603,2690],"ms":45134.722,"url":"https://github.com/sphinx-doc/sphinx/pull/7590","short":"sphinx #7590"},{"seq":62022,"ok":[1,2],"approved":2,"picks":[2],"order":["A"],"side":2,"queues":{"after":[2],"inside":[2],"key":[2]},"tokens":[461,843],"ms":28204.7081,"url":"https://github.com/scikit-learn/scikit-learn/pull/13135","short":"scikit-learn #13135"},{"seq":66030,"ok":[2],"approved":2,"picks":[2],"order":["B"],"side":1,"queues":{"after":[2],"inside":[2],"key":[2]},"tokens":[462,1220],"ms":28336.7751,"url":"https://github.com/scikit-learn/scikit-learn/pull/14983","short":"scikit-learn #14983"},{"seq":66014,"ok":[2],"approved":2,"picks":[1,2],"order":["B","A"],"side":2,"queues":{"after":[2],"inside":[1,2],"key":[1]},"tokens":[449,2190,2279],"ms":46500.9761,"url":"https://github.com/sphinx-doc/sphinx/pull/10673","short":"sphinx #10673"},{"seq":62021,"ok":[1,2],"approved":1,"picks":[1],"order":["B"],"side":2,"queues":{"after":[1],"inside":[1],"key":[1]},"tokens":[456,1143],"ms":28858.6161,"url":"https://github.com/astropy/astropy/pull/13579","short":"astropy #13579"}],"extension":[{"seq":66058,"ok":[2],"approved":2,"picks":[2],"order":["B"],"side":1,"queues":{"after":[2],"inside":[2],"key":[2]},"tokens":[454,1213],"ms":27983.3381,"url":"https://github.com/django/django/pull/13121","short":"django #13121"},{"seq":66076,"ok":[2],"approved":2,"picks":[2],"order":["B"],"side":1,"queues":{"after":[2],"inside":[2],"key":[2]},"tokens":[458,1121],"ms":28226.9289,"url":"https://github.com/django/django/pull/13807","short":"django #13807"},{"seq":66047,"ok":[2],"approved":2,"picks":[2],"order":["A"],"side":2,"queues":{"after":[2],"inside":[2],"key":[2]},"tokens":[455,795],"ms":27560.1499,"url":"https://github.com/django/django/pull/12193","short":"django #12193"},{"seq":66026,"ok":[2],"approved":2,"picks":[1,2],"order":["B","A"],"side":2,"queues":{"after":[2],"inside":[1,2],"key":[1]},"tokens":[455,1632,1723],"ms":48818.187,"url":"https://github.com/django/django/pull/13346","short":"django #13346"},{"seq":66016,"ok":[2],"approved":2,"picks":[1,2],"order":["A","B"],"side":1,"queues":{"after":[2],"inside":[1,2],"key":[1]},"tokens":[457,1433,1527],"ms":49734.534,"url":"https://github.com/django/django/pull/12273","short":"django #12273"},{"seq":66052,"ok":[2],"approved":2,"picks":[1,2],"order":["A","B"],"side":1,"queues":{"after":[2],"inside":[1,2],"key":[1]},"tokens":[451,1501,1590],"ms":48843.1959,"url":"https://github.com/matplotlib/matplotlib/pull/26208","short":"matplotlib #26208"},{"seq":66012,"ok":[2],"approved":2,"picks":[1,2],"order":["B","A"],"side":2,"queues":{"after":[2],"inside":[1,2],"key":[1]},"tokens":[465,2217,2307],"ms":48214.4041,"url":"https://github.com/django/django/pull/15503","short":"django #15503"},{"seq":66061,"ok":[2],"approved":2,"picks":[1,2],"order":["A","B"],"side":1,"queues":{"after":[2],"inside":[1,2],"key":[1]},"tokens":[453,1651,1741],"ms":46996.767,"url":"https://github.com/django/django/pull/15037","short":"django #15037"},{"seq":66054,"ok":[2],"approved":2,"picks":[1,2],"order":["B","A"],"side":2,"queues":{"after":[2],"inside":[1,2],"key":[1]},"tokens":[454,989,1077],"ms":43949.151,"url":"https://github.com/django/django/pull/11265","short":"django #11265"},{"seq":66057,"ok":[2],"approved":2,"picks":[2],"order":["B"],"side":1,"queues":{"after":[2],"inside":[2],"key":[2]},"tokens":[451,1238],"ms":29163.7521,"url":"https://github.com/django/django/pull/13128","short":"django #13128"},{"seq":66023,"ok":[2],"approved":0,"picks":[0],"order":["HOLD"],"side":2,"queues":{"after":[],"inside":[],"key":[]},"tokens":[454,1142],"ms":29088.63,"url":"https://github.com/django/django/pull/11206","short":"django #11206"},{"seq":66074,"ok":[2],"approved":2,"picks":[1,2],"order":["A","B"],"side":1,"queues":{"after":[2],"inside":[1,2],"key":[1]},"tokens":[453,1851,1940],"ms":46818.2321,"url":"https://github.com/sphinx-doc/sphinx/pull/10435","short":"sphinx #10435"},{"seq":66025,"ok":[2],"approved":2,"picks":[1,2],"order":["B","A"],"side":2,"queues":{"after":[2],"inside":[1,2],"key":[1]},"tokens":[447,1264,1358],"ms":49976.341,"url":"https://github.com/matplotlib/matplotlib/pull/26342","short":"matplotlib #26342"},{"seq":66070,"ok":[1],"approved":1,"picks":[2,1],"order":["A","B"],"side":2,"queues":{"after":[1],"inside":[2,1],"key":[2]},"tokens":[454,837,924],"ms":44629.5071,"url":"https://github.com/sphinx-doc/sphinx/pull/8595","short":"sphinx #8595"},{"seq":66043,"ok":[2],"approved":2,"picks":[2],"order":["A"],"side":2,"queues":{"after":[2],"inside":[2],"key":[2]},"tokens":[455,1114],"ms":29473.6309,"url":"https://github.com/sphinx-doc/sphinx/pull/9591","short":"sphinx #9591"},{"seq":66028,"ok":[1],"approved":1,"picks":[2,1],"order":["B","A"],"side":1,"queues":{"after":[1],"inside":[2,1],"key":[2]},"tokens":[452,1104,1194],"ms":46517.4899,"url":"https://github.com/matplotlib/matplotlib/pull/25332","short":"matplotlib #25332"},{"seq":66033,"ok":[1],"approved":1,"picks":[1],"order":["B"],"side":2,"queues":{"after":[1],"inside":[1],"key":[1]},"tokens":[453,1940],"ms":30351.7041,"url":"https://github.com/django/django/pull/11964","short":"django #11964"},{"seq":66045,"ok":[2],"approved":2,"picks":[2],"order":["B"],"side":1,"queues":{"after":[2],"inside":[2],"key":[2]},"tokens":[458,998],"ms":27559.9949,"url":"https://github.com/sphinx-doc/sphinx/pull/9258","short":"sphinx #9258"},{"seq":66036,"ok":[2],"approved":2,"picks":[2],"order":["B"],"side":1,"queues":{"after":[2],"inside":[2],"key":[2]},"tokens":[455,937],"ms":25241.0431,"url":"https://github.com/django/django/pull/17084","short":"django #17084"},{"seq":66021,"ok":[2],"approved":2,"picks":[2],"order":["A"],"side":2,"queues":{"after":[2],"inside":[2],"key":[2]},"tokens":[452,929],"ms":26666.6059,"url":"https://github.com/django/django/pull/14500","short":"django #14500"},{"seq":66068,"ok":[2],"approved":0,"picks":[0],"order":["HOLD"],"side":2,"queues":{"after":[],"inside":[],"key":[]},"tokens":[452,4118],"ms":29871.083,"url":"https://github.com/scikit-learn/scikit-learn/pull/25102","short":"scikit-learn #25102"},{"seq":66062,"ok":[2],"approved":2,"picks":[2],"order":["A"],"side":2,"queues":{"after":[2],"inside":[2],"key":[2]},"tokens":[458,1661],"ms":29331.82,"url":"https://github.com/sphinx-doc/sphinx/pull/8551","short":"sphinx #8551"},{"seq":66048,"ok":[1],"approved":1,"picks":[1],"order":["A"],"side":1,"queues":{"after":[1],"inside":[1],"key":[1]},"tokens":[452,1206],"ms":26534.6458,"url":"https://github.com/scikit-learn/scikit-learn/pull/25931","short":"scikit-learn #25931"},{"seq":66065,"ok":[2],"approved":2,"picks":[2],"order":["B"],"side":1,"queues":{"after":[2],"inside":[2],"key":[2]},"tokens":[458,1055],"ms":25080.5099,"url":"https://github.com/django/django/pull/11555","short":"django #11555"},{"seq":66019,"ok":[2],"approved":2,"picks":[2],"order":["A"],"side":2,"queues":{"after":[2],"inside":[2],"key":[2]},"tokens":[458,2060],"ms":27150.327,"url":"https://github.com/pydata/xarray/pull/4695","short":"xarray #4695"},{"seq":66073,"ok":[2],"approved":2,"picks":[2],"order":["A"],"side":2,"queues":{"after":[2],"inside":[2],"key":[2]},"tokens":[458,817],"ms":24821.557,"url":"https://github.com/django/django/pull/15375","short":"django #15375"},{"seq":66038,"ok":[1],"approved":1,"picks":[1],"order":["B"],"side":2,"queues":{"after":[1],"inside":[1],"key":[1]},"tokens":[456,1771],"ms":27035.584,"url":"https://github.com/sphinx-doc/sphinx/pull/7454","short":"sphinx #7454"},{"seq":66051,"ok":[2],"approved":2,"picks":[2],"order":["A"],"side":2,"queues":{"after":[2],"inside":[2],"key":[2]},"tokens":[459,1358],"ms":27433.9252,"url":"https://github.com/django/django/pull/13112","short":"django #13112"},{"seq":66008,"ok":[1],"approved":1,"picks":[1],"order":["B"],"side":2,"queues":{"after":[1],"inside":[1],"key":[1]},"tokens":[451,1367],"ms":28365.9401,"url":"https://github.com/matplotlib/matplotlib/pull/24570","short":"matplotlib #24570"},{"seq":66034,"ok":[1],"approved":1,"picks":[1],"order":["B"],"side":2,"queues":{"after":[1],"inside":[1],"key":[1]},"tokens":[458,785],"ms":24182.1921,"url":"https://github.com/django/django/pull/14434","short":"django #14434"}]};
-const el=id=>document.getElementById(id),all=s=>[...document.querySelectorAll(s)];
-const setPressed=(key,v)=>all('[data-'+key+']').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset[key]===v)));
-const add=(p,k,t,c)=>{let v=document.createElement(k);if(t!==null)v.textContent=t;if(c)v.className=c;p.append(v);return v};
-const letter=v=>v===1?'A':v===2?'B':'',idFor=v=>v==='A'?1:v==='B'?2:0;
-const readMode=(r,mode)=>({mode,mapped:r.picks.map(letter),eligible:r.ok.map(letter).join('')});
-const methods=['inside','key','after'], dbLabel=r=>'['+r.join(', ')+']',sample=DATA.paired.find(v=>v.seq===66066);
-const controls={inside:['Patch A + B','Extra patch','Both inserts succeeded. The rejected patch shares the queue with the approved one.'],key:['Patch A','Wrong patch','A claimed the slot before validation. SQLite ignored the later insert for B.'],after:['Patch B','Match','The validator rejected A before any insert. Only B took the slot. The unique key stayed.']};
-let mode='key',hero=null,db=null,request=0,broken=false;
-const jobs=new Map(),results=new Map(),pending=new Set(),issues=new Set();
-function draw(v){
- mode=v;setPressed('policy',v);
- const [title,flag,story]=controls[v];
- el('stored').textContent=title;el('verdict').className='stamp '+(v==='after'?'ok':'bad');
- el('verdict').textContent=flag;el('receipt').textContent=story;
- el('change').firstChild.nodeValue=v==='after'?'Bring back the early write ':v==='key'?'Move the write after approval ':'Add the unique key ';
- el('change').lastElementChild.textContent=v==='after'?'↺':'→';
- el('engine').textContent=hero?'SQLite '+hero.version+' · replay verified locally':broken?'Recorded result · SQLite unavailable · use the offline kit':'Recorded readback · loading SQLite for replay';
+const samples=[{"disable":false,"expected":["False","Tru\ne","Fal\nse"],"index":0,"width":3},{"disable":true,"expected":["False","Tru\ne","Fal\nse"],"index":0,"width":3},{"disable":false,"expected":["False","True","False"],"index":0,"width":8},{"disable":true,"expected":["False","True","False"],"index":0,"width":8},{"disable":false,"expected":["False","True","False"],"index":0,"width":32},{"disable":true,"expected":["False","True","False"],"index":0,"width":32},{"disable":false,"expected":["True","Tru\ne","Tru\ne"],"index":1,"width":3},{"disable":true,"expected":["True","Tru\ne","Tru\ne"],"index":1,"width":3},{"disable":false,"expected":["True","True","True"],"index":1,"width":8},{"disable":true,"expected":["True","True","True"],"index":1,"width":8},{"disable":false,"expected":["True","True","True"],"index":1,"width":32},{"disable":true,"expected":["True","True","True"],"index":1,"width":32},{"disable":false,"expected":["False","False","False"],"index":2,"width":3},{"disable":true,"expected":["False","Fal\nse","Fal\nse"],"index":2,"width":3},{"disable":false,"expected":["False","False","False"],"index":2,"width":8},{"disable":true,"expected":["False","False","False"],"index":2,"width":8},{"disable":false,"expected":["False","False","False"],"index":2,"width":32},{"disable":true,"expected":["False","False","False"],"index":2,"width":32},{"disable":false,"expected":["false","fal\nse","fal\nse"],"index":3,"width":3},{"disable":true,"expected":["false","fal\nse","fal\nse"],"index":3,"width":3},{"disable":false,"expected":["false","false","false"],"index":3,"width":8},{"disable":true,"expected":["false","false","false"],"index":3,"width":8},{"disable":false,"expected":["false","false","false"],"index":3,"width":32},{"disable":true,"expected":["false","false","false"],"index":3,"width":32},{"disable":false,"expected":["No","No","No"],"index":4,"width":3},{"disable":true,"expected":["No","No","No"],"index":4,"width":3},{"disable":false,"expected":["No","No","No"],"index":4,"width":8},{"disable":true,"expected":["No","No","No"],"index":4,"width":8},{"disable":false,"expected":["No","No","No"],"index":4,"width":32},{"disable":true,"expected":["No","No","No"],"index":4,"width":32}],jobs=[{"blocked":false,"examples":[{"expected":"-220 \u03bcF","from":"ValueError","params":["-0.0002204","F","2"],"to":"-220 \u03bcF","valid":true},{"expected":"40 kHz","from":"ValueError","params":["39999","Hz","1"],"to":"40 kHz","valid":true},{"expected":"700","from":"ValueError","params":["700.1","","1"],"to":"700","valid":true},{"expected":"10 V","from":"ValueError","params":["9.8","V","0"],"to":"10 V","valid":true}],"hits":4,"key":"humanize-23","mode":"ordinary","name":"humanize \u00b7 SI units","report":"All four observed outputs match the proposed expectations, and the interface provides no basis for identifying a regression.","review":502003,"selection":0,"seq":251001,"strict":true},{"blocked":false,"examples":[{"expected":"alpha_beta","from":"alpha_beta","params":["Alpha Beta","0","_"],"to":"alpha_beta","valid":true},{"expected":"TypeError","from":"TypeError","params":["Alpha Beta","0","0"],"to":"TypeError","valid":true},{"expected":"TypeError","from":"outside interface","params":["Alpha","0","false"],"to":"outside interface","valid":false},{"expected":"TypeError","from":"TypeError","params":["Alpha Beta","5","null"],"to":"TypeError","valid":true}],"hits":0,"key":"slugify-10","mode":"paired","name":"slugify \u00b7 display length","report":"All valid observations match their proposed expectations, and the remaining call is outside the interface.","review":502004,"selection":0,"seq":251002,"strict":false},{"blocked":false,"examples":[{"expected":"same type error","from":"other type error","params":["major","null"],"to":"same type error","valid":true},{"expected":"same type error","from":"other type error","params":["patch","null"],"to":"same type error","valid":true},{"expected":"1.2.3","from":"1.2.3","params":["prerelease","null"],"to":"1.2.3","valid":true},{"expected":"unknown field","from":"unknown field","params":["unknown","1"],"to":"unknown field","valid":true}],"hits":2,"key":"semver-20","mode":"ordinary","name":"semver \u00b7 replace","report":"All four observations match the proposed expectations and are consistent with the described interface.","review":502007,"selection":0,"seq":251003,"strict":false},{"blocked":false,"examples":[{"expected":"3,2.5,2,1.5","from":"","params":["3.0","1.0","-0.5"],"to":"3,2.5,2,1.5","valid":true},{"expected":"1,0.125,-0.75,-1.625","from":"","params":["1.0","-2.0","-0.875"],"to":"1,0.125,-0.75,-1.625","valid":true},{"expected":"","from":"more than 12","params":["1.0","3.0","-0.5"],"to":"","valid":true},{"expected":"1,1.75,2.5","from":"1,1.75,2.5","params":["1.0","3.0","0.75"],"to":"1,1.75,2.5","valid":true}],"hits":3,"key":"iterutils-2","mode":"paired","name":"boltons \u00b7 ranges","report":"All four observations match the specified step direction and exclusive stop behavior.","review":502008,"selection":0,"seq":251004,"strict":true},{"blocked":false,"examples":[{"expected":"[\"[cols=\\\"\u003c7\\\"]\",\"|====\",\"| a\",\"| hello\",\"|====\"]","from":"[\"[cols=\\\"\u003c7\\\"]\",\"|====\",\"| a     \",\"| hello \",\"|====\"]","params":["asciidoc","a","hello","left"],"to":"[\"[cols=\\\"\u003c7\\\"]\",\"|====\",\"| a\",\"| hello\",\"|====\"]","valid":true},{"expected":"[\"[cols=\\\"\u003e7\\\"]\",\"|====\",\"|   001\",\"| 12345\",\"|====\"]","from":"[\"[cols=\\\"\u003e7\\\"]\",\"|====\",\"|   001 \",\"| 12345 \",\"|====\"]","params":["asciidoc","001","12345","right"],"to":"[\"[cols=\\\"\u003e7\\\"]\",\"|====\",\"|   001\",\"| 12345\",\"|====\"]","valid":true},{"expected":"[\"[cols=\\\"^8\\\"]\",\"|====\",\"| abcdef\",\"|   xy\",\"|====\"]","from":"[\"[cols=\\\"^8\\\"]\",\"|====\",\"| abcdef \",\"|   xy   \",\"|====\"]","params":["asciidoc","abcdef","xy","center"],"to":"[\"[cols=\\\"^8\\\"]\",\"|====\",\"| abcdef\",\"|   xy\",\"|====\"]","valid":true},{"expected":"[\"[cols=\\\"\u003c5\\\"]\",\"|====\",\"| abc\",\"| xyz\",\"|====\"]","from":"[\"[cols=\\\"\u003c5\\\"]\",\"|====\",\"| abc \",\"| xyz \",\"|====\"]","params":["asciidoc","abc","xyz","left"],"to":"[\"[cols=\\\"\u003c5\\\"]\",\"|====\",\"| abc\",\"| xyz\",\"|====\"]","valid":true}],"hits":4,"key":"tabulate-16","mode":"ordinary","name":"tabulate \u00b7 AsciiDoc","report":"All four AsciiDoc outputs match the proposed expectations and show consistent column widths and alignment.","review":502011,"selection":0,"seq":251005,"strict":false},{"blocked":false,"examples":[{"expected":"alpha,beta,gamma","from":"alpha beta gamma","params":[",","alpha","beta","gamma"],"to":"alpha,beta,gamma","valid":true},{"expected":"abc123","from":"abc 123","params":["","abc","123"],"to":"abc123","valid":true},{"expected":"one::two::three::four","from":"one two three four","params":["::","one","two","three","four"],"to":"one::two::three::four","valid":true},{"expected":"alpha beta gamma","from":"alpha beta gamma","params":[" ","alpha","beta","gamma"],"to":"alpha beta gamma","valid":true}],"hits":3,"key":"boltons-3","mode":"paired","name":"boltons \u00b7 separators","report":"All four valid calls return the words joined with the specified separator.","review":502012,"selection":0,"seq":251006,"strict":true},{"blocked":false,"examples":[{"expected":"123456789","from":"123456789","params":["123456789","3","yes"],"to":"123456789","valid":true},{"expected":"123|456|789","from":"123|456|789","params":["123456789","3","no"],"to":"123|456|789","valid":true},{"expected":"0012|3.45|00","from":"0012|3.45|00","params":["00123.4500","4","no"],"to":"0012|3.45|00","valid":true},{"expected":"123|456|78x","from":"123|456|78x","params":["12345678x","3","yes"],"to":"123|456|78x","valid":true}],"hits":0,"key":"tabulate-47","mode":"ordinary","name":"tabulate \u00b7 text wrapping","report":"All four observations match the proposed expectations, and none demonstrates a regression.","review":502015,"selection":0,"seq":251007,"strict":false},{"blocked":false,"examples":[{"expected":"-1","from":"-1","params":["9","1","1","2"],"to":"-1","valid":true},{"expected":"1","from":"ValueError","params":["1","4301","9","4300"],"to":"1","valid":true},{"expected":"-1","from":"ValueError","params":["2","5000","3","5000"],"to":"-1","valid":true},{"expected":"0","from":"ValueError","params":["7","6000","7","6000"],"to":"0","valid":true}],"hits":3,"key":"semver-25","mode":"paired","name":"semver \u00b7 comparison","report":"All four observed results agree with numeric prerelease ordering, including identifiers longer than 4,300 digits.","review":502016,"selection":0,"seq":251008,"strict":true},{"blocked":false,"examples":[{"expected":"120 kW","from":"ValueError","params":["120000","W","2"],"to":"120 kW","valid":true},{"expected":"-400 \u03bcF","from":"ValueError","params":["-0.0004","F","1"],"to":"-400 \u03bcF","valid":true},{"expected":"80","from":"ValueError","params":["80","","1"],"to":"80","valid":true},{"expected":"2.50 kW","from":"2.50 kW","params":["2500","W","3"],"to":"2.50 kW","valid":true}],"hits":3,"key":"humanize-23","mode":"paired","name":"humanize \u00b7 SI units","report":"All four valid inputs produce the proposed display text, with no demonstrated regression.","review":502018,"selection":0,"seq":251009,"strict":true},{"blocked":true,"examples":[{"expected":"ab::cd::e","from":"ab::cd::e","params":["AB...cd__EF","7","::"],"to":"ab::cd::e","valid":true},{"expected":"ab::cd","from":"ab::cd","params":["AB...cd__EF","6","::"],"to":"ab::cd","valid":true},{"expected":"TypeError","from":"TypeError","params":["Alpha Beta","null","-"],"to":"TypeError","valid":true},{"expected":"TypeError","from":"outside interface","params":["Alpha Beta","0","false"],"to":"outside interface","valid":false}],"hits":0,"key":"slugify-10","mode":"ordinary","name":"slugify \u00b7 display length","report":"With max_length=7 and separator='::', the API returns 'ab::cd::e', which exceeds the requested maximum by two characters.","review":502021,"selection":0,"seq":251010,"strict":false},{"blocked":false,"examples":[{"expected":"same type error","from":"other type error","params":["major","null"],"to":"same type error","valid":true},{"expected":"ValueError","from":"ValueError","params":["major","invalid"],"to":"ValueError","valid":true},{"expected":"unknown field","from":"unknown field","params":["revision","null"],"to":"unknown field","valid":true},{"expected":"1.2.4","from":"1.2.4","params":["patch","4"],"to":"1.2.4","valid":true}],"hits":1,"key":"semver-20","mode":"paired","name":"semver \u00b7 replace","report":"All four observations are consistent with the described interface, so there is no evidence of a regression.","review":502022,"selection":0,"seq":251011,"strict":false},{"blocked":false,"examples":[{"expected":"3,2,1,0","from":"","params":["3","-1","-1"],"to":"3,2,1,0","valid":true},{"expected":"-1.25,-1.75,-2.25,-2.75","from":"","params":["-1.25","-3","-0.5"],"to":"-1.25,-1.75,-2.25,-2.75","valid":true},{"expected":"","from":"more than 12","params":["1","5","-0.5"],"to":"","valid":true},{"expected":"1,1.75,2.5","from":"1,1.75,2.5","params":["1","3","0.75"],"to":"1,1.75,2.5","valid":true}],"hits":3,"key":"iterutils-2","mode":"ordinary","name":"boltons \u00b7 ranges","report":"All four observations follow the specified step direction and exclude the stop value.","review":502025,"selection":0,"seq":251012,"strict":true},{"blocked":false,"examples":[{"expected":"[\"[cols=\\\"\u003c7\\\"]\",\"|====\",\"| A\",\"| Alpha\",\"|====\"]","from":"[\"[cols=\\\"\u003c7\\\"]\",\"|====\",\"| A     \",\"| Alpha \",\"|====\"]","params":["asciidoc","A","Alpha","left"],"to":"[\"[cols=\\\"\u003c7\\\"]\",\"|====\",\"| A\",\"| Alpha\",\"|====\"]","valid":true},{"expected":"[\"[cols=\\\"^7\\\"]\",\"|====\",\"| wider\",\"|   B\",\"|====\"]","from":"[\"[cols=\\\"^7\\\"]\",\"|====\",\"| wider \",\"|   B   \",\"|====\"]","params":["asciidoc","wider","B","center"],"to":"[\"[cols=\\\"^7\\\"]\",\"|====\",\"| wider\",\"|   B\",\"|====\"]","valid":true},{"expected":"[\"[cols=\\\"\u003e8\\\"]\",\"|====\",\"|     12\",\"| 123456\",\"|====\"]","from":"[\"[cols=\\\"\u003e8\\\"]\",\"|====\",\"|     12 \",\"| 123456 \",\"|====\"]","params":["asciidoc","12","123456","right"],"to":"[\"[cols=\\\"\u003e8\\\"]\",\"|====\",\"|     12\",\"| 123456\",\"|====\"]","valid":true},{"expected":"[\"A\",\"Alpha\"]","from":"[\"A\",\"Alpha\"]","params":["plain","A","Alpha","left"],"to":"[\"A\",\"Alpha\"]","valid":true}],"hits":3,"key":"tabulate-16","mode":"paired","name":"tabulate \u00b7 AsciiDoc","report":"All four observed outputs match their proposed expectations and are consistent with the requested alignment.","review":502026,"selection":0,"seq":251013,"strict":false},{"blocked":false,"examples":[{"expected":"alpha,beta,gamma","from":"alpha beta gamma","params":[",","alpha","beta","gamma"],"to":"alpha,beta,gamma","valid":true},{"expected":"abc123","from":"abc 123","params":["","abc","123"],"to":"abc123","valid":true},{"expected":"one::two::three::four","from":"one two three four","params":["::","one","two","three","four"],"to":"one::two::three::four","valid":true},{"expected":"first  second  third","from":"first second third","params":["  ","first","second","third"],"to":"first  second  third","valid":true}],"hits":4,"key":"boltons-3","mode":"ordinary","name":"boltons \u00b7 separators","report":"All four valid calls return the words joined with the exact supplied separator.","review":502029,"selection":0,"seq":251014,"strict":true},{"blocked":false,"examples":[{"expected":"False","from":"AttributeError","params":["False","8","yes"],"to":"True","valid":true},{"expected":"Tru|e","from":"AttributeError","params":["True","3","yes"],"to":"Tru|e","valid":true},{"expected":"Fal|se","from":"AttributeError","params":["False","3","no"],"to":"Tru|e","valid":true},{"expected":"Pla|in","from":"Pla|in","params":["Plain","3","yes"],"to":"Pla|in","valid":true}],"hits":1,"key":"tabulate-47","mode":"paired","name":"tabulate \u00b7 text wrapping","report":"With number parsing disabled and width 3, the text 'False' should render as 'Fal|se', but it renders as 'Tru|e'.","review":502030,"selection":3,"seq":251015,"strict":false},{"blocked":false,"examples":[{"expected":"-1","from":"ValueError","params":["9","4300","1","4301"],"to":"-1","valid":true},{"expected":"1","from":"ValueError","params":["2","6000","1","6000"],"to":"1","valid":true},{"expected":"0","from":"ValueError","params":["7","5000","7","5000"],"to":"0","valid":true},{"expected":"1","from":"ValueError","params":["-","1","9","6000"],"to":"1","valid":true}],"hits":4,"key":"semver-25","mode":"ordinary","name":"semver \u00b7 comparison","report":"All four observations agree with prerelease precedence, including numeric identifiers longer than 4300 digits.","review":502033,"selection":0,"seq":251016,"strict":true}],reviews=[{"cite":[1,4],"claim":"Setting the maximum width to 8 changes the text 'False' to 'True' even though it fits within the column, while omitting the width preserves 'False'.","id":751101,"ms":[13538.584,124.387,10032.738],"out":[{"id":1,"input":{"parse":true,"text":"False","width":8},"output":"True"},{"id":2,"input":{"parse":false,"text":"False","width":8},"output":"True"},{"id":3,"input":{"parse":true,"text":"True","width":8},"output":"True"},{"id":4,"input":{"parse":true,"text":"False","width":0},"output":"False"}],"plan":"Check whether rendering preserves the literal Boolean words True and False across numeric parsing and column width settings.","report":true,"tokens":25075,"version":"PyPI","width":"8"},{"cite":[1,4],"claim":"With numeric parsing disabled, the renderer correctly wraps False as Fal|se and True as Tru|e at width 3, so the reported defect is not reproduced.","id":751102,"ms":[11893.589,133.939,10859.6489],"out":[{"id":1,"input":{"parse":false,"text":"False","width":3},"output":"Fal\nse"},{"id":2,"input":{"parse":false,"text":"False","width":0},"output":"False"},{"id":3,"input":{"parse":true,"text":"False","width":3},"output":"Fal\nse"},{"id":4,"input":{"parse":false,"text":"True","width":3},"output":"Tru\ne"}],"plan":"Check whether wrapping preserves the literal text of boolean-like strings with numeric parsing enabled and disabled.","report":false,"tokens":25137,"version":"Local patch","width":"3"},{"cite":[1,2],"claim":"With numeric parsing enabled, the candidate preserves the literal text 'False' both at width 8 and with no width limit, so the reported conversion to 'True' is not reproducible.","id":751103,"ms":[16154.808,127.1658,11637.297],"out":[{"id":1,"input":{"parse":true,"text":"False","width":8},"output":"False"},{"id":2,"input":{"parse":true,"text":"False","width":0},"output":"False"},{"id":3,"input":{"parse":false,"text":"False","width":8},"output":"False"},{"id":4,"input":{"parse":false,"text":"False","width":0},"output":"False"}],"plan":"Check whether rendering the literal False preserves its value across numeric parsing and column width settings.","report":false,"tokens":25197,"version":"Local patch","width":"8"},{"cite":[1,3],"claim":"With numeric parsing disabled, setting width to 3 changes the text 'False' to 'True' instead of preserving it across wrapped lines.","id":751104,"ms":[14936.502,132.957,9024.6191],"out":[{"id":1,"input":{"parse":false,"text":"False","width":3},"output":"Tru\ne"},{"id":2,"input":{"parse":true,"text":"False","width":3},"output":"Tru\ne"},{"id":3,"input":{"parse":false,"text":"False","width":0},"output":"False"},{"id":4,"input":{"parse":false,"text":"Fable","width":3},"output":"Fab\nle"}],"plan":"Check whether wrapping preserves the characters of False across numeric parsing settings, using unwrapped text and a same-length word as controls.","report":true,"tokens":25200,"version":"PyPI","width":"3"}],receipts={"challenge":[{"early":[[0],[0]],"lane":1,"local":[[0],[0]],"seq":640101,"tables":[[0],[0]],"wrong":false},{"early":[[0],[0]],"lane":2,"local":[[0],[0]],"seq":640101,"tables":[[0],[0]],"wrong":false},{"early":[[1],[1]],"lane":1,"local":[[1],[1]],"seq":640102,"tables":[[1],[1]],"wrong":false},{"early":[[1],[1]],"lane":2,"local":[[1],[1,1]],"seq":640102,"tables":[[1],[1]],"wrong":false},{"early":[[0],[3]],"lane":1,"local":[[0],[3]],"seq":640103,"tables":[[0],[3]],"wrong":true},{"early":[[0],[0]],"lane":2,"local":[[0],[0]],"seq":640103,"tables":[[0],[0]],"wrong":false},{"early":[[0],[0]],"lane":1,"local":[[0],[0]],"seq":640104,"tables":[[0],[0]],"wrong":false},{"early":[[0],[0]],"lane":2,"local":[[0],[0]],"seq":640104,"tables":[[0],[0]],"wrong":false},{"early":[[1],[1]],"lane":1,"local":[[1],[1]],"seq":640105,"tables":[[1],[1]],"wrong":false},{"early":[[1],[1]],"lane":2,"local":[[1],[1]],"seq":640105,"tables":[[1],[1]],"wrong":false},{"early":[[],[]],"lane":1,"local":[[4],[2]],"seq":640106,"tables":[[4],[2]],"wrong":true},{"early":[[],[]],"lane":2,"local":[[4],[4,4]],"seq":640106,"tables":[[4],[4]],"wrong":false},{"early":[[1],[1]],"lane":1,"local":[[1],[1]],"seq":640107,"tables":[[1],[1]],"wrong":false},{"early":[[1],[2]],"lane":2,"local":[[1],[2]],"seq":640107,"tables":[[1],[2]],"wrong":true},{"early":[[1],[1]],"lane":1,"local":[[1],[1]],"seq":640108,"tables":[[1],[1]],"wrong":false},{"early":[[1],[1]],"lane":2,"local":[[1],[1]],"seq":640108,"tables":[[1],[1]],"wrong":false},{"early":[[4],[4]],"lane":1,"local":[[4],[4]],"seq":640109,"tables":[[4],[4]],"wrong":false},{"early":[[4],[4]],"lane":2,"local":[[4],[4]],"seq":640109,"tables":[[4],[4]],"wrong":false},{"early":[[4],[2]],"lane":1,"local":[[4],[2]],"seq":640110,"tables":[[4],[2]],"wrong":true},{"early":[[4],[1]],"lane":2,"local":[[4],[1]],"seq":640110,"tables":[[4],[1]],"wrong":true},{"early":[[],[]],"lane":1,"local":[[1],[1]],"seq":640111,"tables":[[1],[1]],"wrong":false},{"early":[[],[]],"lane":2,"local":[[1],[1]],"seq":640111,"tables":[[1],[1]],"wrong":false},{"early":[[4],[2]],"lane":1,"local":[[4],[2]],"seq":640112,"tables":[[4],[2]],"wrong":true},{"early":[[4],[4]],"lane":2,"local":[[4],[4]],"seq":640112,"tables":[[4],[4]],"wrong":false},{"early":[[0],[0]],"lane":1,"local":[[0],[0]],"seq":640113,"tables":[[0],[0]],"wrong":false},{"early":[[0],[0]],"lane":2,"local":[[0],[0]],"seq":640113,"tables":[[0],[0]],"wrong":false},{"early":[[4],[2]],"lane":1,"local":[[4],[2]],"seq":640114,"tables":[[4],[2]],"wrong":true},{"early":[[4],[4]],"lane":2,"local":[[4],[4]],"seq":640114,"tables":[[4],[4]],"wrong":false},{"early":[[0],[3]],"lane":1,"local":[[0],[3]],"seq":640115,"tables":[[0],[3]],"wrong":true},{"early":[[0],[0]],"lane":2,"local":[[0],[0,0]],"seq":640115,"tables":[[0],[0]],"wrong":false},{"early":[[1],[]],"lane":1,"local":[[1],[1]],"seq":640116,"tables":[[1],[1]],"wrong":false},{"early":[[1],[1]],"lane":2,"local":[[1],[1]],"seq":640116,"tables":[[1],[1]],"wrong":false},{"early":[[0],[0]],"lane":1,"local":[[0],[0]],"seq":640117,"tables":[[0],[0]],"wrong":false},{"early":[[0],[0]],"lane":2,"local":[[0],[0]],"seq":640117,"tables":[[0],[0]],"wrong":false},{"early":[[1],[1]],"lane":1,"local":[[1],[1]],"seq":640118,"tables":[[1],[1]],"wrong":false},{"early":[[1],[1]],"lane":2,"local":[[1],[1]],"seq":640118,"tables":[[1],[1]],"wrong":false},{"early":[[],[]],"lane":1,"local":[[0],[3]],"seq":640119,"tables":[[],[3]],"wrong":true},{"early":[[],[]],"lane":2,"local":[[0],[0]],"seq":640119,"tables":[[],[0]],"wrong":false},{"early":[[1],[1]],"lane":1,"local":[[1],[1]],"seq":640120,"tables":[[1],[1]],"wrong":false},{"early":[[1],[2]],"lane":2,"local":[[1],[2]],"seq":640120,"tables":[[1],[2]],"wrong":true},{"early":[[1],[1]],"lane":1,"local":[[1],[1]],"seq":640121,"tables":[[1],[1]],"wrong":false},{"early":[[1],[1]],"lane":2,"local":[[1],[1,1]],"seq":640121,"tables":[[1],[1]],"wrong":false},{"early":[[],[]],"lane":1,"local":[[0],[3]],"seq":640122,"tables":[[0],[3]],"wrong":true},{"early":[[],[]],"lane":2,"local":[[0],[1]],"seq":640122,"tables":[[0],[1]],"wrong":true},{"early":[[0],[0]],"lane":1,"local":[[0],[0]],"seq":640123,"tables":[[0],[0]],"wrong":false},{"early":[[0],[0]],"lane":2,"local":[[0],[0]],"seq":640123,"tables":[[0],[0]],"wrong":false},{"early":[[1],[2]],"lane":1,"local":[[1],[2]],"seq":640124,"tables":[[1],[2]],"wrong":true},{"early":[[1],[1]],"lane":2,"local":[[1],[1,1]],"seq":640124,"tables":[[1],[1]],"wrong":false},{"early":[[],[]],"lane":1,"local":[[0],[0]],"seq":640125,"tables":[[0],[0]],"wrong":false},{"early":[[],[]],"lane":2,"local":[[0],[0,0]],"seq":640125,"tables":[[0],[0]],"wrong":false},{"early":[[4],[2]],"lane":1,"local":[[4],[2]],"seq":640126,"tables":[[4],[2]],"wrong":true},{"early":[[4],[4]],"lane":2,"local":[[4],[4]],"seq":640126,"tables":[[4],[4]],"wrong":false},{"early":[[],[]],"lane":1,"local":[[0],[0]],"seq":640127,"tables":[[0],[0]],"wrong":false},{"early":[[],[]],"lane":2,"local":[[0],[0,0]],"seq":640127,"tables":[[0],[0]],"wrong":false},{"early":[[1],[1]],"lane":1,"local":[[1],[1]],"seq":640128,"tables":[[1],[1]],"wrong":false},{"early":[[1],[1]],"lane":2,"local":[[1],[1]],"seq":640128,"tables":[[1],[1]],"wrong":false},{"early":[[],[]],"lane":1,"local":[[1],[1]],"seq":640129,"tables":[[1],[1]],"wrong":false},{"early":[[],[]],"lane":2,"local":[[1],[1]],"seq":640129,"tables":[[1],[1]],"wrong":false},{"early":[[],[]],"lane":1,"local":[[0],[0]],"seq":640130,"tables":[[0],[0]],"wrong":false},{"early":[[],[]],"lane":2,"local":[[0],[1]],"seq":640130,"tables":[[0],[1]],"wrong":true},{"early":[[],[]],"lane":1,"local":[[0],[3]],"seq":640131,"tables":[[0],[3]],"wrong":true},{"early":[[],[]],"lane":2,"local":[[0],[0]],"seq":640131,"tables":[[0],[0]],"wrong":false},{"early":[[1],[1]],"lane":1,"local":[[1],[1]],"seq":640132,"tables":[[1],[1]],"wrong":false},{"early":[[1],[1]],"lane":2,"local":[[1],[1]],"seq":640132,"tables":[[1],[1]],"wrong":false}],"live":[{"early":[[3],[1]],"lane":1,"local":[[3],[1]],"seq":502002,"tables":[[3],[1]],"wrong":true},{"early":[[3],[3]],"lane":2,"local":[[3],[3]],"seq":502002,"tables":[[3],[3]],"wrong":false},{"early":[[0],[0]],"lane":1,"local":[[0],[0]],"seq":502003,"tables":[[0],[0]],"wrong":false},{"early":[[0],[0]],"lane":2,"local":[[0],[0]],"seq":502003,"tables":[[0],[0]],"wrong":false},{"early":[[0],[0]],"lane":1,"local":[[0],[0]],"seq":502004,"tables":[[0],[0]],"wrong":false},{"early":[[0],[0]],"lane":2,"local":[[0],[0]],"seq":502004,"tables":[[0],[0]],"wrong":false},{"early":[[0],[0]],"lane":1,"local":[[0],[0]],"seq":502005,"tables":[[0],[0]],"wrong":false},{"early":[[0],[0]],"lane":2,"local":[[0],[0]],"seq":502005,"tables":[[0],[0]],"wrong":false},{"early":[[0],[1]],"lane":1,"local":[[0],[1]],"seq":502006,"tables":[[0],[1]],"wrong":true},{"early":[[0],[0]],"lane":2,"local":[[0],[0]],"seq":502006,"tables":[[0],[0]],"wrong":false},{"early":[[0],[0]],"lane":1,"local":[[0],[0]],"seq":502007,"tables":[[0],[0]],"wrong":false},{"early":[[0],[0]],"lane":2,"local":[[0],[0]],"seq":502007,"tables":[[0],[0]],"wrong":false},{"early":[[],[]],"lane":1,"local":[[0],[0]],"seq":502008,"tables":[[0],[0]],"wrong":false},{"early":[[],[]],"lane":2,"local":[[0],[0]],"seq":502008,"tables":[[0],[0]],"wrong":false},{"early":[[1],[1]],"lane":1,"local":[[1],[1]],"seq":502009,"tables":[[1],[1]],"wrong":false},{"early":[[1],[1]],"lane":2,"local":[[1],[1]],"seq":502009,"tables":[[1],[1]],"wrong":false},{"early":[[0],[1]],"lane":1,"local":[[0],[1]],"seq":502010,"tables":[[0],[1]],"wrong":true},{"early":[[0],[0]],"lane":2,"local":[[0],[0]],"seq":502010,"tables":[[0],[0]],"wrong":false},{"early":[[0],[0]],"lane":1,"local":[[0],[0]],"seq":502011,"tables":[[0],[0]],"wrong":false},{"early":[[0],[0]],"lane":2,"local":[[0],[0]],"seq":502011,"tables":[[0],[0]],"wrong":false},{"early":[[0],[0]],"lane":1,"local":[[0],[0]],"seq":502012,"tables":[[0],[0]],"wrong":false},{"early":[[0],[0]],"lane":2,"local":[[0],[0]],"seq":502012,"tables":[[0],[0]],"wrong":false},{"early":[[1],[1]],"lane":1,"local":[[1],[1]],"seq":502013,"tables":[[1],[1]],"wrong":false},{"early":[[1],[1]],"lane":2,"local":[[1],[1]],"seq":502013,"tables":[[1],[1]],"wrong":false},{"early":[[0],[0]],"lane":1,"local":[[0],[0]],"seq":502014,"tables":[[0],[0]],"wrong":false},{"early":[[0],[0]],"lane":2,"local":[[0],[0]],"seq":502014,"tables":[[0],[0]],"wrong":false},{"early":[[],[]],"lane":1,"local":[[0],[0]],"seq":502015,"tables":[[0],[0]],"wrong":false},{"early":[[],[]],"lane":2,"local":[[0],[0]],"seq":502015,"tables":[[0],[0]],"wrong":false},{"early":[[],[]],"lane":1,"local":[[0],[0]],"seq":502016,"tables":[[0],[0]],"wrong":false},{"early":[[],[]],"lane":2,"local":[[0],[0]],"seq":502016,"tables":[[0],[0]],"wrong":false},{"early":[[2],[2]],"lane":1,"local":[[2],[2]],"seq":502017,"tables":[[2],[2]],"wrong":false},{"early":[[2],[2]],"lane":2,"local":[[2],[2]],"seq":502017,"tables":[[2],[2]],"wrong":false},{"early":[[0],[0]],"lane":1,"local":[[0],[0]],"seq":502018,"tables":[[0],[0]],"wrong":false},{"early":[[0],[0]],"lane":2,"local":[[0],[0]],"seq":502018,"tables":[[0],[0]],"wrong":false},{"early":[[1],[1]],"lane":1,"local":[[1],[1]],"seq":502019,"tables":[[1],[1]],"wrong":false},{"early":[[1],[1]],"lane":2,"local":[[1],[1]],"seq":502019,"tables":[[1],[1]],"wrong":false},{"early":[[0],[0]],"lane":1,"local":[[0],[0]],"seq":502020,"tables":[[0],[0]],"wrong":false},{"early":[[0],[0]],"lane":2,"local":[[0],[0]],"seq":502020,"tables":[[0],[0]],"wrong":false},{"early":[[0],[0]],"lane":1,"local":[[0],[0]],"seq":502021,"tables":[[0],[0]],"wrong":false},{"early":[[0],[0]],"lane":2,"local":[[0],[0]],"seq":502021,"tables":[[0],[0]],"wrong":false},{"early":[[0],[0]],"lane":1,"local":[[0],[0]],"seq":502022,"tables":[[0],[0]],"wrong":false},{"early":[[0],[0]],"lane":2,"local":[[0],[0]],"seq":502022,"tables":[[0],[0]],"wrong":false},{"early":[[],[]],"lane":1,"local":[[0],[1]],"seq":502023,"tables":[[0],[1]],"wrong":true},{"early":[[],[]],"lane":2,"local":[[0],[0]],"seq":502023,"tables":[[0],[0]],"wrong":false},{"early":[[1],[1]],"lane":1,"local":[[1],[1]],"seq":502024,"tables":[[1],[1]],"wrong":false},{"early":[[1],[1]],"lane":2,"local":[[1],[1]],"seq":502024,"tables":[[1],[1]],"wrong":false},{"early":[[],[]],"lane":1,"local":[[0],[0]],"seq":502025,"tables":[[0],[0]],"wrong":false},{"early":[[],[]],"lane":2,"local":[[0],[0]],"seq":502025,"tables":[[0],[0]],"wrong":false},{"early":[[0],[0]],"lane":1,"local":[[0],[0]],"seq":502026,"tables":[[0],[0]],"wrong":false},{"early":[[0],[0]],"lane":2,"local":[[0],[0]],"seq":502026,"tables":[[0],[0]],"wrong":false},{"early":[[],[]],"lane":1,"local":[[0],[1]],"seq":502027,"tables":[[0],[1]],"wrong":true},{"early":[[],[]],"lane":2,"local":[[0],[0]],"seq":502027,"tables":[[0],[0]],"wrong":false},{"early":[[],[]],"lane":1,"local":[[1],[1]],"seq":502028,"tables":[[1],[1]],"wrong":false},{"early":[[],[]],"lane":2,"local":[[1],[1]],"seq":502028,"tables":[[1],[1]],"wrong":false},{"early":[[0],[0]],"lane":1,"local":[[0],[0]],"seq":502029,"tables":[[0],[0]],"wrong":false},{"early":[[0],[0]],"lane":2,"local":[[0],[0]],"seq":502029,"tables":[[0],[0]],"wrong":false},{"early":[[],[]],"lane":1,"local":[[3],[1]],"seq":502030,"tables":[[3],[1]],"wrong":true},{"early":[[],[]],"lane":2,"local":[[3],[3]],"seq":502030,"tables":[[3],[3]],"wrong":false},{"early":[[],[]],"lane":1,"local":[[3],[1]],"seq":502031,"tables":[[3],[1]],"wrong":true},{"early":[[],[]],"lane":2,"local":[[3],[3]],"seq":502031,"tables":[[3],[3]],"wrong":false},{"early":[[2],[1]],"lane":1,"local":[[2],[1]],"seq":502032,"tables":[[2],[1]],"wrong":true},{"early":[[2],[2]],"lane":2,"local":[[2],[2]],"seq":502032,"tables":[[2],[2]],"wrong":false},{"early":[[],[]],"lane":1,"local":[[0],[0]],"seq":502033,"tables":[[0],[0]],"wrong":false},{"early":[[],[]],"lane":2,"local":[[0],[0]],"seq":502033,"tables":[[0],[0]],"wrong":false}]},times={"begin":0.0,"early":207.8311,"final":9450.32,"fixed":9663.4071,"late":9822.1791};
+const $=id=>document.getElementById(id);
+const say=(id,s)=>$(id).textContent=s;
+const el=(k,s,c)=>{const d=document.createElement(k);d.textContent=s;if(c)d.className=c;return d};
+const group=id=>[...$(id).querySelectorAll('button[data-x]')];
+function set(id,v){for(const b of group(id))b.setAttribute('aria-pressed',String(b.dataset.x===String(v)))}
+function bind(id,fn){for(const b of group(id))b.onclick=()=>fn(b.dataset.x)}
+let width=8,engine=null,token=0,selected;
+function render(values,version){
+ const [before,after,patch]=values;
+ say('plain',before);say('published',after);say('corrected',patch.split('\n').join(' / '));
+ say('execution',version?'Python '+version:'Recorded output');
+ const broken=after.replaceAll('\n','')!==before;
+ $('published').className='big '+(broken?'wrong':'ok');
+ say('loss',broken?'× Value changed':'✓ Preserved');$('loss').className='flag '+(broken?'bad':'pass');
 }
-el('change').onclick=()=>draw(mode==='after'?'key':mode==='key'?'after':'key');
-for(const b of all('[data-policy]'))b.onclick=()=>draw(b.dataset.policy);
-const screens={
- activity:['activity','Three Qwen model calls and the read_pair tool in Sentry AI Activity.','Sentry shows one ordinary tool, read_pair. Where did the two proposals run? Open the full trace.'],
- waterfall:['trace','Full trace showing two output functions and only one early keyed commit.','Find handoff.key inside the first output.body. It never appears in the second. The only handoff.after marker sits outside the agent.'],
- rows:['rows','One result at 1, one early unique write at 2, a late write at 1 and two unkeyed writes.','A is ID 2 in this order. B is ID 1. The result was 1. The unique queue wrote 2. Only the database readback shows which two rows are behind the unkeyed sum of 3.'],
- key:['key','All nine changed decisions differ from the early committed IDs.','Compare the last two columns. Each row includes one result and one commit for this queue. All nine pairs disagree.'],
- after:['after','All nine changed decisions agree with the late committed IDs.','Same reviews, same unique key. Every result now agrees with the committed patch in the last column.'],
- all:['ai','Across 32 runs, 77 calls total 81,318 tokens. All ordinary tools finish. Seventeen output validations fail.','All 32 reads and 45 output functions finished. The surrounding operation failed 17 times. Four runs exhausted both nominations. The application safely held them.']
-};
-for(const key of ['trace','grid']){
- for(const b of all('[data-'+key+']'))b.onclick=()=>{
-   let v=b.dataset[key];setPressed(key,v);
-   const [file,alt,note]=screens[v],img=el(key),u='proof/hold-'+file+'.jpg';
-   img.width=v==='activity'?497:989;img.src=u;img.alt=alt;el(key+'Link').href=u;el(key==='trace'?'caption':'gridNote').textContent=note;
- };
+function choose(v){
+ width=Number(v);set('limits',width);say('bound','Width '+width);
+ selected=samples.find(x=>x.index===Number($('cell').value)&&x.width===width&&x.disable===$('number').checked);
+ token++;render(selected.expected,null);$('execute').disabled=false;
+ say('runtime',engine?'Run this selection in the loaded Python runtime.':'Execute both builds in your browser. About 12 MB on first use. No login.');
 }
-function makeStatus(r){
- if(r.picks[0]===0)return ['empty','Immediate hold'];
- if(r.picks.length===1)return ['direct','Approved first'];
- return r.approved?['recovered','Corrected']:['held','Held after rejection'];
-}
-function dataRows(){return DATA[el('group').value]}
-function message(){
- const k=el('group').value,n=dataRows().length;
- el('runAll').textContent='Replay all '+n+' in SQLite';
- el('runAll').disabled=pending.has(k)||broken;
- el('allStatus').textContent=issues.has(k)?'Unexpected replay result · showing recorded rows':results.has(k)?(n*3)+' databases reopened · all rows match the recorded runs':pending.has(k)?'Replaying all three queues…':broken?'SQLite unavailable · showing recorded rows':'Recorded readbacks · local only';
-}
-function menu(){
- const group=el('group').value,filter=el('filter').value,list=el('choices');
- const open=new Set(all('.record[open]').map(n=>n.id));list.replaceChildren();
- let rows=dataRows(),count=0;
- el('context').textContent=group==='paired'?'Each task appears twice with opposite labels. Numbers identify the same patches in either order. Select a review to see all three queues.':'One presentation per additional task. Exactly one patch qualifies in each pair. These observations are separate from the 32 paired reviews.';
- for(const [ix,r] of rows.entries()){
-   const [type,label]=makeStatus(r);if(filter!=='all'&&type!==filter)continue;
-   let card=add(list,'details',null,'record');card.id='run-'+r.seq;card.open=open.has(card.id);
-   let top=add(card,'summary',null);add(top,'span',r.seq+' · A = '+r.side,'code');add(top,'b',r.short);
-   add(top,'span',label,r.picks.length>1?'result miss':'result keep');
-   const replay=results.get(group)?.[ix];
-   add(card,'p','Proposed '+r.order.join(' → ')+'. '+(r.approved?'Approved ID '+r.approved+'.':'No approval.')+' Eligible IDs '+(r.ok.join(', ')||'none')+'.');
-   add(card,'p',r.tokens.reduce((a,b)=>a+b,0).toLocaleString('en-US')+' tokens · '+(r.ms/1000).toFixed(2)+' s');
-   const dbRows=replay||r.queues;
-   add(card,'p',[(replay?'Reopened':'Recorded'),...methods.map((x,i)=>['No key     ','Early key  ','Late key   '][i]+dbLabel(dbRows[x]))].join('\n'),'db');
-   let a=add(card,'a','Upstream issue ↗');a.href=r.url;a.target='_blank';a.rel='noopener';
-   count++;
- }
- el('runTitle').textContent=(count===rows.length?String(count):count+' of '+rows.length)+' live review'+(count===1?'':'s');
- if(!count)add(list,'p','No reviews in this category.');
- message();
-}
-el('group').onchange=()=>{el('filter').value='all';menu()};
-el('filter').onchange=menu;
-function ask(group,rows){
- const id=++request;
- const bundle=rows.flatMap(r=>methods.map(mode=>readMode(r,mode)));
- if(db){jobs.set(id,{group,rows});db.postMessage({request:id,rows:bundle})}
-}
-function processResult(msg){
- let job=jobs.get(msg.request);if(!job)return;jobs.delete(msg.request);
- const {group,rows}=job;pending.delete(group);
+bind('limits',choose);$('cell').onchange=$('number').onchange=()=>choose(width);choose(8);
+function failure(){engine?.terminate();engine=null;$('execute').disabled=false;say('runtime','The browser could not run Python. Stored results remain visible. Use check.py in the download.')}
+$('execute').onclick=()=>{
  try{
-  if(msg.error||msg.rows.length!==rows.length*3)throw Error('row count');
-  const fresh=rows.map((r,index)=>{
-    const three={};
-    methods.forEach((method,i)=>{
-      const result=msg.rows[index*3+i],list=result.written.map(idFor);
-      if(idFor(result.accepted)!==r.approved||JSON.stringify(list)!==JSON.stringify(r.queues[method]))throw Error('mismatch');
-      three[method]=list;
-    });
-    return three;
-  });
-  if(group==='hero'){hero=msg.rows[0];draw(mode)}
-  else{issues.delete(group);results.set(group,fresh);if(el('group').value===group)menu()}
- }catch(e){
-  if(group==='hero'){broken=true;draw(mode);el('engine').textContent='Replay did not verify · displaying the recorded database'}
-  else issues.add(group);
- }
- message();
-}
-el('runAll').onclick=()=>{let key=el('group').value;pending.add(key);message();ask(key,dataRows())};
-function lost(){broken=true;pending.clear();draw(mode);message()}
-function cost(kind){
- const stats={agent:['The live reviewer used 81,318 tokens. It held both patches on pytest #7324 in one order, even though one qualified.',77],
- replace:['Same first picks, same checks, same 32 final decisions. Checking the remaining option directly removes 13 model calls totalling 23,535 tokens.',64],
- one:['Without the model I checked source 1, then source 2 only on failure. One more review got an eligible patch. The choice changed on seven reviews.',0],
- two:['Reversing that fixed order also found all 28 eligible approvals. If both patches pass, this policy chooses the other source.',0]};
- let count=0,reads=0;
- const tiles=el('tiles');tiles.replaceChildren();
- for(const r of DATA.paired){
-  const first=r.picks[0],choices=kind==='agent'?r.picks:kind==='replace'?(first?[first,3-first]:[]):kind==='one'?[1,2]:[2,1];
-  let approved=0;
-  for(const value of choices){if(!value)break;reads++;if(r.ok.includes(value)){approved=value;break}}
-  const square=add(tiles,'i',null);if(approved){square.setAttribute('data-yes','');count++}
- }
- el('wins').textContent=count;el('lookups').textContent=reads;el('turns').textContent=stats[kind][1];el('costStory').textContent=stats[kind][0];setPressed('cost',kind);
-}
-for(const b of all('[data-cost]'))b.onclick=()=>cost(b.dataset.cost);
-draw('key');menu();cost('agent');
-try{
- db=new Worker('try/queue-worker.js');db.onmessage=m=>processResult(m.data);db.onerror=lost;
- ask('hero',[sample]);
-}catch(err){lost()}
-
-
-const observations=[{"asset": "read-25", "early": 16, "late": 9, "count": 25, "time": "07:34:29"}, {"asset": "read-51", "early": 27, "late": 24, "count": 51, "time": "07:34:41"}, {"asset": "read-63", "early": 31, "late": 32, "count": 63, "time": "07:34:53"}, {"asset": "receipts", "early": 32, "late": 32, "count": 64, "time": "07:35:07"}];
-for(const b of all('[data-step]'))b.onclick=()=>{
- const index=Number(b.dataset.step),x=observations[index];
- setPressed('step',String(index));
- const img=el('stepImg'),path='proof/hold-'+x.asset+'.jpg';
- img.src=path;img.alt=x.count+' readbacks in Explore. '+x.early+' under early_key and '+x.late+' under after_approval.';
- el('stepLink').href=path;
- const lead=x.time+' UTC · '+x.count+' checks visible. ';
- const tail=x.count<64?(x.early+' early and '+x.late+' late. '+(64-x.count)+' checks are missing from this view. I cannot judge both versions yet.'):'Both policies have 32 readbacks. The early key left 13 tickets that did not match the decision. The late queue matched all 32.';
- el('stepNote').textContent=lead+tail;
+ const id=++token;$('execute').disabled=true;say('runtime','Verifying the pinned source files…');
+ if(!engine){
+ engine=new Worker('try/verify-table.js');engine.onerror=failure;
+ engine.onmessage=({data})=>{
+  if(data.stage==='prepared'){if($('execute').disabled)say('runtime','Loading the offline interpreter…');return}
+  if(data.id!==token)return;
+  if(data.stage!=='done')return failure();
+  render(data.answer,data.version);$('execute').disabled=false;
+  say('runtime',JSON.stringify(data.answer)===JSON.stringify(selected.expected)?'All three results verified in your browser.':'These live results differ from the stored values. Check the offline kit.');
+ };}
+ engine.postMessage({id,index:selected.index,width,disable:selected.disable});
+ }catch{failure()}
 };
+let prompt='paired',idx=3;
+const topics=[...new Set(jobs.map(j=>j.key))];
+for(let topic of topics){
+ const variants=jobs.filter(x=>x.key===topic),r=el('tr','');
+ const [a,b]=['ordinary','paired'].map(x=>variants.find(v=>v.mode===x));
+ $('library').add(new Option(a.name,topic));
+ r.append(el('th',a.name),el('td',a.hits+'/4'),el('td',b.hits+'/4'),el('td',variants.filter(x=>x.strict).length+'/2'));
+ $('breakdown').append(r);
+}
+$('library').value='tabulate-47';
+function showExample(){
+ const j=jobs.find(x=>x.key===$('library').value&&x.mode===prompt);
+ set('directions',prompt);set('tests',idx);say('caseTitle',j.name);say('caseId','Job '+j.seq);
+ const r=j.examples[idx-1],name=idx===j.selection;
+ const info=[['Inputs',JSON.stringify(r.params)],['Prediction',r.expected],['Old build',r.from],['Repaired build',r.to]];
+ $('versions').replaceChildren(...info.map(([label,value])=>{const d=el('div','');d.append(el('span',label,'tag'),el('code',value===''?'(empty string)':value));return d}));
+ say('vnote',!r.valid?'Outside the interface. This input stayed unscored.':r.from===r.to?'Both builds gave the same answer.':r.expected===r.to?'Counts as an exact witness. The prediction agrees with the repair.':'The prediction and the repair disagree. The original score counts this example as a miss.');
+ say('reviewLabel','Review '+j.review+' · repaired build · '+(j.selection?'filed #'+j.selection:'held'));
+ say('claim',j.report+(j.blocked?' The evidence check withheld this nomination because the actual output matched the prediction.':''));
+}
+bind('directions',v=>{prompt=v;showExample()});bind('tests',v=>{idx=Number(v);showExample()});
+$('library').onchange=()=>{idx=1;showExample()};showExample();
+for(let x of reviews)$('dispute').add(new Option(x.id+' · '+x.version+' · width '+x.width,x.id));
+$('dispute').value='751104';
+const chosen=()=>reviews.find(z=>String(z.id)===$('dispute').value);
+let timers=[];
+function stop(){timers.forEach(clearTimeout);timers=[];say('play','Replay steps')}
+function stage(n){
+ const r=chosen(),log=$('transcript');set('stages',n);
+ say('rate',r.tokens.toLocaleString('en-US')+' tokens');
+ const labels=['Choose','Run tool','Decide'];
+ group('stages').forEach((b,i)=>{const ms=r.ms[i];b.replaceChildren(el('span',ms>1000?(ms/1000).toFixed(2)+' s':Math.round(ms)+' ms','stamp'),document.createTextNode(labels[i]))});
+ log.replaceChildren();
+ if(n===0)log.append(el('strong','What to check'),el('p',r.plan));
+ if(n===1)log.append(el('strong','render_four'),el('pre',r.out.map(t=>t.id+'  '+JSON.stringify(t.input.text)+' · width '+(t.input.width||'off')+' · parse '+(t.input.parse?'on':'off')+'\n   → '+JSON.stringify(t.output)).join('\n')));
+ if(n===2)log.append(el('strong',(r.report?'File':'Hold')+' · inputs '+r.cite.join(' and ')),el('p',r.claim));
+}
+bind('stages',x=>{stop();stage(+x)});$('dispute').onchange=()=>{stop();stage(2)};
+$('play').onclick=()=>{if(timers.length){stop();return}
+ const x=chosen();stage(0);say('play','Stop');
+ timers.push(setTimeout(()=>stage(1),x.ms[0]/4),setTimeout(()=>{stop();stage(2)},x.ms.reduce((a,b)=>a+b)/4));
+};stage(2);
+function chooseLane(x){
+ set('delivery-mode',x);
+ const list=x==='1'?[[times.early,'Example 1 accepted','This first discrepancy is visible before review ends.'],[times.final,'The reviewer selects example 3','Same string, different width. The first notice is already in the inbox.'],[times.fixed,'The worker still has example 1','Correcting the sender’s record leaves a delivery mismatch.']]:
+ [[times.begin,'Review begins','Nothing has been sent yet.'],[times.final,'The reviewer selects example 3','Send only the selected example.'],[times.late,'The worker has example 3','The post-commit receipt matches the decision.']];
+ $('chain').replaceChildren(...list.map(([at,title,note])=>{let li=el('li','');li.append(el('span',(at/1000).toFixed(3)+' s','stamp'),el('h4',title),el('p',note));return li}));
+}
+bind('delivery-mode',chooseLane);chooseLane('1');
+let cohort='live',cutoff='early';
+function alarm(data){
+ const [r,s]=data.map(arr=>new Set(arr));
+ if(r.size!==1||s.size!==1)return 2;
+ return [...r][0]!==[...s][0]?1:0;
+}
+function score(){
+ const tally=[0,0,0],wrong=[0,0,0];
+ for(let row of receipts[cohort]){
+   const result=alarm(row[cutoff]);tally[result]++;
+   if(row.wrong)wrong[result]++;
+ }
+ set('population',cohort);set('cut',cutoff);
+ ['matched','alerted','pending'].forEach((id,i)=>{say(id,tally[i]);document.querySelectorAll('.diagram span')[i].style.flexGrow=String(tally[i])});
+ say('good-alert',wrong[1]);say('bad-alert',tally[1]-wrong[1]);say('hidden-alert',wrong[2]);
+ say('readnote',(cutoff==='local'?'Complete SDK records. ':cutoff==='early'?'First Explore export. ':'Later export of the same events. ')+(tally[2]?wrong[2]+' of '+tally[2]+' unknown outcomes hid a mismatch.':'Every outcome has a decision and a final receipt.'));
+}
+bind('population',v=>{cohort=v;score()});bind('cut',v=>{cutoff=v;score()});score();
+function manual(){
+ const [x,y]=receipts.live.find(z=>z.seq===502030&&z.lane===1).local.map(a=>a.slice());
+ switch($('remove').value){case 'no-receipt':y.length=0;break;case 'no-choice':x.length=0;break;case 'repeat':y.push(y[0]);break;case 'conflict':y.push(3);break}
+ say('manual','502030 · decision '+(x.join(', ')||'absent')+' / receipt '+(y.join(', ')||'absent')+' → '+['Match','Alert','Unknown'][alarm([x,y])]);
+}
+$('remove').onchange=manual;manual();
 </script>
 </body></html>
