@@ -177,7 +177,7 @@ print(tabulate(data, tablefmt="plain", maxcolwidths=[8]))</pre>
 <div><span class="tag">Review 502030 · eager</span><p id="singleLag" class="return"></p><p id="singleFlag" class="flag"></p></div>
 <div><span class="tag">Both policies · all 64 outcomes</span><div class="metricline"><div>Covered<span id="knownLag"></span></div><div>Alerts<span id="alertsLag"></span></div><div>Hidden errors<span id="hiddenLag"></span></div></div></div>
 </div>
-<p class="hint">December 27, UTC+8. Each time is a saved set of Explore tables, read sequentially. 19:53 is a preliminary capture. The two exports scored on this page uses 19:55 and 20:10. These are observation times, not exact ingestion delays. The full local SDK set is held separate. <a href="examples/false-lab/lag.py">Rebuild the timeline</a>.</p>
+<p class="hint">December 27, UTC+8. Each time is a saved set of Explore tables, read sequentially. 19:53 is a preliminary capture. The two exports scored here were captured at 19:55 and 20:10. These are observation times, not exact ingestion delays. The full local SDK set is held separate. <a href="examples/false-lab/lag.py">Rebuild the timeline</a>.</p>
 </div>
 <details><summary>Inspect the first wrong pickup or hide a receipt</summary>
 <div class="details"><p>Use a complete SDK trace. The program needs the decision and the final receiver confirmation. Repeated identical receipts count once. Conflicting receipts are unknown.</p></div>
@@ -193,7 +193,7 @@ print(tabulate(data, tablefmt="plain", maxcolwidths=[8]))</pre>
 <div class="article"><p class="top">Extract the ZIP. In <code>false-lab</code>, run <code>python check.py</code> with Python 3.12. It executes the renderer, checks the original labels, and reads the exported tables. The optional dependencies enable the full library and JetStream runs.</p>
 <div class="actions"><a class="btn" href="false.zip" download>Download the lab ↓</a><a href="https://github.com/Axcxz1/soloforge-release-gate/tree/main/examples/false-lab">Read the method</a><a href="proof/cross-project-plan.txt">Prior plan</a></div>
 <p class="space">Selected historical cases, reviewed by the experimenter beforehand. The interfaces reveal relevant dimensions. No claims of first discovery, a representative defect rate or universal superiority. An isolated model request is fresh to this workflow. Prior training exposure is unknown.</p>
-<p>Two early and later sets of UI tables, collected sequentially. Coverage can change. No resubmission of missing original spans. This is an export-driven check, not a hosted notification service.</p>
+<p>The <a href="proof/false-tokens.jpg">56 model calls</a> all appeared in Sentry. At the saved cutoff, Explore accounted for 1,434 of 1,436 SDK spans. One preview and one fault-test decision were absent. The tables were captured sequentially and may change later. I never resent the missing spans. The alert runs locally on saved Explore rows.</p>
 <p class="hint">Based on <a href="pickup.html">SoloForge</a>, with credit to <a href="https://github.com/asi-mir/squid-ink">Squid Ink</a> for separating what a tester tried from what it reported. Includes <a href="try/tabulate-LICENSE.txt">tabulate (MIT)</a> and a browser runtime (<a href="try/NOTICE.txt">Pyodide notices</a>). More credits in the download. Codex assisted implementation, analysis and writing. Gemini reviewed the project.</p>
 </div></section>
 <footer><span>SoloForge · Sentry Agent Tracing Challenge</span><div class="foot"><a href="hold.html">Earlier study</a><a href="#test">Back to the test ↑</a></div></footer>
