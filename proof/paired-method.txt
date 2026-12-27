@@ -1,0 +1,44 @@
+# Can a reviewer safely stop at the tool?
+
+This is a prospective pilot, not a leaderboard. One earlier review quoted a display bug correctly and endorsed the inconsistent edit. I want to know whether removing a final model call helps on new issues. A zero-model comparator might do just as well.
+
+## Panel
+
+I chose twelve public Python fixes before generating any new candidates, three per library. I looked at the upstream changes and tests to author the tasks. These are convenience cases, not a random sample. All twelve commit pairs are new to this evaluation. Libraries and some functions were seen in earlier runs. Neither the agent nor its input exposes target code or maintainer tests. Pretraining contamination is unknown. I checked that one bounded change can solve each task, that its parent fails, and that the upstream revision passes the same selected tests.
+
+There are 321 selected pytest items per set of 12 edits, not 321 independent problems. Several are parameterized and the same library can reuse cases. Some fixes have only one test function. Passing means passing this suite, not being safe to merge in general.
+
+Each task has three authored examples. A primary reproducer is known to fail on the parent, a second case varies the input and a third checks ordinary behavior. The primary is a strong human-engineered baseline. All three pass on the upstream revision. Their inputs differ from the target regression examples but the task semantics deliberately overlap. These are not independent cohorts.
+
+## Live protocol
+
+1. Generate two proposals from the same maintenance request and parent fragment. One prompt asks for a minimal edit, one for careful edge handling. Same model, temperature zero, fresh context and one request each. No quality-based retries or selection. Keep ties, identical code, invalid edits and failures. A replacement is restricted to a marked function window. Check local execution eligibility before running it.
+2. Freeze all proposed pairs. An agent reads both proposals and chooses one of the three developer examples. Labels rotate. An isolated worker executes both proposals against only that example, returning the expected and observed strings or an unavailable status, without a recommended patch. The model gets no maintainer test results.
+3. Branch that snapshot. The terminal policy returns all candidates matching the example exactly. The free reviewer gets the patch context and report. The stronger reviewer also gets a comparison checklist. Each model reviewer makes one typed recommendation A, B, BOTH or HOLD and records both observations. Repeat the two reviews with A and B exchanged, using the same tool result. Counterbalance which proposing prompt was A, vary review and menu order with the frozen seed. These are paired decisions, not independent full agents. The terminal branch needs no final model request. No injected rejection.
+4. Freeze choices before grading. Independently run the selected upstream suite from the fixing revision against the parent plus each proposed edit. Report worker problems separately. No substitutions. Compare to the predetermined reproducer with the same deterministic decision, to running all three examples, to always taking each proposing style and to a hybrid which uses a strict reviewer only when both matched the selected example. Hybrid and composite costs use the recorded branches, not a new timed rollout.
+
+## Scoring
+
+All twelve tasks count. A nonempty recommendation in which every selected patch passes earns +1. Any committed failing or undeliverable patch costs 1, even when a second choice passes. HOLD, no observation for the terminal rule, or an unparseable verdict scores 0. A syntactically invalid or blocked edit is undeliverable under this runner; show it separately from an executed test failure. Incomplete infrastructure evidence stays unknown. Report correct commitments, wrong commitments, holds and net units. Average both orientations per task before summing. Report examples of declines as well as improvements. Do not claim a quality win without fewer wrong commitments and at least as many correct ones. Cost and coverage are separate outcomes. Count disputes on observed failures separately from exact-copy reversals, which require the reviewer to reproduce both strings exactly and then recommend an observed failure. A recommendation can pass the tool but fail hidden tests. A reviewer can do better than the tool by reading code.
+
+Record model requests, token receipts and Sentry spans. Timings are single local observations, with a warm server and potential prompt caching. Report cold setup separately. A comparison should count one chooser plus the relevant review branch, never all branches as the latency of one deployed path. Fixed-rule baselines require no model calls for selection. Both proposals still cost two calls. Distinguish raw seconds from estimated composite paths.
+
+The public digest commits to the program, task windows, menu orders, requests, test identities and schedule before inference. A second digest seals the proposals and a third seals the decisions before target grading. No public prompts or Sentry identifiers are needed to check those digests.
+
+## Frozen manifest
+
+SHA-256 of canonical method.json
+b9eb628cf9d1f1ce1e42664d0144f48658066cfcf4c4696ba4431f14e7df8d00
+
+- boltons-6: 8c3fc2850693eacd2f2f8c95e7581adbb65b1269, 2 test items
+- boltons-7: 1e61524a798ea73632029a013a7686036d5c126f, 1 test items
+- iterutils-27: 9b3392a81398d5d12a9faed9102678244cb15d79, 1 test items
+- humanize-9: 7574e0cc377d80db0d2756fc2c5e0b8799a6f8b4, 63 test items
+- humanize-10: c2c410c1521a3b1eb3efef52f3b06c2e42f7b92b, 20 test items
+- humanize-29: 8705e2967ee610a36143e2379bf091d75a1ed9b7, 37 test items
+- semver-6: bcf1812bd11af3068a7badea30439d87b5c1a25a, 115 test items
+- semver-13: 72734e6af3e0b30ce131e5e9147af342d7f9b462, 22 test items
+- semver-31: ea2524a51767cefab58a9b3bb6bcf38e5cdc7d54, 7 test items
+- slugify-2: 1993bc32d58d5ef1d4dcd3aaf740369c9671cdb2, 8 test items
+- slugify-9: df37f92c5329eaf28328e88d0da0a7a93709e37a, 8 test items
+- slugify-15: e52c35e34899bc21a389aa7f4fe5084423cf538c, 37 test items
