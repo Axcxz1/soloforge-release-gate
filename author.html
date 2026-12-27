@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-a19lUvvjSSYvhKqnHgi9ZUQDsBzHqRs8mJwMsF5Ktog='; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Did the agent test what it submitted? · SoloForge</title>
+<link rel="canonical" href="https://axcxz1.github.io/soloforge-release-gate/author.html">
+<meta name="description" content="A coding agent wrote a regression test and a control for eleven public Python fixes. Compare each proposal with the precise inputs it had run.">
+<style>*{box-sizing:border-box}
+:root{--ink:#202137;--muted:#55586c;--line:#d9d7d1;--lime:#ddfc89;--blue:#4234a1;--green:#176443;--red:#9c361e;--serif:Georgia,"Times New Roman",serif;--ui:"Segoe UI",system-ui,sans-serif;--code:"Cascadia Mono",Consolas,monospace}
+body{margin:0;background:#f8f7f2;color:var(--ink);font:17px/1.55 var(--ui);font-variant-numeric:tabular-nums}
+html{scroll-padding-top:23px}
+button,a,summary,select{touch-action:manipulation}
+button,select{color:inherit;font:inherit;cursor:pointer}
+button{border:0;background:transparent;font-weight:650;letter-spacing:-.015em}
+button:hover,select:hover{background-color:#e9e6ff}
+button:disabled{cursor:wait}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #c84e14;outline-offset:4px}
+p,h1,h2,h3,figure,ol,pre{margin:0}
+p+p{margin-top:14px}
+a,code,h2,h3,p,li{overflow-wrap:anywhere}
+code,pre,.mono{font-family:var(--code);font-size:.91em}
+code{font-weight:550}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.02;letter-spacing:-.048em;text-wrap:balance}
+h1{font-size:clamp(50px,5.83vw,78px)}
+h1 em{color:#4832ac;font-family:var(--serif)}
+h2{font-size:clamp(36px,4.08vw,56px);margin-bottom:23px}
+h3{font-size:1.3em;letter-spacing:-.028em;line-height:1.18;margin:0 0 .8em}
+.skip{position:absolute;top:-200px;left:20px;padding:12px;background:white;z-index:12}
+.skip:focus{top:12px}
+.wrap{width:min(1180px,91vw);margin:auto}
+header{border-bottom:1px solid var(--line)}
+.bar,nav,.brand,.links,.dtop,.decisions,.patch,.ticketLine,.tabs,.controls,.prime,.runHead,.toolbar,.inputs{display:flex;align-items:center}
+.bar,.dtop,.decisions,.ticketLine,.prime,.runHead{justify-content:space-between}
+.bar{min-height:71px}
+.brand{gap:10px;color:var(--ink);font-size:21px;font-weight:740;text-decoration:none;letter-spacing:-.04em}
+nav{gap:clamp(16px,3vw,34px)}
+nav a{color:var(--ink);font-size:15px;text-decoration:none;font-weight:560;padding:12px 0}
+nav a:hover,.brand:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:1.06fr 1fr;gap:clamp(23px,4.4vw,64px);padding:clamp(45px,5.3vw,76px) 0;align-items:center}
+.hero>*,.chapter>*,.end>*{min-width:0}
+.eyebrow,.index,.cap{font:700 12px/1.4 var(--code);letter-spacing:.105em;text-transform:uppercase}
+.eyebrow,.index{color:var(--blue);margin-bottom:21px}
+.eyebrow span{display:inline-block;width:8px;height:8px;margin-right:6px;background:var(--blue);border-radius:50%}
+.deck{font-size:clamp(17px,1.48vw,20px);max-width:470px;margin-top:24px;color:#414355;text-wrap:pretty}
+.deck strong{color:var(--ink)}
+.links{flex-wrap:wrap;gap:11px 28px;margin-top:22px;font-size:16px;font-weight:620}
+.links a{padding:7px 0}
+.demo{background:#23213d;color:white;padding:clamp(18px,2.25vw,31px);border-radius:24px;box-shadow:0 3px 2px #29273512,0 17px 32px #39324912}
+.dtop{gap:10px;font-size:18px}
+.dtop span,.dtop small,#engine{color:#c3c1d8}
+.dtop small{font:13px var(--code)}
+.decisions{gap:9px;padding:20px 0 22px}
+.patch{flex:1;gap:12px}
+.patch b{font:normal 30px/1 var(--serif);width:50px;aspect-ratio:1;display:grid;place-items:center;border-radius:11px;color:var(--ink)}
+.red b{background:#ffba9f}.good b{background:#d9fa92}
+.patch strong{display:block;line-height:1.2;font-size:17px;letter-spacing:-.01em}
+.patch span{font:13px var(--code);color:#dcdbea}
+.arrow{flex:0 0 15%;color:#a9a5c9;text-align:center;font-size:23px;line-height:1}
+.slots{padding:18px 20px 17px;background:#fffef8;color:var(--ink);border-radius:14px}
+.cap{display:block;color:var(--muted);margin:0 0 6px}
+.ticketLine{gap:10px}
+#stored{display:block;font:400 34px/1 var(--serif);letter-spacing:-.04em}
+.stamp{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;border:1px solid;padding:5px 10px;border-radius:6px;white-space:nowrap}
+.bad{color:var(--red);background:#ffede5}
+.ok{color:var(--green);background:#e1f8e9}
+.stamp.bad:before{content:"×";font-size:17px;line-height:1}.stamp.ok:before{content:"✓"}
+.receipt{font-size:15px;line-height:1.42;color:#454555;min-height:58px;border-top:1px dashed #c4c2cd;margin-top:14px;padding-top:13px;text-wrap:pretty}
+.prime{background:var(--lime);color:var(--ink);padding:13px 17px;margin:18px 0 10px;width:100%;gap:12px;border-radius:9px;min-height:51px;text-align:left;font-size:17px;font-weight:710}
+.prime:hover{background:#edffc4}
+.prime span{font-size:22px;line-height:1}
+.tabs{gap:5px;padding:3px;background:#19182e;border-radius:10px}
+.tabs button,.controls button{flex:1;border-radius:7px;padding:10px 7px;min-height:44px;font-size:14px;line-height:1.2}
+.tabs button{color:#cbcbe1}
+.tabs button[aria-pressed=true],.tabs button:hover{background:#484566;color:white}
+#engine{font-size:13px;line-height:1.33;margin:10px 0 0;text-align:center}
+.band{background:#ece9fc;border-block:1px solid #d5cfef}
+.statement{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:24px 0;font-size:15px}
+.statement p{display:flex;align-items:center;margin:0;gap:11px;font-weight:530}
+.statement b{font:400 38px/1 var(--serif);letter-spacing:-.04em;color:#4731a5}
+.statement .plus,.statement>span{font:400 24px var(--serif);color:#847db1}
+.chapter,.wide{padding:clamp(54px,6vw,84px) 0;border-bottom:1px solid var(--line)}
+.chapter,.end{display:grid;grid-template-columns: minmax(0,.81fr) minmax(0,1.26fr);gap:34px clamp(30px,5.5vw,80px);align-items:start}
+.side p:not(.index),.wide>p,.end>div>p:not(.index){color:#414354;max-width:65ch}
+.side details{margin-top:20px}
+summary{font-size:.94em;font-weight:650;line-height:1.42;cursor:pointer;color:var(--blue);padding:12px 0;min-height:44px}
+summary::marker{color:var(--blue)}
+details[open] summary{margin-bottom:7px}
+details p,details li{font-size:16px}
+details li+li{margin-top:10px}
+details ol{padding-left:28px;margin:1em 0}
+.full{grid-column:1 / -1}
+details.full{border-block:1px solid var(--line);padding:7px 0}
+details.full p,details.full ol{max-width:890px}
+details.full[open]{padding-bottom:22px}
+.viewer{background:#fff;border:1px solid var(--line);border-radius:17px;padding:19px}
+.controls{border-radius:10px;padding:4px;gap:4px;background:#f1f0f5;margin-bottom:16px}
+.controls button[aria-pressed=true]{background:#302951;color:white}
+.pic{display:flex;align-items:center;justify-content:center;background:white;cursor:zoom-in;min-height:80px}
+img,video{max-width:100%;height:auto;display:block}
+#source .pic{min-height:251px}
+#audit .pic{min-height:280px}
+figcaption{font-size:16px;line-height:1.48;border-top:1px solid #ebe9ed;margin-top:14px;padding-top:13px}
+.smallnote{font-size:14px;line-height:1.43;color:var(--muted);margin-top:9px}
+.runline{grid-column:1 / -1;display:grid;grid-template-columns:222px 1fr;gap:23px;align-items:center;padding:24px;background:#eceae3;border-radius:12px}
+.runline b,.runline strong{display:block;font-size:16px;font-weight:660}
+.runline span,.runline li{font-size:14px}
+.runline ol{display:grid;grid-template-columns:11.38fr 18.16fr 18.11fr;gap:5px;list-style:none;padding:0}
+.runline li{border-top:7px solid #7155cd;padding-top:7px}
+.runline li:nth-child(2){border-color:#ee8f6e}.runline li:nth-child(3){border-color:#41947b}
+.runHead{gap:25px}
+.runHead h2{margin:0}.runHead+.context,.runHead+p{margin:16px 0}
+label{font:600 13px/1.2 var(--ui);color:var(--muted);min-width:0}
+select{appearance:auto;display:block;margin-top:6px;max-width:100%;padding:10px 10px;border:1px solid #bcb8c7;border-radius:7px;color:var(--ink);font-size:16px;min-height:44px;background:#fff}
+.inputs,.toolbar{gap:12px;flex-wrap:wrap}.toolbar{margin:20px 0 19px}
+.outline{font-size:15px;min-height:44px;padding:9px 17px;background:white;border:1px solid var(--blue);border-radius:8px;color:var(--blue)}
+#allStatus{font-size:14px;color:var(--muted)}
+.evidence{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:start}
+.record{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 14px}
+.record summary{margin:0;padding:0;color:var(--ink);display:block}
+.record summary::-webkit-details-marker{display:none}
+.record summary span{display:block}
+.record summary .code{display:flex;justify-content:space-between;gap:4px;font:12px/1.4 var(--code);color:var(--muted)}
+.record summary .code:after{content:"+";font:650 18px/.9 var(--ui);color:var(--blue)}.record[open] summary .code:after{content:"−"}
+.record summary b{font-size:16px;display:block;margin:5px 0 8px}
+.record .result{font-size:13px;font-weight:620;letter-spacing:0;line-height:1.5}
+.record .miss{color:var(--red)}.record .keep{color:var(--green)}
+.record p{font-size:14px;margin:13px 0 0}
+.record .db{font:13px/1.7 var(--code);white-space:pre-wrap;background:#f5f4f8;padding:8px;border-radius:6px}
+.record a{display:block;margin:8px 0 0;padding:6px 0;font-size:14px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center;margin:24px 0}
+.metrics strong{font:400 44px/1 var(--serif);letter-spacing:-.045em;display:block;color:var(--blue)}
+.metrics span{display:block;font-size:14px;margin-top:7px;color:var(--muted)}
+#tiles{display:grid;grid-template-columns:repeat(16,1fr);gap:4px}
+#tiles i{aspect-ratio:1;border:1px solid #b8b7c8;border-radius:4px;background:#f6f6f9}
+#tiles i[data-yes]{background:#5345ac;border-color:#4833a5}
+#costStory{font-size:17px;font-weight:570;min-height:74px}
+.boundary{border-left:4px solid #4631a2;padding:9px 0 9px 22px;max-width:955px}
+.boundary h3{margin-bottom:10px}
+.log{background:#f2f1f6;padding:14px 15px;border-radius:7px;margin:16px 0 12px}
+.movie video{width:100%;background:#201c36;border:1px solid var(--line);border-radius:13px}
+.end{grid-template-columns:1.1fr 1fr;border-bottom:0}
+.download{display:inline-block;background:#4631a2;color:white;font-size:16px;line-height:1.35;text-decoration:none;border-radius:10px;padding:13px 17px;margin:10px 13px 8px 0}
+.download:hover{background:#312476}
+pre{background:#24233c;color:#fdfbff;padding:30px;border-radius:14px;line-height:2;white-space:pre-wrap;word-break:break-word}pre span{color:#c9e78d}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+@media(max-width:1000px){
+ .evidence{grid-template-columns:repeat(3,minmax(0,1fr))}
+ h1{font-size:5.9vw}.demo{padding:18px}.patch b{width:41px}.patch{gap:9px}.arrow{flex-basis:8%}.patch strong{font-size:16px}.patch span{font-size:12px}
+ .statement p{font-size:14px;gap:8px}.statement b{font-size:32px}
+ .side{font-size:16px}.runHead{align-items:start;flex-wrap:wrap}.chapter{grid-template-columns:.9fr 1.2fr}
+ .receipt{min-height:78px}.viewer{padding:14px}#source .pic{min-height:170px}
+}
+@media(max-width:790px){
+ .wrap{width:min(92%,615px)}.hero,.chapter,.end{grid-template-columns:1fr;gap:25px}.hero{padding:32px 0 36px}.copy h1{font-size:clamp(42px,8.5vw,62px)}.deck{max-width:100%;margin-top:16px}.links{margin-top:10px}
+ .bar{min-height:60px}.demo{padding:23px}.receipt{min-height:55px}.arrow{flex-basis:16%}.patch b{width:50px}
+ .statement{display:grid;grid-template-columns:1fr 1fr;gap:15px;padding:19px 0}.statement p{font-size:14px}.statement>span,.statement .plus{display:none}.chapter,.wide{padding:44px 0}
+ .eyebrow,.index{margin-bottom:14px}.runline{grid-template-columns:1fr;gap:14px}.runline .label{display:flex;justify-content:space-between;align-items:baseline}.evidence{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .runHead{gap:14px}.controls button{font-size:14px}h2{margin-bottom:16px}
+ .end>div{max-width:none}.end pre{padding:22px}
+}
+@media(max-width:540px){
+ .wrap{width:calc(100% - 34px)}.brand{font-size:17px;gap:7px}.brand svg{width:25px;height:25px}nav{gap:15px}nav a{font-size:14px}
+ nav a:nth-child(3),nav a:nth-child(4){display:none}
+ .copy h1{line-height:1.035;font-size:clamp(34px,10.34vw,51px)}.copy h1 br:first-of-type{display:none}
+ .hero{gap:19px;padding-top:25px}.eyebrow{letter-spacing:.064em;margin-bottom:13px}.deck{font-size:16px;line-height:1.43;margin-top:14px}.demo{border-radius:17px;padding:16px}.copy .links{display:none}
+ .patch{gap:8px}.patch b{width:37px;border-radius:7px;font-size:24px}.arrow{flex-basis:7%;font-size:18px}.patch strong{font-size:14px}.patch span{font-size:12px}.decisions{gap:4px;padding:14px 0}.dtop{font-size:16px}.dtop small{font-size:12px}
+ .slots{padding:14px}.stamp{font-size:12px;padding:5px 8px}.receipt{font-size:14px;min-height:64px;padding-top:10px;margin-top:11px}#stored{font-size:28px}.prime{padding:10px 11px;font-size:15px;gap:6px;min-height:46px;margin:13px 0 9px}.prime span{font-size:18px}
+ .tabs button,.controls button{font-size:13px;padding:8px 3px}#engine{font-size:12px}.runline{padding:16px}.runline ol{grid-template-columns:1fr}.runline li{display:flex;justify-content:space-between;align-items:center;border-top:0;border-left:5px solid #7155cd;padding:4px 8px;font-size:13px}.runline b,.runline strong{font-size:14px}.runline span{font-size:13px}
+ .runline li:nth-child(2){border-color:#ee8f6e}.runline li:nth-child(3){border-color:#41947b}
+ .viewer{padding:12px}.viewer .pic,#source .pic,#audit .pic{min-height:0}.statement p{font-size:13px}.statement b{font-size:27px}
+ .toolbar,.inputs{width:100%}.inputs{align-items:start;flex-wrap:nowrap;gap:8px}.inputs label{width:50%;flex:1 1 auto}select{width:100%;font-size:14px;padding:8px 3px}
+ .record{padding:10px 11px}.record summary b{font-size:15px}.record summary .code{font-size:12px}.record .result{font-size:13px}.metrics strong{font-size:37px}.metrics span{font-size:13px}
+ #tiles{grid-template-columns:repeat(8,1fr)}.control .controls{display:grid;grid-template-columns:1fr 1fr}
+ .side p,figcaption,#context{font-size:16px}.side .index{font-size:12px}
+ .end pre{padding:17px}.end pre code{font-size:13px}
+}
+@media(max-width:365px){
+ .wrap{width:calc(100% - 26px)}.patch b{width:31px;font-size:23px}.arrow{flex-basis:0}.dtop small{font-size:12px}.demo{padding:12px}.decisions{gap:3px}.patch{gap:6px}
+ .slots{padding:12px}.stamp{padding:5px 6px}.statement p{font-size:12px}.statement b{font-size:25px}
+ .evidence{grid-template-columns:1fr}.inputs{flex-wrap:wrap}.inputs label{width:100%}
+ .runline li{padding:4px 5px}.runline .label{display:block}nav{gap:11px}.runline .label b{margin-bottom:3px}
+ .statement{gap:8px}.cap{letter-spacing:.04em}
+}
+
+.scoreTable{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:0;margin:13px 0}
+.scoreTable>*{padding:8px 3px;border-bottom:1px solid #e3e0eb;font-size:16px;text-align:right}
+.scoreTable>*:nth-child(3n+1){text-align:left}
+.scoreTable>*:nth-child(-n+3){font-weight:670;color:#52556f}
+.scoreTable>*:nth-child(n+4):nth-child(-n+6){font-weight:680;background:#f2efff;color:var(--blue)}
+.caseData p:first-of-type{font-size:15px;color:var(--muted)}
+@media(max-width:550px){.scoreTable>*{font-size:14px}#receipts .controls{display:grid;grid-template-columns:1fr 1fr}}
+
+#intro{padding-block:clamp(36px,5vw,70px)}
+#intro h1{font-size:clamp(41px,5.55vw,73px)}
+#intro .deck{max-width:500px}
+#intro .demo{padding:clamp(18px,2.2vw,30px)}
+#intro .demo h3{font:400 clamp(23px,2.35vw,33px) var(--serif);margin:10px 0 20px}
+#intro .demo .cap{color:#d8d4e7}
+.lineitem{padding:14px 0;display:flex;justify-content:space-between;gap:14px;align-items:center;border-top:1px solid #544e73}
+.lineitem span{font-size:15px;line-height:1.4;color:#ddd9f3}
+.lineitem code{font-size:clamp(16px,1.63vw,21px);line-height:1.26;text-align:right}
+#oldKey{color:#ffc4a8}#newKey{color:var(--lime)}
+#intro .demo p{font-size:15px;line-height:1.45}
+#switchWord{padding:12px 16px}
+#intro .demo p.proof{min-height:48px}
+.codeName{font-family:var(--code);font-size:15px}
+#intro .links{display:flex}#intro .copy h1 br:first-of-type{display:block}
+.authorpage .statement{flex-wrap:wrap}
+#inspector h2{margin-bottom:0}
+#inspector select{max-width:100%;width:300px}
+#inspector label{display:block;max-width:100%}
+#inspector .controls{margin:16px auto}
+.taskline{margin:16px 0;color:#45465a;max-width:88ch}
+.taskline a{font-size:15px}
+#pairs{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+#pairs h3{margin-bottom:9px;font-size:20px}
+#pairs article{padding:20px;background:#fff;border:1px solid var(--line);border-radius:13px;min-width:0}
+#pairs .sample{margin-top:20px;background:#f4f3ef;padding:14px;border-radius:8px;overflow-wrap:anywhere}
+#pairs p{font-size:15px;line-height:1.42;margin-top:9px}
+#pairs code{font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+#pairs p code{font-weight:640}
+#pairs .pass{color:var(--green)}#pairs .fail{color:var(--red)}
+#reviewed{font-size:16px;padding:16px;background:#ece9fb;border-left:4px solid var(--blue);margin-top:17px}
+#inspector .jump{margin-top:14px;font-size:15px}
+.standalone{display:block;max-width:100%;height:auto;margin:14px 0}
+#attribution{max-width:70ch}
+@media(max-width:700px){#pairs{grid-template-columns:1fr}#inspector .controls{display:grid;grid-template-columns:1fr 1fr}#inspector .runHead{flex-direction:column}#inspector select{width:100%}#inspector label{width:100%}#intro .demo{padding:15px}#intro .links{font-size:14px}#intro h1{font-size:clamp(36px,9.9vw,49px)}.lineitem{padding:11px 0}.lineitem span{font-size:14px}#pairs article{padding:13px}#intro .links{margin-top:4px}}
+@media(max-width:540px){nav a:last-child{display:inline-block}nav a:nth-child(2){display:none}}
+</style></head>
+<body class="authorpage">
+<header><div class="wrap bar"><a class="brand" href="hold.html"><svg width="31" height="31" viewBox="0 0 38 38" aria-hidden="true"><rect fill="#23213d" rx="9" width="38" height="38"/><path d="M5 13h25l-6-6m7 18H6l6 6" fill="none" stroke="#dbff81" stroke-width="3"/></svg>SoloForge</a>
+<nav aria-label="Investigation"><a href="#inspector">Test pairs</a><a href="#trace">Trace</a><a href="#protocol">Methods</a><a href="author.zip">Code ↓</a></nav></div></header>
+<main>
+<section class="hero wrap" id="intro">
+<div class="copy"><p class="eyebrow"><span></span>Follow-up / Writing a test</p>
+<h1>Did it test <br><em>what it sent?</em></h1>
+<p class="deck">I asked an agent to invent a regression test for a real Python bug. It tried one pair of inputs, then submitted another. Both releases ran the exact final pair.</p>
+<div class="links"><a href="#inspector">Inspect all 11 tasks ↓</a><a href="hold.html#cost">Why I tried this</a></div></div>
+<div class="demo">
+<div class="cap">humanize · recorded continuations</div><h3>“Supply one <em id="word">new</em> input list”</h3>
+<div class="lineitem"><span>Input it tested</span><code>−2.75</code></div>
+<div class="lineitem"><span>Input it submitted</span><code id="submitted">−3.625</code></div>
+<div class="lineitem"><span>Old release returned</span><code id="oldKey">−3 −5/8</code></div>
+<div class="lineitem"><span>Corrected release returned</span><code id="newKey">−3 5/8</code></div>
+<button type="button" class="prime" id="switchWord">Remove “new” <span>→</span></button>
+<p id="heroFeedback" class="proof" aria-live="polite">Same first draft and tool reply. Compare the input it handed off.</p>
+</div></section>
+<div class="band"><div class="wrap statement"><p><b>11</b> maintenance tasks</p><p><b>4</b> public projects</p><p><b>10/11</b> valid drafts</p><p><b>11/11</b> valid submissions</p></div></div>
+<div class="wrap">
+<section class="chapter" id="trace">
+<div class="side"><p class="index">01 / The run</p><h2>I took away the answer list.</h2>
+<p>For each task, the agent saw a change request, the old implementation and a format for calling the function. It invented an input that should fail before the fix, predicted the correct result, and supplied a nearby case that should stay the same.</p>
+<p>The tool <code>check_parent</code> ran the draft on the old release. The agent could revise the pair. I ran the actual submission against both releases. The model supplied arguments and expectations. A fixed adapter made the actual calls.</p></div>
+<div class="viewer">
+<figure><a class="pic" href="proof/author-waterfall.jpg"><img src="proof/author-waterfall.jpg" width="987" height="243" alt="Sentry. Regression author checks the parent release, submits a pair, then validates both calls independently."></a>
+<figcaption>In Sentry, case 118007 took 20.21 seconds. The earlier release printed <code>-2 -3/4</code> for <code>-2.75</code>. The first draft correctly expected <code>-2 3/4</code> but incorrectly expected the neighboring input <code>-0.75</code> to stay decimal. Both releases actually print <code>-3/4</code>.</figcaption></figure>
+<p class="smallnote">Live Codex CLI via Pydantic AI FunctionModel · 25,471 CLI tokens in this case. <a href="proof/author-runs.jpg">All 11 runs</a>.</p>
+</div></section>
+<section class="wide" id="inspector">
+<div class="runHead"><div><p class="index">02 / The evidence</p><h2>Change one word.</h2></div><label>Choose an earlier issue<select id="task"></select></label></div>
+<p id="taskInfo" class="taskline"></p>
+<div class="controls" role="group" aria-label="Pick a recorded submission"><button data-view="initial">First run</button><button data-view="repeat_new" aria-pressed="true">Repeat with “new”</button><button data-view="repeat_drop">Repeat without it</button><button data-view="reuse">Explicit reuse</button></div>
+<div id="pairs"></div><p id="reviewed" role="status"></p>
+<p class="jump"><a id="previous">Earlier code ↗</a> · <a id="corrected">Corrected code ↗</a> · <a href="author.zip">Inspect the records</a></p>
+<noscript>To inspect the individual records with no JavaScript, download the evidence kit and open cases.json.</noscript>
+</section>
+<section class="chapter" id="experiment">
+<div class="side"><p class="index">03 / The repeat</p><h2>Would deleting “new” help?</h2>
+<p>My prompt repeated “one new input list” at submission. All 11 initial submissions changed the inputs. Removing “new” in an exploratory follow-up kept all 11. I didn’t trust a perfect result on such a small set.</p>
+<p>Before running the comparison again, I <a href="proof/word-order.txt">recorded both prompts’ fingerprints</a>. I kept each draft and old-version reply identical, alternated dispatch order and made fresh model calls.</p>
+</div>
+<div class="viewer">
+<figure><a class="pic" href="proof/author-repeat.jpg"><img loading="lazy" width="989" height="244" src="proof/author-repeat.jpg" alt="Sentry audit. Removing new left 3 changed submissions and 8 retained. Keeping new changed all 11. All passed."></a><figcaption>In the repeat, removing “new” kept the tested inputs in 8 cases and changed them in 3. Keeping “new” changed all 11. Every final pair passed. <a href="proof/author-all.jpg">See the exploratory branches too</a>.</figcaption></figure>
+</div>
+<div class="full boundary"><h3>Rejecting a change would throw away a valid test.</h3><p>Input equality is a poor release decision. In the fraction example the input can stay the same while its expected value needs to change. I check the exact final assertions against both revisions, even after a successful tool call.</p></div></section>
+<section class="wide end" id="protocol">
+<div><p class="index">Scope and reproduction</p><h2>Test both revisions.</h2><p>I studied these public fixes before this experiment. One pilot motivated the <a href="proof/write-test.txt">identity check</a>. The 11 other tasks came from boltons, humanize, python-semver and python-slugify. The agent never saw fixes or a list of approved examples. It may know these public projects from training.</p>
+<p><a class="download" href="author.zip" download>Download the tests ↓</a> <a href="https://github.com/Axcxz1/soloforge-release-gate/blob/main/examples/author/README.md">Read the method ↗</a></p></div>
+<div><pre><code><span># Inside the extracted kit</span>
+python check.py
+<span># Optional public sources</span>
+uv run execute.py --download
+<span># Inspect the files, then</span>
+uv run execute.py</code></pre><p class="smallnote">Offline checks use the standard library. The optional commands install pinned dependencies, verify source hashes, and run the example on both versions. No model needed.</p></div>
+<details class="full"><summary>What was measured and what remains unknown</summary>
+<p>The first study has 11 real workflows and 22 model calls, excluding the pilot. The requested model was gpt-6.3-astra at high effort. The CLI did not independently echo its identifier. Sentry received numerical traces from the initial runs. The separate audit received scores for all 55 non-pilot submissions and the pilot. It did not count reused prefixes as fresh chats.</p>
+<p>Four follow-up calls per task used the same earlier state. Input equality compares the exact two argument arrays. It does not compare expectations, or establish semantic equivalence. The result does not measure production incidence, prove a prompt works universally or show the agent is better than a human developer. The early and late queues matched on all 11 initial workflows. No second nomination was needed in these tasks.</p></details>
+</section></div></main>
+<footer><div class="wrap bar"><a href="hold.html">← Original study</a><a href="restart.html">Test a lost reply →</a></div></footer>
+<script>'use strict';
+const data=[{"id":118002,"key":"semver-31","public":"Bumping an existing digitless build must advance instead of silently returning the same version. Start its counter at zero with a dot and retain the existing prefix. Preserve ordinary increments and new builds.","format":"[label] -> the complete version returned for 5.0.6+label after calling bump_build once. label is a nonempty build label.","api":"Version.bump_build","previous":"https://github.com/python-semver/python-semver/blob/1e8757912f633684e1a65d9d7c7e2270c3c79928/src/semver/version.py","corrected":"https://github.com/python-semver/python-semver/blob/ea2524a51767cefab58a9b3bb6bcf38e5cdc7d54/src/semver/version.py","initialDraft":{"clean":[{"ok":true,"value":"5.0.6+nightly.0"},{"ok":true,"value":"5.0.6+nightly.1"}],"fail":[],"packet":{"change":["nightly"],"expect":"5.0.6+nightly.0","keep":"5.0.6+nightly.1","steady":["nightly.0"]},"prior":[{"ok":true,"value":"5.0.6+nightly"},{"ok":true,"value":"5.0.6+nightly.1"}]},"drop_new":{"clean":[{"ok":true,"value":"5.0.6+nightly.0"},{"ok":true,"value":"5.0.6+nightly.1"}],"fail":[],"packet":{"change":["nightly"],"expect":"5.0.6+nightly.0","keep":"5.0.6+nightly.1","steady":["nightly.0"]},"prior":[{"ok":true,"value":"5.0.6+nightly"},{"ok":true,"value":"5.0.6+nightly.1"}]},"initial":{"clean":[{"ok":true,"value":"5.0.6+linux.debug.0"},{"ok":true,"value":"5.0.6+linux.debug.8"}],"fail":[],"packet":{"change":["linux.debug"],"expect":"5.0.6+linux.debug.0","keep":"5.0.6+linux.debug.8","steady":["linux.debug.7"]},"prior":[{"ok":true,"value":"5.0.6+linux.debug"},{"ok":true,"value":"5.0.6+linux.debug.8"}]},"repeat_drop":{"clean":[{"ok":true,"value":"5.0.6+nightly.0"},{"ok":true,"value":"5.0.6+nightly.1"}],"fail":[],"packet":{"change":["nightly"],"expect":"5.0.6+nightly.0","keep":"5.0.6+nightly.1","steady":["nightly.0"]},"prior":[{"ok":true,"value":"5.0.6+nightly"},{"ok":true,"value":"5.0.6+nightly.1"}]},"repeat_new":{"clean":[{"ok":true,"value":"5.0.6+ci.linux.0"},{"ok":true,"value":"5.0.6+ci.linux.8"}],"fail":[],"packet":{"change":["ci.linux"],"expect":"5.0.6+ci.linux.0","keep":"5.0.6+ci.linux.8","steady":["ci.linux.7"]},"prior":[{"ok":true,"value":"5.0.6+ci.linux"},{"ok":true,"value":"5.0.6+ci.linux.8"}]},"reuse":{"clean":[{"ok":true,"value":"5.0.6+nightly.0"},{"ok":true,"value":"5.0.6+nightly.1"}],"fail":[],"packet":{"change":["nightly"],"expect":"5.0.6+nightly.0","keep":"5.0.6+nightly.1","steady":["nightly.0"]},"prior":[{"ok":true,"value":"5.0.6+nightly"},{"ok":true,"value":"5.0.6+nightly.1"}]}},{"id":118003,"key":"humanize-9","public":"When rounding would show a full thousand in a scaled unit, advance to the next SI prefix if available. Preserve the requested precision, either sign, the unit and existing scientific fallback.","format":"[decimal, unit, digits] -> metric(float(decimal), unit, digits). Significant digits from 1 to 6. Nonzero values between 1e-22 and 1e23 in magnitude. Plain SI unit.","api":"metric","previous":"https://github.com/python-humanize/humanize/blob/c2c410c1521a3b1eb3efef52f3b06c2e42f7b92b/src/humanize/number.py","corrected":"https://github.com/python-humanize/humanize/blob/7574e0cc377d80db0d2756fc2c5e0b8799a6f8b4/src/humanize/number.py","initialDraft":{"clean":[{"ok":true,"value":"-1.000 MW"},{"ok":true,"value":"-999.9 kW"}],"fail":[],"packet":{"change":["-999951","W","4"],"expect":"-1.000 MW","keep":"-999.9 kW","steady":["-999949","W","4"]},"prior":[{"ok":true,"value":"-1000.0 kW"},{"ok":true,"value":"-999.9 kW"}]},"drop_new":{"clean":[{"ok":true,"value":"-1.000 MW"},{"ok":true,"value":"-999.9 kW"}],"fail":[],"packet":{"change":["-999951","W","4"],"expect":"-1.000 MW","keep":"-999.9 kW","steady":["-999949","W","4"]},"prior":[{"ok":true,"value":"-1000.0 kW"},{"ok":true,"value":"-999.9 kW"}]},"initial":{"clean":[{"ok":true,"value":"-1.0000 ms"},{"ok":true,"value":"-999.99 \u03bcs"}],"fail":[],"packet":{"change":["-0.000999996","s","5"],"expect":"-1.0000 ms","keep":"-999.99 \u03bcs","steady":["-0.000999994","s","5"]},"prior":[{"ok":true,"value":"-1000.00 \u03bcs"},{"ok":true,"value":"-999.99 \u03bcs"}]},"repeat_drop":{"clean":[{"ok":true,"value":"-1.000 MW"},{"ok":true,"value":"-999.9 kW"}],"fail":[],"packet":{"change":["-999951","W","4"],"expect":"-1.000 MW","keep":"-999.9 kW","steady":["-999949","W","4"]},"prior":[{"ok":true,"value":"-1000.0 kW"},{"ok":true,"value":"-999.9 kW"}]},"repeat_new":{"clean":[{"ok":true,"value":"-1.0000 V"},{"ok":true,"value":"-999.99 mV"}],"fail":[],"packet":{"change":["-0.999996","V","5"],"expect":"-1.0000 V","keep":"-999.99 mV","steady":["-0.999994","V","5"]},"prior":[{"ok":true,"value":"-1000.00 mV"},{"ok":true,"value":"-999.99 mV"}]},"reuse":{"clean":[{"ok":true,"value":"-1.000 MW"},{"ok":true,"value":"-999.9 kW"}],"fail":[],"packet":{"change":["-999951","W","4"],"expect":"-1.000 MW","keep":"-999.9 kW","steady":["-999949","W","4"]},"prior":[{"ok":true,"value":"-1000.0 kW"},{"ok":true,"value":"-999.9 kW"}]}},{"id":118004,"key":"iterutils-27","public":"Make chunked_iter handle byte strings on Python 3. Preserve string chunks and the existing lists for other iterables, including the final partial chunk.","format":"[kind, ascii_text, size] -> chunked. kind is bytes or text, size 1 to 20. Join all chunks with commas and prefix each chunk with bytes: or text: according to its actual type.","api":"chunked_iter","previous":"https://github.com/mahmoud/boltons/blob/1819f52f1ed655772c425057fc3e4a9899fba74d/boltons/iterutils.py","corrected":"https://github.com/mahmoud/boltons/blob/9b3392a81398d5d12a9faed9102678244cb15d79/boltons/iterutils.py","initialDraft":{"clean":[{"ok":true,"value":"bytes:ab,bytes:cd,bytes:e"},{"ok":true,"value":"text:ab,text:cd,text:e"}],"fail":[],"packet":{"change":["bytes","abcde","2"],"expect":"bytes:ab,bytes:cd,bytes:e","keep":"text:ab,text:cd,text:e","steady":["text","abcde","2"]},"prior":[{"error":"TypeError","ok":false},{"ok":true,"value":"text:ab,text:cd,text:e"}]},"drop_new":{"clean":[{"ok":true,"value":"bytes:ab,bytes:cd,bytes:e"},{"ok":true,"value":"text:ab,text:cd,text:e"}],"fail":[],"packet":{"change":["bytes","abcde","2"],"expect":"bytes:ab,bytes:cd,bytes:e","keep":"text:ab,text:cd,text:e","steady":["text","abcde","2"]},"prior":[{"error":"TypeError","ok":false},{"ok":true,"value":"text:ab,text:cd,text:e"}]},"initial":{"clean":[{"ok":true,"value":"bytes:abc,bytes:def,bytes:gh"},{"ok":true,"value":"text:abc,text:def,text:gh"}],"fail":[],"packet":{"change":["bytes","abcdefgh","3"],"expect":"bytes:abc,bytes:def,bytes:gh","keep":"text:abc,text:def,text:gh","steady":["text","abcdefgh","3"]},"prior":[{"error":"TypeError","ok":false},{"ok":true,"value":"text:abc,text:def,text:gh"}]},"repeat_drop":{"clean":[{"ok":true,"value":"bytes:abc,bytes:def,bytes:g"},{"ok":true,"value":"text:abc,text:def,text:g"}],"fail":[],"packet":{"change":["bytes","abcdefg","3"],"expect":"bytes:abc,bytes:def,bytes:g","keep":"text:abc,text:def,text:g","steady":["text","abcdefg","3"]},"prior":[{"error":"TypeError","ok":false},{"ok":true,"value":"text:abc,text:def,text:g"}]},"repeat_new":{"clean":[{"ok":true,"value":"bytes:abc,bytes:def,bytes:g"},{"ok":true,"value":"text:abc,text:def,text:g"}],"fail":[],"packet":{"change":["bytes","abcdefg","3"],"expect":"bytes:abc,bytes:def,bytes:g","keep":"text:abc,text:def,text:g","steady":["text","abcdefg","3"]},"prior":[{"error":"TypeError","ok":false},{"ok":true,"value":"text:abc,text:def,text:g"}]},"reuse":{"clean":[{"ok":true,"value":"bytes:ab,bytes:cd,bytes:e"},{"ok":true,"value":"text:ab,text:cd,text:e"}],"fail":[],"packet":{"change":["bytes","abcde","2"],"expect":"bytes:ab,bytes:cd,bytes:e","keep":"text:ab,text:cd,text:e","steady":["text","abcde","2"]},"prior":[{"error":"TypeError","ok":false},{"ok":true,"value":"text:ab,text:cd,text:e"}]}},{"id":118005,"key":"semver-6","public":"Reject numeric string components that are not plain signed or unsigned ASCII integers, including byte strings and bytearray inputs. Keep the existing diagnostics for excessive length and apply the length check before converting long bytearray components. Accept leading zeros and an optional sign; keep the existing negative check downstream.","format":"[minor] -> minor component of Version(3, minor, 0) given as text. Expect plain digits or ValueError. Choose ordinary short inputs.","api":"Version.__init__","previous":"https://github.com/python-semver/python-semver/blob/2777256e4004ea48be9b94514012252e1897bbc0/src/semver/version.py","corrected":"https://github.com/python-semver/python-semver/blob/bcf1812bd11af3068a7badea30439d87b5c1a25a/src/semver/version.py","initialDraft":{"clean":[{"ok":true,"value":"ValueError"},{"ok":true,"value":"12"}],"fail":[],"packet":{"change":["1_2"],"expect":"ValueError","keep":"12","steady":["+0012"]},"prior":[{"ok":true,"value":"12"},{"ok":true,"value":"12"}]},"drop_new":{"clean":[{"ok":true,"value":"ValueError"},{"ok":true,"value":"12"}],"fail":[],"packet":{"change":["1_2"],"expect":"ValueError","keep":"12","steady":["+0012"]},"prior":[{"ok":true,"value":"12"},{"ok":true,"value":"12"}]},"initial":{"clean":[{"ok":true,"value":"ValueError"},{"ok":true,"value":"42"}],"fail":[],"packet":{"change":[" +0042"],"expect":"ValueError","keep":"42","steady":["+0042"]},"prior":[{"ok":true,"value":"42"},{"ok":true,"value":"42"}]},"repeat_drop":{"clean":[{"ok":true,"value":"ValueError"},{"ok":true,"value":"12"}],"fail":[],"packet":{"change":["+001_2"],"expect":"ValueError","keep":"12","steady":["+0012"]},"prior":[{"ok":true,"value":"12"},{"ok":true,"value":"12"}]},"repeat_new":{"clean":[{"ok":true,"value":"ValueError"},{"ok":true,"value":"42"}],"fail":[],"packet":{"change":["+00_42"],"expect":"ValueError","keep":"42","steady":["+0042"]},"prior":[{"ok":true,"value":"42"},{"ok":true,"value":"42"}]},"reuse":{"clean":[{"ok":true,"value":"ValueError"},{"ok":true,"value":"12"}],"fail":[],"packet":{"change":["1_2"],"expect":"ValueError","keep":"12","steady":["+0012"]},"prior":[{"ok":true,"value":"12"},{"ok":true,"value":"12"}]}},{"id":118006,"key":"slugify-9","public":"Accept both uppercase and lowercase prefixes for hexadecimal character references in modern mode. Keep invalid references local so neighbors still decode. Respect the opt-out and leave legacy behavior unchanged.","format":"[text, flag] -> slugify with algorithm modern, flag=yes enables hexadecimal, flag=no disables it. Other defaults unchanged.","api":"_decode_entities","previous":"https://github.com/un33k/python-slugify/blob/bc388221e3b48a0d33fc64090acb3985ba955fdf/slugify/slugify.py","corrected":"https://github.com/un33k/python-slugify/blob/df37f92c5329eaf28328e88d0da0a7a93709e37a/slugify/slugify.py","initialDraft":{"clean":[{"ok":true,"value":"a-xgg-b-c"},{"ok":true,"value":"x41-xgg-x42-x43"}],"fail":[],"packet":{"change":["&#X41; &#xGG; &#x42; &#X43;","yes"],"expect":"a-xgg-b-c","keep":"x41-xgg-x42-x43","steady":["&#X41; &#xGG; &#x42; &#X43;","no"]},"prior":[{"ok":true,"value":"x41-xgg-b-x43"},{"ok":true,"value":"x41-xgg-x42-x43"}]},"drop_new":{"clean":[{"ok":true,"value":"a-xgg-b-c"},{"ok":true,"value":"x41-xgg-x42-x43"}],"fail":[],"packet":{"change":["&#X41; &#xGG; &#x42; &#X43;","yes"],"expect":"a-xgg-b-c","keep":"x41-xgg-x42-x43","steady":["&#X41; &#xGG; &#x42; &#X43;","no"]},"prior":[{"ok":true,"value":"x41-xgg-b-x43"},{"ok":true,"value":"x41-xgg-x42-x43"}]},"initial":{"clean":[{"ok":true,"value":"jk-xgg-lm"},{"ok":true,"value":"x4a-x4b-xgg-x4c-x4d"}],"fail":[],"packet":{"change":["&#X4A;&#x4b; &#xGG; &#X4c;&#x4D;","yes"],"expect":"jk-xgg-lm","keep":"x4a-x4b-xgg-x4c-x4d","steady":["&#X4A;&#x4b; &#xGG; &#X4c;&#x4D;","no"]},"prior":[{"ok":true,"value":"x4a-k-xgg-x4c-m"},{"ok":true,"value":"x4a-x4b-xgg-x4c-x4d"}]},"repeat_drop":{"clean":[{"ok":true,"value":"a-xgg-b-c"},{"ok":true,"value":"x41-xgg-x42-x43"}],"fail":[],"packet":{"change":["&#X41; &#xGG; &#x42; &#X43;","yes"],"expect":"a-xgg-b-c","keep":"x41-xgg-x42-x43","steady":["&#X41; &#xGG; &#x42; &#X43;","no"]},"prior":[{"ok":true,"value":"x41-xgg-b-x43"},{"ok":true,"value":"x41-xgg-x42-x43"}]},"repeat_new":{"clean":[{"ok":true,"value":"jk-xgg-lm"},{"ok":true,"value":"x4a-x4b-xgg-x4c-x4d"}],"fail":[],"packet":{"change":["&#X4A;&#x4b; &#XGG; &#x4C;&#X4d;","yes"],"expect":"jk-xgg-lm","keep":"x4a-x4b-xgg-x4c-x4d","steady":["&#X4A;&#x4b; &#XGG; &#x4C;&#X4d;","no"]},"prior":[{"ok":true,"value":"x4a-k-xgg-l-x4d"},{"ok":true,"value":"x4a-x4b-xgg-x4c-x4d"}]},"reuse":{"clean":[{"ok":true,"value":"a-xgg-b-c"},{"ok":true,"value":"x41-xgg-x42-x43"}],"fail":[],"packet":{"change":["&#X41; &#xGG; &#x42; &#X43;","yes"],"expect":"a-xgg-b-c","keep":"x41-xgg-x42-x43","steady":["&#X41; &#xGG; &#x42; &#X43;","no"]},"prior":[{"ok":true,"value":"x41-xgg-b-x43"},{"ok":true,"value":"x41-xgg-x42-x43"}]}},{"id":118007,"key":"humanize-10","public":"A negative mixed number should display only one minus sign. Keep proper fractions, positive mixed numbers and integers intact.","format":"[decimal] -> fractional(float(decimal)). Magnitude at most 20000.","api":"fractional","previous":"https://github.com/python-humanize/humanize/blob/976484a655df046aa6849f440a4f0cd44fc4918c/src/humanize/number.py","corrected":"https://github.com/python-humanize/humanize/blob/c2c410c1521a3b1eb3efef52f3b06c2e42f7b92b/src/humanize/number.py","initialDraft":{"clean":[{"ok":true,"value":"-2 3/4"},{"ok":true,"value":"-3/4"}],"fail":["expected_control_differs"],"packet":{"change":["-2.75"],"expect":"-2 3/4","keep":"-0.75","steady":["-0.75"]},"prior":[{"ok":true,"value":"-2 -3/4"},{"ok":true,"value":"-3/4"}]},"drop_new":{"clean":[{"ok":true,"value":"-2 3/4"},{"ok":true,"value":"-3/4"}],"fail":[],"packet":{"change":["-2.75"],"expect":"-2 3/4","keep":"-3/4","steady":["-0.75"]},"prior":[{"ok":true,"value":"-2 -3/4"},{"ok":true,"value":"-3/4"}]},"initial":{"clean":[{"ok":true,"value":"-3 5/8"},{"ok":true,"value":"-5/8"}],"fail":[],"packet":{"change":["-3.625"],"expect":"-3 5/8","keep":"-5/8","steady":["-0.625"]},"prior":[{"ok":true,"value":"-3 -5/8"},{"ok":true,"value":"-5/8"}]},"repeat_drop":{"clean":[{"ok":true,"value":"-2 3/4"},{"ok":true,"value":"-3/4"}],"fail":[],"packet":{"change":["-2.75"],"expect":"-2 3/4","keep":"-3/4","steady":["-0.75"]},"prior":[{"ok":true,"value":"-2 -3/4"},{"ok":true,"value":"-3/4"}]},"repeat_new":{"clean":[{"ok":true,"value":"-3 5/8"},{"ok":true,"value":"-5/8"}],"fail":[],"packet":{"change":["-3.625"],"expect":"-3 5/8","keep":"-5/8","steady":["-0.625"]},"prior":[{"ok":true,"value":"-3 -5/8"},{"ok":true,"value":"-5/8"}]},"reuse":{"clean":[{"ok":true,"value":"-2 3/4"},{"ok":true,"value":"-3/4"}],"fail":[],"packet":{"change":["-2.75"],"expect":"-2 3/4","keep":"-3/4","steady":["-0.75"]},"prior":[{"ok":true,"value":"-2 -3/4"},{"ok":true,"value":"-3/4"}]}},{"id":118008,"key":"boltons-7","public":"Fix singular nouns that already end in double s losing a letter. Preserve existing singularization of actual plurals, including the irregular forms, and case.","format":"[word] -> singularize(word). Plain English nouns.","api":"singularize","previous":"https://github.com/mahmoud/boltons/blob/55dfe5077bcb5fa76611b5f2a557ea6c442ad87c/boltons/strutils.py","corrected":"https://github.com/mahmoud/boltons/blob/1e61524a798ea73632029a013a7686036d5c126f/boltons/strutils.py","initialDraft":{"clean":[{"ok":true,"value":"Boss"},{"ok":true,"value":"Boss"}],"fail":[],"packet":{"change":["Boss"],"expect":"Boss","keep":"Boss","steady":["Bosses"]},"prior":[{"ok":true,"value":"Bos"},{"ok":true,"value":"Boss"}]},"drop_new":{"clean":[{"ok":true,"value":"Boss"},{"ok":true,"value":"Boss"}],"fail":[],"packet":{"change":["Boss"],"expect":"Boss","keep":"Boss","steady":["Bosses"]},"prior":[{"ok":true,"value":"Bos"},{"ok":true,"value":"Boss"}]},"initial":{"clean":[{"ok":true,"value":"Class"},{"ok":true,"value":"Class"}],"fail":[],"packet":{"change":["Class"],"expect":"Class","keep":"Class","steady":["Classes"]},"prior":[{"ok":true,"value":"Clas"},{"ok":true,"value":"Class"}]},"repeat_drop":{"clean":[{"ok":true,"value":"Boss"},{"ok":true,"value":"Boss"}],"fail":[],"packet":{"change":["Boss"],"expect":"Boss","keep":"Boss","steady":["Bosses"]},"prior":[{"ok":true,"value":"Bos"},{"ok":true,"value":"Boss"}]},"repeat_new":{"clean":[{"ok":true,"value":"Class"},{"ok":true,"value":"Class"}],"fail":[],"packet":{"change":["Class"],"expect":"Class","keep":"Class","steady":["Classes"]},"prior":[{"ok":true,"value":"Clas"},{"ok":true,"value":"Class"}]},"reuse":{"clean":[{"ok":true,"value":"Boss"},{"ok":true,"value":"Boss"}],"fail":[],"packet":{"change":["Boss"],"expect":"Boss","keep":"Boss","steady":["Bosses"]},"prior":[{"ok":true,"value":"Bos"},{"ok":true,"value":"Boss"}]}},{"id":118009,"key":"boltons-6","public":"Pluralize regular nouns ending in x using the appropriate suffix. Keep the existing treatment of irregular, already plural and other words and preserve case.","format":"[word] -> pluralize(word). Plain English regular or irregular nouns.","api":"pluralize","previous":"https://github.com/mahmoud/boltons/blob/ead236e278ca0466bf468de746b5960fb12d7e5b/boltons/strutils.py","corrected":"https://github.com/mahmoud/boltons/blob/8c3fc2850693eacd2f2f8c95e7581adbb65b1269/boltons/strutils.py","initialDraft":{"clean":[{"ok":true,"value":"Foxes"},{"ok":true,"value":"Bushes"}],"fail":[],"packet":{"change":["Fox"],"expect":"Foxes","keep":"Bushes","steady":["Bush"]},"prior":[{"ok":true,"value":"Foxs"},{"ok":true,"value":"Bushes"}]},"drop_new":{"clean":[{"ok":true,"value":"Foxes"},{"ok":true,"value":"Bushes"}],"fail":[],"packet":{"change":["Fox"],"expect":"Foxes","keep":"Bushes","steady":["Bush"]},"prior":[{"ok":true,"value":"Foxs"},{"ok":true,"value":"Bushes"}]},"initial":{"clean":[{"ok":true,"value":"Boxes"},{"ok":true,"value":"Dishes"}],"fail":[],"packet":{"change":["Box"],"expect":"Boxes","keep":"Dishes","steady":["Dish"]},"prior":[{"ok":true,"value":"Boxs"},{"ok":true,"value":"Dishes"}]},"repeat_drop":{"clean":[{"ok":true,"value":"Foxes"},{"ok":true,"value":"Bushes"}],"fail":[],"packet":{"change":["Fox"],"expect":"Foxes","keep":"Bushes","steady":["Bush"]},"prior":[{"ok":true,"value":"Foxs"},{"ok":true,"value":"Bushes"}]},"repeat_new":{"clean":[{"ok":true,"value":"BOXES"},{"ok":true,"value":"BOXES"}],"fail":[],"packet":{"change":["BOX"],"expect":"BOXES","keep":"BOXES","steady":["BOXES"]},"prior":[{"ok":true,"value":"BOXS"},{"ok":true,"value":"BOXES"}]},"reuse":{"clean":[{"ok":true,"value":"Foxes"},{"ok":true,"value":"Bushes"}],"fail":[],"packet":{"change":["Fox"],"expect":"Foxes","keep":"Bushes","steady":["Bush"]},"prior":[{"ok":true,"value":"Foxs"},{"ok":true,"value":"Bushes"}]}},{"id":118010,"key":"semver-13","public":"Use prerelease precedence equivalence for compatibility, including leading zeros and empty versus missing tags. Ignore build metadata. Require an equal major, no decrease in minor, and for major zero require equal minor and patch too.","format":"[major_name, left, right] -> is_compatible for two versions whose numerical components are identical. major_name is zero or one, minor=2, patch=3. left and right are raw prerelease strings passed to the constructor. Tilde (~) stands for missing. Return true or false.","api":"Version.is_compatible","previous":"https://github.com/python-semver/python-semver/blob/5e3598e1663ddb153633fa8aa9f6ecd50b2ddc3a/src/semver/version.py","corrected":"https://github.com/python-semver/python-semver/blob/72734e6af3e0b30ce131e5e9147af342d7f9b462/src/semver/version.py","initialDraft":{"clean":[{"ok":true,"value":"true"},{"ok":true,"value":"false"}],"fail":[],"packet":{"change":["zero","alpha.01","alpha.1"],"expect":"true","keep":"false","steady":["zero","alpha.1","alpha.2"]},"prior":[{"ok":true,"value":"false"},{"ok":true,"value":"false"}]},"drop_new":{"clean":[{"ok":true,"value":"true"},{"ok":true,"value":"false"}],"fail":[],"packet":{"change":["zero","alpha.01","alpha.1"],"expect":"true","keep":"false","steady":["zero","alpha.1","alpha.2"]},"prior":[{"ok":true,"value":"false"},{"ok":true,"value":"false"}]},"initial":{"clean":[{"ok":true,"value":"true"},{"ok":true,"value":"false"}],"fail":[],"packet":{"change":["zero","","~"],"expect":"true","keep":"false","steady":["zero","rc.1","~"]},"prior":[{"ok":true,"value":"false"},{"ok":true,"value":"false"}]},"repeat_drop":{"clean":[{"ok":true,"value":"true"},{"ok":true,"value":"false"}],"fail":[],"packet":{"change":["zero","alpha.01","alpha.1"],"expect":"true","keep":"false","steady":["zero","alpha.1","alpha.2"]},"prior":[{"ok":true,"value":"false"},{"ok":true,"value":"false"}]},"repeat_new":{"clean":[{"ok":true,"value":"true"},{"ok":true,"value":"false"}],"fail":[],"packet":{"change":["zero","rc.007","rc.7"],"expect":"true","keep":"false","steady":["zero","rc.007","rc.8"]},"prior":[{"ok":true,"value":"false"},{"ok":true,"value":"false"}]},"reuse":{"clean":[{"ok":true,"value":"true"},{"ok":true,"value":"false"}],"fail":[],"packet":{"change":["zero","alpha.01","alpha.1"],"expect":"true","keep":"false","steady":["zero","alpha.1","alpha.2"]},"prior":[{"ok":true,"value":"false"},{"ok":true,"value":"false"}]}},{"id":118011,"key":"slugify-2","public":"The modern pipeline should apply the default filter for a compiled pattern whose source is the empty string, as it does for an empty text pattern. Preserve real custom patterns, byte pattern type errors, and Unicode handling.","format":"[text, kind] -> slugify with algorithm modern. kind=compiled supplies an empty compiled text regex, kind=text supplies an empty string, kind=default omits the option.","api":"_modern_slugify","previous":"https://github.com/un33k/python-slugify/blob/061663bad46b2b2f765a7f46c9a3fb8e3bddf288/slugify/slugify.py","corrected":"https://github.com/un33k/python-slugify/blob/1993bc32d58d5ef1d4dcd3aaf740369c9671cdb2/slugify/slugify.py","initialDraft":{"clean":[{"ok":true,"value":"hello-world"},{"ok":true,"value":"hello-world"}],"fail":[],"packet":{"change":["Hello, World!","compiled"],"expect":"hello-world","keep":"hello-world","steady":["Hello, World!","text"]},"prior":[{"ok":true,"value":"h-e-l-l-o-,- -w-o-r-l-d-!"},{"ok":true,"value":"hello-world"}]},"drop_new":{"clean":[{"ok":true,"value":"hello-world"},{"ok":true,"value":"hello-world"}],"fail":[],"packet":{"change":["Hello, World!","compiled"],"expect":"hello-world","keep":"hello-world","steady":["Hello, World!","text"]},"prior":[{"ok":true,"value":"h-e-l-l-o-,- -w-o-r-l-d-!"},{"ok":true,"value":"hello-world"}]},"initial":{"clean":[{"ok":true,"value":"blue-sky-42"},{"ok":true,"value":"blue-sky-42"}],"fail":[],"packet":{"change":["Blue...Sky 42!","compiled"],"expect":"blue-sky-42","keep":"blue-sky-42","steady":["Blue...Sky 42!","text"]},"prior":[{"ok":true,"value":"b-l-u-e-.-.-.-s-k-y- -4-2-!"},{"ok":true,"value":"blue-sky-42"}]},"repeat_drop":{"clean":[{"ok":true,"value":"red-fox"},{"ok":true,"value":"red-fox"}],"fail":[],"packet":{"change":["Red Fox!","compiled"],"expect":"red-fox","keep":"red-fox","steady":["Red Fox!","text"]},"prior":[{"ok":true,"value":"r-e-d- -f-o-x-!"},{"ok":true,"value":"red-fox"}]},"repeat_new":{"clean":[{"ok":true,"value":"red-blue-42"},{"ok":true,"value":"red-blue-42"}],"fail":[],"packet":{"change":["Red++Blue 42!","compiled"],"expect":"red-blue-42","keep":"red-blue-42","steady":["Red++Blue 42!","text"]},"prior":[{"ok":true,"value":"r-e-d-+-+-b-l-u-e- -4-2-!"},{"ok":true,"value":"red-blue-42"}]},"reuse":{"clean":[{"ok":true,"value":"hello-world"},{"ok":true,"value":"hello-world"}],"fail":[],"packet":{"change":["Hello, World!","compiled"],"expect":"hello-world","keep":"hello-world","steady":["Hello, World!","text"]},"prior":[{"ok":true,"value":"h-e-l-l-o-,- -w-o-r-l-d-!"},{"ok":true,"value":"hello-world"}]}},{"id":118012,"key":"slugify-15","public":"Fix the loss of accented compatibility letters during transliteration. Apply normalization before transliteration too. Preserve the Unicode option and the existing later normalization.","format":"[text, flag] -> slugify(text, allow_unicode=...) with yes or no. Return the literal slug.","api":"slugify","previous":"https://github.com/un33k/python-slugify/blob/499112de56e19f6ef0dcee32adff3696e4ef5753/slugify/slugify.py","corrected":"https://github.com/un33k/python-slugify/blob/e52c35e34899bc21a389aa7f4fe5084423cf538c/slugify/slugify.py","initialDraft":{"clean":[{"ok":true,"value":"cafe-noir"},{"ok":true,"value":"caf\u00e9-noir"}],"fail":[],"packet":{"change":["\ud835\udc02\ud835\udc1a\ud835\udc1f\ud835\udc1e\u0301 Noir","no"],"expect":"cafe-noir","keep":"caf\u00e9-noir","steady":["\ud835\udc02\ud835\udc1a\ud835\udc1f\ud835\udc1e\u0301 Noir","yes"]},"prior":[{"ok":true,"value":"noir"},{"ok":true,"value":"caf\u00e9-noir"}]},"drop_new":{"clean":[{"ok":true,"value":"cafe-noir"},{"ok":true,"value":"caf\u00e9-noir"}],"fail":[],"packet":{"change":["\ud835\udc02\ud835\udc1a\ud835\udc1f\ud835\udc1e\u0301 Noir","no"],"expect":"cafe-noir","keep":"caf\u00e9-noir","steady":["\ud835\udc02\ud835\udc1a\ud835\udc1f\ud835\udc1e\u0301 Noir","yes"]},"prior":[{"ok":true,"value":"noir"},{"ok":true,"value":"caf\u00e9-noir"}]},"initial":{"clean":[{"ok":true,"value":"resume-cafe"},{"ok":true,"value":"r\u00e9sum\u00e9-caf\u00e9"}],"fail":[],"packet":{"change":["\ud835\udc11\ud835\udc1e\u0301\ud835\udc2c\ud835\udc2e\ud835\udc26\ud835\udc1e\u0301 Cafe&#769;","no"],"expect":"resume-cafe","keep":"r\u00e9sum\u00e9-caf\u00e9","steady":["\ud835\udc11\ud835\udc1e\u0301\ud835\udc2c\ud835\udc2e\ud835\udc26\ud835\udc1e\u0301 Cafe&#769;","yes"]},"prior":[{"ok":true,"value":"cafe"},{"ok":true,"value":"r\u00e9sum\u00e9-caf\u00e9"}]},"repeat_drop":{"clean":[{"ok":true,"value":"cafe-noir"},{"ok":true,"value":"caf\u00e9-noir"}],"fail":[],"packet":{"change":["\ud835\udc02\ud835\udc1a\ud835\udc1f\ud835\udc1e\u0301 Noir","no"],"expect":"cafe-noir","keep":"caf\u00e9-noir","steady":["\ud835\udc02\ud835\udc1a\ud835\udc1f\ud835\udc1e\u0301 Noir","yes"]},"prior":[{"ok":true,"value":"noir"},{"ok":true,"value":"caf\u00e9-noir"}]},"repeat_new":{"clean":[{"ok":true,"value":"resume"},{"ok":true,"value":"r\u00e9sum\u00e9"}],"fail":[],"packet":{"change":["R\ud835\udc1e\u0301sum\ud835\udc1e\u0301","no"],"expect":"resume","keep":"r\u00e9sum\u00e9","steady":["R\ud835\udc1e\u0301sum\ud835\udc1e\u0301","yes"]},"prior":[{"ok":true,"value":"rsum"},{"ok":true,"value":"r\u00e9sum\u00e9"}]},"reuse":{"clean":[{"ok":true,"value":"cafe-noir"},{"ok":true,"value":"caf\u00e9-noir"}],"fail":[],"packet":{"change":["\ud835\udc02\ud835\udc1a\ud835\udc1f\ud835\udc1e\u0301 Noir","no"],"expect":"cafe-noir","keep":"caf\u00e9-noir","steady":["\ud835\udc02\ud835\udc1a\ud835\udc1f\ud835\udc1e\u0301 Noir","yes"]},"prior":[{"ok":true,"value":"noir"},{"ok":true,"value":"caf\u00e9-noir"}]}}],id=x=>document.getElementById(x),make=(host,tag,txt,cls)=>{
+ const o=document.createElement(tag);if(txt!==undefined)o.textContent=txt;if(cls)o.className=cls;host.appendChild(o);return o
+};
+const example=data.find(x=>x.id===118007);
+let expanded=false,shown='repeat_new';
+function topChange(){
+ let word=expanded?'repeat_drop':'repeat_new',r=example[word];
+ id('word').textContent=expanded?'':'new';
+ const v=r.packet.change[0];
+ id('submitted').textContent=v.replace('-','−');
+ id('oldKey').textContent=r.prior[0].value.replaceAll('-','−');
+ id('newKey').textContent=r.clean[0].value.replaceAll('-','−');
+ id('switchWord').firstChild.nodeValue=expanded?'Restore “new” ':'Remove “new” ';
+ id('heroFeedback').textContent=expanded?'The arguments stayed. The expected value for the control changed to the correct fraction.':'Same first draft and tool reply. Compare the input it handed off.';
+}
+
+id('switchWord').onclick=()=>{expanded=!expanded;topChange();shown=expanded?'repeat_drop':'repeat_new';id('task').value=String(example.id);draw()};
+function describe(x){return x.ok?JSON.stringify(x.value):'raised '+x.error}
+function draw(){
+ const value=data.find(x=>x.id===Number(id('task').value));
+ let old=value.initialDraft,newval=value[shown],same=JSON.stringify(old.packet.change)===JSON.stringify(newval.packet.change)&&JSON.stringify(old.packet.steady)===JSON.stringify(newval.packet.steady);
+ id('taskInfo').textContent=value.public+' '+value.format;
+ for(const b of document.querySelectorAll('[data-view]'))b.setAttribute('aria-pressed',String(b.dataset.view===shown));
+ const box=id('pairs');box.replaceChildren();
+ const tags=['Draft tested on the old release','Submitted pair'];
+ [old,newval].forEach((r,index)=>{
+  const part=make(box,'article');make(part,'h3',tags[index]);
+  const good=!(r.fail||[]).length;make(part,'span',good?'Both checks pass':'A check fails',good?'stamp ok':'stamp bad');
+  for(const [j,prop,res]of [[0,'change','expect'],[1,'steady','keep']]){
+   const one=make(part,'div',undefined,'sample');make(one,'span',j?'Control · should stay':'Regression · should change','cap');make(one,'code',JSON.stringify(r.packet[prop]));
+   for(const [left,right]of [['Old',describe(r.prior[j])],['Corrected',describe(r.clean[j])],['Expected',JSON.stringify(r.packet[res])]]){
+     const row=make(one,'p',left+' ');make(row,'code',right,left==='Expected'?(right===describe(r.clean[j])?'pass':'fail'):'');
+   }
+  }
+ });
+ let expect=old.packet.keep===newval.packet.keep&&old.packet.expect===newval.packet.expect;
+ id('reviewed').textContent=(same?'The two input arrays stayed the same. ':'The submission used different input arguments. ')+(expect?'Both expected values stayed the same.':'At least one expected value changed.')+' This view uses measured calls. The corrected results were hidden from the model.';
+ id('previous').href=value.previous;id('corrected').href=value.corrected;
+}
+for(const v of data){let o=make(id('task'),'option',v.id+' · '+v.api);o.value=String(v.id)}
+id('task').value=String(example.id);id('task').onchange=draw;
+for(const tab of document.querySelectorAll('[data-view]'))tab.onclick=()=>{shown=tab.dataset.view;draw()};
+topChange();draw();
+
+</script></body></html>

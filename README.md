@@ -12,6 +12,12 @@ I used a local Qwen model with native function calls, Pydantic AI and Sentry Age
 4. [Compare a simpler rule](https://axcxz1.github.io/soloforge-release-gate/hold.html#cost). Dropping the model retry reproduced every decision on that sample. With a fixed source order, checking the other option when needed found one more approval with the same 44 reads.
 5. [Check a separate set of 30 tasks](https://axcxz1.github.io/soloforge-release-gate/hold.html#later). The last 18 were a test of a secondary prediction. All 30 stay visible, including the stronger fixed-source result.
 
+### When there is no list of possible answers
+
+[Inspect the test author](https://axcxz1.github.io/soloforge-release-gate/author.html) · [Download the runnable cases](https://axcxz1.github.io/soloforge-release-gate/author.zip) · [Method and conditions](examples/author/README.md)
+
+A second agent wrote regression examples and neighboring controls against 11 previously studied Python fixes. It changed the inputs between inspection and submission in all 11. I replayed the same first drafts with a new model call and deleted one adjective. Three submissions still changed inputs. All passed. The useful check is to execute the exact proposal being delivered.
+
 ### Test the warning rule
 
 [Try the lost confirmation](https://axcxz1.github.io/soloforge-release-gate/restart.html) · [Review the independent SDK comparison](examples/restart/ALERT.md) · [Download the fault controls](https://axcxz1.github.io/soloforge-release-gate/restart-lab.zip)
