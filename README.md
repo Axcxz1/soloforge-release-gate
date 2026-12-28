@@ -1,4 +1,10 @@
-# SoloForge · From a receipt to a failing test
+# SoloForge · The wrong pickup
+
+[Reveal the receipts](https://axcxz1.github.io/soloforge-release-gate/inbox.html) · [Download the offline lab](https://axcxz1.github.io/soloforge-release-gate/inbox.zip) · [Methods and source](examples/inbox/README.md) · [Sentry Issue](https://axcxz1.github.io/soloforge-release-gate/proof/inbox-life.jpg)
+
+One approval. Two identical final queues. Two workers that kept different patches. Toggle the evidence the investigator gets, run the SQLite comparison and verify how a Sentry monitor opened one warning for 23 wrong pickups.
+
+## Earlier investigation · From a receipt to a failing test
 
 [Try it](https://axcxz1.github.io/soloforge-release-gate/recover.html) · [48-second walkthrough](https://axcxz1.github.io/soloforge-release-gate/trail.mp4) · [Download the kit](https://axcxz1.github.io/soloforge-release-gate/trail.zip) · [Read the method](examples/trail/README.md)
 
@@ -143,4 +149,3 @@ This is an independent study of historical changes. No patches were merged or su
 The main formatting case uses [humanize](https://github.com/python-humanize/humanize/commit/823ad6096e1e5ba82ea876ce761fc2efebd76157). Selected library files, revision digests, license texts and source acknowledgments are included in the kits. See the [adapter notes](examples/second-answer) for links to the Sentry and Pydantic AI source. [Pyodide](https://pyodide.org/) runs the opt-in Python checks. My [earlier release project](https://github.com/Axcxz1/soloforge-dark-factory-v61) inspired SoloForge. Codex helped with implementation, verification and writing. Gemini independently reviewed design and evidence.
 
 [Earlier studies and source examples](examples/README.md) include a [timer-triggered regression](https://axcxz1.github.io/soloforge-release-gate/retry.html) and [a separate worker handoff problem](https://axcxz1.github.io/soloforge-release-gate/placement.html). The [original decision lab](https://axcxz1.github.io/soloforge-release-gate/archive-start.html) is still available. These use different protocols and denominators.
-

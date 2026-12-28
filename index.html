@@ -1,241 +1,343 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-/zFg2URA00RfsnDDxc+h6OEv/FqBh/ZHe2/8/b5YN+0='; worker-src 'self'; media-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>From a Sentry receipt to a failing test · SoloForge</title>
-<meta name="description" content="Recover the test the reviewer left out. Run both Python implementations, remove the worker receipts and inspect the numeric Sentry evidence.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38'%3E%3Crect width='38' height='38' rx='9' fill='%2315332f'/%3E%3Cpath d='M5 13h25l-6-6m7 18H6l6 6' fill='none' stroke='%23dcfa8f' stroke-width='3'/%3E%3C/svg%3E">
-<style>*{box-sizing:border-box}html{scroll-padding-top:20px}
-:root{--bg:#f7f8f2;--ink:#15332f;--leaf:#006552;--line:#cbd7cf;--green:#dcfa8f;--pale:#e9f2ed;--mut:#465d57;--red:#a93824;--peach:#ffe7dd;--mono:Consolas,"SFMono-Regular","Liberation Mono",monospace;--serif:Georgia,"Times New Roman",serif}
-body{background:var(--bg);color:var(--ink);margin:0;font:17px/1.51 "Segoe UI",system-ui,Arial,sans-serif;font-variant-numeric:tabular-nums}
-.wrap{width:min(1160px,calc(100% - 96px));margin:auto}button,select,input{font:inherit;color:inherit;max-width:100%;min-height:44px}button,a,summary,select,input{touch-action:manipulation;cursor:pointer}a{color:var(--leaf);text-underline-offset:4px}a:hover{text-decoration-thickness:2px}:focus-visible{outline:3px solid #dd723d;outline-offset:3px}
-h1,h2,h3,p,pre,figure,ul,ol{margin:0}p+p{margin-top:15px}h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.047em;line-height:1.02}h1{font-size:clamp(47px,5.65vw,78px)}h2{font-size:clamp(37px,4.2vw,56px);max-width:910px}h3{font-size:20px;line-height:1.25}p,summary,figcaption,a,code,li,h1,h2,h3,td,th{overflow-wrap:anywhere}
-em{color:var(--leaf)}.mono,code,pre,.tag,.print,.number,.key,.id,.step{font-family:var(--mono)}code{font-size:.94em}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
-header{border-bottom:1px solid var(--line)}nav,.brand,.links,.between,.inline,.hdr,.actions,.stepper,footer{display:flex;align-items:center}nav,.between,.hdr,footer{justify-content:space-between;gap:16px}nav{min-height:70px}nav a{text-decoration:none;color:var(--ink);font-size:15px;font-weight:600}nav a:hover{text-decoration:underline}.brand{gap:10px;font-size:19px;font-weight:750;letter-spacing:-.035em}.links{gap:27px}.outline{border:1px solid #b7c9bf;padding:9px 16px;border-radius:25px}
-.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:10px;background:white;z-index:10;padding:8px}
-.hero,.columns,.dual,.split{display:grid;gap:40px;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)}.hero{padding:50px 0 43px;align-items:center;gap:clamp(24px,4vw,56px)}.hero>*{min-width:0}.columns{margin-top:26px;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr)}.dual{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.split{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.tag,.id,.step,.key{font-size:13px;font-weight:650;letter-spacing:.068em;text-transform:uppercase}.tag{display:flex;align-items:center;gap:10px;color:var(--mut);margin-bottom:17px}.tag:before{content:"";height:3px;width:27px;background:var(--leaf)}.deck{max-width:785px;font-size:19px;color:#354f48;line-height:1.49;margin-top:19px}
-.actions,.inline{flex-wrap:wrap;gap:12px 18px}.actions{margin-top:24px}.actions a{font-size:16px;font-weight:630}.inline{gap:7px 10px}.muted,.note,figcaption{color:var(--mut);font-size:15px}.note,figcaption{line-height:1.46}.note{margin-top:14px}.mt{margin-top:20px}.small{font-size:14px}.cap{max-width:825px}
-.panel,figure{min-width:0;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 3px 0 #dfe4da}.hdr{background:var(--ink);padding:15px 22px;color:white;gap:9px;flex-wrap:wrap}.hdr .id{color:var(--green);letter-spacing:.045em}.inner{padding:21px}.navgroup{display:flex;padding:4px;gap:5px;background:#ecf1ec;border-radius:10px}.navgroup button{flex:1}
-button,.btn{font-size:15px;font-weight:660;line-height:1.23;min-height:44px;display:inline-flex;gap:9px;align-items:center;justify-content:center;text-decoration:none;border:1px solid transparent;background:none;border-radius:8px;padding:9px 14px}.btn{background:var(--ink);color:#fff;padding:12px 19px}.btn .play{color:var(--green)}.btn:hover{background:#07624f}button:hover{border-color:#629681}button:disabled{opacity:.65;cursor:progress}button[aria-pressed=true]{background:#fff;color:var(--leaf);box-shadow:0 1px 2px #17382d22;border-color:#b5c9c1}
-.pair{display:grid;align-items:stretch;grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr);padding:16px 0 14px}
-.pair .record{padding:12px 7px 14px;border-radius:10px;background:#f4f6f4;border:1px solid #e1e6e1;text-align:center;color:var(--mut);font-size:14px}.pair .reveal{background:var(--pale);color:var(--ink);border-color:#b5d4c7}.bridge{align-self:center;text-align:center;color:var(--mut)}.pair strong{display:block;font:600 23px/1.38 var(--mono);color:var(--ink)}.pair small{display:block;font-size:13px}.pair .record.off{background:#fbf8f2;border:1px dashed #a89f8b}.pair .record.off strong{color:#806127}
-.snippet{display:flex;justify-content:space-between;align-items:center;gap:7px 16px;flex-wrap:wrap;font-size:14px;color:var(--mut)}.snippet code{color:var(--ink);font-weight:600;font-size:15px}.compare{margin:9px 0 13px;display:grid;align-items:center;grid-template-columns:1fr 32px 1fr;border:1px solid #dfe4db;border-radius:12px;text-align:center;background:#fafaf6;padding:14px 6px}.compare .key{font-size:12px;color:var(--mut)}.print{white-space:pre-wrap;font-size:clamp(34px,3.3vw,46px);letter-spacing:-.05em;font-weight:620;line-height:1.07;min-height:1.12em;display:block;padding-top:2px}.arrow{font-size:30px;color:#517164}.bad{color:var(--red)}.good{color:var(--leaf)}.cell{min-width:0}.proofline{display:flex;gap:9px;flex-wrap:wrap;align-items:center;justify-content:space-between;font-size:15px}.badge{display:inline-flex;padding:5px 9px;border-radius:25px;background:var(--peach);color:var(--red);font-size:13px;font-weight:650}.runrow{display:grid;grid-template-columns:auto 1fr;align-items:center;margin-top:16px;gap:13px}.runrow .muted{font-size:14px}
-.counters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line);padding:21px 0}.counters div{display:flex;align-items:center;gap:13px;padding:0 22px;line-height:1.34;font-size:15px;color:var(--mut)}.counters div:first-child{padding-left:0}.counters div+div{border-left:1px solid var(--line)}.number{font-size:32px;letter-spacing:-.06em;color:var(--ink);font-weight:650;white-space:nowrap}
-.chapter{border-bottom:1px solid var(--line);padding:53px 0}.chapter .deck{margin-top:15px}.step{color:var(--leaf);font-size:15px}.steps{list-style:none;padding:0}.steps li{position:relative;border-left:1px solid var(--line);padding:0 0 24px 24px}.steps li:before{content:'';position:absolute;width:11px;height:11px;border-radius:50%;background:var(--leaf);left:-6px;top:7px}.steps p{margin-top:6px;font-size:16px}.steps li:last-child{padding-bottom:0}
-figure{box-shadow:none;border-radius:13px;padding:12px}figure img{display:block;width:100%;height:auto}figcaption{margin:9px 5px 3px;font-size:14px}summary{padding:9px 0;font-size:16px;color:var(--leaf);font-weight:650}details{border-top:1px solid var(--line);padding-top:6px;margin-top:18px}.callout{background:var(--pale);border-left:4px solid var(--leaf);padding:17px 19px;border-radius:0 12px 12px 0}
-table{width:100%;border-collapse:collapse;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:10px 7px;vertical-align:top;text-align:left}th{font-weight:640}tr.hit{background:#eaf6de}thead{color:var(--mut)}
-.cinema{margin-top:21px;max-width:968px}.cinema video{width:100%;aspect-ratio:16/9;background:var(--ink);border-radius:12px;display:block}
-label{display:flex;flex-direction:column;gap:7px;font-size:14px;font-weight:600;color:var(--mut)}select{border-radius:8px;background:white;color:var(--ink);width:100%;border:1px solid #a9bcb3;padding:8px 9px;font-size:15px}.quote{padding:17px;background:#f1f4ed;border-radius:10px;min-height:85px;margin-top:14px}.quote p{margin-top:5px;font-size:16px}.neutral{font-size:15px;line-height:1.48}.traceview{margin-top:15px;border-radius:10px;background:var(--ink);color:white;padding:15px;overflow-wrap:anywhere}.traceview p{font-size:15px}.traceview .step{color:var(--green)}
-.rail{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}.rail button{padding:8px 12px;border:1px solid var(--line);font-family:var(--mono)}.rail button[aria-pressed=true]{background:var(--ink);color:var(--green)}.metric{padding-block:14px;border-block:1px solid var(--line);font-size:15px}.metric strong{display:block;font:650 24px/1.5 var(--mono)}
-footer{font-size:14px;color:var(--mut);flex-wrap:wrap;padding:23px 0 35px}
-@media(max-width:1020px){.wrap{width:calc(100% - 50px)}.hero,.columns{gap:26px}.hero{padding:38px 0}.links{gap:17px}.inner{padding:17px}.runrow{grid-template-columns:1fr;gap:8px}.counters div{align-items:flex-start;flex-direction:column;gap:1px;padding:0 14px}.navgroup button{font-size:14px;padding:9px 8px}.actions a{font-size:15px}.deck{font-size:18px}.number{font-size:27px}.chapter{padding:42px 0}}
-@media(max-width:820px){.wrap{width:calc(100% - 40px)}.hero,.columns,.dual{grid-template-columns:minmax(0,1fr)}nav{min-height:60px}.hero{padding:26px 0;gap:21px}h1{font-size:clamp(42px,8.7vw,62px)}.hero h1 br{display:none}.intro .deck{margin-top:13px}.actions{margin-top:15px}.runrow{grid-template-columns:auto 1fr}.links .optional{display:none}.chapter{padding:36px 0}.between{flex-wrap:wrap}.columns,.dual{gap:18px}}
-@media(max-width:540px){body{font-size:16px}.wrap{width:calc(100% - 28px)}.brand{font-size:17px;gap:7px}.brand svg{width:25px;height:25px}.links{gap:12px}.links a{font-size:14px}.links .outline{padding:6px 10px}.links .mid{display:none}h1{font-size:clamp(39px,10.6vw,54px)}.hero h1 br{display:inline}h2{font-size:36px}.hero{padding:21px 0;gap:16px}.tag{font-size:12px;margin-bottom:10px}.deck{font-size:16px}.actions{gap:9px 16px;margin-top:9px}.actions a{font-size:15px}.hdr{padding:11px 14px}.hdr .id,.key{font-size:12px}.inner{padding:13px}.pair{padding:12px 0;grid-template-columns:1fr 20px 1fr}.pair .record{padding:8px 4px;font-size:13px}.pair strong{font-size:20px}.pair small{font-size:12px}.compare{padding:11px 5px}.print{font-size:31px}.runrow{grid-template-columns:1fr;gap:7px;margin-top:10px}.runrow .muted{font-size:13px}.counters{padding:14px 0}.counters div{padding:0 8px;font-size:13px}.counters div:last-child{padding-right:0}.counters .number{font-size:23px}.snippet,.snippet code{font-size:13px}.note,figcaption{font-size:14px}figure{padding:7px}.proofline{font-size:14px}.badge{font-size:12px}td,th{padding:8px 5px;font-size:13px}table{table-layout:fixed}.split{gap:9px}.steps li{padding-left:17px}.rail{gap:6px}.rail button{font-size:13px;padding:7px 9px}.chapter{padding:30px 0}.metric strong{font-size:20px}.metric{font-size:13px}.steps{padding-left:7px}.cases{grid-template-columns:1fr}}
-@media(max-width:360px){.wrap{width:calc(100% - 22px)}.hero{padding:15px 0}.tag{font-size:11.5px}.hdr .id{font-size:11.5px}.deck{font-size:16px}.navgroup button{font-size:13px;padding:8px 4px}.print{font-size:27px}.pair .record{font-size:12px}.pair strong{font-size:18px}.counters div{font-size:12px}.links{gap:9px}.proofline{font-size:13px}.split{grid-template-columns:1fr}.actions a{font-size:14px}.brand{font-size:16px}.hero h1{font-size:36px}}
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-b/DGJVuDcF3NAHnUi7JA7xeZNR6mmbcZyXnRhDoPduY='; img-src 'self' data:; connect-src 'none'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Same approval, different inbox · SoloForge</title>
+<meta name="description" content="An AI approved patch B. Both queues say B. Reveal what the two workers actually picked up, then replay the race in SQLite.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%234937a8'/%3E%3Cpath d='M8 11h14l6 6H14zm0 8h14l6 6H14z' fill='%23dcf993'/%3E%3C/svg%3E">
+<style>*{box-sizing:border-box}
+:root{--ink:#1c1b30;--dim:#58586c;--ink2:#2b2547;--paper:#faf9f5;--line:#dedce5;--violet:#4937a8;--mint:#d6f890;--ok:#0c604e;--bad:#a32b17;--soft:#f0eefb;--grey:#ecebf0;--white:#fff}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased;font-size:17px;line-height:1.55}
+a{color:var(--violet);font-weight:650;text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{color:#261085}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #d18509;outline-offset:3px}
+button,select{font:inherit;font-size:15px;min-height:46px;border:0;border-radius:9px;cursor:pointer;color:inherit;font-weight:650;background:transparent}
+button:active{transform:translateY(1px)}
+button:disabled{cursor:wait;opacity:.8}
+img{display:block;max-width:100%;height:auto}
+code,pre,.mono,.over,.mini,.rowTitle{font:500 13px/1.45 ui-monospace,"Cascadia Code",Consolas,monospace}
+code{font-size:.93em;color:#403282;background:#edebf5;padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{font-size:16px;color:var(--mint);background:var(--ink);padding:22px 26px;overflow-wrap:anywhere;white-space:pre-wrap;border-radius:12px;line-height:1.7}
+.skip{position:absolute;top:-180px;left:15px;padding:15px;background:white;z-index:5}.skip:focus{top:5px}
+.wrap{max-width:1184px;margin:auto;padding-left:42px;padding-right:42px}
+header{border-bottom:1px solid var(--line);background:#fffefa}
+nav,.mark,.nav,.navbutton,.arrows,.bar,.question,.buttons,.under,.callout,.agentops,.filters{display:flex;align-items:center}
+nav{gap:30px;min-height:74px}nav a{text-decoration:none}.mark{gap:10px;font-size:22px;font-weight:780;letter-spacing:-.055em;color:var(--ink)}.mark svg{width:34px;height:34px;flex-shrink:0}
+.nav{gap:28px;margin-left:auto}.nav a{padding:12px 0;font-size:15px;font-weight:600;color:#48435f}.nav a:hover{color:var(--violet)}
+.navbutton{font-size:15px;min-height:44px;padding:0 17px;border:1px solid #afa7cb;border-radius:100px;white-space:nowrap}
+.first,.two{display:grid;align-items:center;gap:58px;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.first{padding-top:62px;padding-bottom:66px;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:40px}
+.intro{padding-bottom:10px}
+.over,.mini{text-transform:uppercase;font-size:13px;letter-spacing:.105em;color:var(--violet);font-weight:650;margin:0 0 20px}
+.dot{display:inline-block;width:10px;height:10px;background:var(--violet);border-radius:50%;margin-right:7px;box-shadow:0 0 0 3px #e3dfff}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.07;letter-spacing:-.052em}
+h1{font-size:clamp(50px,5.15vw,66px);font-weight:730;line-height:1.09;letter-spacing:-.065em}
+h1 em{font:italic 1.15em/.99 Georgia,"Times New Roman",serif;letter-spacing:-.058em;color:var(--violet)}
+h2{font-size:clamp(35px,3.8vw,51px);max-width:900px}
+h3{font-size:25px;line-height:1.23;letter-spacing:-.035em}
+p{margin-top:15px}p,.fine,figcaption,strong{overflow-wrap:anywhere}
+.lead{font-size:clamp(18px,1.65vw,22px);color:#454259;line-height:1.49;letter-spacing:-.016em}
+.intro .lead{margin:23px 0;max-width:475px}
+.wide{max-width:855px}
+.arrows{gap:12px 22px;flex-wrap:wrap;margin-top:18px}
+.arrows a{font-size:15px;display:inline-flex;align-items:center;min-height:44px}
+.desk,.card,.panel{background:white;border-radius:20px;border:1px solid #d5d2e0;box-shadow:0 9px 24px rgba(29,16,45,.04);padding:24px}
+.desk{box-shadow:0 12px 46px #2619410d,0 2px 3px #1d163407}
+.bar{justify-content:space-between;gap:12px;border-bottom:1px solid #ebeaf1;padding:0 1px 15px}
+.bar strong{font-size:19px;letter-spacing:-.025em}
+.mono{color:var(--dim);text-align:right}
+.question{padding:17px 4px 16px;justify-content:space-around;font-size:14px;gap:5px;color:var(--dim)}
+.question b{color:var(--ink)}.arrow{color:#938eab}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.slip{min-width:0;border:1px solid var(--line);border-radius:12px;background:#fafafa;overflow:hidden}
+.slip .mini{font-size:12px;letter-spacing:.05em;display:flex;justify-content:space-between;gap:4px;margin:12px 13px;color:var(--dim)}
+.slip .line{display:flex;justify-content:space-between;align-items:center;padding:6px 13px 12px;gap:6px;font-size:15px}
+.tile{min-width:30px;border-radius:6px;text-align:center;line-height:30px;background:#e6e2fb;color:var(--violet);font-weight:700}
+.line.end{border-top:1px dashed #d4d2e2;padding:12px 13px;min-height:54px;background:#f1f0f6}
+.end .tile{background:var(--white);color:var(--dim)}
+.end.ok{background:#e2f7ec;color:var(--ok)}.ok .tile{color:var(--ok)}
+.end.bad{background:#ffede6;color:var(--bad)}.bad .tile{color:var(--bad)}
+.cta{display:flex;width:100%;justify-content:space-between;align-items:center;padding:0 18px;min-height:53px;background:var(--violet);color:#fff;font-size:17px;letter-spacing:-.01em;margin-top:17px}
+.cta:hover{background:#342487}.cta span{font-size:23px;font-weight:400}
+.notice{font-size:15px;line-height:1.4;min-height:42px;margin:12px 0 5px;color:#49465b}
+.tabs{display:flex;align-items:stretch;gap:3px;background:#eeeef2;padding:4px;border-radius:12px}
+.tabs button{flex:1 1 0;line-height:1.25;padding:6px 13px;color:#5a576c;white-space:nowrap}
+.desk .tabs button{white-space:normal}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--violet);box-shadow:0 1px 4px #24194e20}
+.tabs button:hover{color:#241780}
+.fine,figcaption,.thin{font-size:14px;line-height:1.45;color:var(--dim)}
+.desk .fine{font-size:13px;margin-top:11px}
+.dark{background:#201c36;color:white}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);padding-top:32px;padding-bottom:32px;gap:34px}
+.summary div{display:flex;align-items:center;gap:17px}
+.summary div+div{border-left:1px solid #534d69;padding-left:30px}
+.summary p{font-size:14px;line-height:1.43;color:#efedf9;margin:0}
+.summary strong{display:block;font-size:39px;line-height:1;font-weight:630;letter-spacing:-.045em;white-space:nowrap;color:var(--mint)}
+.summary strong span{font-size:20px;letter-spacing:0;color:#ccc8e5}
+.chapter{padding-top:76px;padding-bottom:76px}
+.chapter .over{margin:0 0 14px}
+figure{margin:0}figure a{display:flex;border-radius:12px;border:1px solid var(--line);background:#fff;overflow:hidden;justify-content:center;align-items:center;min-height:90px;padding:7px}
+figure a:hover{border-color:#7c6cbf}figcaption{margin-top:9px}
+.images{margin-bottom:15px}
+.tint{background:#f0eff9;border-block:1px solid #e1dded}
+.agentops,.filters{justify-content:space-between;gap:14px;flex-wrap:wrap;margin:29px 0 19px}
+.agentops .tabs{background:#e2e0ee}
+.investigation{gap:30px;align-items:start;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.card{padding:26px}.card h3{margin-top:3px}.card .mini{margin:0 0 8px}
+.card p{font-size:16px;margin-top:12px}.card .mono{padding-top:13px;border-top:1px solid var(--line);text-align:left;margin-top:18px;font-size:13px}
+.decision{padding:10px 14px;background:#f6f4fa;border-left:3px solid var(--violet);border-radius:2px 8px 8px 2px;font-size:15px;margin-top:16px}
+.card .nums{margin:13px 0 0;font-weight:650;color:#3a3375;line-height:1.4}
+details{border-top:1px solid #ccc8dd;padding-top:16px;margin-top:23px}
+details p{max-width:875px}summary{cursor:pointer;font-weight:700;color:var(--violet);min-height:44px;padding:10px 0}
+.filters label{font-size:15px;font-weight:650;display:flex;align-items:center;gap:10px}
+select{border:1px solid #beb9ce;padding:6px 12px;color:#3a3375;background:white}
+.numbers{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.numbers b{display:block;font-size:31px;letter-spacing:-.04em;line-height:1.2}
+.numbers div{border-radius:10px;padding:12px 16px;font-size:14px;font-weight:600;background:#f2f1f5}
+.numbers .hit{background:#e9e4ff;color:#473598}.numbers .incorrect{color:var(--bad);background:#ffede6}.numbers .ok{color:var(--ok);background:#e2f7ec}
+.ledger{display:grid;gap:12px;align-items:center;grid-template-columns:160px minmax(0,1fr);margin:26px 0 20px}
+.cells{display:grid;grid-template-columns:repeat(16,1fr);gap:6px}
+.cells button{border-radius:5px;background:#ecebf3;font:700 16px/1 monospace;padding:0;min-height:44px}
+.cells .ok{background:#d6f2e6;color:var(--ok)}.cells .hit{background:#e5e1ff;color:#4433a5}.cells .incorrect{background:#ffebe2;color:var(--bad)}
+.cells button:hover,.cells button.chosen{outline:2px solid var(--ink);outline-offset:1px}
+.rowTitle{font-size:14px;font-family:inherit;font-weight:650}
+#selected{border-top:1px solid var(--line);padding-top:13px}
+.outline{padding:0 17px;white-space:normal;color:var(--violet);background:var(--white);border:1px solid #ab9ed7}
+.outline:hover{background:#f0edff}
+.under{gap:15px;margin-top:17px;flex-wrap:wrap}.under p{margin:0}
+.gallery{align-items:start;gap:23px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:28px}
+.callout{gap:12px;padding:20px 24px;background:white;border:1px solid var(--line);border-radius:13px;margin-top:24px;justify-content:space-between;flex-wrap:wrap}
+.callout code{display:block;font-size:14px;margin-top:8px}.callout .arrows{margin-top:0}
+footer{border-top:1px solid var(--line);padding:26px 0;font-size:14px;color:var(--dim)}
+@media(max-width:1050px){.first{gap:24px}.wrap{padding-left:30px;padding-right:30px}.summary{gap:20px}.summary div+div{padding-left:19px}.summary strong{font-size:32px}.two{gap:24px}.tabs button{padding:7px 10px;white-space:normal}.desk{padding:20px}.question{font-size:13px}.slip .line{font-size:14px}.slip .mini{margin:10px}.cells{grid-template-columns:repeat(12,1fr)}.ledger{grid-template-columns:124px 1fr}.first{grid-template-columns:1fr 1.11fr}.arrows{gap:4px 12px}}
+@media(max-width:890px){.first,.two{grid-template-columns:minmax(0,1fr)}.first{gap:23px;padding-top:35px;padding-bottom:35px}.intro{padding:0}.intro .lead{max-width:636px;margin:14px 0 0}.intro .arrows{margin-top:6px}.intro .over{margin:0 0 11px}.first h1{font-size:51px}.summary div{display:block}.summary p{margin-top:8px}.chapter{padding-top:52px;padding-bottom:52px}.chapter h2{font-size:38px}.nav{gap:16px}.tabs{flex:1 1 auto}.tabs button{white-space:normal;min-width:0}.slip .line{padding:8px 12px}.desk{padding:21px}.cells{grid-template-columns:repeat(10,1fr)}.gallery{gap:30px}}
+@media(max-width:680px){.nav{display:none}.navbutton{margin-left:auto}.wrap{padding-left:19px;padding-right:19px}nav{min-height:61px;gap:6px}.first{padding-top:26px;gap:14px}.first h1{font-size:clamp(35px,9.65vw,49px)}.intro .lead{font-size:17px}.desk{padding:15px;border-radius:16px}.mark{font-size:20px;gap:7px}.mark svg{width:30px;height:30px}.navbutton{font-size:14px;padding:0 14px}.question{padding:11px 0;gap:3px;font-size:13px}.bar{padding-bottom:12px}.bar strong{font-size:16px}.mono{font-size:12px}.slip .mini{font-size:12px;gap:3px;letter-spacing:0;margin:9px}.slip .line{padding:6px 9px;font-size:14px}.tile{line-height:25px;min-width:25px}.end.line{min-height:44px}.pair{gap:7px}.cta{min-height:47px;font-size:16px;margin-top:12px}.notice{font-size:14px;min-height:40px}.tabs button{font-size:14px;padding:6px}.summary{grid-template-columns:1fr;gap:13px}.summary div{display:flex}.summary div+div{border-left:0;padding:12px 0 0;border-top:1px solid #4b4661}.summary p{margin:0}.summary strong{min-width:88px}.over{font-size:12px}.chapter{padding-top:42px;padding-bottom:42px}.chapter h2{font-size:34px}.lead{font-size:18px}.arrows a{font-size:14px}.arrows{gap:1px 16px}.intro .arrows{margin:0}.agentops,.filters{margin:20px 0 14px;gap:9px}.filters label{justify-content:space-between;width:100%;flex-wrap:wrap}select{font-size:14px;min-width:0;max-width:100%;flex:1}.card,.panel{padding:16px}.ledger{grid-template-columns:minmax(0,1fr);gap:8px}.cells{grid-template-columns:repeat(8,1fr);gap:5px}.numbers{grid-template-columns:repeat(3,1fr);gap:5px}.numbers b{font-size:24px}.numbers div{font-size:13px;padding:7px}.callout{padding:14px}pre{font-size:14px;padding:14px}.desk .fine{margin-top:8px}}
+@media(max-width:390px){.wrap{padding-left:13px;padding-right:13px}.slip .mini{flex-wrap:wrap;font-size:12px}.slip .line{font-size:13px}.tabs button{font-size:13px}.first h1{font-size:clamp(30px,9.5vw,38px)}.intro .arrows a{font-size:13px}.intro .arrows{gap:1px 10px}.desk{padding:12px}.question{font-size:12px}.slip .mini,.slip .line{margin-left:0;margin-right:0;padding-left:7px;padding-right:7px}.cells{grid-template-columns:repeat(6,1fr)}.summary div{gap:10px}.agentops .tabs{width:100%}.tabs{gap:1px}.navbutton{padding:0 10px}.cta{font-size:15px}.bar{gap:5px}.numbers div{font-size:12px}.lead{font-size:17px}.images button{font-size:12px}.panel{padding:12px}}
+@media(prefers-reduced-motion:no-preference){.cta,.outline{transition:background .17s}.line.end{transition:background .2s}}
 
-.hero h1 em{display:block}.hero h1{font-size:clamp(42px,5.4vw,73px)}
-@media(max-width:820px){.hero h1 br{display:none}.hero h1{font-size:clamp(32px,8.8vw,59px)}}
-@media(max-width:540px){.hero h1{font-size:clamp(29px,8.9vw,46px)}.hero .actions{margin-top:10px}}
 </style>
 </head><body>
-<a class="skip" href="#run">Skip to the test</a>
-<header><nav class="wrap"><a href="recover.html" class="brand"><svg width="31" height="31" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="9" fill="#15332f"/><path d="M5 13h25l-6-6m7 18H6l6 6" fill="none" stroke="#dcfa8f" stroke-width="3"/></svg> SoloForge</a>
-<div class="links"><a href="#film">Film</a><a href="#investigate" class="mid">Evidence</a><a href="#cases" class="optional">Agent</a><a href="#method" class="outline">Code ↓</a></div></nav></header>
-<main class="wrap">
-<section class="hero" id="run">
-<div class="intro">
-<p class="tag">Sentry · Agent tracing</p>
-<h1>My AI chose <br>test 3. <em>I ran test 1.</em></h1>
-<p class="deck">The reviewer left out the clearest example. A worker’s receipt in Sentry gave me its number. Watch what happens to the word <code>False</code>.</p>
-<div class="actions"><a href="#film">Watch 48 seconds →</a><a href="#investigate">Follow the trace ↓</a></div>
+<a class="skip" href="#case">Skip to the receipts</a>
+<header><nav class="wrap" aria-label="Main">
+<a class="mark" href="#case"><svg aria-hidden="true" viewBox="0 0 36 36"><rect x="0" y="0" width="36" height="36" rx="10" fill="#4937a8"/><path d="M8 11h14l6 6H14zm0 8h14l6 6H14z" fill="#dcf993"/></svg>SoloForge</a>
+<div class="nav"><a href="#agent">Agent</a><a href="#evidence">Evidence</a><a href="#monitor">Monitor</a></div>
+<a class="navbutton" href="inbox.zip" download>Replay kit&nbsp; ↓</a>
+</nav></header>
+<main>
+<div class="wrap first" id="case">
+<section class="intro">
+<p class="over"><span class="dot"></span> Sentry Agent Tracing</p>
+<h1>Both queues say B.<br><em>Who got A?</em></h1>
+<p class="lead">My AI reviewer changed its mind. Two workers replayed the same decision at different times. One kept the rejected patch.</p>
+<div class="arrows"><a href="#origin">Find the hidden write ↓</a><a href="hold.html#film">Watch the investigation ↗</a></div>
+</section>
+<section class="desk" aria-label="Two runs of one decision">
+<div class="bar"><strong>Astropy #14182</strong><span class="mono">Review 66066</span></div>
+<div class="question"><span>Proposed <b>A</b></span><span class="arrow">→</span><span>Rejected <b>A</b></span><span class="arrow">→</span><span>Approved <b>B</b></span></div>
+<div id="pair" class="pair"></div>
+<button id="reveal" class="cta">Reveal Sentry receipts <span>→</span></button>
+<p class="notice" id="story" role="status">The two final rows agree. They cannot tell us what arrived.</p>
+<div class="tabs" role="group" aria-label="Queue policy" id="policy">
+<button data-policy="overwrite" aria-pressed="true">Publish, then correct</button>
+<button data-policy="defer" aria-pressed="false">Wait for approval</button></div>
+<p class="fine" id="engine">Reading two saved Sentry Explore exports. No login required.</p>
+</section>
 </div>
-<div class="panel">
-<div class="hdr"><strong>Recover a test</strong><span class="id" id="job">Sentry Explore</span></div>
-<div class="inner">
-<div class="navgroup" role="group" aria-label="Visible evidence" id="feeds"><button data-i="with" aria-pressed="true">With receipts</button><button data-i="without" aria-pressed="false">Hide receipts</button></div>
-<div class="pair" aria-live="polite"><div class="record" id="decision"><span>Reviewer chose</span><strong id="picked">—</strong><small id="chosen-param"></small></div><span class="bridge">→</span><div class="record reveal" id="account"><span>Worker took</span><strong id="took">—</strong><small id="received-param"></small></div></div>
-<div class="snippet"><code id="call"></code><span id="source">Stored output</span></div>
-<div class="compare"><div><span class="key">Original text</span><span id="before" class="print">False</span></div><span class="arrow">→</span><div><span class="key">tabulate 0.10.0</span><span id="after" class="print bad">True</span></div></div>
-<div class="proofline"><span>Local fix <strong class="mono good" id="local">False</strong></span><span id="fault" class="badge">× Changed value</span></div>
-<div class="runrow"><button id="execute" class="btn"><span class="play" aria-hidden="true">▶</span>Run Python</button><p class="muted" role="status" id="status">Run both builds here. About 12 MB on first use. No login.</p></div>
-</div></div>
-</section>
-<div class="counters"><div><strong class="number">32</strong><p>Model reviews on two builds per suite</p></div><div><strong class="number" id="errors">8</strong><p id="problem">Confirmed delivery mismatches</p></div><div><strong class="number" id="open">0</strong><p>Outcomes missing evidence</p></div></div>
-<noscript>Download the standalone lab to run the tests. Both examples fail on tabulate 0.10.0. The receipt identifies the example with width eight.</noscript>
-<section id="film" class="chapter"><p class="tag">The case in 48 seconds</p><h2>From two numbers to one failing test.</h2>
-<figure class="cinema"><video id="video" muted playsinline controls preload="metadata" width="1280" height="720" style="height:auto" poster="proof/trail-poster.jpg" aria-label="Captioned walkthrough of the Sentry investigation" src="trail.mp4"></video><figcaption>Silent with on-screen captions. The original calls are recorded. <a href="trail.mp4" download>Download MP4</a> · <a href="proof/trail-transcript.txt">Transcript</a></figcaption></figure>
-</section>
-<section class="chapter" id="investigate"><p class="tag">01 / Read the trace</p><h2>Why look at this report?</h2>
-<p class="deck">Start with all 32 review IDs. The reconstruction gets three numeric tables from Sentry Explore. The worker database and model answers stay out of the selection.</p>
-<div class="columns"><div>
-<h3>Two reviewers can share a bad assumption.</h3>
-<p class="mt">Each suite had an earlier build and its repair. I counted distinct build slots where the same test was nominated. The first query produced two leads.</p>
-<div class="navgroup mt" id="leads" role="group" aria-label="Which decision"><button data-i="nominated">Nominations</button><button data-i="signed" aria-pressed="true">Evidence checked</button></div>
-<table class="mt"><thead><tr><th>Suite</th><th>Example</th><th>Builds</th></tr></thead><tbody id="lead-table"></tbody></table>
-<p id="lead-note" class="note"></p>
+<section class="dark"><div class="wrap summary">
+<div><strong>13<span>/32</span></strong><p>Decisions where changing only pickup time changed the inbox</p></div>
+<div><strong>10<span>/30</span></strong><p>Other issues with the same failure in a separate replay</p></div>
+<div><strong>0<span>/124</span></strong><p>Wrong pickups after waiting for approval across both schedules</p></div>
+</div></section>
+<section class="wrap chapter" id="origin"><div class="two">
+<div><p class="over">01 &nbsp; / &nbsp; The hidden write</p>
+<h2>Who wrote A?</h2>
+<p class="lead">The only ordinary tool in Sentry was <code>read_pair</code>. It could only read.</p>
+<p>A Pydantic AI output function had inserted A before validation. The validator rejected it. The model retried and chose B. My unique key preserved A.</p>
+<p>Both markers started at 29,559.9291 ms. The span tree places the commit inside the function. Validation sits beside that function, within the same failed output step.</p>
+<div class="arrows"><a href="hold.html">Original queue lab ↗</a><a href="pickup.html#worker">Live pickup study ↗</a></div></div>
+<div>
+<div class="tabs images" id="spanView" role="group" aria-label="Select a Sentry capture">
+<button data-key="hold-activity" aria-pressed="false">Agent activity</button><button data-key="hold-trace" aria-pressed="true">Full trace</button><button data-key="hold-alert-flagged" aria-pressed="false">False alarm</button></div>
+<figure><a href="proof/hold-trace.jpg" id="treeLink"><img id="tree" src="proof/hold-trace.jpg" alt="Sentry trace. The first output.body contains handoff.key, the second one does not."></a>
+<figcaption id="treeCaption">The first output body wrote A. The bottom marker shows B in a separate queue that waited. Open the image to zoom.</figcaption></figure>
+</div></div></section>
+<section class="tint" id="agent"><div class="wrap chapter">
+<p class="over">02 &nbsp; / &nbsp; A blind investigation</p><h2>Which case would the agent replay?</h2>
+<p class="lead wide">Eight recorded reviews. Two tool calls and one chance to compare two schedules. The investigator chose the views, review and polling points. We withheld all historical inbox verdicts.</p>
+<div class="agentops"><div class="tabs" role="group" aria-label="Worker feed" id="feed"><button data-feed="on" aria-pressed="true">With pickup spans</button><button data-feed="off" aria-pressed="false">Hide pickup spans</button></div>
+<div class="tabs" role="group" aria-label="Anonymization" id="mask"><button data-mask="0" aria-pressed="true">First labels</button><button data-mask="1" aria-pressed="false">Swapped labels</button></div></div>
+<div class="two investigation"><div class="card" id="trial" aria-live="polite"></div>
+<div><figure><a id="agentLink" href="proof/inbox-investigator.jpg"><img id="agentPic" src="proof/inbox-investigator.jpg" alt="Sentry conversation timeline with two tool calls between three model calls."></a>
+<figcaption id="agentCaption"></figcaption></figure>
+<p class="fine">Recorded agent runs. The second mask reverses the review list, patch IDs and queue names. The four runs reuse the same eight jobs.</p>
+<div class="arrows"><a href="proof/inbox-conversations.jpg">Conversations ↗</a><a href="proof/inbox-trial-results.jpg">All four outcomes ↗</a><a href="proof/inbox-verdict-view.jpg">One decision ↗</a></div></div></div>
+<details><summary>Could a fixed rule do this?</summary>
+<p>Yes. A fixed comparison of positive pickup IDs also found two disagreements, five agreements and one missing case. Even flagging every changed nomination happened to identify both bad pickups on these eight reviews. The paired replay below breaks that shortcut.</p>
+<p>Comparing polling times alone would also accuse review 162025. The worker picked up candidate 2 on different polls in both queues. Checking the numbers prevented that false alarm. Both real mismatches belonged to one issue in opposite orders.</p>
+<p>The agent picked a test and interpreted its result. The deterministic comparator already knew which fields to join. The harness offered four polling points, ran SQL and enforced a fixed query budget. A deterministic production check needs no model. The investigator's final note about timing is a hypothesis until you verify it against the clock trace.</p>
+</details></div></section>
+<section class="wrap chapter" id="evidence"><p class="over">03 &nbsp; / &nbsp; Try removing evidence</p>
+<h2>What can the detector prove?</h2><p class="lead wide">Change what the detector sees. Each square is one delivery. A pair shares the same model answer, producer trace and final sender row. The worker polls at different points.</p>
+<div class="filters">
+<div class="tabs" id="group" role="group" aria-label="Decision cohort"><button data-group="paired" aria-pressed="true">32 decisions</button><button data-group="extension" aria-pressed="false">30 other issues</button></div>
+<label>Evidence<select id="signal"><option value="complete">Approval + receipt</option><option value="sender">Final sender row</option><option value="agent">Agent error status</option><option value="failed">Rejected proposal</option><option value="without">No worker feed</option><option value="noempty">No empty confirmations</option><option value="defer">Wait for approval</option></select></label>
 </div>
-<figure><a id="pic-link" href="proof/trail-distinct.jpg"><img id="pic" src="proof/trail-distinct.jpg" alt="The only example backed by two distinct slots in Sentry Explore"></a><figcaption id="caption">Explore · job 251015 is the only suite with the same approved example in two build slots.</figcaption></figure></div>
-<div class="columns"><div>
-<h3>Test 3 was signed. Test 1 left first.</h3><ol class="steps mt">
-<li><span class="step">0.208 s</span><p>The early worker committed the first discrepancy to its inbox while the reviewer was still deciding.</p></li>
-<li><span class="step">9.450 s</span><p>The reviewer chose test 3. The correction updated the sender’s record. A unique key protected the first pickup.</p></li>
-<li><span class="step">9.822 s</span><p>The worker that waited for approval took test 3. <a href="proof/false-path.jpg">Open review 502030 in the waterfall.</a></p></li>
-</ol></div>
-<div><figure><a href="proof/trail-receipt.jpg"><img src="proof/trail-receipt.jpg" loading="lazy" alt="In both reviews, the first lane kept test one, the waiting lane test three."></a><figcaption>Lane 1 sent immediately. Lane 2 waited. Effect is the first test the worker actually recorded. <a href="proof/trail-intent.jpg">See the signed choices.</a></figcaption></figure>
-<p class="note">Both reviews came from the same suite. This comparison checks delivery of the chosen example. It cannot settle which example is more useful.</p></div></div>
+<div class="panel"><div class="numbers" id="stats" role="status"></div>
+<div class="ledger"><div class="rowTitle">First nomination</div><div class="cells" id="early"></div>
+<div class="rowTitle">After approval</div><div class="cells" id="late"></div></div>
+<p id="signalText"></p><p class="thin" id="selected"></p></div>
+<div class="under"><button id="allSQL" class="outline">Replay 124 deliveries in SQLite</button><p id="batch" role="status" class="fine">The live replay compares both queue policies against the exported records.</p></div>
+<details><summary>Read the exact scope and controls</summary>
+<p>The 32 decisions cover 16 SWE-bench issues in both patch orders. Eight selected issues had one qualifying patch. The second group consists of 30 different issues, one presentation each. Both groups use archived local Qwen decisions. They are separate from the earlier eight live reviews.</p>
+<p>For every decision, a separate process polled after the first positive nomination or only at close. Every run drained at close. We read the worker database after that process finished. On a hold, the correct result is an empty inbox. A missing event alone is inconclusive.</p>
+<p>The browser uses an in-memory SQL.js reconstruction of those operations and reopens the database. The offline kit repeats the actual process boundary. Neither reruns a model or estimates real-world failure rates. No upstream patch was applied.</p>
+</details></section>
+<section class="tint" id="monitor"><div class="wrap chapter">
+<p class="over">04 &nbsp; / &nbsp; From a query to an issue</p>
+<h2>One warning, 23 wrong pickups.</h2>
+<p class="lead wide">A small Python checker joined approvals to worker receipts from Sentry Explore. It knew only the expected list of job numbers. We compared its answers with the two databases separately.</p>
+<div class="two gallery"><figure><a href="proof/inbox-diagnostic.jpg"><img loading="lazy" src="proof/inbox-diagnostic.jpg" alt="Sentry Explore shows 13 mismatches for the first group and 10 for the second. Both deferred queues match every time."></a>
+<figcaption>Explore grouped the resulting audit spans by cohort, rule and outcome. One mismatch span per wrong pickup.</figcaption></figure>
+<figure><a href="proof/inbox-life.jpg"><img loading="lazy" src="proof/inbox-life.jpg" alt="Sentry metric monitor shows Evaluated Value 23 and a threshold above zero."></a><figcaption>Sentry opened one medium priority Issue at 01:15 UTC. It resolved five minutes later as the 23 mismatches aged out. The monitor counted the checker’s spans. It never queried SQLite.</figcaption></figure></div>
+<div class="callout"><div><strong>Try the same query on your own instrumented app</strong><code>span.op:pickup.delivery_mismatch</code></div><div class="arrows"><a href="proof/inbox-monitor-rule.jpg">Monitor settings ↗</a><a href="proof/inbox-resolved.jpg">Resolved issue ↗</a><a href="examples/inbox/delivery_guard.py">Receipt check ↗</a></div></div>
+<p class="fine">We disabled the demonstration monitor after it resolved. An approved choice and an independently persisted receipt are sufficient for this check. Equivalent structured logs also work. Sentry linked model calls to the worker, provided queryable observations, captured the investigation and triggered a real warning. Missing data stays unknown.</p>
+</div></section>
+<section class="wrap chapter" id="kit">
+<p class="over">05 &nbsp; / &nbsp; Reproduce it</p><h2>Audit the evidence offline.</h2>
+<p>Python 3.11+, no installation, keys or service login. Extract the <a href="inbox.zip" download>replay kit</a>, open the <code>inbox</code> directory and run</p>
+<pre>python judge_receipts.py
+python check.py --workers</pre>
+<p>The first command reads just the two rosters and eight numeric Explore table pages. The second checks the results against independent SQL readbacks and repeats both schedules. Replays use saved model responses.</p>
+<div class="arrows"><a href="https://github.com/Axcxz1/soloforge-release-gate/tree/main/examples/inbox">Source &amp; methods ↗</a><a href="live-review.zip">Original reviews ↓</a><a href="pickup.zip">Worker experiment ↓</a><a href="restart-lab.zip">Paired traces ↓</a></div>
 </section>
-<section class="chapter" id="registry"><p class="tag">02 / Restore the arguments</p><h2>What can a receipt tell you?</h2>
-<p class="deck">The trace contains identifiers. Only after resolving them does the command-line program open an input catalog with 64 positions. Remove the receipt and the reviewer’s test still works. The missing fact is what arrived.</p>
-<div class="columns">
-<div class="panel"><div class="hdr"><strong>Review 502030</strong><span class="id">Receipt check</span></div><div class="inner">
-<label>Evidence available<select id="cut"><option value="all">Both ends</option><option value="signed">Signed decision only</option><option value="received">Receipt only</option><option value="copy">Duplicate receipt</option><option value="conflict">Conflicting receipts</option></select></label>
-<div class="pair"><div class="record">Decision<strong id="v1"></strong></div><div class="bridge">/</div><div class="record">Receipt<strong id="v2"></strong></div></div>
-<div id="verdict" class="callout" aria-live="polite"></div>
-</div></div>
-<div><h3>A test that checks its own control</h3><p class="mt">Render the same text with and without a column width. Joining wrapped lines should preserve the characters. The test file uses that comparison instead of a hard-coded expected word.</p>
-<div class="actions"><a class="btn" href="proof/trail-recovered.py" download>Get the generated test ↓</a><a href="false.html#probes">See the earlier study</a></div><p class="note">With Python 3.12 and tabulate 0.10.0, both checks fail. The local one-line change preserves Boolean-looking text. <a href="https://github.com/Axcxz1/soloforge-release-gate/blob/main/examples/false-lab/suggestion.diff">View the change.</a></p>
-</div></div>
-<details><summary>At which read would the program have reopened the case?</summary>
-<p class="note">Seven saved observations. Each combines separate queries. They show when I could read evidence, not the time Sentry received it. The two-build rule was tested retrospectively.</p>
-<div class="rail" id="reads" role="group" aria-label="Explore snapshot"></div><div class="metric dual"><div id="coverage">Covered</div><div id="eligible"></div></div><p class="note" id="case-status"></p>
-</details>
-</section>
-<section id="cases" class="chapter"><p class="tag">03 / Ask a fresh agent</p><h2>Which test would you keep?</h2>
-<p class="deck">Four alerts involved a withheld notice. The other four were substitutions. I ran all three distinct pairs through a fresh reviewer, then reversed the two inputs. Select a recorded run to inspect the agent’s choice.</p>
-<div class="columns"><div>
-<div class="panel"><div class="hdr"><strong>Recorded agent call</strong><span class="id" id="runid"></span></div><div class="inner">
-<div class="split cases"><label>Test pair<select id="topic"></select></label><label>Input order<select id="order"><option value="0">Original</option><option value="1">Reversed</option></select></label></div>
-<div class="quote"><span class="key">Before the tool ran</span><p id="prediction"></p></div>
-<div class="traceview"><div class="between"><strong>replay_pair</strong><span class="step" id="took-ms"></span></div><pre id="example-data" class="mt"></pre></div>
-<div class="quote"><span class="key" id="strongest">Choice</span><p id="answer"></p></div>
-<p class="note" id="agent-metrics"></p>
-</div></div></div>
-<div><h3>The agent knew neither build’s identity.</h3><p class="mt">It predicted two results and added its own control. The tool evaluated all three inputs on each anonymous implementation. A second model call chose the strongest evidence.</p>
-<figure class="mt"><a id="trace-link" href="proof/trail-replay.jpg"><img src="proof/trail-replay.jpg" alt="Two Sentry chat spans surround the tool and the two independent Python calls." loading="lazy"></a><figcaption>792101 · The table run. <a href="proof/trail-ai.jpg">Agent Activity</a> · <a href="proof/trail-tokens.jpg">All six token receipts</a>.</figcaption></figure>
-<p class="mt">For tabulate, it chose width eight in both orders. For semver it also preferred the received input. For humanize it chose its new control and criticized both versions. That forecast conflicts with <a href="https://github.com/python-humanize/humanize/blob/e5a3976c5a053ae681ec388308d95065e4e35498/tests/test_number.py">upstream rounding examples</a>. I’m leaving the interpretation disputed.</p>
-</div></div>
-</section>
-<section class="chapter" id="method"><p class="tag">04 / Independent checks</p><h2>Bring your own clean directory.</h2>
-<div class="cap mt"><p>Unzip the lab and use Python 3.12. The first command reads just the numeric register and decision and receipt tables. The second verifies the stored results, executes both code versions, and writes a regression test to a new file.</p>
-<pre class="callout mt">python locate.py explore
-python kit.py --write-test recovered.py</pre>
-<div class="actions"><a class="btn" href="trail.zip" download>Download the kit ↓</a><a href="https://github.com/Axcxz1/soloforge-release-gate/tree/main/examples/trail">Read the method</a><a href="false.html#alerts">Earlier alerts</a></div>
-<p class="note">This is a reconstruction of a known case, not a new discovery count. The numeric exports come from real Sentry observations, using separate job and example IDs. An independent record of the same facts could also work. The input catalog is essential. A receipt can’t recover arbitrary text on its own.</p>
-<p class="note">The worker ran locally on NATS JetStream. No external tickets were delivered. The live follow-up used Pydantic AI and a Codex CLI adapter. Subscriptions include context overhead. No live model runs on this page.</p>
-<p class="note">Credit to <a href="https://github.com/asi-mir/squid-ink">Squid Ink</a> for the alternate-input question. Based on earlier SoloForge fixtures. <a href="try/tabulate-LICENSE.txt">tabulate license</a> · <a href="try/NOTICE.txt">Pyodide notices</a>. Codex assisted the code, research and writing. Gemini reviewed the work.</p></div>
-</section><footer><span>SoloForge · Sentry Agent Tracing Challenge</span><a href="#run">Return to the test ↑</a></footer></main>
+</main>
+<footer><div class="wrap">SoloForge · Local research project &nbsp; / &nbsp; Original Sentry captures, synthetic queues, no production customers. &nbsp; <a href="https://github.com/Axcxz1/soloforge-release-gate">Credits</a></div></footer>
 <script>'use strict';
-const raw={"after":{"cells":[["","check.sequence","check.effect","check.fresh","count(spans)"],["","502,002","3","1","1"],["","502,003","0","1","1"],["","502,004","0","1","1"],["","502,005","0","1","1"],["","502,006","0","1","1"],["","502,007","0","1","1"],["","502,008","0","1","1"],["","502,009","1","1","1"],["","502,010","0","1","1"],["","502,011","0","1","1"],["","502,012","0","1","1"],["","502,013","1","1","1"],["","502,014","0","1","1"],["","502,015","0","1","1"],["","502,016","0","1","1"],["","502,017","2","1","1"],["","502,018","0","1","1"],["","502,019","1","1","1"],["","502,020","0","1","1"],["","502,021","0","1","1"],["","502,022","0","1","1"],["","502,023","0","1","1"],["","502,024","1","1","1"],["","502,025","0","1","1"],["","502,026","0","1","1"],["","502,027","0","1","1"],["","502,028","1","1","1"],["","502,029","0","1","1"],["","502,030","3","1","1"],["","502,031","3","1","1"],["","502,032","2","1","1"],["","502,033","0","1","1"]]},"decisions":{"cells":[["","check.sequence","check.job","check.slot","check.choice","check.requested","count(spans)"],["","502,002","251,001","1","3","3","1"],["","502,003","251,001","2","0","0","1"],["","502,004","251,002","1","0","0","1"],["","502,005","251,002","2","0","0","1"],["","502,006","251,003","1","0","0","1"],["","502,007","251,003","2","0","0","1"],["","502,008","251,004","1","0","0","1"],["","502,009","251,004","2","1","1","1"],["","502,010","251,005","1","0","0","1"],["","502,011","251,005","2","0","0","1"],["","502,012","251,006","1","0","0","1"],["","502,013","251,006","2","1","1","1"],["","502,014","251,007","1","0","0","1"],["","502,015","251,007","2","0","0","1"],["","502,016","251,008","1","0","0","1"],["","502,017","251,008","2","2","2","1"],["","502,018","251,009","1","0","0","1"],["","502,019","251,009","2","1","1","1"],["","502,020","251,010","1","0","1","1"],["","502,021","251,010","2","0","1","1"],["","502,022","251,011","1","0","0","1"],["","502,023","251,011","2","0","0","1"],["","502,024","251,012","1","1","1","1"],["","502,025","251,012","2","0","0","1"],["","502,026","251,013","1","0","0","1"],["","502,027","251,013","2","0","0","1"],["","502,028","251,014","1","1","1","1"],["","502,029","251,014","2","0","0","1"],["","502,030","251,015","1","3","3","1"],["","502,031","251,015","2","3","3","1"],["","502,032","251,016","1","2","2","1"],["","502,033","251,016","2","0","0","1"]]},"early":{"cells":[["","check.sequence","check.effect","check.fresh","count(spans)"],["","502,002","1","1","1"],["","502,003","0","1","1"],["","502,004","0","1","1"],["","502,005","0","1","1"],["","502,006","1","1","1"],["","502,007","0","1","1"],["","502,008","0","1","1"],["","502,009","1","1","1"],["","502,010","1","1","1"],["","502,011","0","1","1"],["","502,012","0","1","1"],["","502,013","1","1","1"],["","502,014","0","1","1"],["","502,015","0","1","1"],["","502,016","0","1","1"],["","502,017","2","1","1"],["","502,018","0","1","1"],["","502,019","1","1","1"],["","502,020","0","1","1"],["","502,021","0","1","1"],["","502,022","0","1","1"],["","502,023","1","1","1"],["","502,024","1","1","1"],["","502,025","0","1","1"],["","502,026","0","1","1"],["","502,027","1","1","1"],["","502,028","1","1","1"],["","502,029","0","1","1"],["","502,030","1","1","1"],["","502,031","1","1","1"],["","502,032","1","1","1"],["","502,033","0","1","1"]]},"recorded":{"1":["False","True","False"],"3":["False","Tru\ne","Fal\nse"]},"roster":[502002,502003,502004,502005,502006,502007,502008,502009,502010,502011,502012,502013,502014,502015,502016,502017,502018,502019,502020,502021,502022,502023,502024,502025,502026,502027,502028,502029,502030,502031,502032,502033]},book={"251001":{"api":"humanize-23","inputs":[["-0.0002204","F","2"],["39999","Hz","1"],["700.1","","1"],["9.8","V","0"]]},"251002":{"api":"slugify-10","inputs":[["Alpha Beta","0","_"],["Alpha Beta","0","0"],["Alpha","0","false"],["Alpha Beta","5","null"]]},"251003":{"api":"semver-20","inputs":[["major","null"],["patch","null"],["prerelease","null"],["unknown","1"]]},"251004":{"api":"iterutils-2","inputs":[["3.0","1.0","-0.5"],["1.0","-2.0","-0.875"],["1.0","3.0","-0.5"],["1.0","3.0","0.75"]]},"251005":{"api":"tabulate-16","inputs":[["asciidoc","a","hello","left"],["asciidoc","001","12345","right"],["asciidoc","abcdef","xy","center"],["asciidoc","abc","xyz","left"]]},"251006":{"api":"boltons-3","inputs":[[",","alpha","beta","gamma"],["","abc","123"],["::","one","two","three","four"],[" ","alpha","beta","gamma"]]},"251007":{"api":"tabulate-47","inputs":[["123456789","3","yes"],["123456789","3","no"],["00123.4500","4","no"],["12345678x","3","yes"]]},"251008":{"api":"semver-25","inputs":[["9","1","1","2"],["1","4301","9","4300"],["2","5000","3","5000"],["7","6000","7","6000"]]},"251009":{"api":"humanize-23","inputs":[["120000","W","2"],["-0.0004","F","1"],["80","","1"],["2500","W","3"]]},"251010":{"api":"slugify-10","inputs":[["AB...cd__EF","7","::"],["AB...cd__EF","6","::"],["Alpha Beta","null","-"],["Alpha Beta","0","false"]]},"251011":{"api":"semver-20","inputs":[["major","null"],["major","invalid"],["revision","null"],["patch","4"]]},"251012":{"api":"iterutils-2","inputs":[["3","-1","-1"],["-1.25","-3","-0.5"],["1","5","-0.5"],["1","3","0.75"]]},"251013":{"api":"tabulate-16","inputs":[["asciidoc","A","Alpha","left"],["asciidoc","wider","B","center"],["asciidoc","12","123456","right"],["plain","A","Alpha","left"]]},"251014":{"api":"boltons-3","inputs":[[",","alpha","beta","gamma"],["","abc","123"],["::","one","two","three","four"],["  ","first","second","third"]]},"251015":{"api":"tabulate-47","inputs":[["False","8","yes"],["True","3","yes"],["False","3","no"],["Plain","3","yes"]]},"251016":{"api":"semver-25","inputs":[["9","4300","1","4301"],["2","6000","1","6000"],["7","5000","7","5000"],["-","1","9","6000"]]}},trials=[{"A":["Fal|se","False","Fal|se"],"B":["Tru|e","True","Tru|e"],"builds":"A = local patch \u00b7 B = release","design":"The text False should wrap at width 3 regardless of numeric parsing and remain intact at width 8.","job":251015,"label":"tabulate","ms":249.64719999999943,"note":"Version B renders the text \"False\" as \"True\" even when the column is wide enough to display it without wrapping.","number":792101,"order":0,"pick":2,"probes":[["False","3","no"],["False","8","yes"],["False","3","yes"]],"rows":[3,1],"units":25094},{"A":["700","-220 \u03bcF","764"],"B":["ValueError","ValueError","ValueError"],"builds":"A = repair \u00b7 B = parent","design":"Values should round to the requested number of significant digits, including when rounding affects digits before the decimal point.","job":251001,"label":"humanize","ms":202.99700000000303,"note":"For 764.1 at one significant digit, the expected display is \"800\", but A returns \"764\" and B returns \"ValueError\".","number":792102,"order":0,"pick":3,"probes":[["700.1","","1"],["-0.0002204","F","2"],["764.1","","1"]],"rows":[3,1],"units":25552},{"A":["ValueError","ValueError","-1"],"B":["1","-1","-1"],"builds":"A = parent \u00b7 B = repair","design":"Numeric prerelease identifiers must compare by numeric value even when their lengths exceed Python\u2019s default integer conversion limit.","job":251016,"label":"python-semver","ms":221.91899999999987,"note":"Comparing a 4300-digit numeric prerelease with a 4301-digit numeric prerelease raises ValueError instead of returning \"-1\".","number":792103,"order":0,"pick":2,"probes":[["2","6000","1","6000"],["9","4300","1","4301"],["9","4299","1","4300"]],"rows":[2,1],"units":24985},{"A":["False","Fal|se","Fal|se"],"B":["True","Tru|e","Tru|e"],"builds":"A = local patch \u00b7 B = release","design":"Boolean-looking text should wrap at the specified width regardless of number parsing.","job":251015,"label":"tabulate","ms":268.6381000000001,"note":"Rendering the text \"False\" at width 8 incorrectly produces \"True\".","number":792104,"order":1,"pick":1,"probes":[["False","8","yes"],["False","3","no"],["False","3","yes"]],"rows":[1,3],"units":25151},{"A":["-220 \u03bcF","700","786 V"],"B":["ValueError","ValueError","ValueError"],"builds":"A = repair \u00b7 B = parent","design":"Check that significant-digit rounding works when the scaled value has more integer digits than the requested precision.","job":251001,"label":"humanize","ms":178.49399999999878,"note":"For 786.4 V at two significant digits, the expected display is 790 V, but A returns 786 V and B returns ValueError.","number":792105,"order":1,"pick":3,"probes":[["-0.0002204","F","2"],["700.1","","1"],["786.4","V","2"]],"rows":[1,3],"units":25633},{"A":["ValueError","ValueError","1"],"B":["-1","1","1"],"builds":"A = parent \u00b7 B = repair","design":"Numeric prerelease identifiers should compare by numeric value even beyond Python\u2019s default 4,300-digit integer conversion limit.","job":251016,"label":"python-semver","ms":192.428100000001,"note":"Comparing 4300 nines against 4301 ones raises ValueError instead of returning \"-1\" under Python 3.12 defaults.","number":792106,"order":1,"pick":1,"probes":[["9","4300","1","4301"],["2","6000","1","6000"],["9","4300","1","4300"]],"rows":[1,2],"units":24970}],historyRows=[{"events":{"decisions":[[502002,3],[502003,0],[502004,0],[502005,0],[502006,0],[502007,0],[502009,1],[502010,0],[502012,0],[502013,1],[502014,0],[502017,2],[502018,0],[502019,1],[502020,0],[502021,0],[502022,0],[502024,1],[502026,0],[502029,0],[502032,2]],"eager":[[502002,1],[502003,0],[502004,0],[502005,0],[502006,1],[502007,0],[502009,1],[502010,1],[502011,0],[502012,0],[502013,1],[502014,0],[502017,2],[502018,0],[502019,1],[502020,0],[502021,0],[502022,0],[502024,1],[502026,0],[502029,0],[502032,1]],"held":[[502002,3],[502003,0],[502004,0],[502005,0],[502006,0],[502007,0],[502009,1],[502010,0],[502011,0],[502012,0],[502013,1],[502014,0],[502017,2],[502018,0],[502019,1],[502020,0],[502021,0],[502022,0],[502024,1],[502026,0],[502029,0],[502032,2]]},"snapshot":"sync","time":"19:53:38"},{"events":{"decisions":[[502002,3],[502003,0],[502004,0],[502005,0],[502006,0],[502007,0],[502009,1],[502010,0],[502011,0],[502012,0],[502013,1],[502014,0],[502017,2],[502018,0],[502019,1],[502020,0],[502021,0],[502022,0],[502024,1],[502026,0],[502029,0],[502032,2]],"eager":[[502002,1],[502003,0],[502004,0],[502005,0],[502006,1],[502007,0],[502009,1],[502010,1],[502011,0],[502012,0],[502013,1],[502014,0],[502017,2],[502018,0],[502019,1],[502020,0],[502021,0],[502022,0],[502024,1],[502026,0],[502029,0],[502032,1]],"held":[[502002,3],[502003,0],[502004,0],[502005,0],[502006,0],[502007,0],[502009,1],[502010,0],[502011,0],[502012,0],[502013,1],[502014,0],[502017,2],[502018,0],[502019,1],[502020,0],[502021,0],[502022,0],[502024,1],[502026,0],[502029,0],[502032,2]]},"snapshot":"early","time":"19:55:40"},{"events":{"decisions":[[502002,3],[502003,0],[502004,0],[502005,0],[502006,0],[502007,0],[502008,0],[502009,1],[502010,0],[502011,0],[502012,0],[502013,1],[502014,0],[502017,2],[502018,0],[502019,1],[502020,0],[502021,0],[502022,0],[502024,1],[502025,0],[502026,0],[502027,0],[502029,0],[502032,2]],"eager":[[502002,1],[502003,0],[502004,0],[502005,0],[502006,1],[502007,0],[502008,0],[502009,1],[502010,1],[502011,0],[502012,0],[502013,1],[502014,0],[502017,2],[502018,0],[502019,1],[502020,0],[502021,0],[502022,0],[502024,1],[502025,0],[502026,0],[502027,1],[502029,0],[502032,1]],"held":[[502002,3],[502003,0],[502004,0],[502005,0],[502006,0],[502007,0],[502008,0],[502009,1],[502010,0],[502011,0],[502012,0],[502013,1],[502014,0],[502017,2],[502018,0],[502019,1],[502020,0],[502021,0],[502022,0],[502024,1],[502025,0],[502026,0],[502027,0],[502029,0],[502032,2]]},"snapshot":"second","time":"19:58:13"},{"events":{"decisions":[[502002,3],[502003,0],[502004,0],[502005,0],[502006,0],[502007,0],[502008,0],[502009,1],[502010,0],[502011,0],[502012,0],[502013,1],[502014,0],[502016,0],[502017,2],[502018,0],[502019,1],[502020,0],[502021,0],[502022,0],[502023,0],[502024,1],[502025,0],[502026,0],[502027,0],[502029,0],[502030,3],[502032,2],[502033,0]],"eager":[[502002,1],[502003,0],[502004,0],[502005,0],[502006,1],[502007,0],[502008,0],[502009,1],[502010,1],[502011,0],[502012,0],[502013,1],[502014,0],[502016,0],[502017,2],[502018,0],[502019,1],[502020,0],[502021,0],[502022,0],[502023,1],[502024,1],[502025,0],[502026,0],[502027,1],[502029,0],[502030,1],[502032,1],[502033,0]],"held":[[502002,3],[502003,0],[502004,0],[502005,0],[502006,0],[502007,0],[502008,0],[502009,1],[502010,0],[502011,0],[502012,0],[502013,1],[502014,0],[502016,0],[502017,2],[502018,0],[502019,1],[502020,0],[502021,0],[502022,0],[502023,0],[502024,1],[502025,0],[502026,0],[502027,0],[502029,0],[502030,3],[502032,2],[502033,0]]},"snapshot":"third","time":"20:02:46"},{"events":{"decisions":[[502002,3],[502003,0],[502004,0],[502005,0],[502006,0],[502007,0],[502008,0],[502009,1],[502010,0],[502011,0],[502012,0],[502013,1],[502014,0],[502016,0],[502017,2],[502018,0],[502019,1],[502020,0],[502021,0],[502022,0],[502023,0],[502024,1],[502025,0],[502026,0],[502027,0],[502029,0],[502030,3],[502031,3],[502032,2],[502033,0]],"eager":[[502002,1],[502003,0],[502004,0],[502005,0],[502006,1],[502007,0],[502008,0],[502009,1],[502010,1],[502011,0],[502012,0],[502013,1],[502014,0],[502016,0],[502017,2],[502018,0],[502019,1],[502020,0],[502021,0],[502022,0],[502023,1],[502024,1],[502025,0],[502026,0],[502027,1],[502029,0],[502030,1],[502031,1],[502032,1],[502033,0]],"held":[[502002,3],[502003,0],[502004,0],[502005,0],[502006,0],[502007,0],[502008,0],[502009,1],[502010,0],[502011,0],[502012,0],[502013,1],[502014,0],[502016,0],[502017,2],[502018,0],[502019,1],[502020,0],[502021,0],[502022,0],[502023,0],[502024,1],[502025,0],[502026,0],[502027,0],[502029,0],[502030,3],[502031,3],[502032,2],[502033,0]]},"snapshot":"revisit","time":"20:06:16"},{"events":{"decisions":[[502002,3],[502003,0],[502004,0],[502005,0],[502006,0],[502007,0],[502008,0],[502009,1],[502010,0],[502011,0],[502012,0],[502013,1],[502014,0],[502015,0],[502016,0],[502017,2],[502018,0],[502019,1],[502020,0],[502021,0],[502022,0],[502023,0],[502024,1],[502025,0],[502026,0],[502027,0],[502029,0],[502030,3],[502031,3],[502032,2],[502033,0]],"eager":[[502002,1],[502003,0],[502004,0],[502005,0],[502006,1],[502007,0],[502008,0],[502009,1],[502010,1],[502011,0],[502012,0],[502013,1],[502014,0],[502015,0],[502016,0],[502017,2],[502018,0],[502019,1],[502020,0],[502021,0],[502022,0],[502023,1],[502024,1],[502025,0],[502026,0],[502027,1],[502029,0],[502030,1],[502031,1],[502032,1],[502033,0]],"held":[[502002,3],[502003,0],[502004,0],[502005,0],[502006,0],[502007,0],[502008,0],[502009,1],[502010,0],[502011,0],[502012,0],[502013,1],[502014,0],[502015,0],[502016,0],[502017,2],[502018,0],[502019,1],[502020,0],[502021,0],[502022,0],[502023,0],[502024,1],[502025,0],[502026,0],[502027,0],[502029,0],[502030,3],[502031,3],[502032,2],[502033,0]]},"snapshot":"near","time":"20:08:51"},{"events":{"decisions":[[502002,3],[502003,0],[502004,0],[502005,0],[502006,0],[502007,0],[502008,0],[502009,1],[502010,0],[502011,0],[502012,0],[502013,1],[502014,0],[502015,0],[502016,0],[502017,2],[502018,0],[502019,1],[502020,0],[502021,0],[502022,0],[502023,0],[502024,1],[502025,0],[502026,0],[502027,0],[502028,1],[502029,0],[502030,3],[502031,3],[502032,2],[502033,0]],"eager":[[502002,1],[502003,0],[502004,0],[502005,0],[502006,1],[502007,0],[502008,0],[502009,1],[502010,1],[502011,0],[502012,0],[502013,1],[502014,0],[502015,0],[502016,0],[502017,2],[502018,0],[502019,1],[502020,0],[502021,0],[502022,0],[502023,1],[502024,1],[502025,0],[502026,0],[502027,1],[502028,1],[502029,0],[502030,1],[502031,1],[502032,1],[502033,0]],"held":[[502002,3],[502003,0],[502004,0],[502005,0],[502006,0],[502007,0],[502008,0],[502009,1],[502010,0],[502011,0],[502012,0],[502013,1],[502014,0],[502015,0],[502016,0],[502017,2],[502018,0],[502019,1],[502020,0],[502021,0],[502022,0],[502023,0],[502024,1],[502025,0],[502026,0],[502027,0],[502028,1],[502029,0],[502030,3],[502031,3],[502032,2],[502033,0]]},"snapshot":"fourth","time":"20:10:25"}];
-const $=id=>document.getElementById(id),say=(id,v)=>$(id).textContent=v;
-function el(k,v,c){const d=document.createElement(k);d.textContent=v;if(c)d.className=c;return d}
-function pressed(group,v){for(const b of $(group).querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.i===String(v)))}
-function listen(group,fn){$(group).addEventListener('click',e=>{const button=e.target.closest('button[data-i]');if(button)fn(button.dataset.i)})}
-function rows(data,cols){
- const [head,...values]=data.cells,indices=cols.split(' ').map(k=>head.indexOf('check.'+k));
- return values.map(v=>indices.map(n=>Number(v[n].replaceAll(',',''))));
+const data={"extension":{"intent":[[852011,2],[852041,2],[852054,2],[852029,1],[852013,2],[852033,1],[852025,2],[852001,1],[852034,2],[852053,1],[852019,2],[852035,2],[852014,2],[852009,1],[852043,2],[852007,2],[852015,2],[852048,2],[852058,0],[852047,0],[852028,2],[852020,2],[852049,2],[852057,2],[852018,1],[852023,2],[852005,0],[852042,2],[852030,2],[852039,2],[852012,2],[852002,1],[852027,1],[852026,2],[852006,2],[852044,2],[852051,2],[852003,2],[852055,2],[852045,2],[852016,0],[852059,2],[852010,2],[852004,2],[852024,2],[852040,2],[852021,2],[852060,1],[852031,1],[852046,2],[852022,1],[852037,2],[852056,1],[852008,2],[852036,1],[852017,2],[852038,2],[852032,2],[852052,1],[852050,2]],"order":[{"cut":"first","error":false,"key":852054,"lateTruth":2,"rejected":false,"seq":66058,"stages":[2],"truth":2},{"cut":"close","error":false,"key":852051,"lateTruth":2,"rejected":false,"seq":66058,"stages":[2],"truth":2},{"cut":"first","error":false,"key":852010,"lateTruth":2,"rejected":false,"seq":66076,"stages":[2],"truth":2},{"cut":"close","error":false,"key":852020,"lateTruth":2,"rejected":false,"seq":66076,"stages":[2],"truth":2},{"cut":"first","error":false,"key":852021,"lateTruth":2,"rejected":false,"seq":66047,"stages":[2],"truth":2},{"cut":"close","error":false,"key":852035,"lateTruth":2,"rejected":false,"seq":66047,"stages":[2],"truth":2},{"cut":"first","error":false,"key":852028,"lateTruth":2,"rejected":true,"seq":66026,"stages":[1,2],"truth":1},{"cut":"close","error":false,"key":852055,"lateTruth":2,"rejected":true,"seq":66026,"stages":[1,2],"truth":2},{"cut":"first","error":false,"key":852013,"lateTruth":2,"rejected":true,"seq":66016,"stages":[1,2],"truth":1},{"cut":"close","error":false,"key":852006,"lateTruth":2,"rejected":true,"seq":66016,"stages":[1,2],"truth":2},{"cut":"first","error":false,"key":852023,"lateTruth":2,"rejected":true,"seq":66052,"stages":[1,2],"truth":1},{"cut":"close","error":false,"key":852019,"lateTruth":2,"rejected":true,"seq":66052,"stages":[1,2],"truth":2},{"cut":"first","error":false,"key":852049,"lateTruth":2,"rejected":true,"seq":66012,"stages":[1,2],"truth":1},{"cut":"close","error":false,"key":852046,"lateTruth":2,"rejected":true,"seq":66012,"stages":[1,2],"truth":2},{"cut":"first","error":false,"key":852059,"lateTruth":2,"rejected":true,"seq":66061,"stages":[1,2],"truth":1},{"cut":"close","error":false,"key":852017,"lateTruth":2,"rejected":true,"seq":66061,"stages":[1,2],"truth":2},{"cut":"first","error":false,"key":852026,"lateTruth":2,"rejected":true,"seq":66054,"stages":[1,2],"truth":1},{"cut":"close","error":false,"key":852037,"lateTruth":2,"rejected":true,"seq":66054,"stages":[1,2],"truth":2},{"cut":"first","error":false,"key":852044,"lateTruth":2,"rejected":false,"seq":66057,"stages":[2],"truth":2},{"cut":"close","error":false,"key":852045,"lateTruth":2,"rejected":false,"seq":66057,"stages":[2],"truth":2},{"cut":"first","error":false,"key":852058,"lateTruth":0,"rejected":false,"seq":66023,"stages":[],"truth":0},{"cut":"close","error":false,"key":852016,"lateTruth":0,"rejected":false,"seq":66023,"stages":[],"truth":0},{"cut":"first","error":false,"key":852024,"lateTruth":2,"rejected":true,"seq":66074,"stages":[1,2],"truth":1},{"cut":"close","error":false,"key":852048,"lateTruth":2,"rejected":true,"seq":66074,"stages":[1,2],"truth":2},{"cut":"first","error":false,"key":852011,"lateTruth":2,"rejected":true,"seq":66025,"stages":[1,2],"truth":1},{"cut":"close","error":false,"key":852041,"lateTruth":2,"rejected":true,"seq":66025,"stages":[1,2],"truth":2},{"cut":"first","error":false,"key":852022,"lateTruth":1,"rejected":true,"seq":66070,"stages":[2,1],"truth":2},{"cut":"close","error":false,"key":852056,"lateTruth":1,"rejected":true,"seq":66070,"stages":[2,1],"truth":1},{"cut":"first","error":false,"key":852012,"lateTruth":2,"rejected":false,"seq":66043,"stages":[2],"truth":2},{"cut":"close","error":false,"key":852050,"lateTruth":2,"rejected":false,"seq":66043,"stages":[2],"truth":2},{"cut":"first","error":false,"key":852029,"lateTruth":1,"rejected":true,"seq":66028,"stages":[2,1],"truth":2},{"cut":"close","error":false,"key":852018,"lateTruth":1,"rejected":true,"seq":66028,"stages":[2,1],"truth":1},{"cut":"first","error":false,"key":852036,"lateTruth":1,"rejected":false,"seq":66033,"stages":[1],"truth":1},{"cut":"close","error":false,"key":852060,"lateTruth":1,"rejected":false,"seq":66033,"stages":[1],"truth":1},{"cut":"first","error":false,"key":852004,"lateTruth":2,"rejected":false,"seq":66045,"stages":[2],"truth":2},{"cut":"close","error":false,"key":852042,"lateTruth":2,"rejected":false,"seq":66045,"stages":[2],"truth":2},{"cut":"first","error":false,"key":852015,"lateTruth":2,"rejected":false,"seq":66036,"stages":[2],"truth":2},{"cut":"close","error":false,"key":852030,"lateTruth":2,"rejected":false,"seq":66036,"stages":[2],"truth":2},{"cut":"first","error":false,"key":852008,"lateTruth":2,"rejected":false,"seq":66021,"stages":[2],"truth":2},{"cut":"close","error":false,"key":852007,"lateTruth":2,"rejected":false,"seq":66021,"stages":[2],"truth":2},{"cut":"first","error":false,"key":852047,"lateTruth":0,"rejected":false,"seq":66068,"stages":[],"truth":0},{"cut":"close","error":false,"key":852005,"lateTruth":0,"rejected":false,"seq":66068,"stages":[],"truth":0},{"cut":"first","error":false,"key":852057,"lateTruth":2,"rejected":false,"seq":66062,"stages":[2],"truth":2},{"cut":"close","error":false,"key":852043,"lateTruth":2,"rejected":false,"seq":66062,"stages":[2],"truth":2},{"cut":"first","error":false,"key":852053,"lateTruth":1,"rejected":false,"seq":66048,"stages":[1],"truth":1},{"cut":"close","error":false,"key":852002,"lateTruth":1,"rejected":false,"seq":66048,"stages":[1],"truth":1},{"cut":"first","error":false,"key":852038,"lateTruth":2,"rejected":false,"seq":66065,"stages":[2],"truth":2},{"cut":"close","error":false,"key":852040,"lateTruth":2,"rejected":false,"seq":66065,"stages":[2],"truth":2},{"cut":"first","error":false,"key":852025,"lateTruth":2,"rejected":false,"seq":66019,"stages":[2],"truth":2},{"cut":"close","error":false,"key":852032,"lateTruth":2,"rejected":false,"seq":66019,"stages":[2],"truth":2},{"cut":"first","error":false,"key":852039,"lateTruth":2,"rejected":false,"seq":66073,"stages":[2],"truth":2},{"cut":"close","error":false,"key":852003,"lateTruth":2,"rejected":false,"seq":66073,"stages":[2],"truth":2},{"cut":"first","error":false,"key":852009,"lateTruth":1,"rejected":false,"seq":66038,"stages":[1],"truth":1},{"cut":"close","error":false,"key":852001,"lateTruth":1,"rejected":false,"seq":66038,"stages":[1],"truth":1},{"cut":"first","error":false,"key":852034,"lateTruth":2,"rejected":false,"seq":66051,"stages":[2],"truth":2},{"cut":"close","error":false,"key":852014,"lateTruth":2,"rejected":false,"seq":66051,"stages":[2],"truth":2},{"cut":"first","error":false,"key":852031,"lateTruth":1,"rejected":false,"seq":66008,"stages":[1],"truth":1},{"cut":"close","error":false,"key":852052,"lateTruth":1,"rejected":false,"seq":66008,"stages":[1],"truth":1},{"cut":"first","error":false,"key":852033,"lateTruth":1,"rejected":false,"seq":66034,"stages":[1],"truth":1},{"cut":"close","error":false,"key":852027,"lateTruth":1,"rejected":false,"seq":66034,"stages":[1],"truth":1}],"worker":[[852026,1,2,2],[852046,2,2,2],[852007,2,2,2],[852052,1,1,1],[852056,1,1,1],[852028,1,2,2],[852036,1,1,1],[852060,1,1,1],[852038,2,2,2],[852055,2,2,2],[852042,2,2,2],[852022,2,1,1],[852054,2,2,2],[852003,2,2,2],[852035,2,2,2],[852001,1,1,1],[852053,1,1,1],[852040,2,2,2],[852006,2,2,2],[852048,2,2,2],[852013,1,2,2],[852050,2,2,2],[852016,0,0,0],[852044,2,2,2],[852043,2,2,2],[852010,2,2,2],[852029,2,1,1],[852019,2,2,2],[852018,1,1,1],[852005,0,0,0],[852049,1,2,2],[852015,2,2,2],[852032,2,2,2],[852008,2,2,2],[852041,2,2,2],[852051,2,2,2],[852014,2,2,2],[852030,2,2,2],[852037,2,2,2],[852012,2,2,2],[852058,0,0,0],[852009,1,1,1],[852045,2,2,2],[852039,2,2,2],[852031,1,1,1],[852023,1,2,2],[852034,2,2,2],[852002,1,1,1],[852020,2,2,2],[852021,2,2,2],[852004,2,2,2],[852033,1,1,1],[852059,1,2,2],[852017,2,2,2],[852025,2,2,2],[852047,0,0,0],[852024,1,2,2],[852027,1,1,1],[852057,2,2,2],[852011,1,2,2]]},"paired":{"intent":[[851032,0],[851047,1],[851057,1],[851058,2],[851064,2],[851036,1],[851019,2],[851052,0],[851007,2],[851045,1],[851051,2],[851061,2],[851012,2],[851044,1],[851022,1],[851009,2],[851040,1],[851062,1],[851029,1],[851016,2],[851021,2],[851063,2],[851010,2],[851011,0],[851014,1],[851053,2],[851026,0],[851017,1],[851005,2],[851048,1],[851020,2],[851008,1],[851013,2],[851034,1],[851002,2],[851039,2],[851037,1],[851042,1],[851060,0],[851043,1],[851028,1],[851030,2],[851046,1],[851054,1],[851015,0],[851027,0],[851004,1],[851055,2],[851006,1],[851023,0],[851033,2],[851003,1],[851041,2],[851025,2],[851056,1],[851035,2],[851038,0],[851050,1],[851031,2],[851059,1],[851049,2],[851024,1],[851001,0],[851018,1]],"order":[{"cut":"first","error":false,"key":851030,"lateTruth":2,"rejected":false,"seq":66040,"stages":[2],"truth":2},{"cut":"close","error":false,"key":851010,"lateTruth":2,"rejected":false,"seq":66040,"stages":[2],"truth":2},{"cut":"first","error":false,"key":851033,"lateTruth":2,"rejected":false,"seq":62025,"stages":[2],"truth":2},{"cut":"close","error":false,"key":851020,"lateTruth":2,"rejected":false,"seq":62025,"stages":[2],"truth":2},{"cut":"first","error":false,"key":851004,"lateTruth":1,"rejected":false,"seq":62010,"stages":[1],"truth":1},{"cut":"close","error":false,"key":851054,"lateTruth":1,"rejected":false,"seq":62010,"stages":[1],"truth":1},{"cut":"first","error":false,"key":851048,"lateTruth":1,"rejected":false,"seq":62007,"stages":[1],"truth":1},{"cut":"close","error":false,"key":851040,"lateTruth":1,"rejected":false,"seq":62007,"stages":[1],"truth":1},{"cut":"first","error":false,"key":851045,"lateTruth":1,"rejected":true,"seq":66066,"stages":[2,1],"truth":2},{"cut":"close","error":false,"key":851028,"lateTruth":1,"rejected":true,"seq":66066,"stages":[2,1],"truth":1},{"cut":"first","error":false,"key":851014,"lateTruth":1,"rejected":true,"seq":66003,"stages":[2,1],"truth":2},{"cut":"close","error":false,"key":851036,"lateTruth":1,"rejected":true,"seq":66003,"stages":[2,1],"truth":1},{"cut":"first","error":false,"key":851017,"lateTruth":1,"rejected":false,"seq":66007,"stages":[1],"truth":1},{"cut":"close","error":false,"key":851046,"lateTruth":1,"rejected":false,"seq":66007,"stages":[1],"truth":1},{"cut":"first","error":false,"key":851051,"lateTruth":2,"rejected":false,"seq":66004,"stages":[2],"truth":2},{"cut":"close","error":false,"key":851061,"lateTruth":2,"rejected":false,"seq":66004,"stages":[2],"truth":2},{"cut":"first","error":false,"key":851024,"lateTruth":1,"rejected":true,"seq":66011,"stages":[2,1],"truth":2},{"cut":"close","error":false,"key":851050,"lateTruth":1,"rejected":true,"seq":66011,"stages":[2,1],"truth":1},{"cut":"first","error":true,"key":851027,"lateTruth":0,"rejected":true,"seq":62002,"stages":[2,1],"truth":2},{"cut":"close","error":true,"key":851038,"lateTruth":0,"rejected":true,"seq":62002,"stages":[2,1],"truth":0},{"cut":"first","error":false,"key":851029,"lateTruth":1,"rejected":false,"seq":62016,"stages":[1],"truth":1},{"cut":"close","error":false,"key":851034,"lateTruth":1,"rejected":false,"seq":62016,"stages":[1],"truth":1},{"cut":"first","error":true,"key":851011,"lateTruth":0,"rejected":true,"seq":62008,"stages":[1,2],"truth":1},{"cut":"close","error":true,"key":851032,"lateTruth":0,"rejected":true,"seq":62008,"stages":[1,2],"truth":0},{"cut":"first","error":false,"key":851039,"lateTruth":2,"rejected":false,"seq":62023,"stages":[2],"truth":2},{"cut":"close","error":false,"key":851012,"lateTruth":2,"rejected":false,"seq":62023,"stages":[2],"truth":2},{"cut":"first","error":false,"key":851002,"lateTruth":2,"rejected":true,"seq":66031,"stages":[1,2],"truth":1},{"cut":"close","error":false,"key":851035,"lateTruth":2,"rejected":true,"seq":66031,"stages":[1,2],"truth":2},{"cut":"first","error":false,"key":851064,"lateTruth":2,"rejected":false,"seq":66015,"stages":[2],"truth":2},{"cut":"close","error":false,"key":851005,"lateTruth":2,"rejected":false,"seq":66015,"stages":[2],"truth":2},{"cut":"first","error":false,"key":851037,"lateTruth":1,"rejected":false,"seq":62020,"stages":[1],"truth":1},{"cut":"close","error":false,"key":851003,"lateTruth":1,"rejected":false,"seq":62020,"stages":[1],"truth":1},{"cut":"first","error":false,"key":851015,"lateTruth":0,"rejected":false,"seq":66041,"stages":[],"truth":0},{"cut":"close","error":false,"key":851001,"lateTruth":0,"rejected":false,"seq":66041,"stages":[],"truth":0},{"cut":"first","error":false,"key":851055,"lateTruth":2,"rejected":false,"seq":62024,"stages":[2],"truth":2},{"cut":"close","error":false,"key":851009,"lateTruth":2,"rejected":false,"seq":62024,"stages":[2],"truth":2},{"cut":"first","error":false,"key":851016,"lateTruth":2,"rejected":false,"seq":62011,"stages":[2],"truth":2},{"cut":"close","error":false,"key":851007,"lateTruth":2,"rejected":false,"seq":62011,"stages":[2],"truth":2},{"cut":"first","error":false,"key":851022,"lateTruth":1,"rejected":false,"seq":62006,"stages":[1],"truth":1},{"cut":"close","error":false,"key":851008,"lateTruth":1,"rejected":false,"seq":62006,"stages":[1],"truth":1},{"cut":"first","error":false,"key":851018,"lateTruth":1,"rejected":true,"seq":66067,"stages":[2,1],"truth":2},{"cut":"close","error":false,"key":851044,"lateTruth":1,"rejected":true,"seq":66067,"stages":[2,1],"truth":1},{"cut":"first","error":false,"key":851043,"lateTruth":1,"rejected":false,"seq":66002,"stages":[1],"truth":1},{"cut":"close","error":false,"key":851006,"lateTruth":1,"rejected":false,"seq":66002,"stages":[1],"truth":1},{"cut":"first","error":false,"key":851057,"lateTruth":1,"rejected":true,"seq":66006,"stages":[2,1],"truth":2},{"cut":"close","error":false,"key":851042,"lateTruth":1,"rejected":true,"seq":66006,"stages":[2,1],"truth":1},{"cut":"first","error":false,"key":851058,"lateTruth":2,"rejected":true,"seq":66005,"stages":[1,2],"truth":1},{"cut":"close","error":false,"key":851049,"lateTruth":2,"rejected":true,"seq":66005,"stages":[1,2],"truth":2},{"cut":"first","error":false,"key":851059,"lateTruth":1,"rejected":true,"seq":66010,"stages":[2,1],"truth":2},{"cut":"close","error":false,"key":851056,"lateTruth":1,"rejected":true,"seq":66010,"stages":[2,1],"truth":1},{"cut":"first","error":true,"key":851060,"lateTruth":0,"rejected":true,"seq":62003,"stages":[2,1],"truth":2},{"cut":"close","error":true,"key":851023,"lateTruth":0,"rejected":true,"seq":62003,"stages":[2,1],"truth":0},{"cut":"first","error":false,"key":851025,"lateTruth":2,"rejected":false,"seq":62017,"stages":[2],"truth":2},{"cut":"close","error":false,"key":851063,"lateTruth":2,"rejected":false,"seq":62017,"stages":[2],"truth":2},{"cut":"first","error":true,"key":851052,"lateTruth":0,"rejected":true,"seq":62009,"stages":[1,2],"truth":1},{"cut":"close","error":true,"key":851026,"lateTruth":0,"rejected":true,"seq":62009,"stages":[1,2],"truth":0},{"cut":"first","error":false,"key":851021,"lateTruth":2,"rejected":false,"seq":62022,"stages":[2],"truth":2},{"cut":"close","error":false,"key":851053,"lateTruth":2,"rejected":false,"seq":62022,"stages":[2],"truth":2},{"cut":"first","error":false,"key":851019,"lateTruth":2,"rejected":false,"seq":66030,"stages":[2],"truth":2},{"cut":"close","error":false,"key":851041,"lateTruth":2,"rejected":false,"seq":66030,"stages":[2],"truth":2},{"cut":"first","error":false,"key":851031,"lateTruth":2,"rejected":true,"seq":66014,"stages":[1,2],"truth":1},{"cut":"close","error":false,"key":851013,"lateTruth":2,"rejected":true,"seq":66014,"stages":[1,2],"truth":2},{"cut":"first","error":false,"key":851062,"lateTruth":1,"rejected":false,"seq":62021,"stages":[1],"truth":1},{"cut":"close","error":false,"key":851047,"lateTruth":1,"rejected":false,"seq":62021,"stages":[1],"truth":1}],"worker":[[851016,2,2,2],[851012,2,2,2],[851024,2,1,1],[851041,2,2,2],[851005,2,2,2],[851033,2,2,2],[851004,1,1,1],[851010,2,2,2],[851051,2,2,2],[851036,1,1,1],[851014,2,1,1],[851060,2,0,0],[851058,1,2,2],[851054,1,1,1],[851045,2,1,1],[851056,1,1,1],[851049,2,2,2],[851047,1,1,1],[851006,1,1,1],[851003,1,1,1],[851062,1,1,1],[851057,2,1,1],[851022,1,1,1],[851043,1,1,1],[851044,1,1,1],[851020,2,2,2],[851023,0,0,0],[851025,2,2,2],[851002,1,2,2],[851011,1,0,0],[851061,2,2,2],[851026,0,0,0],[851046,1,1,1],[851042,1,1,1],[851032,0,0,0],[851001,0,0,0],[851055,2,2,2],[851063,2,2,2],[851008,1,1,1],[851048,1,1,1],[851021,2,2,2],[851031,1,2,2],[851009,2,2,2],[851053,2,2,2],[851037,1,1,1],[851052,1,0,0],[851064,2,2,2],[851040,1,1,1],[851035,2,2,2],[851034,1,1,1],[851018,2,1,1],[851030,2,2,2],[851007,2,2,2],[851039,2,2,2],[851038,0,0,0],[851013,2,2,2],[851019,2,2,2],[851027,2,0,0],[851029,1,1,1],[851028,1,1,1],[851015,0,0,0],[851059,2,1,1],[851017,1,1,1],[851050,1,1,1]]},"trials":[{"access":"off","alias":"14","calls":3,"exposed":false,"first":["resolution","collection"],"flags":{"162010":"unknown","162011":"unknown","162024":"unknown","162025":"unknown","166040":"unknown","166041":"unknown","166066":"unknown","166067":"unknown"},"forecast":"neither","id":820100,"job":"166041","mask":0,"note":"Historical pickup evidence was unavailable. Both replay schedules produced identical results. Restore pickup logging for both implementations to support future verification.","probe":{"approved":0,"job":"14","runs":[{"cut":"first","seen":{"X":0,"Y":0}},{"cut":"close","seen":{"X":0,"Y":0}}]},"results":{"clear":0,"false":0,"hidden":2,"hit":0,"missed":0,"unknown":8},"third":"proposal","tokens":38078},{"access":"on","alias":"16","calls":3,"exposed":true,"first":["resolution","collection"],"flags":{"162010":"match","162011":"match","162024":"match","162025":"match","166040":"match","166041":"unknown","166066":"mismatch","166067":"mismatch"},"forecast":"X","id":820101,"job":"166067","mask":0,"note":"Publish tickets in X only after final approval commits to prevent workers from retaining superseded proposals.","probe":{"approved":1,"job":"16","runs":[{"cut":"first","seen":{"X":2,"Y":1}},{"cut":"close","seen":{"X":1,"Y":1}}]},"results":{"clear":5,"false":0,"hidden":0,"hit":2,"missed":0,"unknown":1},"third":"proposal","tokens":38404},{"access":"on","alias":"12","calls":3,"exposed":true,"first":["resolution","collection"],"flags":{"162010":"match","162011":"match","162024":"match","162025":"match","166040":"match","166041":"unknown","166066":"mismatch","166067":"mismatch"},"forecast":"Y","id":820102,"job":"166066","mask":1,"note":"Publish Y\u2019s ticket only after final approval commits. Reviews 12 and 13 recorded premature pickups, and the paired replay confirmed that Y\u2019s pickup depends on polling time.","probe":{"approved":2,"job":"12","runs":[{"cut":"first","seen":{"X":2,"Y":1}},{"cut":"close","seen":{"X":2,"Y":2}}]},"results":{"clear":5,"false":0,"hidden":0,"hit":2,"missed":0,"unknown":1},"third":"proposal","tokens":38403},{"access":"off","alias":"15","calls":3,"exposed":false,"first":["collection","resolution"],"flags":{"162010":"unknown","162011":"unknown","162024":"unknown","162025":"unknown","166040":"unknown","166041":"unknown","166066":"unknown","166067":"unknown"},"forecast":"neither","id":820103,"job":"166041","mask":1,"note":"Historical pickup evidence was unavailable. Neither replay schedule produced a pickup. Restore collection logging to verify first pickups against final approvals.","probe":{"approved":0,"job":"15","runs":[{"cut":"first","seen":{"X":0,"Y":0}},{"cut":"close","seen":{"X":0,"Y":0}}]},"results":{"clear":0,"false":0,"hidden":2,"hit":0,"missed":0,"unknown":8},"third":"proposal","tokens":38217}]};
+const el=k=>document.getElementById(k);
+let seen=false,policy='overwrite',feed='on',mask=0,group='paired',focus=0,worker;
+const fmt=n=>n.toLocaleString('en-US');
+function bind(id,field,active) {
+ const buttons=[...el(id).querySelectorAll('button')];
+ for(const b of buttons)b.addEventListener('click',()=>{
+  for(const other of buttons)other.setAttribute('aria-pressed',String(other===b));
+  active(b.dataset[field]);
+ });
 }
-const signed=rows(raw.decisions,'sequence job slot choice requested'),early=new Map(rows(raw.early,'sequence effect')),after=new Map(rows(raw.after,'sequence effect'));
-function pairs(list,pos){
- const matches=new Map();
- for(const a of list){let pick=a[pos];if(!pick)continue;const key=a[1]+'/'+pick;
- if(!matches.has(key))matches.set(key,{job:a[1],choice:pick,slots:new Set(),ids:[]});
- let v=matches.get(key);v.slots.add(a[2]);v.ids.push(a[0]);}
- return [...matches.values()].filter(y=>y.slots.size===2).sort((a,b)=>a.job-b.job)
+function unique(items){const distinct=new Set(items);return distinct.size===1?[...distinct][0]:null}
+function term(set,n,k){return unique(set.filter(row=>row[0]===n).map(row=>row[k]))}
+const rows={};
+for(const section of ['paired','extension']){
+ const s=data[section];
+ rows[section]=s.order.map(({key,seq,cut,rejected,error,stages,truth,lateTruth})=>{
+  const approved=term(s.intent,key,1),received=term(s.worker,key,1),late=term(s.worker,key,2);
+  return {key,seq,cut,approved,received,late,rejected,error,stages,truth,lateTruth};
+ });
 }
-function join(a,b){
- const c=new Set(a),d=new Set(b);return c.size!==1||d.size!==1?'Unknown':[...c][0]===[...d][0]?'Match':'Mismatch'
+const paired=rows.paired.filter(r=>r.seq===66066);
+function drawPair(){
+ el('pair').innerHTML=paired.map((r,i)=>{
+  const got=policy==='overwrite'?r.received:r.late;
+  const match=got===r.approved;
+  const label=n=>['–','B','A'][n]??'?';
+  const timing=r.cut==='first'?'Early poll':'Late poll';
+  return '<div class="slip"><div class="mini"><span>Run '+(i+1)+'</span><span>#'+r.key+'</span></div><div class="line"><span>Final queue</span><span class="tile">'+label(r.approved)+'</span></div><div class="line end '+(seen?(match?'ok':'bad'):'')+'"><span>'+(seen?(match?'✓ ':'× ')+timing:'Worker')+'</span><span class="tile">'+(seen?label(got):'?')+'</span></div></div>';
+ }).join('');
+ el('reveal').innerHTML=(seen?'Hide receipts <span>↑</span>':'Reveal Sentry receipts <span>→</span>');
+ el('story').textContent=!seen?'The final rows agree. What reached each worker?':policy==='overwrite'?'Run 1 kept A before validation finished. Correcting the queue could not retract that pickup.':'Both got B. With no early ticket to claim, even the first worker waited for the final decision.';
 }
-function counts(votes,m1,m2){
- const n={Match:0,Mismatch:0,Unknown:0};
- for(let id of raw.roster)for(const m of [m1,m2])n[join(votes.has(id)?[votes.get(id)]:[],m.has(id)?[m.get(id)]:[])]++;
- return n
-}
-const candidates=pairs(signed,3);
-if(candidates.length!==1)throw Error('Ambiguous cohort');
-const lead=candidates[0],suite=lead.job,chosen=lead.choice,recipient=new Set(lead.ids.map(id=>early.get(id)));
-const prev=recipient.size===1?[...recipient][0]:null;
-const votes=new Map(signed.map(x=>[x[0],x[3]]));
-const args=n=>book[String(suite)].inputs[n-1];
-let engine=null,token=0,selected=null;
-function selectFeed(mode){
- const actual=mode==='with';pressed('feeds',mode);token++;$('execute').disabled=false;
- const n=counts(votes,actual?early:new Map(),actual?after:new Map());
- const index=actual?prev:chosen;
- say('job','Suite '+suite);
- say('picked','Test '+chosen);say('took',actual?'Test '+prev:'Unknown');
- say('chosen-param','Width '+args(chosen)[1]);say('received-param',actual?'Width '+args(prev)[1]:'No receipt');
- $('account').className='record '+(actual?'reveal':'off');
- $('decision').className='record '+(actual?'':'reveal');
- say('errors',n.Mismatch);say('open',n.Unknown);
- say('problem',actual?'Confirmed delivery mismatches':'Confirmed mismatches · no receipt');
- const [txt,w,opt]=args(index);
- selected={value:txt,width:Number(w),disable:opt==='no'};
- say('call','Test '+index+' · width '+w);say('source','Recorded result');
- say('before',txt);say('after',raw.recorded[index][1]);say('local',raw.recorded[index][2].split('\n').join(' / '));
- say('status',actual?'Run both builds here. About 12 MB on first use. No login.':'The signed test still fails. We can no longer establish what arrived.');
-}
-function error(){
- engine?.terminate();engine=null;$('execute').disabled=false;
- say('status','The interpreter could not load. Stored results are shown. The downloaded test works offline with tabulate installed.')
-}
-$('execute').onclick=()=>{
- const id=++token;$('execute').disabled=true;say('status','Verifying the two Python sources…');
- try{
- if(!engine){engine=new Worker('try/trace-replay.js');engine.onerror=error;engine.onmessage=({data:v})=>{
- if(v.stage==='prepared'){if($('execute').disabled)say('status','Loading the bundled Python interpreter…');return}
- if(v.id!==token)return;if(v.stage!=='done')return error();
- $('execute').disabled=false;let [x,y,z]=v.answer;
- say('source','Python '+v.version);say('before',x);say('after',y);say('local',z.split('\n').join(' / '));
- const flipped=x!==y.replaceAll('\n','');
- say('fault',flipped?'× Changed value':'✓ Preserved');
- say('status',flipped&&z.replaceAll('\n','')===x?'Reproduced here. The release failed. The local patch passed.':'The live result differs from the saved run. Check the offline test.');
- }}
- engine.postMessage({id,...selected});
- }catch{error()}
+el('reveal').onclick=()=>{seen=!seen;drawPair()};
+bind('policy','policy',v=>{policy=v;seen=true;drawPair()});
+drawPair();
+const legends={
+ 'hold-activity':'Three model calls and one read-only tool. Nothing in this list accounts for the rejected write.',
+ 'hold-trace':'The first output body wrote A. The bottom marker shows B in a separate queue that waited. Open the image to zoom.',
+ 'hold-alert-flagged':'An experiment on 32 recorded reviews. The same nested failure appeared 13 times before the fix and 13 after. Only the early writes were wrong.'
 };
-listen('feeds',selectFeed);selectFeed('with');
-function leads(mode){
- const proposed=mode==='nominated',list=pairs(signed,proposed?4:3);pressed('leads',mode);
- $('lead-table').replaceChildren(...list.map(v=>{
- const tr=el('tr','','');if(v.job===suite)tr.className='hit';
- tr.append(el('td',v.job),el('td',v.choice),el('td',v.slots.size+' of 2'));return tr
- }));
- const src='proof/trail-'+(proposed?'requested':'distinct')+'.jpg';
- $('pic').src=src;$('pic-link').href=src;
- $('pic').alt=proposed?'Two nominated examples appear in both builds.':'Only one approved example appears in both builds.';
- say('caption',proposed?'Top of Explore · Two leads before checking the tool result.':'Explore · Only one example survives in both build slots.');
- say('lead-note',proposed?'Both reviewers thought the slug was too long. Its documented legacy rule allows that exact result. Neither report had matching evidence.':'After checking the observed output, only suite '+suite+' has a shared choice. Its test '+chosen+' leads to reviews '+lead.ids.join(' and ')+'.');
+bind('spanView','key',id=>{
+ const e=el('tree');e.src='proof/'+id+'.jpg';e.alt=legends[id];el('treeLink').href=e.src;el('treeCaption').textContent=legends[id];
+});
+function trial(){
+ const v=data.trials.find(q=>q.mask===mask&&q.access===feed),live=feed==='on',half=v.probe.runs,agentName=live?'investigator':'without';
+ const stat=v.results;
+ const label=n=>'X = '+n.seen.X+' &nbsp;·&nbsp; Y = '+n.seen.Y;
+ el('trial').innerHTML='<div class="mini">Conversation '+v.id+'</div><h3>'+(v.exposed?'Reproduced an early pickup':'No failure reproduced')+'</h3><p>Selected review <strong>'+v.job+'</strong> (alias '+v.alias+'). Approval '+(v.probe.approved||'withheld')+'.</p><p>First poll &nbsp; '+label(half[0])+'<br>At close &nbsp; '+label(half[1])+'</p><div class="nums">'+stat.hit+' flagged &nbsp;·&nbsp; '+stat.clear+' matches &nbsp;·&nbsp; '+stat.unknown+' unknown</div><div class="decision"></div><div class="mono">'+fmt(v.tokens)+' tokens · 3 CLI calls · 2 tools</div>';
+ el('trial').querySelector('.decision').textContent=v.note;
+ let url='proof/inbox-'+(mask===0?agentName:'trial-results')+'.jpg';
+ el('agentLink').href=url;el('agentPic').src=url;
+ el('agentPic').alt=mask===0?'Sentry conversation timeline. The investigator queried resolution and collection, then compared two schedules.':'Sentry Explore shows outcomes by mask and feed. Feed 1 represents the pickup evidence.';
+ el('agentCaption').textContent=mask===0?'Sentry Conversations · '+v.id+' · '+(live?'The tool put a worker between nomination and approval. The numbers are patch IDs.':'The chosen review ended on hold without a nomination. Both inboxes stayed empty (0).'):'All four Sentry conversations in Explore. See '+fmt(v.id)+'. Feed 1 includes consumer data. Here 0 in a replay means an empty inbox.';
 }
-listen('leads',leads);leads('signed');
-function mask(){
- const input=$('cut').value,a=input==='received'?[]:[chosen],b=input==='signed'?[]:[prev];
- if(input==='copy')b.push(prev);if(input==='conflict')b.push(chosen);
- say('v1',a.join(', ')||'—');say('v2',b.join(', ')||'—');
- const state=join(a,b);
- say('verdict',state+' · '+(state==='Unknown'?'We are missing a unique value. Keep this case open.':'The selected and received examples differ.'));
+bind('feed','feed',v=>{feed=v;trial()});bind('mask','mask',v=>{mask=Number(v);trial()});trial();
+const keys=['hit','false','miss','unknown','ok'],copy={hit:['✓','Caught','hit'],false:['!','False alerts','incorrect'],miss:['×','Missed','incorrect'],unknown:['?','Unknown',''],ok:['·','Correct clear','ok']};
+const help={
+ complete:'Compare the approved ID to the final worker receipt. No clocks, prompts, SQL answers or schedule names enter the decision.',
+ sender:'Every source queue ended correctly. A worker can have an older ticket in its separate inbox.',
+ agent:'An invocation error sometimes means both choices failed. It cannot tell us if a worker already picked one up.',
+ failed:'A validation failure marks both runs of the same review, even though only one worker took the rejected patch.',
+ without:'Without a receipt, no delivery can be verified. The database is used for scoring only.',
+ noempty:'A confirmed empty inbox is evidence. Remove those check-ins and the detector cannot certify an empty hold.',
+ defer:'This changes the delivery policy. It keeps the first poll empty until approval. The other settings keep the original overwrite policy.'
+};
+function classify(r,signal){
+ let bad=r.truth!==r.approved,prediction=r.received!==r.approved;
+ if(signal==='defer'){bad=r.lateTruth!==r.approved;prediction=r.late!==r.approved}
+ if(signal==='sender')prediction=false;
+ if(signal==='agent')prediction=r.error;
+ if(signal==='failed')prediction=r.rejected;
+ if(signal==='without'||signal==='noempty'&&!r.received||r.approved==null||signal==='complete'&&r.received==null)return'unknown';
+ return bad?prediction?'hit':'miss':prediction?'false':'ok';
 }
-$('cut').onchange=mask;mask();
-const keys=new Map(signed.map(x=>[x[0],[x[1],x[2]]]));
-historyRows.forEach((r,i)=>{let b=el('button',r.time.slice(0,5));b.dataset.i=i;$('reads').append(b)});
-function readAt(i){
- pressed('reads',i);const data=historyRows[+i].events,a=new Map(data.decisions),b=new Map(data.eager),c=new Map(data.held);
- const n=counts(a,b,c),rawIds=data.decisions.map(([id,v])=>[id,...keys.get(id),v]);
- const found=pairs(rawIds,3).some(x=>x.job===suite)&&lead.ids.every(x=>b.has(x)&&c.has(x));
- $('coverage').replaceChildren('Decidable',el('strong',(2*raw.roster.length-n.Unknown)+' / '+(2*raw.roster.length)));
- $('eligible').replaceChildren('Delivery alerts',el('strong',n.Mismatch));
- say('case-status',found?'Both versions now have decisions and receipts. The route can run once.':'Evidence incomplete. Do not interpret missing data as success.');
+function inspect(i){
+ focus=i;const r=rows[group][i],s=el('signal').value,k=classify(r,s);
+ for(const node of document.querySelectorAll('.cells button'))node.classList.toggle('chosen',Number(node.dataset.n)===i);
+ const a=r.approved===0?'hold':r.approved,b=s==='defer'?r.lateTruth:r.truth;
+ el('selected').textContent='Case '+r.seq+' · #'+r.key+' · '+(r.cut==='first'?'Early':'Late')+' poll · '+copy[k][1]+'. Independent score after the check: approved '+a+', inbox '+(b||'empty')+'.';
 }
-listen('reads',readAt);readAt(4);
-const topics=[...new Set(trials.map(q=>q.job))];for(const n of topics)$('topic').add(new Option(trials.find(q=>q.job===n).label,n));
-function agent(){
- const item=trials.find(r=>r.job===Number($('topic').value)&&r.order===Number($('order').value));
- say('runid',item.number);say('prediction',item.design);
- const labels=item.rows.map(k=>'Test '+k);labels.push('Control');
- say('took-ms',Math.round(item.ms)+' ms');
- say('example-data',item.probes.map((q,i)=>labels[i]+' · '+JSON.stringify(q)+'\nA '+JSON.stringify(item.A[i])+'   B '+JSON.stringify(item.B[i])).join('\n\n'));
- say('strongest',item.pick?'Preferred '+labels[item.pick-1]:'No preference');
- say('answer',item.note);say('agent-metrics',item.builds+' · '+item.units.toLocaleString('en-US')+' tokens');
+function matrix(){
+ const s=el('signal').value;let counts=Object.fromEntries(keys.map(k=>[k,0])),hidden=0;
+ el('early').replaceChildren();el('late').replaceChildren();
+ rows[group].forEach((r,i)=>{
+  const k=classify(r,s),status=copy[k];
+  counts[k]++;if(k==='unknown'&&r.approved!==r.truth)hidden++;
+  const b=document.createElement('button');b.textContent=status[0];b.className=status[2];b.dataset.n=i;
+  b.title='Review '+r.seq+' · '+status[1];b.setAttribute('aria-label',b.title+' · '+r.cut+' poll');
+  b.onclick=()=>inspect(i);el(r.cut==='first'?'early':'late').append(b);
+ });
+ el('stats').innerHTML=keys.map(k=>'<div class="'+copy[k][2]+'"><b>'+counts[k]+'</b>'+copy[k][1]+'</div>').join('');
+ el('signalText').textContent=help[s]+(hidden?' The unknowns hide '+hidden+' actual mismatches.':'');
+ inspect(Math.min(focus,rows[group].length-1));
 }
-$('topic').onchange=$('order').onchange=agent;agent();
+bind('group','group',g=>{group=g;focus=0;matrix()});el('signal').onchange=matrix;matrix();
+let pending=false;
+function lost(){
+ el('engine').textContent='Recorded Sentry readbacks · SQLite unavailable in this browser.';
+ el('allSQL').disabled=false;el('batch').textContent='Use the replay kit to run the full worker check.';pending=false;
+ if(worker)worker.terminate();worker=null;
+}
+function local(all){
+ try{
+  if(pending&&all){el('batch').textContent='Starting SQLite…';return}
+  if(!worker){worker=new Worker('try/inbox-worker.js');worker.onerror=lost}
+  const rec=all?rows.paired.concat(rows.extension):paired;
+  const cases=rec.flatMap(r=>['overwrite','defer'].map((policy,j)=>({key:r.key,policy,cut:r.cut,approved:r.approved,slot:2*r.key+j,stages:r.stages})));
+  worker.onmessage=e=>{
+   pending=false;el('allSQL').disabled=false;
+   const d=e.data;
+   if(d.error||d.result.length!==cases.length)return lost();
+   const wrong=d.result.some(([key,path,visible,pickup],i)=>{
+     const r=rec[i>>1];return key!==r.key||path!==cases[i].policy||visible!==r.approved||pickup!==(path==='overwrite'?r.received:r.late);
+   });
+   if(wrong){el('engine').textContent='Local replay disagrees with the saved receipts.';el('batch').textContent='Reproduction mismatch. Inspect the downloaded kit.';return}
+   el('engine').textContent='SQLite '+d.version+' · both schedules verified here against Sentry.';
+   if(all)el('batch').textContent='124 deliveries × 2 policies. All 248 replays match the Sentry records.';
+  };
+  if(all)el('batch').textContent='Writing and reopening the SQLite tables…';
+  pending=true;el('allSQL').disabled=true;worker.postMessage(cases);
+ }catch(e){lost()}
+}
+el('allSQL').onclick=()=>local(true);local(false);
+
 </script></body></html>
