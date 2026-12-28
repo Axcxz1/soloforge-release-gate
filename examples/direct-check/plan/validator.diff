@@ -1,0 +1,43 @@
+--- native/direct.py
++++ direct-check/direct.py
+@@ -70,11 +70,11 @@
+         with measure('handoff.'+mode,'Ticket committed',lane=num):pass
+     return saved
+ async def review(card,flip,sink,grader,engine,responses,*,observe=True,active=False,schedule='clock'):
+-    job=card['number'];review_id=job*2+flip;run_id=review_id+100000
++    job=card['number'];review_id=job*2+flip;run_id=review_id+200000
+     orientation=bool(card['flip'])^bool(flip)
+     clock=time.monotonic()
+     orders=[];shown=[];picks=[];checks=[];calls=[];result=None;seen=set();receipts={m:[]for m in POLICIES}
+-    sink.labels={'gate.scenario':'window-native','gate.mode':'live'if active else'replay','gate.variant':'reversed'if flip else'first',
++    sink.labels={'gate.scenario':'window-direct','gate.mode':'live'if active else'replay','gate.variant':'reversed'if flip else'first',
+                  'check.job':job,'check.sequence':run_id}
+     with tempfile.TemporaryDirectory()as temp:
+         channels={m:Path(temp).resolve()/(m+'.sqlite')for m in POLICIES}
+@@ -104,16 +104,18 @@
+         def validate(raw:dict)->dict:
+             n=raw['id']
+             if not n:return raw
+-            decision=grader(n)
+-            checks.append([n,decision])
+-            with sdk.start_span(name='Check archived outcome',attributes={'sentry.op':'handoff.validate','check.picked':n,'check.passed':int(decision)}):
+-                if not decision:
+-                    seen.add(raw['display'])
+-                    raise ModelRetry('This nomination failed its recorded checks. Review the remaining option or return HOLD.')
+-                return raw
++            # Exactly two candidates. The published eligibility rule is exhaustive.
++            # Keep an explicit hold. No model call is needed for a lone alternative.
++            for candidate in (n, 3-n):
++                decision=grader(candidate)
++                checks.append([candidate,decision])
++                with sdk.start_span(name='Check archived outcome',attributes={'sentry.op':'handoff.validate','check.picked':candidate,'check.passed':int(decision)}):
++                    if decision:
++                        return dict(id=candidate,display='AB'[(candidate-1)^int(orientation)])
++            return dict(id=0,display='HOLD')
+         with sdk.new_scope()as scope:
+             scope.set_new_propagation_context()
+-            scope.set_conversation_id('window-native-'+str(run_id))
++            scope.set_conversation_id('window-direct-'+str(run_id))
+             with sdk.start_span(name='Check delivery',attributes={'sentry.op':'check.review'})as top, Reader(Path(temp),sink,schedule) as downstream:
+                 try:
+                     returned=await app.run('Read the pair first. Issue title: '+card['title'],

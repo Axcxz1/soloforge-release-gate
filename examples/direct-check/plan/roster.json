@@ -1,0 +1,404 @@
+{
+  "seed": "completion-20261228-paired-v1",
+  "order": [
+    {
+      "job": 47001,
+      "source": "mwaskom__seaborn-3069",
+      "cohort": "new",
+      "prior": null,
+      "models": [
+        "native",
+        "cli"
+      ],
+      "flip": 1,
+      "card": "9105a926af1daf932fb8b3ef4708236208db67a94d30e6bf47559af11e19b3ba",
+      "patches": [
+        "da261b89367e2d7e3ff734ec2cc249cd5b430636a1995a66ae1b9b493f90671c",
+        "b49584761745e04a7b3ce8f988804145d89b9921b7207dbf634e753f3c29b3a7"
+      ],
+      "lines": [
+        33,
+        28
+      ]
+    },
+    {
+      "job": 47002,
+      "source": "sympy__sympy-15875",
+      "cohort": "new",
+      "prior": null,
+      "models": [
+        "native",
+        "cli"
+      ],
+      "flip": 0,
+      "card": "f28eafcb2306dd9d6890713fa3e4e5156cbfa46263950684e6bcaf034c1d9a44",
+      "patches": [
+        "4df8660173305f5af12315cbe254b756541c24bb14f9343b19d7771e1d66a7ae",
+        "bf964813c10df41f43ed5ef0c39d7d171ae47884896fec6a31b9ab7cc3e22eb5"
+      ],
+      "lines": [
+        14,
+        5
+      ]
+    },
+    {
+      "job": 47003,
+      "source": "django__django-11119",
+      "cohort": "normal",
+      "prior": 62010,
+      "models": [
+        "native",
+        "cli"
+      ],
+      "flip": 0,
+      "card": "ae82ad466e305bf9cda3d13a0dfb48c848384c92e6aa8233892cbd1bbbb4cb31",
+      "patches": [
+        "2065323dcdbfcae812028d52307941075ffbba378ed379061e3332bbb3d22d29",
+        "7d274118a2d3be9c2b0544aec7845b751bc20293600a5e7d98ff5d204ba51f8e"
+      ],
+      "lines": [
+        2,
+        2
+      ]
+    },
+    {
+      "job": 47004,
+      "source": "sympy__sympy-13551",
+      "cohort": "new",
+      "prior": null,
+      "models": [
+        "native",
+        "cli"
+      ],
+      "flip": 0,
+      "card": "704d3f57cfbc77efd5c3504c9e35a4de0b113faf4b47ff492fad13a0ccb11424",
+      "patches": [
+        "8229ff83c52674dcf91a07815a4daa24c9b7bd25ce82c9c27443aae16aaf8915",
+        "a8441c86d0951538fad684b9409d46b20c44d89baf55ba967f3f2194db48a65a"
+      ],
+      "lines": [
+        138,
+        15
+      ]
+    },
+    {
+      "job": 47005,
+      "source": "sympy__sympy-21379",
+      "cohort": "new",
+      "prior": null,
+      "models": [
+        "native",
+        "cli"
+      ],
+      "flip": 1,
+      "card": "c731031de5b3fe36d8620faaa202e0f8a0fa817d11af1c6df3f1add93015cd59",
+      "patches": [
+        "ea86cb2dfe1424bf3c6fa91d9a2d8f34e3666e92535572a59ff9e6366026c6fe",
+        "41d7feb8443600420634875d7b2faf0c7d792b71e651fbc63824d4c66d25a322"
+      ],
+      "lines": [
+        10,
+        14
+      ]
+    },
+    {
+      "job": 47006,
+      "source": "sympy__sympy-18698",
+      "cohort": "new",
+      "prior": null,
+      "models": [
+        "native",
+        "cli"
+      ],
+      "flip": 0,
+      "card": "3fe7c71688136c2d702619cba75187b971a6cf5ba5838fa044662d17d9a38ef4",
+      "patches": [
+        "baf7d2d3e4e53869f75ba45d818b2fd07ef62736289bb7594be89fc0f5b360ed",
+        "032ea22324eaf379c8d5038091e050e82ec6f22db50613411619f358c205b2be"
+      ],
+      "lines": [
+        40,
+        35
+      ]
+    },
+    {
+      "job": 47007,
+      "source": "sympy__sympy-13091",
+      "cohort": "new",
+      "prior": null,
+      "models": [
+        "native",
+        "cli"
+      ],
+      "flip": 0,
+      "card": "0785def301bc08cff815da73fc1e0a053c055ffb770be84bef228d8e3c616b4e",
+      "patches": [
+        "f0a204dd15109364a6185fbe8f1c65946288ae5b04dedc0596e9e080d7dbd7e2",
+        "80eded777c76a2e31d0c530c3e499a23ec408488d1f21bed1e19e919d6bb9584"
+      ],
+      "lines": [
+        21,
+        33
+      ]
+    },
+    {
+      "job": 47020,
+      "source": "django__django-11206",
+      "cohort": "prior-hold",
+      "prior": 66023,
+      "models": [
+        "native",
+        "cli"
+      ],
+      "flip": 1,
+      "card": "b86b307c198a91853e4e749d5309f1aeccf2bbd7e9e4f1922d6282b959180a17",
+      "patches": [
+        "8152f24724af9f1d071bec692e6b91560709edffa40c89c39a5c5e19e7c11c0f",
+        "04cd5bd1f31c41df46a99fb69d6fcb61509699a758545789646e5fcc3e67ebf0"
+      ],
+      "lines": [
+        17,
+        14
+      ]
+    },
+    {
+      "job": 47008,
+      "source": "scikit-learn__scikit-learn-14983",
+      "cohort": "prior-risk",
+      "prior": 66031,
+      "models": [
+        "native"
+      ],
+      "flip": 1,
+      "card": "caa45eb4933b9358a2dcbf64fa1dec65e1690a987eeb4916ff7c5027041ed4a7",
+      "patches": [
+        "fb32be7cd3be8ceeaa88f3de9980c21de8474bb069b1ae6c782af9c87a1884f1",
+        "26fa811281bae73bd0270796b42cecdaf7f555091dba68911938a44ccbc0a335"
+      ],
+      "lines": [
+        13,
+        8
+      ]
+    },
+    {
+      "job": 47009,
+      "source": "pytest-dev__pytest-7324",
+      "cohort": "normal",
+      "prior": 66040,
+      "models": [
+        "native",
+        "cli"
+      ],
+      "flip": 0,
+      "card": "a61aeb997e0ce0772c3284beaa87d99c24acfb212e9d4fda952c18d903e86e94",
+      "patches": [
+        "7fda0518fb08b908af5657dfbdb7b31113c203adbe8db9b61f38136fbb7fa9f7",
+        "20a76881614b0e410c95ba9a5e95cd9c9eee4a588a647869d706be52c5a26198"
+      ],
+      "lines": [
+        10,
+        30
+      ]
+    },
+    {
+      "job": 47010,
+      "source": "pylint-dev__pylint-7080",
+      "cohort": "prior-risk",
+      "prior": 66011,
+      "models": [
+        "native"
+      ],
+      "flip": 1,
+      "card": "2ae72ee8658cd13234a6469e668e62ce2dc8a26f726b70d717cb2a3052d69342",
+      "patches": [
+        "69589832cbb3c256dc3cd61b6dc3fcf777e7c1b5546512f327456c13b4173937",
+        "c08cd8d523695adb0f004321cae45ecaccfd824a438dcb832fdb52f1f785d9de"
+      ],
+      "lines": [
+        39,
+        15
+      ]
+    },
+    {
+      "job": 47011,
+      "source": "matplotlib__matplotlib-25775",
+      "cohort": "prior-risk",
+      "prior": 66003,
+      "models": [
+        "native"
+      ],
+      "flip": 0,
+      "card": "2c1b5057c034148879a1513e4d9b5150a943fd1c805fb9acd98fa49d23720802",
+      "patches": [
+        "d28c09272b9cd1ec73a9119adaab8b5852b0e98b2d02b9aa76fa175b277c74da",
+        "df1e8ed4c659a4113dea4d01f52864da940ed196b8cd4bf9bf568367fd59bd34"
+      ],
+      "lines": [
+        31,
+        32
+      ]
+    },
+    {
+      "job": 47012,
+      "source": "astropy__astropy-14182",
+      "cohort": "prior-risk",
+      "prior": 66066,
+      "models": [
+        "native"
+      ],
+      "flip": 1,
+      "card": "4fe2fab07a7f7f95e60d8c28b83b10316eccf36d501dd13bdccff7ce3bd54ba6",
+      "patches": [
+        "e001d6531f00b56a2e8e7a14466023a923f6fa877960eb795b332ab2c3cf3185",
+        "ceac7a7cb4c5e9561c367cd0de23584644947f2f1c78aadf1f9ff63a241fb0b5"
+      ],
+      "lines": [
+        71,
+        20
+      ]
+    },
+    {
+      "job": 47013,
+      "source": "sympy__sympy-15976",
+      "cohort": "new",
+      "prior": null,
+      "models": [
+        "native",
+        "cli"
+      ],
+      "flip": 1,
+      "card": "9a1519f71cc91d46bc7e4fe500e64779c7e5a97bd46a2f47bc817532290c3b61",
+      "patches": [
+        "d0cfafa11b273da4b998ce16767316fd0a168b4b23a49ae3cdf39a5af866356f",
+        "47ac3303f188d01602f5fb74b14b8f4f10281cfbc87707d17bde2e088c7c3585"
+      ],
+      "lines": [
+        18,
+        21
+      ]
+    },
+    {
+      "job": 47014,
+      "source": "sphinx-doc__sphinx-7590",
+      "cohort": "prior-risk",
+      "prior": 62008,
+      "models": [
+        "native"
+      ],
+      "flip": 0,
+      "card": "c5f6a2f1a9d4cc6064fddf689db4755e22b328959f5b49eef35a1c56fbc1da39",
+      "patches": [
+        "aaa3880087ea4c33036341fb9e950f0b0f9a6cb59277ad8e2a8ae41b21904b5a",
+        "f5e163cc9179d0313b16dc31c60264b505abccbfdc8fa81daec7dc610d549be0"
+      ],
+      "lines": [
+        52,
+        69
+      ]
+    },
+    {
+      "job": 47015,
+      "source": "sympy__sympy-19040",
+      "cohort": "new",
+      "prior": null,
+      "models": [
+        "native",
+        "cli"
+      ],
+      "flip": 0,
+      "card": "2f9e1f605d0824da11a8edbc45a5162f1b1efb61e670692ecabd2842377f25c7",
+      "patches": [
+        "c902301fcf1783f34935b7c1f7670921dc8efb013c49b63cd08d3c90b6ac92cd",
+        "a1b51fda7bd45289da8b5da2e3d9ca347e497c4e68f78316fcdc4a5552a61a82"
+      ],
+      "lines": [
+        28,
+        12
+      ]
+    },
+    {
+      "job": 47016,
+      "source": "sympy__sympy-17655",
+      "cohort": "new",
+      "prior": null,
+      "models": [
+        "native",
+        "cli"
+      ],
+      "flip": 0,
+      "card": "285529c1df5f47cf70d70865fd47e0b23882ce1471ebbfd8f9a4942854a03e16",
+      "patches": [
+        "8f95838ce4a218e6d5c7b8decd693057c627de4f33fcefc1cc3fad584381b9a0",
+        "341cec6d1d66a49c6f87ae78c0dbc71139e1c9840ff50a45a407c751f4fb2c0b"
+      ],
+      "lines": [
+        30,
+        22
+      ]
+    },
+    {
+      "job": 47017,
+      "source": "matplotlib__matplotlib-23412",
+      "cohort": "normal",
+      "prior": 62025,
+      "models": [
+        "native",
+        "cli"
+      ],
+      "flip": 1,
+      "card": "2c6021eae8aed8c1d00100eaba8af3947292faab80d1e390c0f16dd9a4f2a90d",
+      "patches": [
+        "6bb6079535761b71ffa21ca942eee56186b6e87169f95f7caa102b6ec0747331",
+        "fd224450ee9f1bedc87da55e90b72f33359364ef01e997df02c57593d98a28c6"
+      ],
+      "lines": [
+        6,
+        5
+      ]
+    },
+    {
+      "job": 47018,
+      "source": "sympy__sympy-13798",
+      "cohort": "new",
+      "prior": null,
+      "models": [
+        "native",
+        "cli"
+      ],
+      "flip": 1,
+      "card": "8d52ae2ce60477e82fd35c83f9b3cbcfce47a28ba2f431e93e3cb05b1d453274",
+      "patches": [
+        "1e65ba0807547daa7ca20524a9a9ea011a972aa6868c680f85ad3a59d55eca4b",
+        "e6e19595ccd71a9748a23b03467880ce7a05abba33b6a720d48fa999f965b104"
+      ],
+      "lines": [
+        24,
+        23
+      ]
+    },
+    {
+      "job": 47019,
+      "source": "mwaskom__seaborn-3187",
+      "cohort": "new",
+      "prior": null,
+      "models": [
+        "native",
+        "cli"
+      ],
+      "flip": 1,
+      "card": "0623b3d4c4ea0af4d433dd83a9ff811c62c20385de88c8d6f907e689425fa65e",
+      "patches": [
+        "806e63df60c5e98b991c91ef5628d089e63fd0494f29a0430570687525f5b6db",
+        "8f304610c22b5ac26e9b83c6f2fcefe86e34d52fa6ca118e4196e2c6e1d0dee3"
+      ],
+      "lines": [
+        22,
+        27
+      ]
+    }
+  ],
+  "origins": [
+    "20250225_sweagent_claude-3-7-sonnet",
+    "20250524_openhands_claude_4_sonnet"
+  ]
+}
