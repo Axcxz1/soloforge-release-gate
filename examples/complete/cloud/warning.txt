@@ -1,0 +1,21 @@
+
+Open in Explore
+Dataset
+Spans
+Aggregate
+count(span.duration)
+Query
+span.op
+is
+pickup.provisional
+Interval
+5 minutes
+Condition
+Above 0
+Evaluated Value
+2
+Timeline
+Opened
+- This event
+Dec 28, 2:22 AM
+Priority: medium

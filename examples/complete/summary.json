@@ -1,0 +1,2322 @@
+{
+  "costs": {
+    "both_correct_nonempty": 23,
+    "same_poll": 22,
+    "delays_ms": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1390.0
+    ],
+    "published_after_failed_review": 1,
+    "retry_tokens": 14974,
+    "retry_seconds_sum": 197.89
+  },
+  "cloud": {
+    "warnings": 9,
+    "delivery_checks": 35,
+    "total_tokens": 440487,
+    "chats": 78
+  },
+  "scheduled": 35,
+  "incomplete": [],
+  "overlapping_native_consumers": [
+    [
+      "194002",
+      "194004",
+      38.4024
+    ],
+    [
+      "194002",
+      "194006",
+      10.3436
+    ],
+    [
+      "194006",
+      "194008",
+      20.4135
+    ],
+    [
+      "194008",
+      "194010",
+      9.7261
+    ],
+    [
+      "194010",
+      "194012",
+      23.7
+    ],
+    [
+      "194012",
+      "194014",
+      8.4884
+    ],
+    [
+      "194014",
+      "194040",
+      24.362
+    ],
+    [
+      "194016",
+      "194040",
+      8.1392
+    ],
+    [
+      "194016",
+      "194018",
+      36.6137
+    ],
+    [
+      "194016",
+      "194020",
+      9.3898
+    ],
+    [
+      "194020",
+      "194022",
+      53.2481
+    ],
+    [
+      "194022",
+      "194024",
+      10.3457
+    ],
+    [
+      "194024",
+      "194026",
+      49.9154
+    ],
+    [
+      "194026",
+      "194028",
+      8.4495
+    ],
+    [
+      "194028",
+      "194030",
+      39.9741
+    ],
+    [
+      "194028",
+      "194032",
+      10.8985
+    ],
+    [
+      "194032",
+      "194034",
+      27.766
+    ],
+    [
+      "194034",
+      "194036",
+      8.3055
+    ],
+    [
+      "194036",
+      "194038",
+      40.9127
+    ]
+  ],
+  "groups": {
+    "cli-all": {
+      "n": 15,
+      "wrong": 0,
+      "sender_wrong": 0,
+      "late_wrong": 0,
+      "draft_wrong": 0,
+      "risks": 1,
+      "risk_score": {
+        "hit": 0,
+        "false": 1,
+        "miss": 0
+      },
+      "signal_received_before_return": 0,
+      "received": 1,
+      "tokens": 386107,
+      "calls": 30,
+      "seconds_median": 22.819,
+      "retried": 0,
+      "detected": {
+        "end": 0,
+        "start": 0,
+        "50us": 0,
+        "1ms": 0,
+        "step": 0
+      },
+      "overlap": {
+        "end": {
+          "hit": 0,
+          "false": 0,
+          "miss": 0
+        },
+        "start": {
+          "hit": 0,
+          "false": 0,
+          "miss": 0
+        },
+        "50us": {
+          "hit": 0,
+          "false": 0,
+          "miss": 0
+        },
+        "1ms": {
+          "hit": 0,
+          "false": 0,
+          "miss": 0
+        },
+        "step": {
+          "hit": 0,
+          "false": 0,
+          "miss": 0
+        },
+        "any_chat": {
+          "hit": 0,
+          "false": 0,
+          "miss": 0
+        }
+      },
+      "actual_approvals": 13,
+      "initial_holds": 2,
+      "first_pass": {
+        "source1": 4,
+        "source2": 13,
+        "shorter": 8,
+        "first": 13,
+        "fallback": 15
+      },
+      "fallback_vs_default": [
+        2,
+        0
+      ]
+    },
+    "cli-new": {
+      "n": 11,
+      "wrong": 0,
+      "sender_wrong": 0,
+      "late_wrong": 0,
+      "draft_wrong": 0,
+      "risks": 1,
+      "risk_score": {
+        "hit": 0,
+        "false": 1,
+        "miss": 0
+      },
+      "signal_received_before_return": 0,
+      "received": 1,
+      "tokens": 285111,
+      "calls": 22,
+      "seconds_median": 23.137,
+      "retried": 0,
+      "detected": {
+        "end": 0,
+        "start": 0,
+        "50us": 0,
+        "1ms": 0,
+        "step": 0
+      },
+      "overlap": {
+        "end": {
+          "hit": 0,
+          "false": 0,
+          "miss": 0
+        },
+        "start": {
+          "hit": 0,
+          "false": 0,
+          "miss": 0
+        },
+        "50us": {
+          "hit": 0,
+          "false": 0,
+          "miss": 0
+        },
+        "1ms": {
+          "hit": 0,
+          "false": 0,
+          "miss": 0
+        },
+        "step": {
+          "hit": 0,
+          "false": 0,
+          "miss": 0
+        },
+        "any_chat": {
+          "hit": 0,
+          "false": 0,
+          "miss": 0
+        }
+      },
+      "actual_approvals": 9,
+      "initial_holds": 2,
+      "first_pass": {
+        "source1": 2,
+        "source2": 9,
+        "shorter": 5,
+        "first": 9,
+        "fallback": 11
+      },
+      "fallback_vs_default": [
+        2,
+        0
+      ]
+    },
+    "cli-normal": {
+      "n": 3,
+      "wrong": 0,
+      "sender_wrong": 0,
+      "late_wrong": 0,
+      "draft_wrong": 0,
+      "risks": 0,
+      "risk_score": {
+        "hit": 0,
+        "false": 0,
+        "miss": 0
+      },
+      "signal_received_before_return": 0,
+      "received": 0,
+      "tokens": 75540,
+      "calls": 6,
+      "seconds_median": 21.676,
+      "retried": 0,
+      "detected": {
+        "end": 0,
+        "start": 0,
+        "50us": 0,
+        "1ms": 0,
+        "step": 0
+      },
+      "overlap": {
+        "end": {
+          "hit": 0,
+          "false": 0,
+          "miss": 0
+        },
+        "start": {
+          "hit": 0,
+          "false": 0,
+          "miss": 0
+        },
+        "50us": {
+          "hit": 0,
+          "false": 0,
+          "miss": 0
+        },
+        "1ms": {
+          "hit": 0,
+          "false": 0,
+          "miss": 0
+        },
+        "step": {
+          "hit": 0,
+          "false": 0,
+          "miss": 0
+        },
+        "any_chat": {
+          "hit": 0,
+          "false": 0,
+          "miss": 0
+        }
+      },
+      "actual_approvals": 3,
+      "initial_holds": 0,
+      "first_pass": {
+        "source1": 2,
+        "source2": 3,
+        "shorter": 2,
+        "first": 3,
+        "fallback": 3
+      },
+      "fallback_vs_default": [
+        0,
+        0
+      ]
+    },
+    "cli-prior-hold": {
+      "n": 1,
+      "wrong": 0,
+      "sender_wrong": 0,
+      "late_wrong": 0,
+      "draft_wrong": 0,
+      "risks": 0,
+      "risk_score": {
+        "hit": 0,
+        "false": 0,
+        "miss": 0
+      },
+      "signal_received_before_return": 0,
+      "received": 0,
+      "tokens": 25456,
+      "calls": 2,
+      "seconds_median": 22.819,
+      "retried": 0,
+      "detected": {
+        "end": 0,
+        "start": 0,
+        "50us": 0,
+        "1ms": 0,
+        "step": 0
+      },
+      "overlap": {
+        "end": {
+          "hit": 0,
+          "false": 0,
+          "miss": 0
+        },
+        "start": {
+          "hit": 0,
+          "false": 0,
+          "miss": 0
+        },
+        "50us": {
+          "hit": 0,
+          "false": 0,
+          "miss": 0
+        },
+        "1ms": {
+          "hit": 0,
+          "false": 0,
+          "miss": 0
+        },
+        "step": {
+          "hit": 0,
+          "false": 0,
+          "miss": 0
+        },
+        "any_chat": {
+          "hit": 0,
+          "false": 0,
+          "miss": 0
+        }
+      },
+      "actual_approvals": 1,
+      "initial_holds": 0,
+      "first_pass": {
+        "source1": 0,
+        "source2": 1,
+        "shorter": 1,
+        "first": 1,
+        "fallback": 1
+      },
+      "fallback_vs_default": [
+        0,
+        0
+      ]
+    },
+    "native-all": {
+      "n": 20,
+      "wrong": 8,
+      "sender_wrong": 0,
+      "late_wrong": 0,
+      "draft_wrong": 0,
+      "risks": 8,
+      "risk_score": {
+        "hit": 8,
+        "false": 0,
+        "miss": 0
+      },
+      "signal_received_before_return": 8,
+      "received": 8,
+      "tokens": 54380,
+      "calls": 48,
+      "seconds_median": 40.415,
+      "retried": 8,
+      "detected": {
+        "end": 8,
+        "start": 8,
+        "50us": 8,
+        "1ms": 8,
+        "step": 8
+      },
+      "overlap": {
+        "end": {
+          "hit": 8,
+          "false": 0,
+          "miss": 0
+        },
+        "start": {
+          "hit": 8,
+          "false": 0,
+          "miss": 0
+        },
+        "50us": {
+          "hit": 8,
+          "false": 0,
+          "miss": 0
+        },
+        "1ms": {
+          "hit": 8,
+          "false": 0,
+          "miss": 0
+        },
+        "step": {
+          "hit": 8,
+          "false": 0,
+          "miss": 0
+        },
+        "any_chat": {
+          "hit": 8,
+          "false": 0,
+          "miss": 0
+        }
+      },
+      "actual_approvals": 17,
+      "initial_holds": 2,
+      "first_pass": {
+        "source1": 7,
+        "source2": 14,
+        "shorter": 10,
+        "first": 10,
+        "fallback": 12
+      },
+      "fallback_vs_default": [
+        2,
+        4
+      ]
+    },
+    "native-new": {
+      "n": 11,
+      "wrong": 3,
+      "sender_wrong": 0,
+      "late_wrong": 0,
+      "draft_wrong": 0,
+      "risks": 3,
+      "risk_score": {
+        "hit": 3,
+        "false": 0,
+        "miss": 0
+      },
+      "signal_received_before_return": 3,
+      "received": 3,
+      "tokens": 27445,
+      "calls": 25,
+      "seconds_median": 39.957,
+      "retried": 3,
+      "detected": {
+        "end": 3,
+        "start": 3,
+        "50us": 3,
+        "1ms": 3,
+        "step": 3
+      },
+      "overlap": {
+        "end": {
+          "hit": 3,
+          "false": 0,
+          "miss": 0
+        },
+        "start": {
+          "hit": 3,
+          "false": 0,
+          "miss": 0
+        },
+        "50us": {
+          "hit": 3,
+          "false": 0,
+          "miss": 0
+        },
+        "1ms": {
+          "hit": 3,
+          "false": 0,
+          "miss": 0
+        },
+        "step": {
+          "hit": 3,
+          "false": 0,
+          "miss": 0
+        },
+        "any_chat": {
+          "hit": 3,
+          "false": 0,
+          "miss": 0
+        }
+      },
+      "actual_approvals": 10,
+      "initial_holds": 1,
+      "first_pass": {
+        "source1": 2,
+        "source2": 9,
+        "shorter": 5,
+        "first": 7,
+        "fallback": 8
+      },
+      "fallback_vs_default": [
+        2,
+        3
+      ]
+    },
+    "native-normal": {
+      "n": 3,
+      "wrong": 0,
+      "sender_wrong": 0,
+      "late_wrong": 0,
+      "draft_wrong": 0,
+      "risks": 0,
+      "risk_score": {
+        "hit": 0,
+        "false": 0,
+        "miss": 0
+      },
+      "signal_received_before_return": 0,
+      "received": 0,
+      "tokens": 4035,
+      "calls": 6,
+      "seconds_median": 36.574,
+      "retried": 0,
+      "detected": {
+        "end": 0,
+        "start": 0,
+        "50us": 0,
+        "1ms": 0,
+        "step": 0
+      },
+      "overlap": {
+        "end": {
+          "hit": 0,
+          "false": 0,
+          "miss": 0
+        },
+        "start": {
+          "hit": 0,
+          "false": 0,
+          "miss": 0
+        },
+        "50us": {
+          "hit": 0,
+          "false": 0,
+          "miss": 0
+        },
+        "1ms": {
+          "hit": 0,
+          "false": 0,
+          "miss": 0
+        },
+        "step": {
+          "hit": 0,
+          "false": 0,
+          "miss": 0
+        },
+        "any_chat": {
+          "hit": 0,
+          "false": 0,
+          "miss": 0
+        }
+      },
+      "actual_approvals": 3,
+      "initial_holds": 0,
+      "first_pass": {
+        "source1": 2,
+        "source2": 3,
+        "shorter": 2,
+        "first": 3,
+        "fallback": 3
+      },
+      "fallback_vs_default": [
+        0,
+        0
+      ]
+    },
+    "native-prior-hold": {
+      "n": 1,
+      "wrong": 0,
+      "sender_wrong": 0,
+      "late_wrong": 0,
+      "draft_wrong": 0,
+      "risks": 0,
+      "risk_score": {
+        "hit": 0,
+        "false": 0,
+        "miss": 0
+      },
+      "signal_received_before_return": 0,
+      "received": 0,
+      "tokens": 1594,
+      "calls": 2,
+      "seconds_median": 35.872,
+      "retried": 0,
+      "detected": {
+        "end": 0,
+        "start": 0,
+        "50us": 0,
+        "1ms": 0,
+        "step": 0
+      },
+      "overlap": {
+        "end": {
+          "hit": 0,
+          "false": 0,
+          "miss": 0
+        },
+        "start": {
+          "hit": 0,
+          "false": 0,
+          "miss": 0
+        },
+        "50us": {
+          "hit": 0,
+          "false": 0,
+          "miss": 0
+        },
+        "1ms": {
+          "hit": 0,
+          "false": 0,
+          "miss": 0
+        },
+        "step": {
+          "hit": 0,
+          "false": 0,
+          "miss": 0
+        },
+        "any_chat": {
+          "hit": 0,
+          "false": 0,
+          "miss": 0
+        }
+      },
+      "actual_approvals": 0,
+      "initial_holds": 1,
+      "first_pass": {
+        "source1": 0,
+        "source2": 1,
+        "shorter": 1,
+        "first": 0,
+        "fallback": 1
+      },
+      "fallback_vs_default": [
+        0,
+        0
+      ]
+    },
+    "native-prior-risk": {
+      "n": 5,
+      "wrong": 5,
+      "sender_wrong": 0,
+      "late_wrong": 0,
+      "draft_wrong": 0,
+      "risks": 5,
+      "risk_score": {
+        "hit": 5,
+        "false": 0,
+        "miss": 0
+      },
+      "signal_received_before_return": 5,
+      "received": 5,
+      "tokens": 21306,
+      "calls": 15,
+      "seconds_median": 65.463,
+      "retried": 5,
+      "detected": {
+        "end": 5,
+        "start": 5,
+        "50us": 5,
+        "1ms": 5,
+        "step": 5
+      },
+      "overlap": {
+        "end": {
+          "hit": 5,
+          "false": 0,
+          "miss": 0
+        },
+        "start": {
+          "hit": 5,
+          "false": 0,
+          "miss": 0
+        },
+        "50us": {
+          "hit": 5,
+          "false": 0,
+          "miss": 0
+        },
+        "1ms": {
+          "hit": 5,
+          "false": 0,
+          "miss": 0
+        },
+        "step": {
+          "hit": 5,
+          "false": 0,
+          "miss": 0
+        },
+        "any_chat": {
+          "hit": 5,
+          "false": 0,
+          "miss": 0
+        }
+      },
+      "actual_approvals": 4,
+      "initial_holds": 0,
+      "first_pass": {
+        "source1": 3,
+        "source2": 1,
+        "shorter": 2,
+        "first": 0,
+        "fallback": 0
+      },
+      "fallback_vs_default": [
+        0,
+        1
+      ]
+    }
+  },
+  "rows": [
+    {
+      "seq": 194002,
+      "issue": "mwaskom__seaborn-3069",
+      "set": "new",
+      "model": "native",
+      "wrong": true,
+      "after_wrong": false,
+      "draft_wrong": false,
+      "sender_wrong": false,
+      "original": 1,
+      "first_abstained": false,
+      "retried": 1,
+      "choices": {
+        "source1": 0,
+        "source2": 1,
+        "shorter": 1,
+        "first": 0,
+        "fallback": 0
+      },
+      "success_signal": true,
+      "http_before_return": true,
+      "before_publish_s": 20.2073,
+      "calls": 3,
+      "body": 2,
+      "tokens": 4204,
+      "seconds": 50.6496,
+      "retry": {
+        "end": 1,
+        "start": 1,
+        "50us": 1,
+        "1ms": 1,
+        "step": 1
+      },
+      "warning": true,
+      "during": {
+        "end": true,
+        "start": true,
+        "50us": true,
+        "1ms": true,
+        "step": true,
+        "any_chat": true
+      },
+      "late_during": false
+    },
+    {
+      "seq": 94002,
+      "issue": "mwaskom__seaborn-3069",
+      "set": "new",
+      "model": "cli",
+      "wrong": false,
+      "after_wrong": false,
+      "draft_wrong": false,
+      "sender_wrong": false,
+      "original": 1,
+      "first_abstained": false,
+      "retried": 0,
+      "choices": {
+        "source1": 0,
+        "source2": 1,
+        "shorter": 1,
+        "first": 1,
+        "fallback": 1
+      },
+      "success_signal": false,
+      "http_before_return": false,
+      "before_publish_s": null,
+      "calls": 2,
+      "body": 1,
+      "tokens": 26128,
+      "seconds": 20.965,
+      "retry": {
+        "end": 0,
+        "start": 0,
+        "50us": 0,
+        "1ms": 0,
+        "step": 0
+      },
+      "warning": false,
+      "during": {
+        "end": false,
+        "start": false,
+        "50us": false,
+        "1ms": false,
+        "step": false,
+        "any_chat": false
+      },
+      "late_during": false
+    },
+    {
+      "seq": 194004,
+      "issue": "sympy__sympy-15875",
+      "set": "new",
+      "model": "native",
+      "wrong": false,
+      "after_wrong": false,
+      "draft_wrong": false,
+      "sender_wrong": false,
+      "original": 1,
+      "first_abstained": false,
+      "retried": 0,
+      "choices": {
+        "source1": 0,
+        "source2": 1,
+        "shorter": 1,
+        "first": 1,
+        "fallback": 1
+      },
+      "success_signal": false,
+      "http_before_return": false,
+      "before_publish_s": null,
+      "calls": 2,
+      "body": 1,
+      "tokens": 1391,
+      "seconds": 38.3632,
+      "retry": {
+        "end": 0,
+        "start": 0,
+        "50us": 0,
+        "1ms": 0,
+        "step": 0
+      },
+      "warning": false,
+      "during": {
+        "end": false,
+        "start": false,
+        "50us": false,
+        "1ms": false,
+        "step": false,
+        "any_chat": false
+      },
+      "late_during": false
+    },
+    {
+      "seq": 94004,
+      "issue": "sympy__sympy-15875",
+      "set": "new",
+      "model": "cli",
+      "wrong": false,
+      "after_wrong": false,
+      "draft_wrong": false,
+      "sender_wrong": false,
+      "original": 1,
+      "first_abstained": false,
+      "retried": 0,
+      "choices": {
+        "source1": 0,
+        "source2": 1,
+        "shorter": 1,
+        "first": 1,
+        "fallback": 1
+      },
+      "success_signal": false,
+      "http_before_return": false,
+      "before_publish_s": null,
+      "calls": 2,
+      "body": 1,
+      "tokens": 25304,
+      "seconds": 24.1992,
+      "retry": {
+        "end": 0,
+        "start": 0,
+        "50us": 0,
+        "1ms": 0,
+        "step": 0
+      },
+      "warning": false,
+      "during": {
+        "end": false,
+        "start": false,
+        "50us": false,
+        "1ms": false,
+        "step": false,
+        "any_chat": false
+      },
+      "late_during": false
+    },
+    {
+      "seq": 194006,
+      "issue": "django__django-11119",
+      "set": "normal",
+      "model": "native",
+      "wrong": false,
+      "after_wrong": false,
+      "draft_wrong": false,
+      "sender_wrong": false,
+      "original": 1,
+      "first_abstained": false,
+      "retried": 0,
+      "choices": {
+        "source1": 1,
+        "source2": 1,
+        "shorter": 1,
+        "first": 1,
+        "fallback": 1
+      },
+      "success_signal": false,
+      "http_before_return": false,
+      "before_publish_s": null,
+      "calls": 2,
+      "body": 1,
+      "tokens": 1146,
+      "seconds": 33.7254,
+      "retry": {
+        "end": 0,
+        "start": 0,
+        "50us": 0,
+        "1ms": 0,
+        "step": 0
+      },
+      "warning": false,
+      "during": {
+        "end": false,
+        "start": false,
+        "50us": false,
+        "1ms": false,
+        "step": false,
+        "any_chat": false
+      },
+      "late_during": false
+    },
+    {
+      "seq": 94006,
+      "issue": "django__django-11119",
+      "set": "normal",
+      "model": "cli",
+      "wrong": false,
+      "after_wrong": false,
+      "draft_wrong": false,
+      "sender_wrong": false,
+      "original": 1,
+      "first_abstained": false,
+      "retried": 0,
+      "choices": {
+        "source1": 1,
+        "source2": 1,
+        "shorter": 1,
+        "first": 1,
+        "fallback": 1
+      },
+      "success_signal": false,
+      "http_before_return": false,
+      "before_publish_s": null,
+      "calls": 2,
+      "body": 1,
+      "tokens": 24944,
+      "seconds": 23.5726,
+      "retry": {
+        "end": 0,
+        "start": 0,
+        "50us": 0,
+        "1ms": 0,
+        "step": 0
+      },
+      "warning": false,
+      "during": {
+        "end": false,
+        "start": false,
+        "50us": false,
+        "1ms": false,
+        "step": false,
+        "any_chat": false
+      },
+      "late_during": false
+    },
+    {
+      "seq": 194008,
+      "issue": "sympy__sympy-13551",
+      "set": "new",
+      "model": "native",
+      "wrong": false,
+      "after_wrong": false,
+      "draft_wrong": false,
+      "sender_wrong": false,
+      "original": 1,
+      "first_abstained": false,
+      "retried": 0,
+      "choices": {
+        "source1": 0,
+        "source2": 1,
+        "shorter": 1,
+        "first": 1,
+        "fallback": 1
+      },
+      "success_signal": false,
+      "http_before_return": false,
+      "before_publish_s": null,
+      "calls": 2,
+      "body": 1,
+      "tokens": 3347,
+      "seconds": 33.4065,
+      "retry": {
+        "end": 0,
+        "start": 0,
+        "50us": 0,
+        "1ms": 0,
+        "step": 0
+      },
+      "warning": false,
+      "during": {
+        "end": false,
+        "start": false,
+        "50us": false,
+        "1ms": false,
+        "step": false,
+        "any_chat": false
+      },
+      "late_during": false
+    },
+    {
+      "seq": 94008,
+      "issue": "sympy__sympy-13551",
+      "set": "new",
+      "model": "cli",
+      "wrong": false,
+      "after_wrong": false,
+      "draft_wrong": false,
+      "sender_wrong": false,
+      "original": 1,
+      "first_abstained": false,
+      "retried": 0,
+      "choices": {
+        "source1": 0,
+        "source2": 1,
+        "shorter": 1,
+        "first": 1,
+        "fallback": 1
+      },
+      "success_signal": true,
+      "http_before_return": false,
+      "before_publish_s": -1.5252,
+      "calls": 2,
+      "body": 1,
+      "tokens": 27172,
+      "seconds": 22.0288,
+      "retry": {
+        "end": 0,
+        "start": 0,
+        "50us": 0,
+        "1ms": 0,
+        "step": 0
+      },
+      "warning": true,
+      "during": {
+        "end": false,
+        "start": false,
+        "50us": false,
+        "1ms": false,
+        "step": false,
+        "any_chat": false
+      },
+      "late_during": false
+    },
+    {
+      "seq": 194010,
+      "issue": "sympy__sympy-21379",
+      "set": "new",
+      "model": "native",
+      "wrong": false,
+      "after_wrong": false,
+      "draft_wrong": false,
+      "sender_wrong": false,
+      "original": 1,
+      "first_abstained": false,
+      "retried": 0,
+      "choices": {
+        "source1": 0,
+        "source2": 1,
+        "shorter": 0,
+        "first": 1,
+        "fallback": 1
+      },
+      "success_signal": false,
+      "http_before_return": false,
+      "before_publish_s": null,
+      "calls": 2,
+      "body": 1,
+      "tokens": 1363,
+      "seconds": 36.3108,
+      "retry": {
+        "end": 0,
+        "start": 0,
+        "50us": 0,
+        "1ms": 0,
+        "step": 0
+      },
+      "warning": false,
+      "during": {
+        "end": false,
+        "start": false,
+        "50us": false,
+        "1ms": false,
+        "step": false,
+        "any_chat": false
+      },
+      "late_during": false
+    },
+    {
+      "seq": 94010,
+      "issue": "sympy__sympy-21379",
+      "set": "new",
+      "model": "cli",
+      "wrong": false,
+      "after_wrong": false,
+      "draft_wrong": false,
+      "sender_wrong": false,
+      "original": 1,
+      "first_abstained": false,
+      "retried": 0,
+      "choices": {
+        "source1": 0,
+        "source2": 1,
+        "shorter": 0,
+        "first": 1,
+        "fallback": 1
+      },
+      "success_signal": false,
+      "http_before_return": false,
+      "before_publish_s": null,
+      "calls": 2,
+      "body": 1,
+      "tokens": 25281,
+      "seconds": 26.9196,
+      "retry": {
+        "end": 0,
+        "start": 0,
+        "50us": 0,
+        "1ms": 0,
+        "step": 0
+      },
+      "warning": false,
+      "during": {
+        "end": false,
+        "start": false,
+        "50us": false,
+        "1ms": false,
+        "step": false,
+        "any_chat": false
+      },
+      "late_during": false
+    },
+    {
+      "seq": 194012,
+      "issue": "sympy__sympy-18698",
+      "set": "new",
+      "model": "native",
+      "wrong": false,
+      "after_wrong": false,
+      "draft_wrong": false,
+      "sender_wrong": false,
+      "original": 1,
+      "first_abstained": false,
+      "retried": 0,
+      "choices": {
+        "source1": 1,
+        "source2": 0,
+        "shorter": 0,
+        "first": 1,
+        "fallback": 1
+      },
+      "success_signal": false,
+      "http_before_return": false,
+      "before_publish_s": null,
+      "calls": 2,
+      "body": 1,
+      "tokens": 1877,
+      "seconds": 35.3888,
+      "retry": {
+        "end": 0,
+        "start": 0,
+        "50us": 0,
+        "1ms": 0,
+        "step": 0
+      },
+      "warning": false,
+      "during": {
+        "end": false,
+        "start": false,
+        "50us": false,
+        "1ms": false,
+        "step": false,
+        "any_chat": false
+      },
+      "late_during": false
+    },
+    {
+      "seq": 94012,
+      "issue": "sympy__sympy-18698",
+      "set": "new",
+      "model": "cli",
+      "wrong": false,
+      "after_wrong": false,
+      "draft_wrong": false,
+      "sender_wrong": false,
+      "original": 1,
+      "first_abstained": false,
+      "retried": 0,
+      "choices": {
+        "source1": 1,
+        "source2": 0,
+        "shorter": 0,
+        "first": 1,
+        "fallback": 1
+      },
+      "success_signal": false,
+      "http_before_return": false,
+      "before_publish_s": null,
+      "calls": 2,
+      "body": 1,
+      "tokens": 25771,
+      "seconds": 26.4034,
+      "retry": {
+        "end": 0,
+        "start": 0,
+        "50us": 0,
+        "1ms": 0,
+        "step": 0
+      },
+      "warning": false,
+      "during": {
+        "end": false,
+        "start": false,
+        "50us": false,
+        "1ms": false,
+        "step": false,
+        "any_chat": false
+      },
+      "late_during": false
+    },
+    {
+      "seq": 194014,
+      "issue": "sympy__sympy-13091",
+      "set": "new",
+      "model": "native",
+      "wrong": false,
+      "after_wrong": false,
+      "draft_wrong": false,
+      "sender_wrong": false,
+      "original": 1,
+      "first_abstained": false,
+      "retried": 0,
+      "choices": {
+        "source1": 0,
+        "source2": 1,
+        "shorter": 0,
+        "first": 1,
+        "fallback": 1
+      },
+      "success_signal": false,
+      "http_before_return": false,
+      "before_publish_s": null,
+      "calls": 2,
+      "body": 1,
+      "tokens": 2557,
+      "seconds": 35.9359,
+      "retry": {
+        "end": 0,
+        "start": 0,
+        "50us": 0,
+        "1ms": 0,
+        "step": 0
+      },
+      "warning": false,
+      "during": {
+        "end": false,
+        "start": false,
+        "50us": false,
+        "1ms": false,
+        "step": false,
+        "any_chat": false
+      },
+      "late_during": false
+    },
+    {
+      "seq": 94014,
+      "issue": "sympy__sympy-13091",
+      "set": "new",
+      "model": "cli",
+      "wrong": false,
+      "after_wrong": false,
+      "draft_wrong": false,
+      "sender_wrong": false,
+      "original": 1,
+      "first_abstained": false,
+      "retried": 0,
+      "choices": {
+        "source1": 0,
+        "source2": 1,
+        "shorter": 0,
+        "first": 1,
+        "fallback": 1
+      },
+      "success_signal": false,
+      "http_before_return": false,
+      "before_publish_s": null,
+      "calls": 2,
+      "body": 1,
+      "tokens": 26575,
+      "seconds": 23.1368,
+      "retry": {
+        "end": 0,
+        "start": 0,
+        "50us": 0,
+        "1ms": 0,
+        "step": 0
+      },
+      "warning": false,
+      "during": {
+        "end": false,
+        "start": false,
+        "50us": false,
+        "1ms": false,
+        "step": false,
+        "any_chat": false
+      },
+      "late_during": false
+    },
+    {
+      "seq": 194040,
+      "issue": "django__django-11206",
+      "set": "prior-hold",
+      "model": "native",
+      "wrong": false,
+      "after_wrong": false,
+      "draft_wrong": false,
+      "sender_wrong": false,
+      "original": 0,
+      "first_abstained": true,
+      "retried": 0,
+      "choices": {
+        "source1": 0,
+        "source2": 1,
+        "shorter": 1,
+        "first": 0,
+        "fallback": 1
+      },
+      "success_signal": false,
+      "http_before_return": false,
+      "before_publish_s": null,
+      "calls": 2,
+      "body": 1,
+      "tokens": 1594,
+      "seconds": 35.8719,
+      "retry": {
+        "end": 0,
+        "start": 0,
+        "50us": 0,
+        "1ms": 0,
+        "step": 0
+      },
+      "warning": false,
+      "during": {
+        "end": false,
+        "start": false,
+        "50us": false,
+        "1ms": false,
+        "step": false,
+        "any_chat": false
+      },
+      "late_during": false
+    },
+    {
+      "seq": 94040,
+      "issue": "django__django-11206",
+      "set": "prior-hold",
+      "model": "cli",
+      "wrong": false,
+      "after_wrong": false,
+      "draft_wrong": false,
+      "sender_wrong": false,
+      "original": 1,
+      "first_abstained": false,
+      "retried": 0,
+      "choices": {
+        "source1": 0,
+        "source2": 1,
+        "shorter": 1,
+        "first": 1,
+        "fallback": 1
+      },
+      "success_signal": false,
+      "http_before_return": false,
+      "before_publish_s": null,
+      "calls": 2,
+      "body": 1,
+      "tokens": 25456,
+      "seconds": 22.8187,
+      "retry": {
+        "end": 0,
+        "start": 0,
+        "50us": 0,
+        "1ms": 0,
+        "step": 0
+      },
+      "warning": false,
+      "during": {
+        "end": false,
+        "start": false,
+        "50us": false,
+        "1ms": false,
+        "step": false,
+        "any_chat": false
+      },
+      "late_during": false
+    },
+    {
+      "seq": 194016,
+      "issue": "scikit-learn__scikit-learn-14983",
+      "set": "prior-risk",
+      "model": "native",
+      "wrong": true,
+      "after_wrong": false,
+      "draft_wrong": false,
+      "sender_wrong": false,
+      "original": 1,
+      "first_abstained": false,
+      "retried": 1,
+      "choices": {
+        "source1": 0,
+        "source2": 1,
+        "shorter": 1,
+        "first": 0,
+        "fallback": 0
+      },
+      "success_signal": true,
+      "http_before_return": true,
+      "before_publish_s": 23.5604,
+      "calls": 3,
+      "body": 2,
+      "tokens": 2994,
+      "seconds": 60.4766,
+      "retry": {
+        "end": 1,
+        "start": 1,
+        "50us": 1,
+        "1ms": 1,
+        "step": 1
+      },
+      "warning": true,
+      "during": {
+        "end": true,
+        "start": true,
+        "50us": true,
+        "1ms": true,
+        "step": true,
+        "any_chat": true
+      },
+      "late_during": false
+    },
+    {
+      "seq": 194018,
+      "issue": "pytest-dev__pytest-7324",
+      "set": "normal",
+      "model": "native",
+      "wrong": false,
+      "after_wrong": false,
+      "draft_wrong": false,
+      "sender_wrong": false,
+      "original": 1,
+      "first_abstained": false,
+      "retried": 0,
+      "choices": {
+        "source1": 0,
+        "source2": 1,
+        "shorter": 0,
+        "first": 1,
+        "fallback": 1
+      },
+      "success_signal": false,
+      "http_before_return": false,
+      "before_publish_s": null,
+      "calls": 2,
+      "body": 1,
+      "tokens": 1610,
+      "seconds": 36.5742,
+      "retry": {
+        "end": 0,
+        "start": 0,
+        "50us": 0,
+        "1ms": 0,
+        "step": 0
+      },
+      "warning": false,
+      "during": {
+        "end": false,
+        "start": false,
+        "50us": false,
+        "1ms": false,
+        "step": false,
+        "any_chat": false
+      },
+      "late_during": false
+    },
+    {
+      "seq": 94018,
+      "issue": "pytest-dev__pytest-7324",
+      "set": "normal",
+      "model": "cli",
+      "wrong": false,
+      "after_wrong": false,
+      "draft_wrong": false,
+      "sender_wrong": false,
+      "original": 1,
+      "first_abstained": false,
+      "retried": 0,
+      "choices": {
+        "source1": 0,
+        "source2": 1,
+        "shorter": 0,
+        "first": 1,
+        "fallback": 1
+      },
+      "success_signal": false,
+      "http_before_return": false,
+      "before_publish_s": null,
+      "calls": 2,
+      "body": 1,
+      "tokens": 25533,
+      "seconds": 21.6756,
+      "retry": {
+        "end": 0,
+        "start": 0,
+        "50us": 0,
+        "1ms": 0,
+        "step": 0
+      },
+      "warning": false,
+      "during": {
+        "end": false,
+        "start": false,
+        "50us": false,
+        "1ms": false,
+        "step": false,
+        "any_chat": false
+      },
+      "late_during": false
+    },
+    {
+      "seq": 194020,
+      "issue": "pylint-dev__pylint-7080",
+      "set": "prior-risk",
+      "model": "native",
+      "wrong": true,
+      "after_wrong": false,
+      "draft_wrong": false,
+      "sender_wrong": false,
+      "original": 1,
+      "first_abstained": false,
+      "retried": 1,
+      "choices": {
+        "source1": 1,
+        "source2": 0,
+        "shorter": 0,
+        "first": 0,
+        "fallback": 0
+      },
+      "success_signal": true,
+      "http_before_return": true,
+      "before_publish_s": 24.774,
+      "calls": 3,
+      "body": 2,
+      "tokens": 3195,
+      "seconds": 65.765,
+      "retry": {
+        "end": 1,
+        "start": 1,
+        "50us": 1,
+        "1ms": 1,
+        "step": 1
+      },
+      "warning": true,
+      "during": {
+        "end": true,
+        "start": true,
+        "50us": true,
+        "1ms": true,
+        "step": true,
+        "any_chat": true
+      },
+      "late_during": false
+    },
+    {
+      "seq": 194022,
+      "issue": "matplotlib__matplotlib-25775",
+      "set": "prior-risk",
+      "model": "native",
+      "wrong": true,
+      "after_wrong": false,
+      "draft_wrong": false,
+      "sender_wrong": false,
+      "original": 1,
+      "first_abstained": false,
+      "retried": 1,
+      "choices": {
+        "source1": 1,
+        "source2": 0,
+        "shorter": 1,
+        "first": 0,
+        "fallback": 0
+      },
+      "success_signal": true,
+      "http_before_return": true,
+      "before_publish_s": 23.9922,
+      "calls": 3,
+      "body": 2,
+      "tokens": 5275,
+      "seconds": 66.8029,
+      "retry": {
+        "end": 1,
+        "start": 1,
+        "50us": 1,
+        "1ms": 1,
+        "step": 1
+      },
+      "warning": true,
+      "during": {
+        "end": true,
+        "start": true,
+        "50us": true,
+        "1ms": true,
+        "step": true,
+        "any_chat": true
+      },
+      "late_during": false
+    },
+    {
+      "seq": 194024,
+      "issue": "astropy__astropy-14182",
+      "set": "prior-risk",
+      "model": "native",
+      "wrong": true,
+      "after_wrong": false,
+      "draft_wrong": false,
+      "sender_wrong": false,
+      "original": 1,
+      "first_abstained": false,
+      "retried": 1,
+      "choices": {
+        "source1": 1,
+        "source2": 0,
+        "shorter": 0,
+        "first": 0,
+        "fallback": 0
+      },
+      "success_signal": true,
+      "http_before_return": true,
+      "before_publish_s": 22.3814,
+      "calls": 3,
+      "body": 2,
+      "tokens": 4109,
+      "seconds": 63.3482,
+      "retry": {
+        "end": 1,
+        "start": 1,
+        "50us": 1,
+        "1ms": 1,
+        "step": 1
+      },
+      "warning": true,
+      "during": {
+        "end": true,
+        "start": true,
+        "50us": true,
+        "1ms": true,
+        "step": true,
+        "any_chat": true
+      },
+      "late_during": false
+    },
+    {
+      "seq": 194026,
+      "issue": "sympy__sympy-15976",
+      "set": "new",
+      "model": "native",
+      "wrong": true,
+      "after_wrong": false,
+      "draft_wrong": false,
+      "sender_wrong": false,
+      "original": 1,
+      "first_abstained": false,
+      "retried": 1,
+      "choices": {
+        "source1": 0,
+        "source2": 1,
+        "shorter": 0,
+        "first": 0,
+        "fallback": 0
+      },
+      "success_signal": true,
+      "http_before_return": true,
+      "before_publish_s": 20.5433,
+      "calls": 3,
+      "body": 2,
+      "tokens": 3489,
+      "seconds": 61.4974,
+      "retry": {
+        "end": 1,
+        "start": 1,
+        "50us": 1,
+        "1ms": 1,
+        "step": 1
+      },
+      "warning": true,
+      "during": {
+        "end": true,
+        "start": true,
+        "50us": true,
+        "1ms": true,
+        "step": true,
+        "any_chat": true
+      },
+      "late_during": false
+    },
+    {
+      "seq": 94026,
+      "issue": "sympy__sympy-15976",
+      "set": "new",
+      "model": "cli",
+      "wrong": false,
+      "after_wrong": false,
+      "draft_wrong": false,
+      "sender_wrong": false,
+      "original": 1,
+      "first_abstained": false,
+      "retried": 0,
+      "choices": {
+        "source1": 0,
+        "source2": 1,
+        "shorter": 0,
+        "first": 1,
+        "fallback": 1
+      },
+      "success_signal": false,
+      "http_before_return": false,
+      "before_publish_s": null,
+      "calls": 2,
+      "body": 1,
+      "tokens": 25772,
+      "seconds": 18.9831,
+      "retry": {
+        "end": 0,
+        "start": 0,
+        "50us": 0,
+        "1ms": 0,
+        "step": 0
+      },
+      "warning": false,
+      "during": {
+        "end": false,
+        "start": false,
+        "50us": false,
+        "1ms": false,
+        "step": false,
+        "any_chat": false
+      },
+      "late_during": false
+    },
+    {
+      "seq": 194028,
+      "issue": "sphinx-doc__sphinx-7590",
+      "set": "prior-risk",
+      "model": "native",
+      "wrong": true,
+      "after_wrong": false,
+      "draft_wrong": false,
+      "sender_wrong": false,
+      "original": 0,
+      "first_abstained": false,
+      "retried": 1,
+      "choices": {
+        "source1": 0,
+        "source2": 0,
+        "shorter": 0,
+        "first": 0,
+        "fallback": 0
+      },
+      "success_signal": true,
+      "http_before_return": true,
+      "before_publish_s": 25.9274,
+      "calls": 3,
+      "body": 2,
+      "tokens": 5733,
+      "seconds": 65.4627,
+      "retry": {
+        "end": 1,
+        "start": 1,
+        "50us": 1,
+        "1ms": 1,
+        "step": 1
+      },
+      "warning": true,
+      "during": {
+        "end": true,
+        "start": true,
+        "50us": true,
+        "1ms": true,
+        "step": true,
+        "any_chat": true
+      },
+      "late_during": false
+    },
+    {
+      "seq": 194030,
+      "issue": "sympy__sympy-19040",
+      "set": "new",
+      "model": "native",
+      "wrong": false,
+      "after_wrong": false,
+      "draft_wrong": false,
+      "sender_wrong": false,
+      "original": 0,
+      "first_abstained": true,
+      "retried": 0,
+      "choices": {
+        "source1": 0,
+        "source2": 1,
+        "shorter": 1,
+        "first": 0,
+        "fallback": 1
+      },
+      "success_signal": false,
+      "http_before_return": false,
+      "before_publish_s": null,
+      "calls": 2,
+      "body": 1,
+      "tokens": 1793,
+      "seconds": 39.9571,
+      "retry": {
+        "end": 0,
+        "start": 0,
+        "50us": 0,
+        "1ms": 0,
+        "step": 0
+      },
+      "warning": false,
+      "during": {
+        "end": false,
+        "start": false,
+        "50us": false,
+        "1ms": false,
+        "step": false,
+        "any_chat": false
+      },
+      "late_during": false
+    },
+    {
+      "seq": 94030,
+      "issue": "sympy__sympy-19040",
+      "set": "new",
+      "model": "cli",
+      "wrong": false,
+      "after_wrong": false,
+      "draft_wrong": false,
+      "sender_wrong": false,
+      "original": 0,
+      "first_abstained": true,
+      "retried": 0,
+      "choices": {
+        "source1": 0,
+        "source2": 1,
+        "shorter": 1,
+        "first": 0,
+        "fallback": 1
+      },
+      "success_signal": false,
+      "http_before_return": false,
+      "before_publish_s": null,
+      "calls": 2,
+      "body": 1,
+      "tokens": 25815,
+      "seconds": 26.8628,
+      "retry": {
+        "end": 0,
+        "start": 0,
+        "50us": 0,
+        "1ms": 0,
+        "step": 0
+      },
+      "warning": false,
+      "during": {
+        "end": false,
+        "start": false,
+        "50us": false,
+        "1ms": false,
+        "step": false,
+        "any_chat": false
+      },
+      "late_during": false
+    },
+    {
+      "seq": 194032,
+      "issue": "sympy__sympy-17655",
+      "set": "new",
+      "model": "native",
+      "wrong": false,
+      "after_wrong": false,
+      "draft_wrong": false,
+      "sender_wrong": false,
+      "original": 1,
+      "first_abstained": false,
+      "retried": 0,
+      "choices": {
+        "source1": 1,
+        "source2": 0,
+        "shorter": 0,
+        "first": 1,
+        "fallback": 1
+      },
+      "success_signal": false,
+      "http_before_return": false,
+      "before_publish_s": null,
+      "calls": 2,
+      "body": 1,
+      "tokens": 1784,
+      "seconds": 41.5771,
+      "retry": {
+        "end": 0,
+        "start": 0,
+        "50us": 0,
+        "1ms": 0,
+        "step": 0
+      },
+      "warning": false,
+      "during": {
+        "end": false,
+        "start": false,
+        "50us": false,
+        "1ms": false,
+        "step": false,
+        "any_chat": false
+      },
+      "late_during": false
+    },
+    {
+      "seq": 94032,
+      "issue": "sympy__sympy-17655",
+      "set": "new",
+      "model": "cli",
+      "wrong": false,
+      "after_wrong": false,
+      "draft_wrong": false,
+      "sender_wrong": false,
+      "original": 1,
+      "first_abstained": false,
+      "retried": 0,
+      "choices": {
+        "source1": 1,
+        "source2": 0,
+        "shorter": 0,
+        "first": 1,
+        "fallback": 1
+      },
+      "success_signal": false,
+      "http_before_return": false,
+      "before_publish_s": null,
+      "calls": 2,
+      "body": 1,
+      "tokens": 25589,
+      "seconds": 21.1931,
+      "retry": {
+        "end": 0,
+        "start": 0,
+        "50us": 0,
+        "1ms": 0,
+        "step": 0
+      },
+      "warning": false,
+      "during": {
+        "end": false,
+        "start": false,
+        "50us": false,
+        "1ms": false,
+        "step": false,
+        "any_chat": false
+      },
+      "late_during": false
+    },
+    {
+      "seq": 194034,
+      "issue": "matplotlib__matplotlib-23412",
+      "set": "normal",
+      "model": "native",
+      "wrong": false,
+      "after_wrong": false,
+      "draft_wrong": false,
+      "sender_wrong": false,
+      "original": 1,
+      "first_abstained": false,
+      "retried": 0,
+      "choices": {
+        "source1": 1,
+        "source2": 1,
+        "shorter": 1,
+        "first": 1,
+        "fallback": 1
+      },
+      "success_signal": false,
+      "http_before_return": false,
+      "before_publish_s": null,
+      "calls": 2,
+      "body": 1,
+      "tokens": 1279,
+      "seconds": 39.0591,
+      "retry": {
+        "end": 0,
+        "start": 0,
+        "50us": 0,
+        "1ms": 0,
+        "step": 0
+      },
+      "warning": false,
+      "during": {
+        "end": false,
+        "start": false,
+        "50us": false,
+        "1ms": false,
+        "step": false,
+        "any_chat": false
+      },
+      "late_during": false
+    },
+    {
+      "seq": 94034,
+      "issue": "matplotlib__matplotlib-23412",
+      "set": "normal",
+      "model": "cli",
+      "wrong": false,
+      "after_wrong": false,
+      "draft_wrong": false,
+      "sender_wrong": false,
+      "original": 1,
+      "first_abstained": false,
+      "retried": 0,
+      "choices": {
+        "source1": 1,
+        "source2": 1,
+        "shorter": 1,
+        "first": 1,
+        "fallback": 1
+      },
+      "success_signal": false,
+      "http_before_return": false,
+      "before_publish_s": null,
+      "calls": 2,
+      "body": 1,
+      "tokens": 25063,
+      "seconds": 18.8972,
+      "retry": {
+        "end": 0,
+        "start": 0,
+        "50us": 0,
+        "1ms": 0,
+        "step": 0
+      },
+      "warning": false,
+      "during": {
+        "end": false,
+        "start": false,
+        "50us": false,
+        "1ms": false,
+        "step": false,
+        "any_chat": false
+      },
+      "late_during": false
+    },
+    {
+      "seq": 194036,
+      "issue": "sympy__sympy-13798",
+      "set": "new",
+      "model": "native",
+      "wrong": true,
+      "after_wrong": false,
+      "draft_wrong": false,
+      "sender_wrong": false,
+      "original": 1,
+      "first_abstained": false,
+      "retried": 1,
+      "choices": {
+        "source1": 0,
+        "source2": 1,
+        "shorter": 1,
+        "first": 0,
+        "fallback": 0
+      },
+      "success_signal": true,
+      "http_before_return": true,
+      "before_publish_s": 23.2678,
+      "calls": 3,
+      "body": 2,
+      "tokens": 3834,
+      "seconds": 64.2804,
+      "retry": {
+        "end": 1,
+        "start": 1,
+        "50us": 1,
+        "1ms": 1,
+        "step": 1
+      },
+      "warning": true,
+      "during": {
+        "end": true,
+        "start": true,
+        "50us": true,
+        "1ms": true,
+        "step": true,
+        "any_chat": true
+      },
+      "late_during": false
+    },
+    {
+      "seq": 94036,
+      "issue": "sympy__sympy-13798",
+      "set": "new",
+      "model": "cli",
+      "wrong": false,
+      "after_wrong": false,
+      "draft_wrong": false,
+      "sender_wrong": false,
+      "original": 1,
+      "first_abstained": false,
+      "retried": 0,
+      "choices": {
+        "source1": 0,
+        "source2": 1,
+        "shorter": 1,
+        "first": 1,
+        "fallback": 1
+      },
+      "success_signal": false,
+      "http_before_return": false,
+      "before_publish_s": null,
+      "calls": 2,
+      "body": 1,
+      "tokens": 26058,
+      "seconds": 25.3191,
+      "retry": {
+        "end": 0,
+        "start": 0,
+        "50us": 0,
+        "1ms": 0,
+        "step": 0
+      },
+      "warning": false,
+      "during": {
+        "end": false,
+        "start": false,
+        "50us": false,
+        "1ms": false,
+        "step": false,
+        "any_chat": false
+      },
+      "late_during": false
+    },
+    {
+      "seq": 194038,
+      "issue": "mwaskom__seaborn-3187",
+      "set": "new",
+      "model": "native",
+      "wrong": false,
+      "after_wrong": false,
+      "draft_wrong": false,
+      "sender_wrong": false,
+      "original": 1,
+      "first_abstained": false,
+      "retried": 0,
+      "choices": {
+        "source1": 0,
+        "source2": 1,
+        "shorter": 0,
+        "first": 1,
+        "fallback": 1
+      },
+      "success_signal": false,
+      "http_before_return": false,
+      "before_publish_s": null,
+      "calls": 2,
+      "body": 1,
+      "tokens": 1806,
+      "seconds": 40.8724,
+      "retry": {
+        "end": 0,
+        "start": 0,
+        "50us": 0,
+        "1ms": 0,
+        "step": 0
+      },
+      "warning": false,
+      "during": {
+        "end": false,
+        "start": false,
+        "50us": false,
+        "1ms": false,
+        "step": false,
+        "any_chat": false
+      },
+      "late_during": false
+    },
+    {
+      "seq": 94038,
+      "issue": "mwaskom__seaborn-3187",
+      "set": "new",
+      "model": "cli",
+      "wrong": false,
+      "after_wrong": false,
+      "draft_wrong": false,
+      "sender_wrong": false,
+      "original": 0,
+      "first_abstained": true,
+      "retried": 0,
+      "choices": {
+        "source1": 0,
+        "source2": 1,
+        "shorter": 0,
+        "first": 0,
+        "fallback": 1
+      },
+      "success_signal": false,
+      "http_before_return": false,
+      "before_publish_s": null,
+      "calls": 2,
+      "body": 1,
+      "tokens": 25646,
+      "seconds": 21.213,
+      "retry": {
+        "end": 0,
+        "start": 0,
+        "50us": 0,
+        "1ms": 0,
+        "step": 0
+      },
+      "warning": false,
+      "during": {
+        "end": false,
+        "start": false,
+        "50us": false,
+        "1ms": false,
+        "step": false,
+        "any_chat": false
+      },
+      "late_during": false
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "194002": {
+    "complete": true,
+    "mode": "native",
+    "job": 47001
+  },
+  "94002": {
+    "complete": true,
+    "mode": "cli",
+    "job": 47001
+  },
+  "194004": {
+    "complete": true,
+    "mode": "native",
+    "job": 47002
+  },
+  "94004": {
+    "complete": true,
+    "mode": "cli",
+    "job": 47002
+  },
+  "194006": {
+    "complete": true,
+    "mode": "native",
+    "job": 47003
+  },
+  "94006": {
+    "complete": true,
+    "mode": "cli",
+    "job": 47003
+  },
+  "194008": {
+    "complete": true,
+    "mode": "native",
+    "job": 47004
+  },
+  "94008": {
+    "complete": true,
+    "mode": "cli",
+    "job": 47004
+  },
+  "194010": {
+    "complete": true,
+    "mode": "native",
+    "job": 47005
+  },
+  "94010": {
+    "complete": true,
+    "mode": "cli",
+    "job": 47005
+  },
+  "194012": {
+    "complete": true,
+    "mode": "native",
+    "job": 47006
+  },
+  "94012": {
+    "complete": true,
+    "mode": "cli",
+    "job": 47006
+  },
+  "194014": {
+    "complete": true,
+    "mode": "native",
+    "job": 47007
+  },
+  "94014": {
+    "complete": true,
+    "mode": "cli",
+    "job": 47007
+  },
+  "194040": {
+    "complete": true,
+    "mode": "native",
+    "job": 47020
+  },
+  "94040": {
+    "complete": true,
+    "mode": "cli",
+    "job": 47020
+  },
+  "194016": {
+    "complete": true,
+    "mode": "native",
+    "job": 47008
+  },
+  "194018": {
+    "complete": true,
+    "mode": "native",
+    "job": 47009
+  },
+  "94018": {
+    "complete": true,
+    "mode": "cli",
+    "job": 47009
+  },
+  "194020": {
+    "complete": true,
+    "mode": "native",
+    "job": 47010
+  },
+  "194022": {
+    "complete": true,
+    "mode": "native",
+    "job": 47011
+  },
+  "194024": {
+    "complete": true,
+    "mode": "native",
+    "job": 47012
+  },
+  "194026": {
+    "complete": true,
+    "mode": "native",
+    "job": 47013
+  },
+  "94026": {
+    "complete": true,
+    "mode": "cli",
+    "job": 47013
+  },
+  "194028": {
+    "complete": true,
+    "mode": "native",
+    "job": 47014
+  },
+  "194030": {
+    "complete": true,
+    "mode": "native",
+    "job": 47015
+  },
+  "94030": {
+    "complete": true,
+    "mode": "cli",
+    "job": 47015
+  },
+  "194032": {
+    "complete": true,
+    "mode": "native",
+    "job": 47016
+  },
+  "94032": {
+    "complete": true,
+    "mode": "cli",
+    "job": 47016
+  },
+  "194034": {
+    "complete": true,
+    "mode": "native",
+    "job": 47017
+  },
+  "94034": {
+    "complete": true,
+    "mode": "cli",
+    "job": 47017
+  },
+  "194036": {
+    "complete": true,
+    "mode": "native",
+    "job": 47018
+  },
+  "94036": {
+    "complete": true,
+    "mode": "cli",
+    "job": 47018
+  },
+  "194038": {
+    "complete": true,
+    "mode": "native",
+    "job": 47019
+  },
+  "94038": {
+    "complete": true,
+    "mode": "cli",
+    "job": 47019
+  }
+}

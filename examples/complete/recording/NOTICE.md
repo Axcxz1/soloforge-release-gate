@@ -1,0 +1,1 @@
+These are the frozen sources used to record the live trials. They refer to the original local model, private patch cache and environment. For the portable numerical checks use ../verify.py. No interaction with a model or a monitoring service is required.

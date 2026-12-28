@@ -1,0 +1,485 @@
+{
+  "versions": [
+    "2.84.0",
+    "3.1.0"
+  ],
+  "results": [
+    {
+      "mode": "ordinary",
+      "exception": null,
+      "retry_requested": false,
+      "explicit_marker": false,
+      "events": [
+        [
+          "output",
+          "A",
+          false
+        ],
+        [
+          "approved",
+          "A"
+        ]
+      ],
+      "commits": {
+        "complete": [
+          "A"
+        ],
+        "approved": [
+          "A"
+        ]
+      },
+      "ops": [
+        "gen_ai.chat",
+        "gen_ai.invoke_agent",
+        null
+      ]
+    },
+    {
+      "mode": "ordinary",
+      "exception": null,
+      "retry_requested": false,
+      "explicit_marker": true,
+      "events": [
+        [
+          "output",
+          "A",
+          false
+        ],
+        [
+          "approved",
+          "A"
+        ]
+      ],
+      "commits": {
+        "complete": [
+          "A"
+        ],
+        "approved": [
+          "A"
+        ]
+      },
+      "ops": [
+        "gen_ai.chat",
+        "example.commit",
+        "gen_ai.invoke_agent",
+        null
+      ]
+    },
+    {
+      "mode": "ordinary",
+      "exception": null,
+      "retry_requested": true,
+      "explicit_marker": false,
+      "events": [
+        [
+          "output",
+          "A",
+          false
+        ],
+        [
+          "rejected",
+          "A"
+        ],
+        [
+          "output",
+          "B",
+          false
+        ],
+        [
+          "approved",
+          "B"
+        ]
+      ],
+      "commits": {
+        "complete": [
+          "A",
+          "B"
+        ],
+        "approved": [
+          "B"
+        ]
+      },
+      "ops": [
+        "gen_ai.chat",
+        "gen_ai.chat",
+        "gen_ai.invoke_agent",
+        null
+      ]
+    },
+    {
+      "mode": "ordinary",
+      "exception": null,
+      "retry_requested": true,
+      "explicit_marker": true,
+      "events": [
+        [
+          "output",
+          "A",
+          false
+        ],
+        [
+          "rejected",
+          "A"
+        ],
+        [
+          "output",
+          "B",
+          false
+        ],
+        [
+          "approved",
+          "B"
+        ]
+      ],
+      "commits": {
+        "complete": [
+          "A",
+          "B"
+        ],
+        "approved": [
+          "B"
+        ]
+      },
+      "ops": [
+        "gen_ai.chat",
+        "example.commit",
+        "gen_ai.chat",
+        "example.commit",
+        "gen_ai.invoke_agent",
+        null
+      ]
+    },
+    {
+      "mode": "get_output",
+      "exception": null,
+      "retry_requested": false,
+      "explicit_marker": false,
+      "events": [
+        [
+          "output",
+          "A",
+          false
+        ],
+        [
+          "approved",
+          "A"
+        ]
+      ],
+      "commits": {
+        "complete": [
+          "A"
+        ],
+        "approved": [
+          "A"
+        ]
+      },
+      "ops": [
+        "gen_ai.chat",
+        "gen_ai.invoke_agent",
+        null
+      ]
+    },
+    {
+      "mode": "get_output",
+      "exception": null,
+      "retry_requested": false,
+      "explicit_marker": true,
+      "events": [
+        [
+          "output",
+          "A",
+          false
+        ],
+        [
+          "approved",
+          "A"
+        ]
+      ],
+      "commits": {
+        "complete": [
+          "A"
+        ],
+        "approved": [
+          "A"
+        ]
+      },
+      "ops": [
+        "example.commit",
+        "gen_ai.chat",
+        "gen_ai.invoke_agent",
+        null
+      ]
+    },
+    {
+      "mode": "get_output",
+      "exception": "UnexpectedModelBehavior",
+      "retry_requested": true,
+      "explicit_marker": false,
+      "events": [
+        [
+          "output",
+          "A",
+          false
+        ],
+        [
+          "rejected",
+          "A"
+        ]
+      ],
+      "commits": {
+        "complete": [
+          "A"
+        ],
+        "approved": []
+      },
+      "ops": [
+        "gen_ai.chat",
+        "gen_ai.invoke_agent",
+        null
+      ]
+    },
+    {
+      "mode": "get_output",
+      "exception": "UnexpectedModelBehavior",
+      "retry_requested": true,
+      "explicit_marker": true,
+      "events": [
+        [
+          "output",
+          "A",
+          false
+        ],
+        [
+          "rejected",
+          "A"
+        ]
+      ],
+      "commits": {
+        "complete": [
+          "A"
+        ],
+        "approved": []
+      },
+      "ops": [
+        "example.commit",
+        "gen_ai.chat",
+        "gen_ai.invoke_agent",
+        null
+      ]
+    },
+    {
+      "mode": "output_stream",
+      "exception": null,
+      "retry_requested": false,
+      "explicit_marker": false,
+      "events": [
+        [
+          "output",
+          "A",
+          true
+        ],
+        [
+          "approved",
+          "A"
+        ],
+        [
+          "fragment_or_result",
+          "A"
+        ],
+        [
+          "output",
+          "A",
+          true
+        ],
+        [
+          "approved",
+          "A"
+        ],
+        [
+          "fragment_or_result",
+          "A"
+        ],
+        [
+          "output",
+          "A",
+          false
+        ],
+        [
+          "approved",
+          "A"
+        ],
+        [
+          "fragment_or_result",
+          "A"
+        ]
+      ],
+      "commits": {
+        "complete": [
+          "A"
+        ],
+        "approved": [
+          "A"
+        ]
+      },
+      "ops": [
+        "gen_ai.chat",
+        "gen_ai.invoke_agent",
+        null
+      ]
+    },
+    {
+      "mode": "output_stream",
+      "exception": null,
+      "retry_requested": false,
+      "explicit_marker": true,
+      "events": [
+        [
+          "output",
+          "A",
+          true
+        ],
+        [
+          "approved",
+          "A"
+        ],
+        [
+          "fragment_or_result",
+          "A"
+        ],
+        [
+          "output",
+          "A",
+          true
+        ],
+        [
+          "approved",
+          "A"
+        ],
+        [
+          "fragment_or_result",
+          "A"
+        ],
+        [
+          "output",
+          "A",
+          false
+        ],
+        [
+          "approved",
+          "A"
+        ],
+        [
+          "fragment_or_result",
+          "A"
+        ]
+      ],
+      "commits": {
+        "complete": [
+          "A"
+        ],
+        "approved": [
+          "A"
+        ]
+      },
+      "ops": [
+        "example.commit",
+        "gen_ai.chat",
+        "gen_ai.invoke_agent",
+        null
+      ]
+    },
+    {
+      "mode": "output_stream",
+      "exception": "UnexpectedModelBehavior",
+      "retry_requested": true,
+      "explicit_marker": false,
+      "events": [
+        [
+          "output",
+          "A",
+          true
+        ],
+        [
+          "rejected",
+          "A"
+        ],
+        [
+          "output",
+          "A",
+          true
+        ],
+        [
+          "rejected",
+          "A"
+        ],
+        [
+          "output",
+          "A",
+          false
+        ],
+        [
+          "rejected",
+          "A"
+        ]
+      ],
+      "commits": {
+        "complete": [
+          "A"
+        ],
+        "approved": []
+      },
+      "ops": [
+        "gen_ai.chat",
+        "gen_ai.invoke_agent",
+        null
+      ]
+    },
+    {
+      "mode": "output_stream",
+      "exception": "UnexpectedModelBehavior",
+      "retry_requested": true,
+      "explicit_marker": true,
+      "events": [
+        [
+          "output",
+          "A",
+          true
+        ],
+        [
+          "rejected",
+          "A"
+        ],
+        [
+          "output",
+          "A",
+          true
+        ],
+        [
+          "rejected",
+          "A"
+        ],
+        [
+          "output",
+          "A",
+          false
+        ],
+        [
+          "rejected",
+          "A"
+        ]
+      ],
+      "commits": {
+        "complete": [
+          "A"
+        ],
+        "approved": []
+      },
+      "ops": [
+        "example.commit",
+        "gen_ai.chat",
+        "gen_ai.invoke_agent",
+        null
+      ]
+    }
+  ]
+}

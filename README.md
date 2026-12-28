@@ -1,4 +1,12 @@
-# SoloForge · The wrong pickup
+# SoloForge · Two early pickups, one wrong patch
+
+[Play the two traces](https://axcxz1.github.io/soloforge-release-gate/complete.html) · [Sentry Issue](https://axcxz1.github.io/soloforge-release-gate/proof/complete-live-warning.jpg) · [Download the lab](https://axcxz1.github.io/soloforge-release-gate/complete.zip) · [Read the study and reproduce it](examples/complete/README.md)
+
+The only tool in the AI activity view was read-only. An output function still posted a patch. A second process took it during a model retry. Compare 35 recorded reviews on 20 issues, inspect both delivery policies, and run all 12 framework controls offline.
+
+---
+
+## Earlier investigation · The wrong pickup
 
 [Reveal the receipts](https://axcxz1.github.io/soloforge-release-gate/inbox.html) · [Download the offline lab](https://axcxz1.github.io/soloforge-release-gate/inbox.zip) · [Methods and source](examples/inbox/README.md) · [Sentry Issue](https://axcxz1.github.io/soloforge-release-gate/proof/inbox-life.jpg)
 
