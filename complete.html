@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'sha256-gi9OgYBpjxfHstAB2cMlsqXclJ4hrdHxjxwrwa8+yQs='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'sha256-PWQw+RAmL/NRUzQspKj9OLGShuQE4NLWRLbvshyhuxU='; base-uri 'none'; form-action 'none'">
 <title>Two early claims, one wrong patch · SoloForge</title>
 <meta name="description" content="Spot the rejected patch from two live Sentry warnings. Open the first worker receipts, switch the publication policy and check all 35 reviews.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%234937a8'/%3E%3Cpath d='M8 11h14l6 6H14zm0 8h14l6 6H14z' fill='%23dcf993'/%3E%3C/svg%3E">
@@ -168,6 +168,8 @@ details{border-block:1px solid #ccc8de;margin:16px 0}
 }
 @media(max-width:360px){.guide span:last-child{width:100%}.axis{font-size:12px}.pick{padding:12px}.navmini a{font-size:13px}}
 
+.raw{margin-top:16px;max-width:96ch}.raw strong{font-weight:700}
+
 [hidden]{display:none!important}
 </style></head>
 <body>
@@ -193,9 +195,9 @@ details{border-block:1px solid #ccc8de;margin:16px 0}
 <section class="width part" id="evidence">
 <div class="tag">02 / THE ORIGINAL EVIDENCE</div><h2>The tool list looked read-only.</h2>
 <p>The Seaborn #3069 run made three model calls. The AI activity view listed just <code>read_pair</code>. Switch views to find the database write and the worker in the same trace.</p>
-<div class="switch" role="group" aria-label="Sentry view"><button data-pic="activity" aria-pressed="true">Agent Activity</button><button data-pic="flow" aria-pressed="false">Full trace</button><button data-pic="live-warning" aria-pressed="false">Live warning</button><button data-pic="signals" aria-pressed="false">Explore</button></div>
+<div class="switch" role="group" aria-label="Sentry view"><button data-pic="activity" aria-pressed="true">Agent Activity</button><button data-pic="flow" aria-pressed="false">Full trace</button><button data-pic="live-warning" aria-pressed="false">Live warning</button><button data-pic="signals" aria-pressed="false">All signals</button><button data-pic="pair" aria-pressed="false">Raw IDs</button></div>
 <figure><a id="original" href="proof/complete-activity.jpg" target="_blank" rel="noopener"><img id="capture" alt="Sentry shows three calls, no AI errors and the read_pair tool." src="proof/complete-activity.jpg" loading="lazy"></a><figcaption id="detail">No write tool appears in the AI summary. The application registered the writer as a final output function. Click the capture for the original crop.</figcaption></figure>
-<div class="compare"><div><h3>A complete proposal</h3><pre><code>if not ctx.partial_output:
+<p class="minor raw"><strong>Can you recover the eight wrong pickups without the verdicts?</strong> Run <code>python explore/infer.py</code> from the offline lab. The <a href="https://github.com/Axcxz1/soloforge-release-gate/tree/main/examples/complete/explore">six Sentry tables</a> establish 61 of 70 outcomes. Only the separate inbox check confirms the other nine were empty.</p><div class="compare"><div><h3>A complete proposal</h3><pre><code>if not ctx.partial_output:
     publish(proposal)</code></pre><p>Complete arguments can still fail an output validator. A retry can leave two writes behind.</p></div>
 <div><h3>An approved result</h3><pre><code>result = await agent.run(task)
 if patch := result.output['id']:
@@ -280,6 +282,7 @@ $('selector').onchange=()=>focusCase($('selector').value,false);
 ones('[data-policy]').forEach(b=>b.onclick=()=>{policy=b.dataset.policy;timeline()});
 $('jump').onclick=()=>{let a=LAB.filter(r=>r.error);focusCase(a[(a.indexOf(current)+1)%a.length].id)};
 const titles={
+ pair:'Read each row as approval, early receipt, delayed receipt. Seaborn (194,002) shows 2 / 1 / 2. SymPy (94,008) shows 2 / 2 / 2. Separate count checks confirm a single positive receipt per lane.',
  activity:'No write tool appears in the AI summary. The writer was registered as a final output function.',
  flow:'The consumer claimed the patch inside the last, 21.64-second model call. Look for pickup.provisional above it and pickup.stage under output.body.',
  'live-warning':'A five-minute monitor opened one Issue at 02:22 UTC with two early claims. It resolved at 02:35 as activity aged out. Nine early claims arrived across the full run.',

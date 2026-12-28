@@ -26,6 +26,10 @@ This runs a scripted model through the actual framework, SDK and SQLite. Every c
 
 To check the external benchmark labels independently, `python check_sources.py` makes read-only HTTPS requests to 40 public SWE-bench report files. `public-report-check.json` contains the recorded comparison. A missing file cannot be verified. No submitted patch is executed. [Benchmark archive](https://github.com/SWE-bench/experiments/tree/main/evaluation/verified) · [SWE-bench](https://www.swebench.com/).
 
+## Reconstruct the receipts without access to local outcomes
+
+From the same folder run `python explore/infer.py`. Only [six Sentry tables](explore/README.md) are read. The script finds eight mismatches. Of 70 potential receipts, it leaves nine unknown until a separate database check.
+
 ## What ran live
 
 - Each review used real model calls and one independent consumer. The Qwen model ran locally with the native OpenAI-compatible chat client. The CLI arm used the previously studied Pydantic AI FunctionModel adapter. It requested gpt-6.3-astra at high effort but the service did not independently confirm the model identity. Tokens include CLI context. These are different interfaces, not a model leaderboard.
