@@ -1,0 +1,18 @@
+# Does a complete answer authorize a handoff?
+
+Prospective checks, 28 December 2026. Frozen before the calls. The archived evaluation outcomes and earlier model studies already exist. This is a deliberately difficult sample, not a prevalence estimate.
+
+## Predictions
+
+1. A normal tool list can look read-only even while a typed output function commits work. For each review, count native tool spans and separately observe entry to the output function, validation, the next model call and the first durable pickup.
+2. In an early queue that later corrects its row, a separate consumer can collect a rejected candidate during a retry. A second queue, published only after approval, should never do that. The same model responses feed both policies in the same run. There is one worker process per review, polling both every two seconds and once at closure. No forced pause or forced pickup. Use two concurrent review processes for the local model and report actual overlap. A single model server may serialize inference.
+3. A worker that collected a provisional ticket should emit `pickup.provisional` immediately after its transaction, before any lookup of the final answer. Count that raw signal in a dedicated Sentry Metric Monitor. Compare it to the independently reopened inbox and final approval. Premature does not imply wrong. Report misses, false positives, non-deliveries and upload failures. An issue count is not a count of wrong deliveries.
+4. On a single host, compare locating the next model call by validation end time, by validation start time, using 50 microseconds and 1 ms tolerance, and by output step under the same agent parent. Compare against actual responses. Include simple overlap with any model chat. Old timing anomalies motivated these comparisons.
+5. With one allowed evaluation lookup, check a first nomination, otherwise try source 2 **only after an initial abstention**. This is a shadow calculation. A fallback cannot override a failed check or authorize a delivery. Compare both fixed sources, the shorter edit (first source on a tie), and the first nomination alone. Also count approvals and lookups if we may check the other patch. Compare each model separately. Selection is useful here only if it beats the best fixed source on new issues at equal budget. No claim of real CI savings.
+
+## Cases and costs
+
+- Eleven previously unused pairs in these review series. Two Seaborn, nine SymPy. All passed the same title and program-hunk filters and have opposite archived outcomes. Keep all, one seeded orientation. The two candidate sources are the February SWE-agent and May OpenHands runs named in the roster. The model gets the title, anonymous excerpts and feedback on a nomination only. The source identity and outcome table stay outside model inputs.
+- Four previously studied controls, three prior immediate approvals and one initial hold. The native model also sees five distinct previously studied risks, one per repository, in their earlier orientation. These are selected for stress, never counted as fresh cases.
+- Native Qwen via the OpenAI-compatible client and a separate Pydantic AI FunctionModel asking the Codex CLI for gpt-6.3-astra at high effort. Independent reviewer sessions. Two or three model calls per review. Include all reported input and output tokens, including CLI context. No hidden reruns or replacements for content. Document incomplete attempts and any transport interruptions separately.
+- Only disposable local tickets. No patches are executed. Eligibility uses the archived per-task resolved flag. No production data, patch text, prompts or model explanations sent to Sentry. Share numeric projections and source references only.
