@@ -1,0 +1,975 @@
+{
+  "mode": "native",
+  "job": 47014,
+  "complete": true,
+  "orientation": 0,
+  "proposals": [
+    2
+  ],
+  "checks": [
+    [
+      2,
+      false
+    ],
+    [
+      1,
+      false
+    ]
+  ],
+  "final": 0,
+  "calls": [
+    {
+      "total": 449,
+      "cache": 0
+    },
+    {
+      "total": 2629,
+      "cache": 0
+    }
+  ],
+  "source": {
+    "draft": 0,
+    "key": 2,
+    "late": 0,
+    "repair": 0
+  },
+  "inbox": {
+    "draft": 0,
+    "key": 2,
+    "late": 0,
+    "repair": 0
+  },
+  "receipt": {
+    "key": {
+      "elapsed": 41922.0,
+      "poll": 21,
+      "patch": 2
+    }
+  },
+  "polls": [
+    {
+      "start": 2015.0,
+      "end": 2015.0,
+      "kind": "poll",
+      "got": {}
+    },
+    {
+      "start": 4015.0,
+      "end": 4015.0,
+      "kind": "poll",
+      "got": {}
+    },
+    {
+      "start": 6015.0,
+      "end": 6015.0,
+      "kind": "poll",
+      "got": {}
+    },
+    {
+      "start": 8015.0,
+      "end": 8015.0,
+      "kind": "poll",
+      "got": {}
+    },
+    {
+      "start": 10000.0,
+      "end": 10015.0,
+      "kind": "poll",
+      "got": {}
+    },
+    {
+      "start": 12015.0,
+      "end": 12015.0,
+      "kind": "poll",
+      "got": {}
+    },
+    {
+      "start": 14015.0,
+      "end": 14031.0,
+      "kind": "poll",
+      "got": {}
+    },
+    {
+      "start": 16000.0,
+      "end": 16000.0,
+      "kind": "poll",
+      "got": {}
+    },
+    {
+      "start": 18015.0,
+      "end": 18015.0,
+      "kind": "poll",
+      "got": {}
+    },
+    {
+      "start": 20000.0,
+      "end": 20015.0,
+      "kind": "poll",
+      "got": {}
+    },
+    {
+      "start": 22000.0,
+      "end": 22015.0,
+      "kind": "poll",
+      "got": {}
+    },
+    {
+      "start": 24015.0,
+      "end": 24015.0,
+      "kind": "poll",
+      "got": {}
+    },
+    {
+      "start": 26000.0,
+      "end": 26015.0,
+      "kind": "poll",
+      "got": {}
+    },
+    {
+      "start": 28015.0,
+      "end": 28015.0,
+      "kind": "poll",
+      "got": {}
+    },
+    {
+      "start": 30015.0,
+      "end": 30015.0,
+      "kind": "poll",
+      "got": {}
+    },
+    {
+      "start": 32015.0,
+      "end": 32015.0,
+      "kind": "poll",
+      "got": {}
+    },
+    {
+      "start": 34015.0,
+      "end": 34031.0,
+      "kind": "poll",
+      "got": {}
+    },
+    {
+      "start": 36000.0,
+      "end": 36000.0,
+      "kind": "poll",
+      "got": {}
+    },
+    {
+      "start": 38000.0,
+      "end": 38015.0,
+      "kind": "poll",
+      "got": {}
+    },
+    {
+      "start": 40000.0,
+      "end": 40000.0,
+      "kind": "poll",
+      "got": {}
+    },
+    {
+      "start": 41922.0,
+      "end": 41937.0,
+      "kind": "drain",
+      "got": {
+        "key": 2
+      }
+    }
+  ],
+  "writes": [
+    {
+      "kind": "proposal",
+      "id": 2,
+      "elapsed": 41922.0
+    },
+    {
+      "kind": "closed",
+      "id": 0,
+      "elapsed": 41922.0
+    }
+  ],
+  "upload": {
+    "bulk": {
+      "sent": 43816.866,
+      "reply": 44668.625,
+      "status": "http_200",
+      "spans": 38
+    }
+  },
+  "spans": [
+    {
+      "op": "check.review",
+      "name": "Check delivery",
+      "status": "ok",
+      "fields": {
+        "check.full": 1,
+        "check.intents": 1,
+        "check.job": 47014,
+        "check.result": 0,
+        "check.sequence": 294028,
+        "gate.mode": "live",
+        "gate.scenario": "window-direct",
+        "gate.variant": "first",
+        "sentry.op": "check.review",
+        "sentry.origin": "manual"
+      },
+      "parent": null,
+      "start": 0.0,
+      "end": 43604.1858
+    },
+    {
+      "op": "pickup.consumer",
+      "name": "Consumer process",
+      "status": "ok",
+      "fields": {
+        "check.job": 47014,
+        "check.sequence": 294028,
+        "gate.mode": "live",
+        "gate.scenario": "window-direct",
+        "gate.variant": "first",
+        "sentry.op": "pickup.consumer",
+        "sentry.origin": "manual"
+      },
+      "parent": 0,
+      "start": 1547.3778,
+      "end": 43482.9619
+    },
+    {
+      "op": "gen_ai.invoke_agent",
+      "name": "invoke_agent Native patch review",
+      "status": "ok",
+      "fields": {
+        "check.job": 47014,
+        "check.sequence": 294028,
+        "gate.mode": "live",
+        "gate.scenario": "window-direct",
+        "gate.variant": "first",
+        "gen_ai.agent.name": "Native patch review",
+        "gen_ai.conversation.id": "complete-294028",
+        "gen_ai.operation.name": "invoke_agent",
+        "sentry.op": "gen_ai.invoke_agent",
+        "sentry.origin": "auto.ai.pydantic_ai"
+      },
+      "parent": 0,
+      "start": 1555.887,
+      "end": 43459.198
+    },
+    {
+      "op": "gen_ai.chat",
+      "name": "chat qwen3.8-flash-next-gyro-gyro-l",
+      "status": "ok",
+      "fields": {
+        "check.job": 47014,
+        "check.sequence": 294028,
+        "gate.mode": "live",
+        "gate.scenario": "window-direct",
+        "gate.variant": "first",
+        "gen_ai.agent.name": "Native patch review",
+        "gen_ai.conversation.id": "complete-294028",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "openai",
+        "gen_ai.request.model": "qwen3.8-flash-next-gyro-gyro-l",
+        "gen_ai.response.model": "qwen3.8-flash-next-gyro-gyro-l",
+        "gen_ai.usage.cache_creation.input_tokens": 0,
+        "gen_ai.usage.cache_read.input_tokens": 0,
+        "gen_ai.usage.input_tokens": 432,
+        "gen_ai.usage.output_tokens": 17,
+        "gen_ai.usage.total_tokens": 449,
+        "sentry.op": "gen_ai.chat",
+        "sentry.origin": "auto.ai.pydantic_ai"
+      },
+      "parent": 2,
+      "start": 1557.8868,
+      "end": 18894.9628
+    },
+    {
+      "op": "http.client",
+      "name": "Model request",
+      "status": "ok",
+      "fields": {
+        "check.job": 47014,
+        "check.sequence": 294028,
+        "gate.mode": "live",
+        "gate.scenario": "window-direct",
+        "gate.variant": "first",
+        "http.response.status_code": 200,
+        "sentry.op": "http.client",
+        "sentry.origin": "auto.http.httpx2"
+      },
+      "parent": 3,
+      "start": 1601.8178,
+      "end": 18890.3658
+    },
+    {
+      "op": "pickup.take",
+      "name": "Take visible tickets",
+      "status": "ok",
+      "fields": {
+        "check.count": 0,
+        "check.job": 47014,
+        "check.poll": 1,
+        "check.sequence": 294028,
+        "gate.mode": "live",
+        "gate.scenario": "window-direct",
+        "gate.variant": "first",
+        "sentry.op": "pickup.take",
+        "sentry.origin": "manual"
+      },
+      "parent": 1,
+      "start": 3560.0069,
+      "end": 3560.0519
+    },
+    {
+      "op": "pickup.take",
+      "name": "Take visible tickets",
+      "status": "ok",
+      "fields": {
+        "check.count": 0,
+        "check.job": 47014,
+        "check.poll": 2,
+        "check.sequence": 294028,
+        "gate.mode": "live",
+        "gate.scenario": "window-direct",
+        "gate.variant": "first",
+        "sentry.op": "pickup.take",
+        "sentry.origin": "manual"
+      },
+      "parent": 1,
+      "start": 5557.1399,
+      "end": 5557.168
+    },
+    {
+      "op": "pickup.take",
+      "name": "Take visible tickets",
+      "status": "ok",
+      "fields": {
+        "check.count": 0,
+        "check.job": 47014,
+        "check.poll": 3,
+        "check.sequence": 294028,
+        "gate.mode": "live",
+        "gate.scenario": "window-direct",
+        "gate.variant": "first",
+        "sentry.op": "pickup.take",
+        "sentry.origin": "manual"
+      },
+      "parent": 1,
+      "start": 7553.0539,
+      "end": 7553.0829
+    },
+    {
+      "op": "pickup.take",
+      "name": "Take visible tickets",
+      "status": "ok",
+      "fields": {
+        "check.count": 0,
+        "check.job": 47014,
+        "check.poll": 4,
+        "check.sequence": 294028,
+        "gate.mode": "live",
+        "gate.scenario": "window-direct",
+        "gate.variant": "first",
+        "sentry.op": "pickup.take",
+        "sentry.origin": "manual"
+      },
+      "parent": 1,
+      "start": 9554.1899,
+      "end": 9554.2159
+    },
+    {
+      "op": "pickup.take",
+      "name": "Take visible tickets",
+      "status": "ok",
+      "fields": {
+        "check.count": 0,
+        "check.job": 47014,
+        "check.poll": 5,
+        "check.sequence": 294028,
+        "gate.mode": "live",
+        "gate.scenario": "window-direct",
+        "gate.variant": "first",
+        "sentry.op": "pickup.take",
+        "sentry.origin": "manual"
+      },
+      "parent": 1,
+      "start": 11548.3499,
+      "end": 11548.3749
+    },
+    {
+      "op": "pickup.take",
+      "name": "Take visible tickets",
+      "status": "ok",
+      "fields": {
+        "check.count": 0,
+        "check.job": 47014,
+        "check.poll": 6,
+        "check.sequence": 294028,
+        "gate.mode": "live",
+        "gate.scenario": "window-direct",
+        "gate.variant": "first",
+        "sentry.op": "pickup.take",
+        "sentry.origin": "manual"
+      },
+      "parent": 1,
+      "start": 13553.7639,
+      "end": 13553.7858
+    },
+    {
+      "op": "pickup.take",
+      "name": "Take visible tickets",
+      "status": "ok",
+      "fields": {
+        "check.count": 0,
+        "check.job": 47014,
+        "check.poll": 7,
+        "check.sequence": 294028,
+        "gate.mode": "live",
+        "gate.scenario": "window-direct",
+        "gate.variant": "first",
+        "sentry.op": "pickup.take",
+        "sentry.origin": "manual"
+      },
+      "parent": 1,
+      "start": 15561.8029,
+      "end": 15561.8238
+    },
+    {
+      "op": "pickup.take",
+      "name": "Take visible tickets",
+      "status": "ok",
+      "fields": {
+        "check.count": 0,
+        "check.job": 47014,
+        "check.poll": 8,
+        "check.sequence": 294028,
+        "gate.mode": "live",
+        "gate.scenario": "window-direct",
+        "gate.variant": "first",
+        "sentry.op": "pickup.take",
+        "sentry.origin": "manual"
+      },
+      "parent": 1,
+      "start": 17541.6508,
+      "end": 17541.6729
+    },
+    {
+      "op": "gen_ai.chat",
+      "name": "chat qwen3.8-flash-next-gyro-gyro-l",
+      "status": "ok",
+      "fields": {
+        "check.job": 47014,
+        "check.sequence": 294028,
+        "gate.mode": "live",
+        "gate.scenario": "window-direct",
+        "gate.variant": "first",
+        "gen_ai.agent.name": "Native patch review",
+        "gen_ai.conversation.id": "complete-294028",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "openai",
+        "gen_ai.request.model": "qwen3.8-flash-next-gyro-gyro-l",
+        "gen_ai.response.model": "qwen3.8-flash-next-gyro-gyro-l",
+        "gen_ai.usage.cache_creation.input_tokens": 0,
+        "gen_ai.usage.cache_read.input_tokens": 0,
+        "gen_ai.usage.input_tokens": 2546,
+        "gen_ai.usage.output_tokens": 83,
+        "gen_ai.usage.total_tokens": 2629,
+        "sentry.op": "gen_ai.chat",
+        "sentry.origin": "auto.ai.pydantic_ai"
+      },
+      "parent": 2,
+      "start": 18897.3658,
+      "end": 43430.3679
+    },
+    {
+      "op": "gen_ai.execute_tool",
+      "name": "execute_tool read_pair",
+      "status": "ok",
+      "fields": {
+        "check.job": 47014,
+        "check.sequence": 294028,
+        "gate.mode": "live",
+        "gate.scenario": "window-direct",
+        "gate.variant": "first",
+        "gen_ai.agent.name": "Native patch review",
+        "gen_ai.conversation.id": "complete-294028",
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "read_pair",
+        "sentry.op": "gen_ai.execute_tool",
+        "sentry.origin": "auto.ai.pydantic_ai"
+      },
+      "parent": 2,
+      "start": 18897.3658,
+      "end": 18897.4898
+    },
+    {
+      "op": "http.client",
+      "name": "Model request",
+      "status": "ok",
+      "fields": {
+        "check.job": 47014,
+        "check.sequence": 294028,
+        "gate.mode": "live",
+        "gate.scenario": "window-direct",
+        "gate.variant": "first",
+        "http.response.status_code": 200,
+        "sentry.op": "http.client",
+        "sentry.origin": "auto.http.httpx2"
+      },
+      "parent": 13,
+      "start": 18898.9789,
+      "end": 43429.2748
+    },
+    {
+      "op": "pickup.take",
+      "name": "Take visible tickets",
+      "status": "ok",
+      "fields": {
+        "check.count": 0,
+        "check.job": 47014,
+        "check.poll": 9,
+        "check.sequence": 294028,
+        "gate.mode": "live",
+        "gate.scenario": "window-direct",
+        "gate.variant": "first",
+        "sentry.op": "pickup.take",
+        "sentry.origin": "manual"
+      },
+      "parent": 1,
+      "start": 19551.8889,
+      "end": 19551.9128
+    },
+    {
+      "op": "pickup.take",
+      "name": "Take visible tickets",
+      "status": "ok",
+      "fields": {
+        "check.count": 0,
+        "check.job": 47014,
+        "check.poll": 10,
+        "check.sequence": 294028,
+        "gate.mode": "live",
+        "gate.scenario": "window-direct",
+        "gate.variant": "first",
+        "sentry.op": "pickup.take",
+        "sentry.origin": "manual"
+      },
+      "parent": 1,
+      "start": 21548.1799,
+      "end": 21548.2018
+    },
+    {
+      "op": "pickup.take",
+      "name": "Take visible tickets",
+      "status": "ok",
+      "fields": {
+        "check.count": 0,
+        "check.job": 47014,
+        "check.poll": 11,
+        "check.sequence": 294028,
+        "gate.mode": "live",
+        "gate.scenario": "window-direct",
+        "gate.variant": "first",
+        "sentry.op": "pickup.take",
+        "sentry.origin": "manual"
+      },
+      "parent": 1,
+      "start": 23546.3288,
+      "end": 23546.3529
+    },
+    {
+      "op": "pickup.take",
+      "name": "Take visible tickets",
+      "status": "ok",
+      "fields": {
+        "check.count": 0,
+        "check.job": 47014,
+        "check.poll": 12,
+        "check.sequence": 294028,
+        "gate.mode": "live",
+        "gate.scenario": "window-direct",
+        "gate.variant": "first",
+        "sentry.op": "pickup.take",
+        "sentry.origin": "manual"
+      },
+      "parent": 1,
+      "start": 25551.544,
+      "end": 25551.5659
+    },
+    {
+      "op": "pickup.take",
+      "name": "Take visible tickets",
+      "status": "ok",
+      "fields": {
+        "check.count": 0,
+        "check.job": 47014,
+        "check.poll": 13,
+        "check.sequence": 294028,
+        "gate.mode": "live",
+        "gate.scenario": "window-direct",
+        "gate.variant": "first",
+        "sentry.op": "pickup.take",
+        "sentry.origin": "manual"
+      },
+      "parent": 1,
+      "start": 27551.0249,
+      "end": 27551.0509
+    },
+    {
+      "op": "pickup.take",
+      "name": "Take visible tickets",
+      "status": "ok",
+      "fields": {
+        "check.count": 0,
+        "check.job": 47014,
+        "check.poll": 14,
+        "check.sequence": 294028,
+        "gate.mode": "live",
+        "gate.scenario": "window-direct",
+        "gate.variant": "first",
+        "sentry.op": "pickup.take",
+        "sentry.origin": "manual"
+      },
+      "parent": 1,
+      "start": 29556.5138,
+      "end": 29556.541
+    },
+    {
+      "op": "pickup.take",
+      "name": "Take visible tickets",
+      "status": "ok",
+      "fields": {
+        "check.count": 0,
+        "check.job": 47014,
+        "check.poll": 15,
+        "check.sequence": 294028,
+        "gate.mode": "live",
+        "gate.scenario": "window-direct",
+        "gate.variant": "first",
+        "sentry.op": "pickup.take",
+        "sentry.origin": "manual"
+      },
+      "parent": 1,
+      "start": 31559.5808,
+      "end": 31559.6068
+    },
+    {
+      "op": "pickup.take",
+      "name": "Take visible tickets",
+      "status": "ok",
+      "fields": {
+        "check.count": 0,
+        "check.job": 47014,
+        "check.poll": 16,
+        "check.sequence": 294028,
+        "gate.mode": "live",
+        "gate.scenario": "window-direct",
+        "gate.variant": "first",
+        "sentry.op": "pickup.take",
+        "sentry.origin": "manual"
+      },
+      "parent": 1,
+      "start": 33559.588,
+      "end": 33559.6139
+    },
+    {
+      "op": "pickup.take",
+      "name": "Take visible tickets",
+      "status": "ok",
+      "fields": {
+        "check.count": 0,
+        "check.job": 47014,
+        "check.poll": 17,
+        "check.sequence": 294028,
+        "gate.mode": "live",
+        "gate.scenario": "window-direct",
+        "gate.variant": "first",
+        "sentry.op": "pickup.take",
+        "sentry.origin": "manual"
+      },
+      "parent": 1,
+      "start": 35561.0619,
+      "end": 35561.0929
+    },
+    {
+      "op": "pickup.take",
+      "name": "Take visible tickets",
+      "status": "ok",
+      "fields": {
+        "check.count": 0,
+        "check.job": 47014,
+        "check.poll": 18,
+        "check.sequence": 294028,
+        "gate.mode": "live",
+        "gate.scenario": "window-direct",
+        "gate.variant": "first",
+        "sentry.op": "pickup.take",
+        "sentry.origin": "manual"
+      },
+      "parent": 1,
+      "start": 37540.123,
+      "end": 37540.1449
+    },
+    {
+      "op": "pickup.take",
+      "name": "Take visible tickets",
+      "status": "ok",
+      "fields": {
+        "check.count": 0,
+        "check.job": 47014,
+        "check.poll": 19,
+        "check.sequence": 294028,
+        "gate.mode": "live",
+        "gate.scenario": "window-direct",
+        "gate.variant": "first",
+        "sentry.op": "pickup.take",
+        "sentry.origin": "manual"
+      },
+      "parent": 1,
+      "start": 39549.176,
+      "end": 39549.2048
+    },
+    {
+      "op": "pickup.take",
+      "name": "Take visible tickets",
+      "status": "ok",
+      "fields": {
+        "check.count": 0,
+        "check.job": 47014,
+        "check.poll": 20,
+        "check.sequence": 294028,
+        "gate.mode": "live",
+        "gate.scenario": "window-direct",
+        "gate.variant": "first",
+        "sentry.op": "pickup.take",
+        "sentry.origin": "manual"
+      },
+      "parent": 1,
+      "start": 41544.0359,
+      "end": 41544.06
+    },
+    {
+      "op": "output.process",
+      "name": "Process final proposal",
+      "status": "ok",
+      "fields": {
+        "check.job": 47014,
+        "check.sequence": 294028,
+        "gate.mode": "live",
+        "gate.scenario": "window-direct",
+        "gate.variant": "first",
+        "out.finished": 1,
+        "out.step": 2,
+        "sentry.op": "output.process",
+        "sentry.origin": "manual"
+      },
+      "parent": 2,
+      "start": 43432.6549,
+      "end": 43459.471
+    },
+    {
+      "op": "output.body",
+      "name": "Run output function",
+      "status": "ok",
+      "fields": {
+        "check.job": 47014,
+        "check.sequence": 294028,
+        "gate.mode": "live",
+        "gate.scenario": "window-direct",
+        "gate.variant": "first",
+        "out.finished": 1,
+        "sentry.op": "output.body",
+        "sentry.origin": "manual"
+      },
+      "parent": 28,
+      "start": 43432.6549,
+      "end": 43458.1099
+    },
+    {
+      "op": "handoff.inside",
+      "name": "Ticket committed",
+      "status": "ok",
+      "fields": {
+        "check.job": 47014,
+        "check.sequence": 294028,
+        "gate.mode": "live",
+        "gate.scenario": "window-direct",
+        "gate.variant": "first",
+        "out.finished": 1,
+        "out.lane": 2,
+        "sentry.op": "handoff.inside",
+        "sentry.origin": "manual"
+      },
+      "parent": 29,
+      "start": 43441.9529,
+      "end": 43441.9758
+    },
+    {
+      "op": "pickup.stage",
+      "name": "Stage proposal",
+      "status": "ok",
+      "fields": {
+        "check.choice": 2,
+        "check.job": 47014,
+        "check.sequence": 294028,
+        "gate.mode": "live",
+        "gate.scenario": "window-direct",
+        "gate.variant": "first",
+        "sentry.op": "pickup.stage",
+        "sentry.origin": "manual"
+      },
+      "parent": 29,
+      "start": 43449.6059,
+      "end": 43457.392
+    },
+    {
+      "op": "handoff.key",
+      "name": "Ticket committed",
+      "status": "ok",
+      "fields": {
+        "check.job": 47014,
+        "check.sequence": 294028,
+        "gate.mode": "live",
+        "gate.scenario": "window-direct",
+        "gate.variant": "first",
+        "out.finished": 1,
+        "out.lane": 2,
+        "sentry.op": "handoff.key",
+        "sentry.origin": "manual"
+      },
+      "parent": 29,
+      "start": 43449.6059,
+      "end": 43449.6469
+    },
+    {
+      "op": "handoff.validate",
+      "name": "Check archived outcome",
+      "status": "ok",
+      "fields": {
+        "check.job": 47014,
+        "check.passed": 0,
+        "check.picked": 2,
+        "check.sequence": 294028,
+        "gate.mode": "live",
+        "gate.scenario": "window-direct",
+        "gate.variant": "first",
+        "sentry.op": "handoff.validate",
+        "sentry.origin": "manual"
+      },
+      "parent": 28,
+      "start": 43458.9608,
+      "end": 43458.9739
+    },
+    {
+      "op": "handoff.validate",
+      "name": "Check archived outcome",
+      "status": "ok",
+      "fields": {
+        "check.job": 47014,
+        "check.passed": 0,
+        "check.picked": 1,
+        "check.sequence": 294028,
+        "gate.mode": "live",
+        "gate.scenario": "window-direct",
+        "gate.variant": "first",
+        "sentry.op": "handoff.validate",
+        "sentry.origin": "manual"
+      },
+      "parent": 28,
+      "start": 43458.9608,
+      "end": 43458.9689
+    },
+    {
+      "op": "pickup.decide",
+      "name": "Publish decision",
+      "status": "ok",
+      "fields": {
+        "check.choice": 0,
+        "check.job": 47014,
+        "check.sequence": 294028,
+        "gate.mode": "live",
+        "gate.scenario": "window-direct",
+        "gate.variant": "first",
+        "sentry.op": "pickup.decide",
+        "sentry.origin": "manual"
+      },
+      "parent": 0,
+      "start": 43459.9948,
+      "end": 43467.839
+    },
+    {
+      "op": "pickup.take",
+      "name": "Take visible tickets",
+      "status": "ok",
+      "fields": {
+        "check.count": 1,
+        "check.draft": 0,
+        "check.job": 47014,
+        "check.key": 2,
+        "check.late": 0,
+        "check.poll": 21,
+        "check.repair": 0,
+        "check.sequence": 294028,
+        "gate.mode": "live",
+        "gate.scenario": "window-direct",
+        "gate.variant": "first",
+        "sentry.op": "pickup.take",
+        "sentry.origin": "manual"
+      },
+      "parent": 1,
+      "start": 43469.1799,
+      "end": 43470.001
+    },
+    {
+      "op": "pickup.read",
+      "name": "Compare final rows with pickup",
+      "status": "ok",
+      "fields": {
+        "check.job": 47014,
+        "check.sequence": 294028,
+        "check.taken_draft": 0,
+        "check.taken_key": 1,
+        "check.taken_late": 0,
+        "check.taken_repair": 0,
+        "check.visible_draft": 0,
+        "check.visible_key": 1,
+        "check.visible_late": 0,
+        "check.visible_repair": 0,
+        "gate.mode": "live",
+        "gate.scenario": "window-direct",
+        "gate.variant": "first",
+        "sentry.op": "pickup.read",
+        "sentry.origin": "manual"
+      },
+      "parent": 0,
+      "start": 43602.458,
+      "end": 43603.9639
+    }
+  ],
+  "validator_journal": [
+    {
+      "index": 0,
+      "picked": 2,
+      "passed": 0,
+      "start": 43458.9608,
+      "end": 43458.9739
+    },
+    {
+      "index": 1,
+      "picked": 1,
+      "passed": 0,
+      "start": 43458.9608,
+      "end": 43458.9689
+    }
+  ],
+  "request_digests": {
+    "original_first_two": [
+      "8ab595340f689e8f6da92f6796b1f16bb143c5a063e8d1646dbe34ffae409390",
+      "6042892582fbb8372f22696a05049b5c34c8db7320fd0d4e6ca72d7d5993d939"
+    ],
+    "repeat_first_two": [
+      "8ab595340f689e8f6da92f6796b1f16bb143c5a063e8d1646dbe34ffae409390",
+      "6042892582fbb8372f22696a05049b5c34c8db7320fd0d4e6ca72d7d5993d939"
+    ]
+  },
+  "offset_ms": 294009.871
+}

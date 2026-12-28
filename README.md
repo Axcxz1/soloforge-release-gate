@@ -4,6 +4,12 @@
 
 The only tool in the AI activity view was read-only. An output function still posted a patch. A second process took it during a model retry. Compare 35 recorded reviews on 20 issues, inspect both delivery policies, and run all 12 framework controls offline.
 
+### When removing a retry conceals the race
+
+[Change the pickup time](https://axcxz1.github.io/soloforge-release-gate/complete.html#direct) · [Follow-up and setup](examples/direct-check/README.md) · [Download the follow-up lab](https://axcxz1.github.io/soloforge-release-gate/direct-check.zip)
+
+A second live Qwen run saved 27.5% of tokens and left all 20 decisions unchanged. The early queue went from eight wrong pickups to zero under regular polling. A worker scheduled just after the first write still got all eight wrong in a controlled replay. The lab includes a two-process Sentry example, with a scripted model and no account required.
+
 ---
 
 ## Earlier investigation · The wrong pickup

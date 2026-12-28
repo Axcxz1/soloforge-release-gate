@@ -1,0 +1,27 @@
+{
+  "cells": [
+    [
+      "",
+      "gate.scenario",
+      "count(spans)",
+      "sum(gen_ai.usage.total_tokens)"
+    ],
+    [
+      "",
+      "window-native",
+      "48",
+      "54,380"
+    ],
+    [
+      "",
+      "window-direct",
+      "40",
+      "39,400"
+    ]
+  ],
+  "notes": [
+    "88 matches of 9.8K spans for top 2 groups",
+    "88 matches of 9.8K spans for top 2 groups"
+  ],
+  "captured": "2026-12-28T03:10:10.775Z"
+}
