@@ -147,7 +147,8 @@ def evaluate():
         for family in ('all','new','normal','prior-hold','prior-risk'):
             q=[r for r in results if r['model']==m and (family=='all'or r['set']==family)]
             if q:groups[m+'-'+family]=table(q)
-    crossing=[(a,b,round((min(y,v)-max(x,u))/1000,4))for a,x,y in inter for b,u,v in inter if a<b and max(x,u)<min(y,v)]
+    # Keep the in-memory records identical to the arrays in summary.json.
+    crossing=[[a,b,round((min(y,v)-max(x,u))/1000,4)]for a,x,y in inter for b,u,v in inter if a<b and max(x,u)<min(y,v)]
     return dict(costs=costs(records),cloud=cloud(groups,records),scheduled=len(jobs),incomplete=[k for k in jobs if k not in records],overlapping_native_consumers=crossing,groups=groups,rows=results)
 if __name__=='__main__':
     obj=evaluate()
