@@ -1,0 +1,24 @@
+{
+  "query": "span.op:pickup.take tags[check.sequence,number]:[194002,294002,194016,294016,194020,294020,194022,294022,194024,294024,194026,294026,194028,294028,194036,294036] tags[check.key,number]:>0",
+  "cells": [
+    [
+      "",
+      "gate.scenario",
+      "count(spans)",
+      "sum(check.poll)"
+    ],
+    [
+      "",
+      "window-native",
+      "8",
+      "153"
+    ],
+    [
+      "",
+      "window-direct",
+      "8",
+      "164"
+    ]
+  ],
+  "captured": "2026-12-28T04:23:29.570Z"
+}

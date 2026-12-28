@@ -1,14 +1,24 @@
-# SoloForge · Two early pickups, one wrong patch
+# SoloForge · Eight wrong handoffs. Zero on the rerun. Eight in the replay.
 
-[Play the two traces](https://axcxz1.github.io/soloforge-release-gate/complete.html) · [Sentry Issue](https://axcxz1.github.io/soloforge-release-gate/proof/complete-live-warning.jpg) · [Download the lab](https://axcxz1.github.io/soloforge-release-gate/complete.zip) · [Read the study and reproduce it](examples/complete/README.md)
+[Choose when the worker reads](https://axcxz1.github.io/soloforge-release-gate/) · [Recount the Sentry spans](https://axcxz1.github.io/soloforge-release-gate/#cloud) · [Download the lab](https://axcxz1.github.io/soloforge-release-gate/handoffs.zip) · [Inspect the verification code](examples/handoffs)
 
-The only tool in the AI activity view was read-only. An output function still posted a patch. A second process took it during a model retry. Compare 35 recorded reviews on 20 issues, inspect both delivery policies, and run all 12 framework controls offline.
+A local worker took a rejected patch ID in eight of 20 reviews. Direct validation saved 27.5% of model tokens and kept every decision. The early queue had zero wrong pickups on the same 20 issues. On a controlled replay of only the eight retry cases, reading immediately after the first write brought all eight mistakes back. Waiting for approval prevented every wrong handoff observed in the study.
 
-### When removing a retry conceals the race
+Across those eight cases I counted **100 worker polls between the first write and final decision, then zero**. An independent worker log and six Sentry Explore tables let you check the count and compare the original receipts. These experiments used selected archived SWE-bench reports and local test queues. The replay tests an order of events. It cannot estimate a production failure rate.
 
-[Change the pickup time](https://axcxz1.github.io/soloforge-release-gate/complete.html#direct) · [Follow-up and setup](examples/direct-check/README.md) · [Download the follow-up lab](https://axcxz1.github.io/soloforge-release-gate/direct-check.zip)
+Extract the lab, enter `handoffs` and run the commands below with Python 3.11 or later. No credentials, downloads or model calls are needed after extraction.
 
-A second live Qwen run saved 27.5% of tokens and left all 20 decisions unchanged. The early queue went from eight wrong pickups to zero under regular polling. A worker scheduled just after the first write still got all eight wrong in a controlled replay. The lab includes a two-process Sentry example, with a scripted model and no account required.
+```sh
+python verify.py
+python replay_policies.py
+```
+
+### What to inspect next
+
+- [The first two pickups in the real Sentry warning](https://axcxz1.github.io/soloforge-release-gate/complete.html). Only one worker made a mistake.
+- [All 35 reviews and the original monitor](examples/complete) · [Download the first study](https://axcxz1.github.io/soloforge-release-gate/complete.zip).
+- [The 20 paired model reviews, schedules and the two-process SDK example](examples/direct-check) · [Repeat study archive](https://axcxz1.github.io/soloforge-release-gate/direct-check.zip).
+- [Try one check per issue](https://axcxz1.github.io/soloforge-release-gate/complete.html#reviewer). Compare the reviewers with fixed choices on eleven new issues.
 
 ---
 

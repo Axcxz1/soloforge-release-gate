@@ -1,0 +1,926 @@
+{
+  "tally": {
+    "retry/original/first": {
+      "cases": 8,
+      "wrong_early": 8,
+      "wrong_late": 0
+    },
+    "retry/original/close": {
+      "cases": 8,
+      "wrong_early": 0,
+      "wrong_late": 0
+    },
+    "retry/direct/first": {
+      "cases": 8,
+      "wrong_early": 8,
+      "wrong_late": 0
+    },
+    "retry/direct/close": {
+      "cases": 8,
+      "wrong_early": 0,
+      "wrong_late": 0
+    },
+    "one/original/first": {
+      "cases": 10,
+      "wrong_early": 0,
+      "wrong_late": 0
+    },
+    "one/original/close": {
+      "cases": 10,
+      "wrong_early": 0,
+      "wrong_late": 0
+    },
+    "one/direct/first": {
+      "cases": 10,
+      "wrong_early": 0,
+      "wrong_late": 0
+    },
+    "one/direct/close": {
+      "cases": 10,
+      "wrong_early": 0,
+      "wrong_late": 0
+    }
+  },
+  "replays": [
+    {
+      "job": 47001,
+      "group": "retry",
+      "version": "original",
+      "schedule": "first",
+      "staged": [
+        1,
+        2
+      ],
+      "final": 2,
+      "early": 1,
+      "late": 2
+    },
+    {
+      "job": 47001,
+      "group": "retry",
+      "version": "original",
+      "schedule": "close",
+      "staged": [
+        1,
+        2
+      ],
+      "final": 2,
+      "early": 2,
+      "late": 2
+    },
+    {
+      "job": 47001,
+      "group": "retry",
+      "version": "direct",
+      "schedule": "first",
+      "staged": [
+        1
+      ],
+      "final": 2,
+      "early": 1,
+      "late": 2
+    },
+    {
+      "job": 47001,
+      "group": "retry",
+      "version": "direct",
+      "schedule": "close",
+      "staged": [
+        1
+      ],
+      "final": 2,
+      "early": 2,
+      "late": 2
+    },
+    {
+      "job": 47002,
+      "group": "one",
+      "version": "original",
+      "schedule": "first",
+      "staged": [
+        2
+      ],
+      "final": 2,
+      "early": 2,
+      "late": 2
+    },
+    {
+      "job": 47002,
+      "group": "one",
+      "version": "original",
+      "schedule": "close",
+      "staged": [
+        2
+      ],
+      "final": 2,
+      "early": 2,
+      "late": 2
+    },
+    {
+      "job": 47002,
+      "group": "one",
+      "version": "direct",
+      "schedule": "first",
+      "staged": [
+        2
+      ],
+      "final": 2,
+      "early": 2,
+      "late": 2
+    },
+    {
+      "job": 47002,
+      "group": "one",
+      "version": "direct",
+      "schedule": "close",
+      "staged": [
+        2
+      ],
+      "final": 2,
+      "early": 2,
+      "late": 2
+    },
+    {
+      "job": 47003,
+      "group": "one",
+      "version": "original",
+      "schedule": "first",
+      "staged": [
+        1
+      ],
+      "final": 1,
+      "early": 1,
+      "late": 1
+    },
+    {
+      "job": 47003,
+      "group": "one",
+      "version": "original",
+      "schedule": "close",
+      "staged": [
+        1
+      ],
+      "final": 1,
+      "early": 1,
+      "late": 1
+    },
+    {
+      "job": 47003,
+      "group": "one",
+      "version": "direct",
+      "schedule": "first",
+      "staged": [
+        1
+      ],
+      "final": 1,
+      "early": 1,
+      "late": 1
+    },
+    {
+      "job": 47003,
+      "group": "one",
+      "version": "direct",
+      "schedule": "close",
+      "staged": [
+        1
+      ],
+      "final": 1,
+      "early": 1,
+      "late": 1
+    },
+    {
+      "job": 47004,
+      "group": "one",
+      "version": "original",
+      "schedule": "first",
+      "staged": [
+        2
+      ],
+      "final": 2,
+      "early": 2,
+      "late": 2
+    },
+    {
+      "job": 47004,
+      "group": "one",
+      "version": "original",
+      "schedule": "close",
+      "staged": [
+        2
+      ],
+      "final": 2,
+      "early": 2,
+      "late": 2
+    },
+    {
+      "job": 47004,
+      "group": "one",
+      "version": "direct",
+      "schedule": "first",
+      "staged": [
+        2
+      ],
+      "final": 2,
+      "early": 2,
+      "late": 2
+    },
+    {
+      "job": 47004,
+      "group": "one",
+      "version": "direct",
+      "schedule": "close",
+      "staged": [
+        2
+      ],
+      "final": 2,
+      "early": 2,
+      "late": 2
+    },
+    {
+      "job": 47005,
+      "group": "one",
+      "version": "original",
+      "schedule": "first",
+      "staged": [
+        2
+      ],
+      "final": 2,
+      "early": 2,
+      "late": 2
+    },
+    {
+      "job": 47005,
+      "group": "one",
+      "version": "original",
+      "schedule": "close",
+      "staged": [
+        2
+      ],
+      "final": 2,
+      "early": 2,
+      "late": 2
+    },
+    {
+      "job": 47005,
+      "group": "one",
+      "version": "direct",
+      "schedule": "first",
+      "staged": [
+        2
+      ],
+      "final": 2,
+      "early": 2,
+      "late": 2
+    },
+    {
+      "job": 47005,
+      "group": "one",
+      "version": "direct",
+      "schedule": "close",
+      "staged": [
+        2
+      ],
+      "final": 2,
+      "early": 2,
+      "late": 2
+    },
+    {
+      "job": 47006,
+      "group": "one",
+      "version": "original",
+      "schedule": "first",
+      "staged": [
+        1
+      ],
+      "final": 1,
+      "early": 1,
+      "late": 1
+    },
+    {
+      "job": 47006,
+      "group": "one",
+      "version": "original",
+      "schedule": "close",
+      "staged": [
+        1
+      ],
+      "final": 1,
+      "early": 1,
+      "late": 1
+    },
+    {
+      "job": 47006,
+      "group": "one",
+      "version": "direct",
+      "schedule": "first",
+      "staged": [
+        1
+      ],
+      "final": 1,
+      "early": 1,
+      "late": 1
+    },
+    {
+      "job": 47006,
+      "group": "one",
+      "version": "direct",
+      "schedule": "close",
+      "staged": [
+        1
+      ],
+      "final": 1,
+      "early": 1,
+      "late": 1
+    },
+    {
+      "job": 47007,
+      "group": "one",
+      "version": "original",
+      "schedule": "first",
+      "staged": [
+        2
+      ],
+      "final": 2,
+      "early": 2,
+      "late": 2
+    },
+    {
+      "job": 47007,
+      "group": "one",
+      "version": "original",
+      "schedule": "close",
+      "staged": [
+        2
+      ],
+      "final": 2,
+      "early": 2,
+      "late": 2
+    },
+    {
+      "job": 47007,
+      "group": "one",
+      "version": "direct",
+      "schedule": "first",
+      "staged": [
+        2
+      ],
+      "final": 2,
+      "early": 2,
+      "late": 2
+    },
+    {
+      "job": 47007,
+      "group": "one",
+      "version": "direct",
+      "schedule": "close",
+      "staged": [
+        2
+      ],
+      "final": 2,
+      "early": 2,
+      "late": 2
+    },
+    {
+      "job": 47008,
+      "group": "retry",
+      "version": "original",
+      "schedule": "first",
+      "staged": [
+        1,
+        2
+      ],
+      "final": 2,
+      "early": 1,
+      "late": 2
+    },
+    {
+      "job": 47008,
+      "group": "retry",
+      "version": "original",
+      "schedule": "close",
+      "staged": [
+        1,
+        2
+      ],
+      "final": 2,
+      "early": 2,
+      "late": 2
+    },
+    {
+      "job": 47008,
+      "group": "retry",
+      "version": "direct",
+      "schedule": "first",
+      "staged": [
+        1
+      ],
+      "final": 2,
+      "early": 1,
+      "late": 2
+    },
+    {
+      "job": 47008,
+      "group": "retry",
+      "version": "direct",
+      "schedule": "close",
+      "staged": [
+        1
+      ],
+      "final": 2,
+      "early": 2,
+      "late": 2
+    },
+    {
+      "job": 47009,
+      "group": "one",
+      "version": "original",
+      "schedule": "first",
+      "staged": [
+        2
+      ],
+      "final": 2,
+      "early": 2,
+      "late": 2
+    },
+    {
+      "job": 47009,
+      "group": "one",
+      "version": "original",
+      "schedule": "close",
+      "staged": [
+        2
+      ],
+      "final": 2,
+      "early": 2,
+      "late": 2
+    },
+    {
+      "job": 47009,
+      "group": "one",
+      "version": "direct",
+      "schedule": "first",
+      "staged": [
+        2
+      ],
+      "final": 2,
+      "early": 2,
+      "late": 2
+    },
+    {
+      "job": 47009,
+      "group": "one",
+      "version": "direct",
+      "schedule": "close",
+      "staged": [
+        2
+      ],
+      "final": 2,
+      "early": 2,
+      "late": 2
+    },
+    {
+      "job": 47010,
+      "group": "retry",
+      "version": "original",
+      "schedule": "first",
+      "staged": [
+        2,
+        1
+      ],
+      "final": 1,
+      "early": 2,
+      "late": 1
+    },
+    {
+      "job": 47010,
+      "group": "retry",
+      "version": "original",
+      "schedule": "close",
+      "staged": [
+        2,
+        1
+      ],
+      "final": 1,
+      "early": 1,
+      "late": 1
+    },
+    {
+      "job": 47010,
+      "group": "retry",
+      "version": "direct",
+      "schedule": "first",
+      "staged": [
+        2
+      ],
+      "final": 1,
+      "early": 2,
+      "late": 1
+    },
+    {
+      "job": 47010,
+      "group": "retry",
+      "version": "direct",
+      "schedule": "close",
+      "staged": [
+        2
+      ],
+      "final": 1,
+      "early": 1,
+      "late": 1
+    },
+    {
+      "job": 47011,
+      "group": "retry",
+      "version": "original",
+      "schedule": "first",
+      "staged": [
+        2,
+        1
+      ],
+      "final": 1,
+      "early": 2,
+      "late": 1
+    },
+    {
+      "job": 47011,
+      "group": "retry",
+      "version": "original",
+      "schedule": "close",
+      "staged": [
+        2,
+        1
+      ],
+      "final": 1,
+      "early": 1,
+      "late": 1
+    },
+    {
+      "job": 47011,
+      "group": "retry",
+      "version": "direct",
+      "schedule": "first",
+      "staged": [
+        2
+      ],
+      "final": 1,
+      "early": 2,
+      "late": 1
+    },
+    {
+      "job": 47011,
+      "group": "retry",
+      "version": "direct",
+      "schedule": "close",
+      "staged": [
+        2
+      ],
+      "final": 1,
+      "early": 1,
+      "late": 1
+    },
+    {
+      "job": 47012,
+      "group": "retry",
+      "version": "original",
+      "schedule": "first",
+      "staged": [
+        2,
+        1
+      ],
+      "final": 1,
+      "early": 2,
+      "late": 1
+    },
+    {
+      "job": 47012,
+      "group": "retry",
+      "version": "original",
+      "schedule": "close",
+      "staged": [
+        2,
+        1
+      ],
+      "final": 1,
+      "early": 1,
+      "late": 1
+    },
+    {
+      "job": 47012,
+      "group": "retry",
+      "version": "direct",
+      "schedule": "first",
+      "staged": [
+        2
+      ],
+      "final": 1,
+      "early": 2,
+      "late": 1
+    },
+    {
+      "job": 47012,
+      "group": "retry",
+      "version": "direct",
+      "schedule": "close",
+      "staged": [
+        2
+      ],
+      "final": 1,
+      "early": 1,
+      "late": 1
+    },
+    {
+      "job": 47013,
+      "group": "retry",
+      "version": "original",
+      "schedule": "first",
+      "staged": [
+        1,
+        2
+      ],
+      "final": 2,
+      "early": 1,
+      "late": 2
+    },
+    {
+      "job": 47013,
+      "group": "retry",
+      "version": "original",
+      "schedule": "close",
+      "staged": [
+        1,
+        2
+      ],
+      "final": 2,
+      "early": 2,
+      "late": 2
+    },
+    {
+      "job": 47013,
+      "group": "retry",
+      "version": "direct",
+      "schedule": "first",
+      "staged": [
+        1
+      ],
+      "final": 2,
+      "early": 1,
+      "late": 2
+    },
+    {
+      "job": 47013,
+      "group": "retry",
+      "version": "direct",
+      "schedule": "close",
+      "staged": [
+        1
+      ],
+      "final": 2,
+      "early": 2,
+      "late": 2
+    },
+    {
+      "job": 47014,
+      "group": "retry",
+      "version": "original",
+      "schedule": "first",
+      "staged": [
+        2,
+        1
+      ],
+      "final": 0,
+      "early": 2,
+      "late": 0
+    },
+    {
+      "job": 47014,
+      "group": "retry",
+      "version": "original",
+      "schedule": "close",
+      "staged": [
+        2,
+        1
+      ],
+      "final": 0,
+      "early": 0,
+      "late": 0
+    },
+    {
+      "job": 47014,
+      "group": "retry",
+      "version": "direct",
+      "schedule": "first",
+      "staged": [
+        2
+      ],
+      "final": 0,
+      "early": 2,
+      "late": 0
+    },
+    {
+      "job": 47014,
+      "group": "retry",
+      "version": "direct",
+      "schedule": "close",
+      "staged": [
+        2
+      ],
+      "final": 0,
+      "early": 0,
+      "late": 0
+    },
+    {
+      "job": 47016,
+      "group": "one",
+      "version": "original",
+      "schedule": "first",
+      "staged": [
+        1
+      ],
+      "final": 1,
+      "early": 1,
+      "late": 1
+    },
+    {
+      "job": 47016,
+      "group": "one",
+      "version": "original",
+      "schedule": "close",
+      "staged": [
+        1
+      ],
+      "final": 1,
+      "early": 1,
+      "late": 1
+    },
+    {
+      "job": 47016,
+      "group": "one",
+      "version": "direct",
+      "schedule": "first",
+      "staged": [
+        1
+      ],
+      "final": 1,
+      "early": 1,
+      "late": 1
+    },
+    {
+      "job": 47016,
+      "group": "one",
+      "version": "direct",
+      "schedule": "close",
+      "staged": [
+        1
+      ],
+      "final": 1,
+      "early": 1,
+      "late": 1
+    },
+    {
+      "job": 47017,
+      "group": "one",
+      "version": "original",
+      "schedule": "first",
+      "staged": [
+        2
+      ],
+      "final": 2,
+      "early": 2,
+      "late": 2
+    },
+    {
+      "job": 47017,
+      "group": "one",
+      "version": "original",
+      "schedule": "close",
+      "staged": [
+        2
+      ],
+      "final": 2,
+      "early": 2,
+      "late": 2
+    },
+    {
+      "job": 47017,
+      "group": "one",
+      "version": "direct",
+      "schedule": "first",
+      "staged": [
+        2
+      ],
+      "final": 2,
+      "early": 2,
+      "late": 2
+    },
+    {
+      "job": 47017,
+      "group": "one",
+      "version": "direct",
+      "schedule": "close",
+      "staged": [
+        2
+      ],
+      "final": 2,
+      "early": 2,
+      "late": 2
+    },
+    {
+      "job": 47018,
+      "group": "retry",
+      "version": "original",
+      "schedule": "first",
+      "staged": [
+        1,
+        2
+      ],
+      "final": 2,
+      "early": 1,
+      "late": 2
+    },
+    {
+      "job": 47018,
+      "group": "retry",
+      "version": "original",
+      "schedule": "close",
+      "staged": [
+        1,
+        2
+      ],
+      "final": 2,
+      "early": 2,
+      "late": 2
+    },
+    {
+      "job": 47018,
+      "group": "retry",
+      "version": "direct",
+      "schedule": "first",
+      "staged": [
+        1
+      ],
+      "final": 2,
+      "early": 1,
+      "late": 2
+    },
+    {
+      "job": 47018,
+      "group": "retry",
+      "version": "direct",
+      "schedule": "close",
+      "staged": [
+        1
+      ],
+      "final": 2,
+      "early": 2,
+      "late": 2
+    },
+    {
+      "job": 47019,
+      "group": "one",
+      "version": "original",
+      "schedule": "first",
+      "staged": [
+        2
+      ],
+      "final": 2,
+      "early": 2,
+      "late": 2
+    },
+    {
+      "job": 47019,
+      "group": "one",
+      "version": "original",
+      "schedule": "close",
+      "staged": [
+        2
+      ],
+      "final": 2,
+      "early": 2,
+      "late": 2
+    },
+    {
+      "job": 47019,
+      "group": "one",
+      "version": "direct",
+      "schedule": "first",
+      "staged": [
+        2
+      ],
+      "final": 2,
+      "early": 2,
+      "late": 2
+    },
+    {
+      "job": 47019,
+      "group": "one",
+      "version": "direct",
+      "schedule": "close",
+      "staged": [
+        2
+      ],
+      "final": 2,
+      "early": 2,
+      "late": 2
+    }
+  ]
+}
