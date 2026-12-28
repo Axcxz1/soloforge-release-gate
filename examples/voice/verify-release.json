@@ -1,0 +1,35 @@
+{
+  "tag": "44e070327a8064664f8abdfeb1150505781f44c7",
+  "compared": {
+    "livekit-agents/livekit/agents/voice/agent_activity.py": {
+      "package": "0437dde69097923b0ed33af0968dafd161a85b2892f932e6ffb6ed78bf03c583",
+      "source": "0437dde69097923b0ed33af0968dafd161a85b2892f932e6ffb6ed78bf03c583",
+      "same": true,
+      "normalized": true
+    },
+    "livekit-agents/livekit/agents/voice/agent_session.py": {
+      "package": "bc3b15c1299946e25d2911609173c04043b9c2a8c98e9dc975ea34ec00f62301",
+      "source": "bc3b15c1299946e25d2911609173c04043b9c2a8c98e9dc975ea34ec00f62301",
+      "same": true,
+      "normalized": true
+    },
+    "livekit-agents/livekit/agents/voice/audio_recognition.py": {
+      "package": "4f67450420681754aac8ac7d62f92e654468eae940703af38dd2640ee84177f6",
+      "source": "4f67450420681754aac8ac7d62f92e654468eae940703af38dd2640ee84177f6",
+      "same": true,
+      "normalized": true
+    },
+    "livekit-plugins/livekit-plugins-langchain/livekit/plugins/langchain/langgraph.py": {
+      "package": "d2ba46c3037953a9c51ac729e0f04e8758bdbad997099b49ba157dcabcb33342",
+      "source": "d2ba46c3037953a9c51ac729e0f04e8758bdbad997099b49ba157dcabcb33342",
+      "same": true,
+      "normalized": true
+    },
+    "livekit-agents/livekit/agents/voice/turn.py": {
+      "package": "628d57dc31a71b76240b9dfe5a2793fc4c1009ba4adcb7f12b6d72288df68810",
+      "source": "628d57dc31a71b76240b9dfe5a2793fc4c1009ba4adcb7f12b6d72288df68810",
+      "same": true,
+      "normalized": true
+    }
+  }
+}

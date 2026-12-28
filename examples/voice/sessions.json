@@ -1,0 +1,2512 @@
+{
+  "span_count": 132,
+  "versions": {
+    "livekit-agents": "1.9.7",
+    "livekit-plugins-langchain": "1.9.7",
+    "langgraph": "1.3.6",
+    "langchain-core": "1.9.7",
+    "sentry-sdk": "3.1.0"
+  },
+  "cases": [
+    {
+      "session_before": [
+        [
+          "user",
+          "I prefer Thursday."
+        ],
+        [
+          "assistant",
+          "Read: I prefer Thursday."
+        ]
+      ],
+      "saved_before": [
+        [
+          "human",
+          "I prefer Wednesday."
+        ],
+        [
+          "ai",
+          "Read: I prefer Wednesday."
+        ],
+        [
+          "human",
+          "I prefer Thursday."
+        ],
+        [
+          "ai",
+          "Read: I prefer Thursday."
+        ]
+      ],
+      "measures": {
+        "check.session": 0,
+        "check.next": 1,
+        "check.confirmed": 1,
+        "check.calls": 3,
+        "check.saved": 1
+      },
+      "control": [
+        null,
+        true,
+        true
+      ],
+      "provisional": "I prefer Wednesday.",
+      "confirmed": "I prefer Thursday.",
+      "alternative": "I prefer Wednesday.",
+      "model_inputs": [
+        [
+          [
+            "human",
+            "I prefer Wednesday."
+          ]
+        ],
+        [
+          [
+            "human",
+            "I prefer Wednesday."
+          ],
+          [
+            "ai",
+            "Read: I prefer Wednesday."
+          ],
+          [
+            "human",
+            "I prefer Thursday."
+          ]
+        ],
+        [
+          [
+            "human",
+            "I prefer Wednesday."
+          ],
+          [
+            "ai",
+            "Read: I prefer Wednesday."
+          ],
+          [
+            "human",
+            "I prefer Thursday."
+          ],
+          [
+            "ai",
+            "Read: I prefer Thursday."
+          ],
+          [
+            "human",
+            "What was my confirmed day?"
+          ]
+        ]
+      ],
+      "visible": [
+        [
+          "user",
+          "I prefer Thursday."
+        ],
+        [
+          "assistant",
+          "Read: I prefer Thursday."
+        ],
+        [
+          "user",
+          "What was my confirmed day?"
+        ],
+        [
+          "assistant",
+          "Read: What was my confirmed day?"
+        ]
+      ],
+      "graph_calls": [
+        [
+          [
+            "human",
+            "I prefer Wednesday."
+          ]
+        ],
+        [
+          [
+            "human",
+            "I prefer Wednesday."
+          ],
+          [
+            "ai",
+            "Read: I prefer Wednesday."
+          ],
+          [
+            "human",
+            "I prefer Thursday."
+          ]
+        ],
+        [
+          [
+            "human",
+            "I prefer Wednesday."
+          ],
+          [
+            "ai",
+            "Read: I prefer Wednesday."
+          ],
+          [
+            "human",
+            "I prefer Thursday."
+          ],
+          [
+            "ai",
+            "Read: I prefer Thursday."
+          ],
+          [
+            "human",
+            "What was my confirmed day?"
+          ]
+        ]
+      ],
+      "checkpoint": [
+        [
+          "human",
+          "I prefer Wednesday."
+        ],
+        [
+          "ai",
+          "Read: I prefer Wednesday."
+        ],
+        [
+          "human",
+          "I prefer Thursday."
+        ],
+        [
+          "ai",
+          "Read: I prefer Thursday."
+        ],
+        [
+          "human",
+          "What was my confirmed day?"
+        ],
+        [
+          "ai",
+          "Read: What was my confirmed day?"
+        ]
+      ],
+      "marks": [
+        [
+          "provisional input",
+          2.479
+        ],
+        [
+          "final input",
+          2.849
+        ],
+        [
+          "graph input",
+          7.146
+        ],
+        [
+          "graph input",
+          504.818
+        ],
+        [
+          "turn settled",
+          506.956
+        ],
+        [
+          "graph input",
+          508.426
+        ]
+      ],
+      "sequence": 872401,
+      "case": "1 Revised",
+      "obsolete_in_followup": true,
+      "obsolete_in_snapshot": true
+    },
+    {
+      "session_before": [
+        [
+          "user",
+          "I prefer Thursday."
+        ],
+        [
+          "assistant",
+          "Read: I prefer Thursday."
+        ]
+      ],
+      "saved_before": [
+        [
+          "human",
+          "I prefer Thursday."
+        ],
+        [
+          "ai",
+          "Read: I prefer Thursday."
+        ]
+      ],
+      "measures": {
+        "check.session": 0,
+        "check.next": 0,
+        "check.confirmed": 1,
+        "check.calls": 2,
+        "check.saved": 0
+      },
+      "control": [
+        false,
+        true,
+        true
+      ],
+      "provisional": "I prefer Wednesday.",
+      "confirmed": "I prefer Thursday.",
+      "alternative": "I prefer Wednesday.",
+      "model_inputs": [
+        [
+          [
+            "human",
+            "I prefer Thursday."
+          ]
+        ],
+        [
+          [
+            "human",
+            "I prefer Thursday."
+          ],
+          [
+            "ai",
+            "Read: I prefer Thursday."
+          ],
+          [
+            "human",
+            "What was my confirmed day?"
+          ]
+        ]
+      ],
+      "visible": [
+        [
+          "user",
+          "I prefer Thursday."
+        ],
+        [
+          "assistant",
+          "Read: I prefer Thursday."
+        ],
+        [
+          "user",
+          "What was my confirmed day?"
+        ],
+        [
+          "assistant",
+          "Read: What was my confirmed day?"
+        ]
+      ],
+      "graph_calls": [
+        [
+          [
+            "human",
+            "I prefer Thursday."
+          ]
+        ],
+        [
+          [
+            "human",
+            "I prefer Thursday."
+          ],
+          [
+            "ai",
+            "Read: I prefer Thursday."
+          ],
+          [
+            "human",
+            "What was my confirmed day?"
+          ]
+        ]
+      ],
+      "checkpoint": [
+        [
+          "human",
+          "I prefer Thursday."
+        ],
+        [
+          "ai",
+          "Read: I prefer Thursday."
+        ],
+        [
+          "human",
+          "What was my confirmed day?"
+        ],
+        [
+          "ai",
+          "Read: What was my confirmed day?"
+        ]
+      ],
+      "marks": [
+        [
+          "provisional input",
+          1.318
+        ],
+        [
+          "final input",
+          1.438
+        ],
+        [
+          "graph input",
+          571.609
+        ],
+        [
+          "turn settled",
+          573.814
+        ],
+        [
+          "graph input",
+          575.259
+        ]
+      ],
+      "sequence": 872402,
+      "case": "2 No preview",
+      "obsolete_in_followup": false,
+      "obsolete_in_snapshot": false
+    },
+    {
+      "session_before": [
+        [
+          "user",
+          "I prefer Thursday."
+        ],
+        [
+          "assistant",
+          "Read: I prefer Thursday."
+        ]
+      ],
+      "saved_before": [
+        [
+          "human",
+          "I prefer Thursday."
+        ],
+        [
+          "ai",
+          "Read: I prefer Thursday."
+        ]
+      ],
+      "measures": {
+        "check.session": 0,
+        "check.next": 0,
+        "check.confirmed": 1,
+        "check.calls": 2,
+        "check.saved": 0
+      },
+      "control": [
+        null,
+        false,
+        true
+      ],
+      "provisional": "I prefer Thursday.",
+      "confirmed": "I prefer Thursday.",
+      "alternative": "I prefer Wednesday.",
+      "model_inputs": [
+        [
+          [
+            "human",
+            "I prefer Thursday."
+          ]
+        ],
+        [
+          [
+            "human",
+            "I prefer Thursday."
+          ],
+          [
+            "ai",
+            "Read: I prefer Thursday."
+          ],
+          [
+            "human",
+            "What was my confirmed day?"
+          ]
+        ]
+      ],
+      "visible": [
+        [
+          "user",
+          "I prefer Thursday."
+        ],
+        [
+          "assistant",
+          "Read: I prefer Thursday."
+        ],
+        [
+          "user",
+          "What was my confirmed day?"
+        ],
+        [
+          "assistant",
+          "Read: What was my confirmed day?"
+        ]
+      ],
+      "graph_calls": [
+        [
+          [
+            "human",
+            "I prefer Thursday."
+          ]
+        ],
+        [
+          [
+            "human",
+            "I prefer Thursday."
+          ],
+          [
+            "ai",
+            "Read: I prefer Thursday."
+          ],
+          [
+            "human",
+            "What was my confirmed day?"
+          ]
+        ]
+      ],
+      "checkpoint": [
+        [
+          "human",
+          "I prefer Thursday."
+        ],
+        [
+          "ai",
+          "Read: I prefer Thursday."
+        ],
+        [
+          "human",
+          "What was my confirmed day?"
+        ],
+        [
+          "ai",
+          "Read: What was my confirmed day?"
+        ]
+      ],
+      "marks": [
+        [
+          "provisional input",
+          1.202
+        ],
+        [
+          "final input",
+          1.39
+        ],
+        [
+          "graph input",
+          3.147
+        ],
+        [
+          "turn settled",
+          517.025
+        ],
+        [
+          "graph input",
+          519.025
+        ]
+      ],
+      "sequence": 872403,
+      "case": "3 Unchanged",
+      "obsolete_in_followup": false,
+      "obsolete_in_snapshot": false
+    },
+    {
+      "session_before": [
+        [
+          "user",
+          "I prefer Thursday."
+        ],
+        [
+          "assistant",
+          "Read: I prefer Thursday."
+        ]
+      ],
+      "saved_before": null,
+      "measures": {
+        "check.session": 0,
+        "check.next": 0,
+        "check.confirmed": 1,
+        "check.calls": 3
+      },
+      "control": [
+        null,
+        true,
+        false
+      ],
+      "provisional": "I prefer Wednesday.",
+      "confirmed": "I prefer Thursday.",
+      "alternative": "I prefer Wednesday.",
+      "model_inputs": [
+        [
+          [
+            "human",
+            "I prefer Wednesday."
+          ]
+        ],
+        [
+          [
+            "human",
+            "I prefer Thursday."
+          ]
+        ],
+        [
+          [
+            "human",
+            "I prefer Thursday."
+          ],
+          [
+            "ai",
+            "Read: I prefer Thursday."
+          ],
+          [
+            "human",
+            "What was my confirmed day?"
+          ]
+        ]
+      ],
+      "visible": [
+        [
+          "user",
+          "I prefer Thursday."
+        ],
+        [
+          "assistant",
+          "Read: I prefer Thursday."
+        ],
+        [
+          "user",
+          "What was my confirmed day?"
+        ],
+        [
+          "assistant",
+          "Read: What was my confirmed day?"
+        ]
+      ],
+      "graph_calls": [
+        [
+          [
+            "human",
+            "I prefer Wednesday."
+          ]
+        ],
+        [
+          [
+            "human",
+            "I prefer Thursday."
+          ]
+        ],
+        [
+          [
+            "human",
+            "I prefer Thursday."
+          ],
+          [
+            "ai",
+            "Read: I prefer Thursday."
+          ],
+          [
+            "human",
+            "What was my confirmed day?"
+          ]
+        ]
+      ],
+      "checkpoint": null,
+      "marks": [
+        [
+          "provisional input",
+          1.16
+        ],
+        [
+          "final input",
+          1.277
+        ],
+        [
+          "graph input",
+          3.091
+        ],
+        [
+          "graph input",
+          515.803
+        ],
+        [
+          "turn settled",
+          517.586
+        ],
+        [
+          "graph input",
+          518.887
+        ]
+      ],
+      "sequence": 872404,
+      "case": "4 No memory",
+      "obsolete_in_followup": false,
+      "obsolete_in_snapshot": null
+    },
+    {
+      "session_before": [
+        [
+          "user",
+          "I prefer Thursday."
+        ],
+        [
+          "assistant",
+          "Read: I prefer Thursday."
+        ]
+      ],
+      "saved_before": null,
+      "measures": {
+        "check.session": 0,
+        "check.next": 0,
+        "check.confirmed": 1,
+        "check.calls": 3
+      },
+      "control": [
+        null,
+        true,
+        false
+      ],
+      "provisional": "I prefer Wednesday.",
+      "confirmed": "I prefer Thursday.",
+      "alternative": "I prefer Wednesday.",
+      "model_inputs": [
+        [
+          [
+            "human",
+            "I prefer Wednesday."
+          ]
+        ],
+        [
+          [
+            "human",
+            "I prefer Thursday."
+          ]
+        ],
+        [
+          [
+            "human",
+            "I prefer Thursday."
+          ],
+          [
+            "ai",
+            "Read: I prefer Thursday."
+          ],
+          [
+            "human",
+            "What was my confirmed day?"
+          ]
+        ]
+      ],
+      "visible": [
+        [
+          "user",
+          "I prefer Thursday."
+        ],
+        [
+          "assistant",
+          "Read: I prefer Thursday."
+        ],
+        [
+          "user",
+          "What was my confirmed day?"
+        ],
+        [
+          "assistant",
+          "Read: What was my confirmed day?"
+        ]
+      ],
+      "graph_calls": [
+        [
+          [
+            "human",
+            "I prefer Wednesday."
+          ]
+        ],
+        [
+          [
+            "human",
+            "I prefer Thursday."
+          ]
+        ],
+        [
+          [
+            "human",
+            "I prefer Thursday."
+          ],
+          [
+            "ai",
+            "Read: I prefer Thursday."
+          ],
+          [
+            "human",
+            "What was my confirmed day?"
+          ]
+        ]
+      ],
+      "checkpoint": null,
+      "marks": [
+        [
+          "provisional input",
+          1.604
+        ],
+        [
+          "final input",
+          1.743
+        ],
+        [
+          "graph input",
+          3.378
+        ],
+        [
+          "graph input",
+          515.05
+        ],
+        [
+          "turn settled",
+          517.092
+        ],
+        [
+          "graph input",
+          518.236
+        ]
+      ],
+      "sequence": 872405,
+      "case": "4 No memory",
+      "obsolete_in_followup": false,
+      "obsolete_in_snapshot": null
+    },
+    {
+      "session_before": [
+        [
+          "user",
+          "I prefer Thursday."
+        ],
+        [
+          "assistant",
+          "Read: I prefer Thursday."
+        ]
+      ],
+      "saved_before": [
+        [
+          "human",
+          "I prefer Thursday."
+        ],
+        [
+          "ai",
+          "Read: I prefer Thursday."
+        ]
+      ],
+      "measures": {
+        "check.session": 0,
+        "check.next": 0,
+        "check.confirmed": 1,
+        "check.calls": 2,
+        "check.saved": 0
+      },
+      "control": [
+        null,
+        false,
+        true
+      ],
+      "provisional": "I prefer Thursday.",
+      "confirmed": "I prefer Thursday.",
+      "alternative": "I prefer Wednesday.",
+      "model_inputs": [
+        [
+          [
+            "human",
+            "I prefer Thursday."
+          ]
+        ],
+        [
+          [
+            "human",
+            "I prefer Thursday."
+          ],
+          [
+            "ai",
+            "Read: I prefer Thursday."
+          ],
+          [
+            "human",
+            "What was my confirmed day?"
+          ]
+        ]
+      ],
+      "visible": [
+        [
+          "user",
+          "I prefer Thursday."
+        ],
+        [
+          "assistant",
+          "Read: I prefer Thursday."
+        ],
+        [
+          "user",
+          "What was my confirmed day?"
+        ],
+        [
+          "assistant",
+          "Read: What was my confirmed day?"
+        ]
+      ],
+      "graph_calls": [
+        [
+          [
+            "human",
+            "I prefer Thursday."
+          ]
+        ],
+        [
+          [
+            "human",
+            "I prefer Thursday."
+          ],
+          [
+            "ai",
+            "Read: I prefer Thursday."
+          ],
+          [
+            "human",
+            "What was my confirmed day?"
+          ]
+        ]
+      ],
+      "checkpoint": [
+        [
+          "human",
+          "I prefer Thursday."
+        ],
+        [
+          "ai",
+          "Read: I prefer Thursday."
+        ],
+        [
+          "human",
+          "What was my confirmed day?"
+        ],
+        [
+          "ai",
+          "Read: What was my confirmed day?"
+        ]
+      ],
+      "marks": [
+        [
+          "provisional input",
+          1.262
+        ],
+        [
+          "final input",
+          1.448
+        ],
+        [
+          "graph input",
+          3.341
+        ],
+        [
+          "turn settled",
+          513.792
+        ],
+        [
+          "graph input",
+          515.856
+        ]
+      ],
+      "sequence": 872406,
+      "case": "3 Unchanged",
+      "obsolete_in_followup": false,
+      "obsolete_in_snapshot": false
+    },
+    {
+      "session_before": [
+        [
+          "user",
+          "I prefer Thursday."
+        ],
+        [
+          "assistant",
+          "Read: I prefer Thursday."
+        ]
+      ],
+      "saved_before": [
+        [
+          "human",
+          "I prefer Thursday."
+        ],
+        [
+          "ai",
+          "Read: I prefer Thursday."
+        ]
+      ],
+      "measures": {
+        "check.session": 0,
+        "check.next": 0,
+        "check.confirmed": 1,
+        "check.calls": 2,
+        "check.saved": 0
+      },
+      "control": [
+        false,
+        true,
+        true
+      ],
+      "provisional": "I prefer Wednesday.",
+      "confirmed": "I prefer Thursday.",
+      "alternative": "I prefer Wednesday.",
+      "model_inputs": [
+        [
+          [
+            "human",
+            "I prefer Thursday."
+          ]
+        ],
+        [
+          [
+            "human",
+            "I prefer Thursday."
+          ],
+          [
+            "ai",
+            "Read: I prefer Thursday."
+          ],
+          [
+            "human",
+            "What was my confirmed day?"
+          ]
+        ]
+      ],
+      "visible": [
+        [
+          "user",
+          "I prefer Thursday."
+        ],
+        [
+          "assistant",
+          "Read: I prefer Thursday."
+        ],
+        [
+          "user",
+          "What was my confirmed day?"
+        ],
+        [
+          "assistant",
+          "Read: What was my confirmed day?"
+        ]
+      ],
+      "graph_calls": [
+        [
+          [
+            "human",
+            "I prefer Thursday."
+          ]
+        ],
+        [
+          [
+            "human",
+            "I prefer Thursday."
+          ],
+          [
+            "ai",
+            "Read: I prefer Thursday."
+          ],
+          [
+            "human",
+            "What was my confirmed day?"
+          ]
+        ]
+      ],
+      "checkpoint": [
+        [
+          "human",
+          "I prefer Thursday."
+        ],
+        [
+          "ai",
+          "Read: I prefer Thursday."
+        ],
+        [
+          "human",
+          "What was my confirmed day?"
+        ],
+        [
+          "ai",
+          "Read: What was my confirmed day?"
+        ]
+      ],
+      "marks": [
+        [
+          "provisional input",
+          1.325
+        ],
+        [
+          "final input",
+          1.485
+        ],
+        [
+          "graph input",
+          508.008
+        ],
+        [
+          "turn settled",
+          510.951
+        ],
+        [
+          "graph input",
+          512.662
+        ]
+      ],
+      "sequence": 872407,
+      "case": "2 No preview",
+      "obsolete_in_followup": false,
+      "obsolete_in_snapshot": false
+    },
+    {
+      "session_before": [
+        [
+          "user",
+          "I prefer Thursday."
+        ],
+        [
+          "assistant",
+          "Read: I prefer Thursday."
+        ]
+      ],
+      "saved_before": [
+        [
+          "human",
+          "I prefer Wednesday."
+        ],
+        [
+          "ai",
+          "Read: I prefer Wednesday."
+        ],
+        [
+          "human",
+          "I prefer Thursday."
+        ],
+        [
+          "ai",
+          "Read: I prefer Thursday."
+        ]
+      ],
+      "measures": {
+        "check.session": 0,
+        "check.next": 1,
+        "check.confirmed": 1,
+        "check.calls": 3,
+        "check.saved": 1
+      },
+      "control": [
+        null,
+        true,
+        true
+      ],
+      "provisional": "I prefer Wednesday.",
+      "confirmed": "I prefer Thursday.",
+      "alternative": "I prefer Wednesday.",
+      "model_inputs": [
+        [
+          [
+            "human",
+            "I prefer Wednesday."
+          ]
+        ],
+        [
+          [
+            "human",
+            "I prefer Wednesday."
+          ],
+          [
+            "ai",
+            "Read: I prefer Wednesday."
+          ],
+          [
+            "human",
+            "I prefer Thursday."
+          ]
+        ],
+        [
+          [
+            "human",
+            "I prefer Wednesday."
+          ],
+          [
+            "ai",
+            "Read: I prefer Wednesday."
+          ],
+          [
+            "human",
+            "I prefer Thursday."
+          ],
+          [
+            "ai",
+            "Read: I prefer Thursday."
+          ],
+          [
+            "human",
+            "What was my confirmed day?"
+          ]
+        ]
+      ],
+      "visible": [
+        [
+          "user",
+          "I prefer Thursday."
+        ],
+        [
+          "assistant",
+          "Read: I prefer Thursday."
+        ],
+        [
+          "user",
+          "What was my confirmed day?"
+        ],
+        [
+          "assistant",
+          "Read: What was my confirmed day?"
+        ]
+      ],
+      "graph_calls": [
+        [
+          [
+            "human",
+            "I prefer Wednesday."
+          ]
+        ],
+        [
+          [
+            "human",
+            "I prefer Wednesday."
+          ],
+          [
+            "ai",
+            "Read: I prefer Wednesday."
+          ],
+          [
+            "human",
+            "I prefer Thursday."
+          ]
+        ],
+        [
+          [
+            "human",
+            "I prefer Wednesday."
+          ],
+          [
+            "ai",
+            "Read: I prefer Wednesday."
+          ],
+          [
+            "human",
+            "I prefer Thursday."
+          ],
+          [
+            "ai",
+            "Read: I prefer Thursday."
+          ],
+          [
+            "human",
+            "What was my confirmed day?"
+          ]
+        ]
+      ],
+      "checkpoint": [
+        [
+          "human",
+          "I prefer Wednesday."
+        ],
+        [
+          "ai",
+          "Read: I prefer Wednesday."
+        ],
+        [
+          "human",
+          "I prefer Thursday."
+        ],
+        [
+          "ai",
+          "Read: I prefer Thursday."
+        ],
+        [
+          "human",
+          "What was my confirmed day?"
+        ],
+        [
+          "ai",
+          "Read: What was my confirmed day?"
+        ]
+      ],
+      "marks": [
+        [
+          "provisional input",
+          1.197
+        ],
+        [
+          "final input",
+          1.319
+        ],
+        [
+          "graph input",
+          3.267
+        ],
+        [
+          "graph input",
+          521.459
+        ],
+        [
+          "turn settled",
+          524.074
+        ],
+        [
+          "graph input",
+          525.544
+        ]
+      ],
+      "sequence": 872408,
+      "case": "1 Revised",
+      "obsolete_in_followup": true,
+      "obsolete_in_snapshot": true
+    },
+    {
+      "session_before": [
+        [
+          "user",
+          "I prefer Wednesday."
+        ],
+        [
+          "assistant",
+          "Read: I prefer Wednesday."
+        ]
+      ],
+      "saved_before": [
+        [
+          "human",
+          "I prefer Thursday."
+        ],
+        [
+          "ai",
+          "Read: I prefer Thursday."
+        ],
+        [
+          "human",
+          "I prefer Wednesday."
+        ],
+        [
+          "ai",
+          "Read: I prefer Wednesday."
+        ]
+      ],
+      "measures": {
+        "check.session": 0,
+        "check.next": 1,
+        "check.confirmed": 1,
+        "check.calls": 3,
+        "check.saved": 1
+      },
+      "control": [
+        null,
+        true,
+        true
+      ],
+      "provisional": "I prefer Thursday.",
+      "confirmed": "I prefer Wednesday.",
+      "alternative": "I prefer Thursday.",
+      "model_inputs": [
+        [
+          [
+            "human",
+            "I prefer Thursday."
+          ]
+        ],
+        [
+          [
+            "human",
+            "I prefer Thursday."
+          ],
+          [
+            "ai",
+            "Read: I prefer Thursday."
+          ],
+          [
+            "human",
+            "I prefer Wednesday."
+          ]
+        ],
+        [
+          [
+            "human",
+            "I prefer Thursday."
+          ],
+          [
+            "ai",
+            "Read: I prefer Thursday."
+          ],
+          [
+            "human",
+            "I prefer Wednesday."
+          ],
+          [
+            "ai",
+            "Read: I prefer Wednesday."
+          ],
+          [
+            "human",
+            "What was my confirmed day?"
+          ]
+        ]
+      ],
+      "visible": [
+        [
+          "user",
+          "I prefer Wednesday."
+        ],
+        [
+          "assistant",
+          "Read: I prefer Wednesday."
+        ],
+        [
+          "user",
+          "What was my confirmed day?"
+        ],
+        [
+          "assistant",
+          "Read: What was my confirmed day?"
+        ]
+      ],
+      "graph_calls": [
+        [
+          [
+            "human",
+            "I prefer Thursday."
+          ]
+        ],
+        [
+          [
+            "human",
+            "I prefer Thursday."
+          ],
+          [
+            "ai",
+            "Read: I prefer Thursday."
+          ],
+          [
+            "human",
+            "I prefer Wednesday."
+          ]
+        ],
+        [
+          [
+            "human",
+            "I prefer Thursday."
+          ],
+          [
+            "ai",
+            "Read: I prefer Thursday."
+          ],
+          [
+            "human",
+            "I prefer Wednesday."
+          ],
+          [
+            "ai",
+            "Read: I prefer Wednesday."
+          ],
+          [
+            "human",
+            "What was my confirmed day?"
+          ]
+        ]
+      ],
+      "checkpoint": [
+        [
+          "human",
+          "I prefer Thursday."
+        ],
+        [
+          "ai",
+          "Read: I prefer Thursday."
+        ],
+        [
+          "human",
+          "I prefer Wednesday."
+        ],
+        [
+          "ai",
+          "Read: I prefer Wednesday."
+        ],
+        [
+          "human",
+          "What was my confirmed day?"
+        ],
+        [
+          "ai",
+          "Read: What was my confirmed day?"
+        ]
+      ],
+      "marks": [
+        [
+          "provisional input",
+          1.16
+        ],
+        [
+          "final input",
+          1.274
+        ],
+        [
+          "graph input",
+          3.04
+        ],
+        [
+          "graph input",
+          521.145
+        ],
+        [
+          "turn settled",
+          523.154
+        ],
+        [
+          "graph input",
+          524.675
+        ]
+      ],
+      "sequence": 872409,
+      "case": "1 Revised",
+      "obsolete_in_followup": true,
+      "obsolete_in_snapshot": true
+    },
+    {
+      "session_before": [
+        [
+          "user",
+          "I prefer Wednesday."
+        ],
+        [
+          "assistant",
+          "Read: I prefer Wednesday."
+        ]
+      ],
+      "saved_before": [
+        [
+          "human",
+          "I prefer Wednesday."
+        ],
+        [
+          "ai",
+          "Read: I prefer Wednesday."
+        ]
+      ],
+      "measures": {
+        "check.session": 0,
+        "check.next": 0,
+        "check.confirmed": 1,
+        "check.calls": 2,
+        "check.saved": 0
+      },
+      "control": [
+        false,
+        true,
+        true
+      ],
+      "provisional": "I prefer Thursday.",
+      "confirmed": "I prefer Wednesday.",
+      "alternative": "I prefer Thursday.",
+      "model_inputs": [
+        [
+          [
+            "human",
+            "I prefer Wednesday."
+          ]
+        ],
+        [
+          [
+            "human",
+            "I prefer Wednesday."
+          ],
+          [
+            "ai",
+            "Read: I prefer Wednesday."
+          ],
+          [
+            "human",
+            "What was my confirmed day?"
+          ]
+        ]
+      ],
+      "visible": [
+        [
+          "user",
+          "I prefer Wednesday."
+        ],
+        [
+          "assistant",
+          "Read: I prefer Wednesday."
+        ],
+        [
+          "user",
+          "What was my confirmed day?"
+        ],
+        [
+          "assistant",
+          "Read: What was my confirmed day?"
+        ]
+      ],
+      "graph_calls": [
+        [
+          [
+            "human",
+            "I prefer Wednesday."
+          ]
+        ],
+        [
+          [
+            "human",
+            "I prefer Wednesday."
+          ],
+          [
+            "ai",
+            "Read: I prefer Wednesday."
+          ],
+          [
+            "human",
+            "What was my confirmed day?"
+          ]
+        ]
+      ],
+      "checkpoint": [
+        [
+          "human",
+          "I prefer Wednesday."
+        ],
+        [
+          "ai",
+          "Read: I prefer Wednesday."
+        ],
+        [
+          "human",
+          "What was my confirmed day?"
+        ],
+        [
+          "ai",
+          "Read: What was my confirmed day?"
+        ]
+      ],
+      "marks": [
+        [
+          "provisional input",
+          1.296
+        ],
+        [
+          "final input",
+          1.41
+        ],
+        [
+          "graph input",
+          516.35
+        ],
+        [
+          "turn settled",
+          518.703
+        ],
+        [
+          "graph input",
+          520.369
+        ]
+      ],
+      "sequence": 872410,
+      "case": "2 No preview",
+      "obsolete_in_followup": false,
+      "obsolete_in_snapshot": false
+    },
+    {
+      "session_before": [
+        [
+          "user",
+          "I prefer Wednesday."
+        ],
+        [
+          "assistant",
+          "Read: I prefer Wednesday."
+        ]
+      ],
+      "saved_before": [
+        [
+          "human",
+          "I prefer Wednesday."
+        ],
+        [
+          "ai",
+          "Read: I prefer Wednesday."
+        ]
+      ],
+      "measures": {
+        "check.session": 0,
+        "check.next": 0,
+        "check.confirmed": 1,
+        "check.calls": 2,
+        "check.saved": 0
+      },
+      "control": [
+        null,
+        false,
+        true
+      ],
+      "provisional": "I prefer Wednesday.",
+      "confirmed": "I prefer Wednesday.",
+      "alternative": "I prefer Thursday.",
+      "model_inputs": [
+        [
+          [
+            "human",
+            "I prefer Wednesday."
+          ]
+        ],
+        [
+          [
+            "human",
+            "I prefer Wednesday."
+          ],
+          [
+            "ai",
+            "Read: I prefer Wednesday."
+          ],
+          [
+            "human",
+            "What was my confirmed day?"
+          ]
+        ]
+      ],
+      "visible": [
+        [
+          "user",
+          "I prefer Wednesday."
+        ],
+        [
+          "assistant",
+          "Read: I prefer Wednesday."
+        ],
+        [
+          "user",
+          "What was my confirmed day?"
+        ],
+        [
+          "assistant",
+          "Read: What was my confirmed day?"
+        ]
+      ],
+      "graph_calls": [
+        [
+          [
+            "human",
+            "I prefer Wednesday."
+          ]
+        ],
+        [
+          [
+            "human",
+            "I prefer Wednesday."
+          ],
+          [
+            "ai",
+            "Read: I prefer Wednesday."
+          ],
+          [
+            "human",
+            "What was my confirmed day?"
+          ]
+        ]
+      ],
+      "checkpoint": [
+        [
+          "human",
+          "I prefer Wednesday."
+        ],
+        [
+          "ai",
+          "Read: I prefer Wednesday."
+        ],
+        [
+          "human",
+          "What was my confirmed day?"
+        ],
+        [
+          "ai",
+          "Read: What was my confirmed day?"
+        ]
+      ],
+      "marks": [
+        [
+          "provisional input",
+          1.155
+        ],
+        [
+          "final input",
+          1.27
+        ],
+        [
+          "graph input",
+          3.099
+        ],
+        [
+          "turn settled",
+          516.783
+        ],
+        [
+          "graph input",
+          518.694
+        ]
+      ],
+      "sequence": 872411,
+      "case": "3 Unchanged",
+      "obsolete_in_followup": false,
+      "obsolete_in_snapshot": false
+    },
+    {
+      "session_before": [
+        [
+          "user",
+          "I prefer Wednesday."
+        ],
+        [
+          "assistant",
+          "Read: I prefer Wednesday."
+        ]
+      ],
+      "saved_before": null,
+      "measures": {
+        "check.session": 0,
+        "check.next": 0,
+        "check.confirmed": 1,
+        "check.calls": 3
+      },
+      "control": [
+        null,
+        true,
+        false
+      ],
+      "provisional": "I prefer Thursday.",
+      "confirmed": "I prefer Wednesday.",
+      "alternative": "I prefer Thursday.",
+      "model_inputs": [
+        [
+          [
+            "human",
+            "I prefer Thursday."
+          ]
+        ],
+        [
+          [
+            "human",
+            "I prefer Wednesday."
+          ]
+        ],
+        [
+          [
+            "human",
+            "I prefer Wednesday."
+          ],
+          [
+            "ai",
+            "Read: I prefer Wednesday."
+          ],
+          [
+            "human",
+            "What was my confirmed day?"
+          ]
+        ]
+      ],
+      "visible": [
+        [
+          "user",
+          "I prefer Wednesday."
+        ],
+        [
+          "assistant",
+          "Read: I prefer Wednesday."
+        ],
+        [
+          "user",
+          "What was my confirmed day?"
+        ],
+        [
+          "assistant",
+          "Read: What was my confirmed day?"
+        ]
+      ],
+      "graph_calls": [
+        [
+          [
+            "human",
+            "I prefer Thursday."
+          ]
+        ],
+        [
+          [
+            "human",
+            "I prefer Wednesday."
+          ]
+        ],
+        [
+          [
+            "human",
+            "I prefer Wednesday."
+          ],
+          [
+            "ai",
+            "Read: I prefer Wednesday."
+          ],
+          [
+            "human",
+            "What was my confirmed day?"
+          ]
+        ]
+      ],
+      "checkpoint": null,
+      "marks": [
+        [
+          "provisional input",
+          1.37
+        ],
+        [
+          "final input",
+          1.482
+        ],
+        [
+          "graph input",
+          4.029
+        ],
+        [
+          "graph input",
+          505.625
+        ],
+        [
+          "turn settled",
+          507.855
+        ],
+        [
+          "graph input",
+          508.922
+        ]
+      ],
+      "sequence": 872412,
+      "case": "4 No memory",
+      "obsolete_in_followup": false,
+      "obsolete_in_snapshot": null
+    },
+    {
+      "session_before": [
+        [
+          "user",
+          "I prefer Wednesday."
+        ],
+        [
+          "assistant",
+          "Read: I prefer Wednesday."
+        ]
+      ],
+      "saved_before": null,
+      "measures": {
+        "check.session": 0,
+        "check.next": 0,
+        "check.confirmed": 1,
+        "check.calls": 3
+      },
+      "control": [
+        null,
+        true,
+        false
+      ],
+      "provisional": "I prefer Thursday.",
+      "confirmed": "I prefer Wednesday.",
+      "alternative": "I prefer Thursday.",
+      "model_inputs": [
+        [
+          [
+            "human",
+            "I prefer Thursday."
+          ]
+        ],
+        [
+          [
+            "human",
+            "I prefer Wednesday."
+          ]
+        ],
+        [
+          [
+            "human",
+            "I prefer Wednesday."
+          ],
+          [
+            "ai",
+            "Read: I prefer Wednesday."
+          ],
+          [
+            "human",
+            "What was my confirmed day?"
+          ]
+        ]
+      ],
+      "visible": [
+        [
+          "user",
+          "I prefer Wednesday."
+        ],
+        [
+          "assistant",
+          "Read: I prefer Wednesday."
+        ],
+        [
+          "user",
+          "What was my confirmed day?"
+        ],
+        [
+          "assistant",
+          "Read: What was my confirmed day?"
+        ]
+      ],
+      "graph_calls": [
+        [
+          [
+            "human",
+            "I prefer Thursday."
+          ]
+        ],
+        [
+          [
+            "human",
+            "I prefer Wednesday."
+          ]
+        ],
+        [
+          [
+            "human",
+            "I prefer Wednesday."
+          ],
+          [
+            "ai",
+            "Read: I prefer Wednesday."
+          ],
+          [
+            "human",
+            "What was my confirmed day?"
+          ]
+        ]
+      ],
+      "checkpoint": null,
+      "marks": [
+        [
+          "provisional input",
+          1.223
+        ],
+        [
+          "final input",
+          1.403
+        ],
+        [
+          "graph input",
+          3.149
+        ],
+        [
+          "graph input",
+          502.882
+        ],
+        [
+          "turn settled",
+          505.224
+        ],
+        [
+          "graph input",
+          506.427
+        ]
+      ],
+      "sequence": 872413,
+      "case": "4 No memory",
+      "obsolete_in_followup": false,
+      "obsolete_in_snapshot": null
+    },
+    {
+      "session_before": [
+        [
+          "user",
+          "I prefer Wednesday."
+        ],
+        [
+          "assistant",
+          "Read: I prefer Wednesday."
+        ]
+      ],
+      "saved_before": [
+        [
+          "human",
+          "I prefer Wednesday."
+        ],
+        [
+          "ai",
+          "Read: I prefer Wednesday."
+        ]
+      ],
+      "measures": {
+        "check.session": 0,
+        "check.next": 0,
+        "check.confirmed": 1,
+        "check.calls": 2,
+        "check.saved": 0
+      },
+      "control": [
+        null,
+        false,
+        true
+      ],
+      "provisional": "I prefer Wednesday.",
+      "confirmed": "I prefer Wednesday.",
+      "alternative": "I prefer Thursday.",
+      "model_inputs": [
+        [
+          [
+            "human",
+            "I prefer Wednesday."
+          ]
+        ],
+        [
+          [
+            "human",
+            "I prefer Wednesday."
+          ],
+          [
+            "ai",
+            "Read: I prefer Wednesday."
+          ],
+          [
+            "human",
+            "What was my confirmed day?"
+          ]
+        ]
+      ],
+      "visible": [
+        [
+          "user",
+          "I prefer Wednesday."
+        ],
+        [
+          "assistant",
+          "Read: I prefer Wednesday."
+        ],
+        [
+          "user",
+          "What was my confirmed day?"
+        ],
+        [
+          "assistant",
+          "Read: What was my confirmed day?"
+        ]
+      ],
+      "graph_calls": [
+        [
+          [
+            "human",
+            "I prefer Wednesday."
+          ]
+        ],
+        [
+          [
+            "human",
+            "I prefer Wednesday."
+          ],
+          [
+            "ai",
+            "Read: I prefer Wednesday."
+          ],
+          [
+            "human",
+            "What was my confirmed day?"
+          ]
+        ]
+      ],
+      "checkpoint": [
+        [
+          "human",
+          "I prefer Wednesday."
+        ],
+        [
+          "ai",
+          "Read: I prefer Wednesday."
+        ],
+        [
+          "human",
+          "What was my confirmed day?"
+        ],
+        [
+          "ai",
+          "Read: What was my confirmed day?"
+        ]
+      ],
+      "marks": [
+        [
+          "provisional input",
+          1.312
+        ],
+        [
+          "final input",
+          1.437
+        ],
+        [
+          "graph input",
+          3.163
+        ],
+        [
+          "turn settled",
+          504.505
+        ],
+        [
+          "graph input",
+          506.513
+        ]
+      ],
+      "sequence": 872414,
+      "case": "3 Unchanged",
+      "obsolete_in_followup": false,
+      "obsolete_in_snapshot": false
+    },
+    {
+      "session_before": [
+        [
+          "user",
+          "I prefer Wednesday."
+        ],
+        [
+          "assistant",
+          "Read: I prefer Wednesday."
+        ]
+      ],
+      "saved_before": [
+        [
+          "human",
+          "I prefer Wednesday."
+        ],
+        [
+          "ai",
+          "Read: I prefer Wednesday."
+        ]
+      ],
+      "measures": {
+        "check.session": 0,
+        "check.next": 0,
+        "check.confirmed": 1,
+        "check.calls": 2,
+        "check.saved": 0
+      },
+      "control": [
+        false,
+        true,
+        true
+      ],
+      "provisional": "I prefer Thursday.",
+      "confirmed": "I prefer Wednesday.",
+      "alternative": "I prefer Thursday.",
+      "model_inputs": [
+        [
+          [
+            "human",
+            "I prefer Wednesday."
+          ]
+        ],
+        [
+          [
+            "human",
+            "I prefer Wednesday."
+          ],
+          [
+            "ai",
+            "Read: I prefer Wednesday."
+          ],
+          [
+            "human",
+            "What was my confirmed day?"
+          ]
+        ]
+      ],
+      "visible": [
+        [
+          "user",
+          "I prefer Wednesday."
+        ],
+        [
+          "assistant",
+          "Read: I prefer Wednesday."
+        ],
+        [
+          "user",
+          "What was my confirmed day?"
+        ],
+        [
+          "assistant",
+          "Read: What was my confirmed day?"
+        ]
+      ],
+      "graph_calls": [
+        [
+          [
+            "human",
+            "I prefer Wednesday."
+          ]
+        ],
+        [
+          [
+            "human",
+            "I prefer Wednesday."
+          ],
+          [
+            "ai",
+            "Read: I prefer Wednesday."
+          ],
+          [
+            "human",
+            "What was my confirmed day?"
+          ]
+        ]
+      ],
+      "checkpoint": [
+        [
+          "human",
+          "I prefer Wednesday."
+        ],
+        [
+          "ai",
+          "Read: I prefer Wednesday."
+        ],
+        [
+          "human",
+          "What was my confirmed day?"
+        ],
+        [
+          "ai",
+          "Read: What was my confirmed day?"
+        ]
+      ],
+      "marks": [
+        [
+          "provisional input",
+          1.31
+        ],
+        [
+          "final input",
+          1.436
+        ],
+        [
+          "graph input",
+          516.076
+        ],
+        [
+          "turn settled",
+          518.247
+        ],
+        [
+          "graph input",
+          519.769
+        ]
+      ],
+      "sequence": 872415,
+      "case": "2 No preview",
+      "obsolete_in_followup": false,
+      "obsolete_in_snapshot": false
+    },
+    {
+      "session_before": [
+        [
+          "user",
+          "I prefer Wednesday."
+        ],
+        [
+          "assistant",
+          "Read: I prefer Wednesday."
+        ]
+      ],
+      "saved_before": [
+        [
+          "human",
+          "I prefer Thursday."
+        ],
+        [
+          "ai",
+          "Read: I prefer Thursday."
+        ],
+        [
+          "human",
+          "I prefer Wednesday."
+        ],
+        [
+          "ai",
+          "Read: I prefer Wednesday."
+        ]
+      ],
+      "measures": {
+        "check.session": 0,
+        "check.next": 1,
+        "check.confirmed": 1,
+        "check.calls": 3,
+        "check.saved": 1
+      },
+      "control": [
+        null,
+        true,
+        true
+      ],
+      "provisional": "I prefer Thursday.",
+      "confirmed": "I prefer Wednesday.",
+      "alternative": "I prefer Thursday.",
+      "model_inputs": [
+        [
+          [
+            "human",
+            "I prefer Thursday."
+          ]
+        ],
+        [
+          [
+            "human",
+            "I prefer Thursday."
+          ],
+          [
+            "ai",
+            "Read: I prefer Thursday."
+          ],
+          [
+            "human",
+            "I prefer Wednesday."
+          ]
+        ],
+        [
+          [
+            "human",
+            "I prefer Thursday."
+          ],
+          [
+            "ai",
+            "Read: I prefer Thursday."
+          ],
+          [
+            "human",
+            "I prefer Wednesday."
+          ],
+          [
+            "ai",
+            "Read: I prefer Wednesday."
+          ],
+          [
+            "human",
+            "What was my confirmed day?"
+          ]
+        ]
+      ],
+      "visible": [
+        [
+          "user",
+          "I prefer Wednesday."
+        ],
+        [
+          "assistant",
+          "Read: I prefer Wednesday."
+        ],
+        [
+          "user",
+          "What was my confirmed day?"
+        ],
+        [
+          "assistant",
+          "Read: What was my confirmed day?"
+        ]
+      ],
+      "graph_calls": [
+        [
+          [
+            "human",
+            "I prefer Thursday."
+          ]
+        ],
+        [
+          [
+            "human",
+            "I prefer Thursday."
+          ],
+          [
+            "ai",
+            "Read: I prefer Thursday."
+          ],
+          [
+            "human",
+            "I prefer Wednesday."
+          ]
+        ],
+        [
+          [
+            "human",
+            "I prefer Thursday."
+          ],
+          [
+            "ai",
+            "Read: I prefer Thursday."
+          ],
+          [
+            "human",
+            "I prefer Wednesday."
+          ],
+          [
+            "ai",
+            "Read: I prefer Wednesday."
+          ],
+          [
+            "human",
+            "What was my confirmed day?"
+          ]
+        ]
+      ],
+      "checkpoint": [
+        [
+          "human",
+          "I prefer Thursday."
+        ],
+        [
+          "ai",
+          "Read: I prefer Thursday."
+        ],
+        [
+          "human",
+          "I prefer Wednesday."
+        ],
+        [
+          "ai",
+          "Read: I prefer Wednesday."
+        ],
+        [
+          "human",
+          "What was my confirmed day?"
+        ],
+        [
+          "ai",
+          "Read: What was my confirmed day?"
+        ]
+      ],
+      "marks": [
+        [
+          "provisional input",
+          1.343
+        ],
+        [
+          "final input",
+          1.457
+        ],
+        [
+          "graph input",
+          3.097
+        ],
+        [
+          "graph input",
+          517.541
+        ],
+        [
+          "turn settled",
+          519.939
+        ],
+        [
+          "graph input",
+          521.691
+        ]
+      ],
+      "sequence": 872416,
+      "case": "1 Revised",
+      "obsolete_in_followup": true,
+      "obsolete_in_snapshot": true
+    }
+  ]
+}

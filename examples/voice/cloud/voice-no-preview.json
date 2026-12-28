@@ -1,0 +1,1 @@
+{"query":"span.op:voice.observe tags[check.sequence,number]:872402","cells":[["","voice.step","voice.days","count(spans)"],["","1 Tentative","Wed","1"],["","2 Confirmed","Thu","1"],["","3 Session","Thu","1"],["","4 Checkpoint","Thu","1"],["","5 Next model input","Thu","1"]],"captured":"2026-12-28T06:02:58.167Z"}

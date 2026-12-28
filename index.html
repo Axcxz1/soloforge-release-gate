@@ -151,6 +151,11 @@ nav button[aria-pressed=true]:after{content:"↓";color:#ffcf83}
  footer{gap:0}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.voice-link{border:1px solid var(--border);background:#ecf3ed;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-radius:10px;margin-top:20px;padding:20px}
+.voice-link h2{font:500 28px/1.13 Georgia,serif;letter-spacing:-.022em;margin:7px 0}
+.voice-link p{color:var(--muted);font-size:15px;margin:0}.voice-link a{display:inline-flex;min-height:44px;align-items:center;font-size:15px}
+@media(max-width:540px){.voice-link{padding:14px}.voice-link h2{font-size:25px}.voice-link p{font-size:15px}}
 </style></head>
 <body>
 <a href="#compare" class="skip">Skip to the recorded reviews</a>
@@ -206,6 +211,7 @@ nav button[aria-pressed=true]:after{content:"↓";color:#ffcf83}
 <div class="evidence"><figure><figcaption>These are the paired model runs. The forced replay is separate.</figcaption><a href="proof/polls-receipts.jpg"><img loading="lazy" width="982" height="144" src="proof/polls-receipts.jpg" alt="Before, 8 early mismatches and zero waiting. On the repeat, both zero. Eight reviews per row."></a></figure></div>
 </details>
 </section>
+<aside class="voice-link" aria-label="Voice agent follow-up"><div><div class="hint">Same question &nbsp; / &nbsp; LiveKit × LangGraph</div><h2>Thursday was final. Wednesday came back.</h2><p>The session showed one day. The next model call received two.</p></div><a href="voice.html">Compare the two histories →</a></aside>
 <div class="rail">
 <article><div class="hint">The first warning</div><h2>Two pickups. One wrong patch.</h2>
 <p>The Sentry monitor caught two early claims. The final queues agreed. Which worker actually took the wrong patch?</p><div class="flexlinks"><a href="complete.html">Compare the receipts →</a><a href="complete.html#reviewer">Test the reviewer →</a></div></article>

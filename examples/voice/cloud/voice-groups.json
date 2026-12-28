@@ -1,0 +1,1 @@
+{"query":"span.op:voice.compare voice.run:weekday-28","cells":[["","gate.scenario","count(spans)","sum(check.session)","sum(check.saved)","sum(check.next)"],["","1 Revised","4","0","4","4"],["","2 No preview","4","0","0","0"],["","3 Unchanged","4","0","0","0"],["","4 No memory","4","0","(no value)","0"]],"captured":"2026-12-28T06:04:49.851Z"}

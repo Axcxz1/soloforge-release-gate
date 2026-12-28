@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-GxlxW4EB14zVfERjcPtJMv0CgjOmWKbMfVI8Muw4yI0='; form-action 'none'; base-uri 'none'">
+<title>The missing Wednesday · SoloForge</title>
+<meta name="description" content="Check what a voice agent saved after a transcript changed. Compare the session, checkpoint and actual next input from 16 recorded sessions.">
+<style>
+:root{--ink:#192820;--text:#405449;--green:#14634e;--paper:#f7f6f1;--line:#d2d8d1;--brick:#a13e22;--pale:#fff1e6;--mint:#e4f3e9}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}a{color:var(--green);font-weight:650;text-decoration-thickness:1px;text-underline-offset:.21em}a:hover{color:var(--brick)}
+main{max-width:1080px;margin:auto;padding:0 22px 34px}header,footer,.links,.switcher,.row,.loading,.top,.observed,.control,.messages p,.mini{display:flex;align-items:center;gap:12px}
+header,footer,.switcher,.row,.top{justify-content:space-between}header{border-bottom:1px solid var(--line);min-height:61px;flex-wrap:wrap}header strong{font-size:21px;letter-spacing:-.7px}header strong:before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--brick);margin-right:8px}header .links{gap:20px}.links{flex-wrap:wrap;gap:16px}header a,.links a,footer a{display:inline-flex;align-items:center;min-height:44px;font-size:15px}
+.eyebrow,.tag,.num,.step,.cap{font:650 12px/1.44 ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:.085em}.eyebrow{color:var(--green);margin:23px 0 6px}h1,h2,h3,p,figure{margin:0}h1,h2{font:500 clamp(32px,4.6vw,52px)/1.08 Georgia,serif;letter-spacing:-.036em}h1 em{color:var(--brick)}h2{font-size:clamp(27px,3vw,37px)}.lede{color:var(--text);font-size:18px;max-width:835px;margin:10px 0 18px}
+button,select{color:inherit;font:inherit;cursor:pointer;min-height:45px;line-height:1.25;border-radius:7px;padding:10px 14px;background:white;border:1px solid #b7c2b9}button{font-weight:650;font-size:15px}button:hover,select:hover{border-color:var(--green)}button[aria-pressed=true]{color:#fff;background:var(--green);border-color:var(--green);box-shadow:inset 0 -3px #0d4637}
+:focus-visible{outline:3px solid #b95114;outline-offset:3px}select{max-width:100%;font-size:15px;padding-right:7px}.switcher{flex-wrap:wrap;gap:10px}.control{gap:6px;flex-wrap:wrap}label{font-size:14px;color:var(--text)}.mini{gap:8px}
+.board{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(280px,1fr);background:#fff;border:1px solid var(--line);margin-top:12px;border-radius:13px;overflow:hidden}.history,.result{padding:22px 24px}.result{color:#f4faec;background:#1a322a;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}.result .cap{color:#cce9d1}.result .big{font:500 56px/.99 Georgia,serif;letter-spacing:-.045em;color:#ffd09a;margin:9px 0}.result.clear .big{color:#bcedc9}.result h3{font-size:18px;letter-spacing:-.012em;line-height:1.25}.result p{margin-top:12px;color:#e2ebe5;font-size:15px}.input{border-bottom:1px solid var(--line);padding-bottom:15px;margin-bottom:5px}.tag,.cap,.step,.num{color:var(--text)}.observed{gap:6px;flex-wrap:wrap;justify-content:flex-end}.change{font:500 25px/1.2 Georgia,serif;letter-spacing:-.025em;margin-top:4px}.change span{color:var(--brick)}.row{min-height:60px;line-height:1.25;gap:8px}.row+.row{border-top:1px solid #e7eae6}.name{display:flex;align-items:center;gap:10px;font-weight:640}.step{font-weight:600;color:#627769;letter-spacing:0}.day{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;font-size:14px;font-weight:650;border-radius:6px;background:var(--mint);color:#155840;white-space:nowrap}.old{background:var(--pale);color:#973414}.none{color:var(--text);font-size:14px}.sub{color:var(--text);font-size:14px;margin-top:12px}.history .sub{margin-top:6px}.top{gap:12px;flex-wrap:wrap}.top .sub{margin-top:0}
+details{margin-top:12px;background:white;border:1px solid var(--line);border-radius:9px;padding:0 18px}summary{font-weight:660;cursor:pointer;line-height:1.4;padding:13px 0;color:var(--green)}.messages{max-width:690px;padding-bottom:15px}.messages p{padding:7px 8px;gap:16px;border-top:1px solid #e6ebe5;font-family:Consolas,monospace;font-size:14px}.messages b{display:inline-block;min-width:78px;color:var(--text)}.messages .flag{background:var(--pale);color:var(--brick)}
+section{margin:25px 0 0;border-top:1px solid var(--line);padding-top:18px}section .eyebrow{margin-top:0}section p,figcaption{max-width:864px;color:var(--text);margin-top:8px}figure{margin:16px 0}figcaption{margin:0 0 7px;font-size:15px}img{width:100%;height:auto;display:block;border-radius:6px;border:1px solid var(--line)}figure a{display:block}code{font: .93em/1.48 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}pre{padding:12px;border-radius:7px;white-space:pre-wrap;background:#edeee7;margin:10px 0 14px}strong{color:var(--ink)}.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}.duo figure{margin:4px 0 8px}footer{margin-top:23px;border-top:1px solid var(--line);padding-top:12px;flex-wrap:wrap}.mini code{font-size:13px}
+@media(max-width:815px){.board{grid-template-columns:1fr}.history,.result{padding:16px 18px}.result{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center}.result .cap,.result p{grid-column:1/-1}.result .big{font-size:43px}.result p{margin-top:3px}.duo{grid-template-columns:1fr}.links{gap:4px 14px}.row{min-height:54px}.control{display:grid;grid-template-columns:1fr 1fr;width:100%}.mini{width:100%;justify-content:space-between}header .links{gap:11px}header a{font-size:14px}.lede{font-size:16px}}
+@media(max-width:540px){main{padding:0 13px 22px}header .links a:last-child{display:none}header{min-height:53px}header strong{font-size:19px}.eyebrow{margin-top:18px;font-size:11px}h1{font-size:34px}.lede{margin-bottom:13px}.row{font-size:14px}.name{gap:6px}.day{font-size:13px;padding:4px 6px}.history,.result{padding:14px 13px}.step{display:none}.change{font-size:22px}.control button{font-size:14px;padding:10px 6px}.mini label{font-size:13px}.mini select{font-size:14px}.top{gap:4px}.result h3{font-size:16px}.result p,.sub{font-size:14px}.messages p{padding:7px 0;font-size:13px;gap:6px}.messages b{min-width:68px}.row .observed{max-width:53%}.result{column-gap:12px}.result .big{font-size:36px}.result .cap,.cap,.tag{font-size:11px}}
+</style></head>
+<body><main>
+<header><strong>SoloForge</strong><div class="links"><a href="index.html">← Patch reviews</a><a href="#sentry">Sentry evidence</a><a href="voice.zip" download>Lab ↓</a></div></header>
+<div class="eyebrow">Field note &nbsp; / &nbsp; LiveKit Agents × LangGraph</div>
+<h1>One conversation. <em>Two histories.</em></h1>
+<p class="lede">The transcript changed from Wednesday to Thursday. Only Thursday made it into the conversation. Which day reached the next model call?</p>
+<div class="switcher">
+<div class="control" role="group" aria-label="Recorded conditions">
+<button type="button" data-variant="0" aria-pressed="true">Revised</button>
+<button type="button" data-variant="1" aria-pressed="false">Preview off</button>
+<button type="button" data-variant="2" aria-pressed="false">No revision</button>
+<button type="button" data-variant="3" aria-pressed="false">No checkpoint</button>
+</div>
+<div class="mini"><label for="sample">Confirmed day</label><select id="sample" aria-label="Confirmed day and repetition"><option value="0">Thursday · run 1</option><option value="1">Thursday · run 2</option><option value="2">Wednesday · run 1</option><option value="3">Wednesday · run 2</option></select></div>
+</div>
+<noscript>Scroll to the Sentry evidence below to read both inputs without JavaScript.</noscript>
+<div class="board" id="evidence" aria-live="polite">
+<div class="history">
+<div class="input"><div class="top"><span class="cap">Tentative → confirmed</span><span class="num" id="seq"></span></div><div class="change" id="heard"></div></div>
+<div class="row"><div class="name"><span class="step">01</span>LiveKit session</div><div class="observed" id="session"></div></div>
+<div class="row"><div class="name"><span class="step">02</span>Graph checkpoint</div><div class="observed" id="saved"></div></div>
+<div class="row"><div class="name"><span class="step">03</span>Next model input</div><div class="observed" id="next"></div></div>
+<p class="sub">The follow-up asked “What was my confirmed day?”</p></div>
+<div class="result" id="verdict"><span class="cap">Across this condition</span><span class="big" id="rate"></span><h3 id="result"></h3><p id="reason"></p></div>
+</div>
+<details id="inbox"><summary>Read the exact messages entering the next call</summary><div class="messages" id="messages"></div></details>
+<p class="sub">Recorded sessions, synthetic transcript events, scripted replies. Change a condition to inspect a different run. The display reads <a href="examples/voice/cloud/voice-rows-1.json">Sentry Explore rows</a> and their <a href="examples/voice/cloud/voice-rows-2.json">reverse-day controls</a>. No live inference runs on this page.</p>
+<section id="sentry">
+<div class="eyebrow">Evidence &nbsp; / &nbsp; Sentry Cloud</div>
+<h2>Follow Wednesday through one turn.</h2>
+<p>Session 872401 received a correction. LiveKit kept the confirmed text. The shared checkpoint still held the earlier turn. My callback saw both days as the next model call began.</p>
+<figure><figcaption><strong>One recorded session.</strong> The first two spans mark the supplied events. The remaining labels show observations. The tiny durations measure the probes themselves. Open any image at full size.</figcaption><a href="proof/voice-tree.jpg"><img width="971" height="215" src="proof/voice-tree.jpg" alt="The Sentry span tree shows Wednesday, then Thursday, then a session with Thursday alone and a checkpoint and next input with both days."></a></figure>
+<div class="duo">
+<figure><figcaption><strong>Preview on · 872401</strong> &nbsp; Both days survived.</figcaption><a href="proof/voice-day.jpg"><img src="proof/voice-day.jpg" width="982" height="292" alt="Explore rows show Wed plus Thu in the checkpoint and next input."></a></figure>
+<figure><figcaption><strong>Preview off · 872402</strong> &nbsp; Thursday alone survived.</figcaption><a href="proof/voice-no-preview.jpg"><img src="proof/voice-no-preview.jpg" width="982" height="292" alt="Explore shows Thu alone in all three histories with preemptive generation disabled."></a></figure>
+</div>
+<figure><figcaption><strong>All 16 sessions.</strong> Each column after the count sums runs containing the other day in that location. Without a checkpoint there is no saved value to inspect. In the unchanged control, the other day never appeared.</figcaption><a href="proof/voice-groups.jpg"><img width="982" height="243" src="proof/voice-groups.jpg" alt="Four sessions per group. Revised had zero in the session, four in memory, four at the next call. Each control had zero at the next call."></a></figure>
+<p>These are custom Sentry SDK spans from a controlled experiment. One batch trace contains 16 session segments. The four groups use two date directions, each repeated in reverse condition order. The four repetitions do not estimate how often this happens in use.</p>
+</section>
+<section id="method"><div class="eyebrow">Reproduction &nbsp; / &nbsp; Python</div>
+<h2>Check the messages yourself.</h2>
+<p>Extract <a href="voice.zip" download>voice.zip</a> and run the verifier inside the <code>voice</code> folder with Python 3.11 or later. It checks all 76 cloud observations against the captured SDK spans and message arrays using the standard library.</p>
+<pre><code>python verify.py</code></pre>
+<div class="links"><a href="voice.zip" download>Download the voice lab ↓</a><a href="https://github.com/Axcxz1/soloforge-release-gate/tree/main/examples/voice">Source and setup ↗</a><a href="examples/voice/sessions.json">Raw messages</a></div>
+<details><summary>What was real, and what was simulated?</summary>
+<p>I followed a <a href="https://github.com/livekit/agents/issues/5924">public LiveKit report</a>. I used unmodified LiveKit Agents and its LangChain plugin 1.9.7, LangGraph 1.3.6 and LangChain Core 1.9.7. I enabled STT turn detection, used no voice activity detector and supplied the tentative and confirmed transcripts consecutively through a synthetic <code>Agent.stt_node</code>. Preemptive generation defaults to on. I opted into a shared in-memory checkpoint for three groups.</p>
+<p>After the turn settled, I compared the session with the checkpoint. For the follow-up I captured the message list at <code>on_chat_model_start</code>. The scripted model echoes the current text. It runs quickly, so the graph has time to finish speculative work. I measured which messages arrived. I did not measure an incorrect answer, a live call or a booking. Running the real framework again requires installing dependencies. See the source link above for instructions.</p><br></details>
+</section>
+<footer><a href="index.html">← Back to the eight handoffs</a><span class="tag">SoloForge · independent check</span></footer>
+</main>
+<script>"use strict";
+const data=[{"id":872401,"group":"1 Revised","pre":"Wed","final":"Thu","session":"Thu","saved":"Wed + Thu","next":"Wed + Thu","messages":[["human","I prefer Wednesday."],["ai","Read: I prefer Wednesday."],["human","I prefer Thursday."],["ai","Read: I prefer Thursday."],["human","What was my confirmed day?"]]},{"id":872402,"group":"2 No preview","pre":"Wed","final":"Thu","session":"Thu","saved":"Thu","next":"Thu","messages":[["human","I prefer Thursday."],["ai","Read: I prefer Thursday."],["human","What was my confirmed day?"]]},{"id":872403,"group":"3 Unchanged","pre":"Thu","final":"Thu","session":"Thu","saved":"Thu","next":"Thu","messages":[["human","I prefer Thursday."],["ai","Read: I prefer Thursday."],["human","What was my confirmed day?"]]},{"id":872404,"group":"4 No memory","pre":"Wed","final":"Thu","session":"Thu","saved":null,"next":"Thu","messages":[["human","I prefer Thursday."],["ai","Read: I prefer Thursday."],["human","What was my confirmed day?"]]},{"id":872405,"group":"4 No memory","pre":"Wed","final":"Thu","session":"Thu","saved":null,"next":"Thu","messages":[["human","I prefer Thursday."],["ai","Read: I prefer Thursday."],["human","What was my confirmed day?"]]},{"id":872406,"group":"3 Unchanged","pre":"Thu","final":"Thu","session":"Thu","saved":"Thu","next":"Thu","messages":[["human","I prefer Thursday."],["ai","Read: I prefer Thursday."],["human","What was my confirmed day?"]]},{"id":872407,"group":"2 No preview","pre":"Wed","final":"Thu","session":"Thu","saved":"Thu","next":"Thu","messages":[["human","I prefer Thursday."],["ai","Read: I prefer Thursday."],["human","What was my confirmed day?"]]},{"id":872408,"group":"1 Revised","pre":"Wed","final":"Thu","session":"Thu","saved":"Wed + Thu","next":"Wed + Thu","messages":[["human","I prefer Wednesday."],["ai","Read: I prefer Wednesday."],["human","I prefer Thursday."],["ai","Read: I prefer Thursday."],["human","What was my confirmed day?"]]},{"id":872409,"group":"1 Revised","pre":"Thu","final":"Wed","session":"Wed","saved":"Thu + Wed","next":"Thu + Wed","messages":[["human","I prefer Thursday."],["ai","Read: I prefer Thursday."],["human","I prefer Wednesday."],["ai","Read: I prefer Wednesday."],["human","What was my confirmed day?"]]},{"id":872410,"group":"2 No preview","pre":"Thu","final":"Wed","session":"Wed","saved":"Wed","next":"Wed","messages":[["human","I prefer Wednesday."],["ai","Read: I prefer Wednesday."],["human","What was my confirmed day?"]]},{"id":872411,"group":"3 Unchanged","pre":"Wed","final":"Wed","session":"Wed","saved":"Wed","next":"Wed","messages":[["human","I prefer Wednesday."],["ai","Read: I prefer Wednesday."],["human","What was my confirmed day?"]]},{"id":872412,"group":"4 No memory","pre":"Thu","final":"Wed","session":"Wed","saved":null,"next":"Wed","messages":[["human","I prefer Wednesday."],["ai","Read: I prefer Wednesday."],["human","What was my confirmed day?"]]},{"id":872413,"group":"4 No memory","pre":"Thu","final":"Wed","session":"Wed","saved":null,"next":"Wed","messages":[["human","I prefer Wednesday."],["ai","Read: I prefer Wednesday."],["human","What was my confirmed day?"]]},{"id":872414,"group":"3 Unchanged","pre":"Wed","final":"Wed","session":"Wed","saved":"Wed","next":"Wed","messages":[["human","I prefer Wednesday."],["ai","Read: I prefer Wednesday."],["human","What was my confirmed day?"]]},{"id":872415,"group":"2 No preview","pre":"Thu","final":"Wed","session":"Wed","saved":"Wed","next":"Wed","messages":[["human","I prefer Wednesday."],["ai","Read: I prefer Wednesday."],["human","What was my confirmed day?"]]},{"id":872416,"group":"1 Revised","pre":"Thu","final":"Wed","session":"Wed","saved":"Thu + Wed","next":"Thu + Wed","messages":[["human","I prefer Thursday."],["ai","Read: I prefer Thursday."],["human","I prefer Wednesday."],["ai","Read: I prefer Wednesday."],["human","What was my confirmed day?"]]}];
+const conditions=["1 Revised","2 No preview","3 Unchanged","4 No memory"];
+const days={Wed:"Wednesday",Thu:"Thursday"};
+const get=id=>document.getElementById(id);
+let condition=0;
+const buttons=Array.from(document.querySelectorAll("button[data-variant]"));
+const groups=conditions.map(k=>data.filter(r=>r.group===k).sort((a,b)=>a.id-b.id));
+const earlier=r=>r.final==="Wed"?"Thu":"Wed";
+const retained=r=>r.next.split(" + ").includes(earlier(r));
+function paint(el,value,last){
+  el.replaceChildren();
+  for(const d of value?value.split(" + "):[null]){
+    const tag=document.createElement("span");
+    tag.className=!d?"none":d===last?"day":"day old";
+    tag.textContent=!d?"Not enabled":(d===last?"✓ ":"↶ ")+d;
+    tag.setAttribute("aria-label",!d?"Checkpoint disabled":days[d]+(d===last?", confirmed":", discarded"));
+    el.append(tag);
+  }
+}
+function present(){
+  const rows=groups[condition],r=rows[Number(get("sample").value)];
+  const total=rows.filter(retained).length;
+  buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===condition)));
+  get("seq").textContent="Session "+r.id;
+  get("heard").textContent=days[r.pre]+" → "+days[r.final];
+  paint(get("session"),r.session,r.final);
+  paint(get("saved"),r.saved,r.final);
+  paint(get("next"),r.next,r.final);
+  get("rate").textContent=total+" / "+rows.length;
+  get("verdict").classList.toggle("clear",total===0);
+  get("result").textContent=condition===2?"inputs contained an unexpected day":"inputs retained the discarded day";
+  const early=days[r.pre],final=days[r.final];
+  document.querySelector(".lede").textContent=early===final
+    ?"The transcript said "+final+" both times. Did any other day reach the next model call?"
+    :"The transcript changed from "+early+" to "+final+". Only "+final+" made it into the session. Which day reached the next model call?";
+  get("reason").textContent=[
+    "LiveKit kept "+final+" alone. The graph had already saved "+early+". Its next call received both days.",
+    "With preemptive generation off, the graph ran on "+final+" alone. The correction was the same.",
+    "Both transcript events said "+final+". The graph received that preference once.",
+    "The first graph call saw "+early+". With no shared checkpoint, only "+final+" reached the follow-up."
+  ][condition];
+  const list=get("messages");
+  list.replaceChildren();
+  for(const [role,body] of r.messages){
+    const row=document.createElement("p"),key=document.createElement("b"),v=document.createElement("span");
+    if(body.includes(days[earlier(r)]))row.className="flag";
+    key.textContent=role==="human"?"User":"Assistant";v.textContent=body;
+    row.append(key,v);list.append(row);
+  }
+}
+buttons.forEach((b,i)=>b.addEventListener("click",()=>{condition=i;present()}));
+get("sample").addEventListener("change",present);
+present();
+</script></body></html>

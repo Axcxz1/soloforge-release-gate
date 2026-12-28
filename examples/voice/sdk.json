@@ -1,0 +1,2126 @@
+[
+  {
+    "sequence": 872401,
+    "spans": [
+      {
+        "name": "Which day reached the next turn?",
+        "start_ms": 0.0,
+        "end_ms": 2514.761,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.session",
+          "gate.scenario": "1 Revised",
+          "check.sequence": 872401,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted"
+        }
+      },
+      {
+        "name": "1 Tentative: Wed",
+        "start_ms": 1.5819,
+        "end_ms": 1.596,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "1 Revised",
+          "check.sequence": 872401,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "1 Tentative",
+          "voice.days": "Wed",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "2 Confirmed: Thu",
+        "start_ms": 3.1879,
+        "end_ms": 3.1989,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "1 Revised",
+          "check.sequence": 872401,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "2 Confirmed",
+          "voice.days": "Thu",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "Scripted input: Wed",
+        "start_ms": 7.751,
+        "end_ms": 7.762,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.model",
+          "gate.scenario": "1 Revised",
+          "check.sequence": 872401,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.days": "Wed"
+        }
+      },
+      {
+        "name": "Scripted input: Wed + Thu",
+        "start_ms": 504.164,
+        "end_ms": 504.1831,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.model",
+          "gate.scenario": "1 Revised",
+          "check.sequence": 872401,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.days": "Wed + Thu"
+        }
+      },
+      {
+        "name": "3 Session: Thu",
+        "start_ms": 507.349,
+        "end_ms": 507.359,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "1 Revised",
+          "check.sequence": 872401,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "3 Session",
+          "voice.days": "Thu",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "4 Checkpoint: Wed + Thu",
+        "start_ms": 507.349,
+        "end_ms": 507.3559,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "1 Revised",
+          "check.sequence": 872401,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "4 Checkpoint",
+          "voice.days": "Wed + Thu",
+          "check.day_count": 2
+        }
+      },
+      {
+        "name": "5 Next model input: Wed + Thu",
+        "start_ms": 509.8059,
+        "end_ms": 509.8209,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "1 Revised",
+          "check.sequence": 872401,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "5 Next model input",
+          "voice.days": "Wed + Thu",
+          "check.day_count": 2
+        }
+      },
+      {
+        "name": "Compare the other day",
+        "start_ms": 510.3099,
+        "end_ms": 510.319,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.compare",
+          "gate.scenario": "1 Revised",
+          "check.sequence": 872401,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "check.session": 0,
+          "check.next": 1,
+          "check.confirmed": 1,
+          "check.calls": 3,
+          "check.saved": 1
+        }
+      }
+    ]
+  },
+  {
+    "sequence": 872402,
+    "spans": [
+      {
+        "name": "Which day reached the next turn?",
+        "start_ms": 0.0,
+        "end_ms": 2587.5661,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.session",
+          "gate.scenario": "2 No preview",
+          "check.sequence": 872402,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted"
+        }
+      },
+      {
+        "name": "1 Tentative: Wed",
+        "start_ms": 1.631,
+        "end_ms": 1.641,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "2 No preview",
+          "check.sequence": 872402,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "1 Tentative",
+          "voice.days": "Wed",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "2 Confirmed: Thu",
+        "start_ms": 1.631,
+        "end_ms": 1.636,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "2 No preview",
+          "check.sequence": 872402,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "2 Confirmed",
+          "voice.days": "Thu",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "Scripted input: Thu",
+        "start_ms": 572.1381,
+        "end_ms": 572.1581,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.model",
+          "gate.scenario": "2 No preview",
+          "check.sequence": 872402,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.days": "Thu"
+        }
+      },
+      {
+        "name": "3 Session: Thu",
+        "start_ms": 574.1401,
+        "end_ms": 574.1501,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "2 No preview",
+          "check.sequence": 872402,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "3 Session",
+          "voice.days": "Thu",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "4 Checkpoint: Thu",
+        "start_ms": 574.1401,
+        "end_ms": 574.147,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "2 No preview",
+          "check.sequence": 872402,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "4 Checkpoint",
+          "voice.days": "Thu",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "5 Next model input: Thu",
+        "start_ms": 576.1371,
+        "end_ms": 576.149,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "2 No preview",
+          "check.sequence": 872402,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "5 Next model input",
+          "voice.days": "Thu",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "Compare the other day",
+        "start_ms": 578.14,
+        "end_ms": 578.15,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.compare",
+          "gate.scenario": "2 No preview",
+          "check.sequence": 872402,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "check.session": 0,
+          "check.next": 0,
+          "check.confirmed": 1,
+          "check.calls": 2,
+          "check.saved": 0
+        }
+      }
+    ]
+  },
+  {
+    "sequence": 872403,
+    "spans": [
+      {
+        "name": "Which day reached the next turn?",
+        "start_ms": 0.0,
+        "end_ms": 2532.6312,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.session",
+          "gate.scenario": "3 Unchanged",
+          "check.sequence": 872403,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted"
+        }
+      },
+      {
+        "name": "1 Tentative: Thu",
+        "start_ms": 2.0001,
+        "end_ms": 2.0132,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "3 Unchanged",
+          "check.sequence": 872403,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "1 Tentative",
+          "voice.days": "Thu",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "2 Confirmed: Thu",
+        "start_ms": 2.0001,
+        "end_ms": 2.0132,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "3 Unchanged",
+          "check.sequence": 872403,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "2 Confirmed",
+          "voice.days": "Thu",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "Scripted input: Thu",
+        "start_ms": 4.0021,
+        "end_ms": 4.0131,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.model",
+          "gate.scenario": "3 Unchanged",
+          "check.sequence": 872403,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.days": "Thu"
+        }
+      },
+      {
+        "name": "3 Session: Thu",
+        "start_ms": 518.0912,
+        "end_ms": 518.1081,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "3 Unchanged",
+          "check.sequence": 872403,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "3 Session",
+          "voice.days": "Thu",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "4 Checkpoint: Thu",
+        "start_ms": 518.0912,
+        "end_ms": 518.0981,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "3 Unchanged",
+          "check.sequence": 872403,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "4 Checkpoint",
+          "voice.days": "Thu",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "5 Next model input: Thu",
+        "start_ms": 520.0932,
+        "end_ms": 520.1051,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "3 Unchanged",
+          "check.sequence": 872403,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "5 Next model input",
+          "voice.days": "Thu",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "Compare the other day",
+        "start_ms": 521.091,
+        "end_ms": 521.101,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.compare",
+          "gate.scenario": "3 Unchanged",
+          "check.sequence": 872403,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "check.session": 0,
+          "check.next": 0,
+          "check.confirmed": 1,
+          "check.calls": 2,
+          "check.saved": 0
+        }
+      }
+    ]
+  },
+  {
+    "sequence": 872404,
+    "spans": [
+      {
+        "name": "Which day reached the next turn?",
+        "start_ms": 0.0,
+        "end_ms": 2529.3961,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.session",
+          "gate.scenario": "4 No memory",
+          "check.sequence": 872404,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted"
+        }
+      },
+      {
+        "name": "1 Tentative: Wed",
+        "start_ms": 1.0011,
+        "end_ms": 1.0099,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "4 No memory",
+          "check.sequence": 872404,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "1 Tentative",
+          "voice.days": "Wed",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "2 Confirmed: Thu",
+        "start_ms": 1.0011,
+        "end_ms": 1.0071,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "4 No memory",
+          "check.sequence": 872404,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "2 Confirmed",
+          "voice.days": "Thu",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "Scripted input: Wed",
+        "start_ms": 3.0,
+        "end_ms": 3.01,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.model",
+          "gate.scenario": "4 No memory",
+          "check.sequence": 872404,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.days": "Wed"
+        }
+      },
+      {
+        "name": "Scripted input: Thu",
+        "start_ms": 516.2849,
+        "end_ms": 516.3012,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.model",
+          "gate.scenario": "4 No memory",
+          "check.sequence": 872404,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.days": "Thu"
+        }
+      },
+      {
+        "name": "3 Session: Thu",
+        "start_ms": 517.2861,
+        "end_ms": 517.2951,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "4 No memory",
+          "check.sequence": 872404,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "3 Session",
+          "voice.days": "Thu",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "5 Next model input: Thu",
+        "start_ms": 518.9052,
+        "end_ms": 518.9171,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "4 No memory",
+          "check.sequence": 872404,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "5 Next model input",
+          "voice.days": "Thu",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "Compare the other day",
+        "start_ms": 520.699,
+        "end_ms": 520.7081,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.compare",
+          "gate.scenario": "4 No memory",
+          "check.sequence": 872404,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "check.session": 0,
+          "check.next": 0,
+          "check.confirmed": 1,
+          "check.calls": 3
+        }
+      }
+    ]
+  },
+  {
+    "sequence": 872405,
+    "spans": [
+      {
+        "name": "Which day reached the next turn?",
+        "start_ms": 0.0,
+        "end_ms": 2520.365,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.session",
+          "gate.scenario": "4 No memory",
+          "check.sequence": 872405,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted"
+        }
+      },
+      {
+        "name": "1 Tentative: Wed",
+        "start_ms": 1.5092,
+        "end_ms": 1.5221,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "4 No memory",
+          "check.sequence": 872405,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "1 Tentative",
+          "voice.days": "Wed",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "2 Confirmed: Thu",
+        "start_ms": 1.5092,
+        "end_ms": 1.5152,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "4 No memory",
+          "check.sequence": 872405,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "2 Confirmed",
+          "voice.days": "Thu",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "Scripted input: Wed",
+        "start_ms": 3.5172,
+        "end_ms": 3.53,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.model",
+          "gate.scenario": "4 No memory",
+          "check.sequence": 872405,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.days": "Wed"
+        }
+      },
+      {
+        "name": "Scripted input: Thu",
+        "start_ms": 514.7882,
+        "end_ms": 514.8091,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.model",
+          "gate.scenario": "4 No memory",
+          "check.sequence": 872405,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.days": "Thu"
+        }
+      },
+      {
+        "name": "3 Session: Thu",
+        "start_ms": 517.3521,
+        "end_ms": 517.3621,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "4 No memory",
+          "check.sequence": 872405,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "3 Session",
+          "voice.days": "Thu",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "5 Next model input: Thu",
+        "start_ms": 518.352,
+        "end_ms": 518.363,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "4 No memory",
+          "check.sequence": 872405,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "5 Next model input",
+          "voice.days": "Thu",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "Compare the other day",
+        "start_ms": 519.351,
+        "end_ms": 519.3591,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.compare",
+          "gate.scenario": "4 No memory",
+          "check.sequence": 872405,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "check.session": 0,
+          "check.next": 0,
+          "check.confirmed": 1,
+          "check.calls": 3
+        }
+      }
+    ]
+  },
+  {
+    "sequence": 872406,
+    "spans": [
+      {
+        "name": "Which day reached the next turn?",
+        "start_ms": 0.0,
+        "end_ms": 2533.0219,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.session",
+          "gate.scenario": "3 Unchanged",
+          "check.sequence": 872406,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted"
+        }
+      },
+      {
+        "name": "1 Tentative: Thu",
+        "start_ms": 1.0309,
+        "end_ms": 1.044,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "3 Unchanged",
+          "check.sequence": 872406,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "1 Tentative",
+          "voice.days": "Thu",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "2 Confirmed: Thu",
+        "start_ms": 1.5459,
+        "end_ms": 1.559,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "3 Unchanged",
+          "check.sequence": 872406,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "2 Confirmed",
+          "voice.days": "Thu",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "Scripted input: Thu",
+        "start_ms": 3.6399,
+        "end_ms": 3.6509,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.model",
+          "gate.scenario": "3 Unchanged",
+          "check.sequence": 872406,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.days": "Thu"
+        }
+      },
+      {
+        "name": "3 Session: Thu",
+        "start_ms": 513.6001,
+        "end_ms": 513.6199,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "3 Unchanged",
+          "check.sequence": 872406,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "3 Session",
+          "voice.days": "Thu",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "4 Checkpoint: Thu",
+        "start_ms": 514.1129,
+        "end_ms": 514.1211,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "3 Unchanged",
+          "check.sequence": 872406,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "4 Checkpoint",
+          "voice.days": "Thu",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "5 Next model input: Thu",
+        "start_ms": 516.1979,
+        "end_ms": 516.2089,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "3 Unchanged",
+          "check.sequence": 872406,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "5 Next model input",
+          "voice.days": "Thu",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "Compare the other day",
+        "start_ms": 517.751,
+        "end_ms": 517.76,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.compare",
+          "gate.scenario": "3 Unchanged",
+          "check.sequence": 872406,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "check.session": 0,
+          "check.next": 0,
+          "check.confirmed": 1,
+          "check.calls": 2,
+          "check.saved": 0
+        }
+      }
+    ]
+  },
+  {
+    "sequence": 872407,
+    "spans": [
+      {
+        "name": "Which day reached the next turn?",
+        "start_ms": 0.0,
+        "end_ms": 2516.083,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.session",
+          "gate.scenario": "2 No preview",
+          "check.sequence": 872407,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted"
+        }
+      },
+      {
+        "name": "1 Tentative: Wed",
+        "start_ms": 1.9708,
+        "end_ms": 1.9829,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "2 No preview",
+          "check.sequence": 872407,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "1 Tentative",
+          "voice.days": "Wed",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "2 Confirmed: Thu",
+        "start_ms": 1.9708,
+        "end_ms": 1.9789,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "2 No preview",
+          "check.sequence": 872407,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "2 Confirmed",
+          "voice.days": "Thu",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "Scripted input: Thu",
+        "start_ms": 508.8248,
+        "end_ms": 508.8508,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.model",
+          "gate.scenario": "2 No preview",
+          "check.sequence": 872407,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.days": "Thu"
+        }
+      },
+      {
+        "name": "3 Session: Thu",
+        "start_ms": 511.498,
+        "end_ms": 511.5118,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "2 No preview",
+          "check.sequence": 872407,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "3 Session",
+          "voice.days": "Thu",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "4 Checkpoint: Thu",
+        "start_ms": 511.498,
+        "end_ms": 511.5058,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "2 No preview",
+          "check.sequence": 872407,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "4 Checkpoint",
+          "voice.days": "Thu",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "5 Next model input: Thu",
+        "start_ms": 513.5889,
+        "end_ms": 513.5999,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "2 No preview",
+          "check.sequence": 872407,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "5 Next model input",
+          "voice.days": "Thu",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "Compare the other day",
+        "start_ms": 515.1398,
+        "end_ms": 515.1498,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.compare",
+          "gate.scenario": "2 No preview",
+          "check.sequence": 872407,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "check.session": 0,
+          "check.next": 0,
+          "check.confirmed": 1,
+          "check.calls": 2,
+          "check.saved": 0
+        }
+      }
+    ]
+  },
+  {
+    "sequence": 872408,
+    "spans": [
+      {
+        "name": "Which day reached the next turn?",
+        "start_ms": 0.0,
+        "end_ms": 2541.008,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.session",
+          "gate.scenario": "1 Revised",
+          "check.sequence": 872408,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted"
+        }
+      },
+      {
+        "name": "1 Tentative: Wed",
+        "start_ms": 1.0049,
+        "end_ms": 1.0149,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "1 Revised",
+          "check.sequence": 872408,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "1 Tentative",
+          "voice.days": "Wed",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "2 Confirmed: Thu",
+        "start_ms": 1.5261,
+        "end_ms": 1.5311,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "1 Revised",
+          "check.sequence": 872408,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "2 Confirmed",
+          "voice.days": "Thu",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "Scripted input: Wed",
+        "start_ms": 3.3469,
+        "end_ms": 3.3591,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.model",
+          "gate.scenario": "1 Revised",
+          "check.sequence": 872408,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.days": "Wed"
+        }
+      },
+      {
+        "name": "Scripted input: Wed + Thu",
+        "start_ms": 521.266,
+        "end_ms": 521.2879,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.model",
+          "gate.scenario": "1 Revised",
+          "check.sequence": 872408,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.days": "Wed + Thu"
+        }
+      },
+      {
+        "name": "3 Session: Thu",
+        "start_ms": 523.845,
+        "end_ms": 523.855,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "1 Revised",
+          "check.sequence": 872408,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "3 Session",
+          "voice.days": "Thu",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "4 Checkpoint: Wed + Thu",
+        "start_ms": 523.845,
+        "end_ms": 523.8521,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "1 Revised",
+          "check.sequence": 872408,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "4 Checkpoint",
+          "voice.days": "Wed + Thu",
+          "check.day_count": 2
+        }
+      },
+      {
+        "name": "5 Next model input: Wed + Thu",
+        "start_ms": 525.423,
+        "end_ms": 525.434,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "1 Revised",
+          "check.sequence": 872408,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "5 Next model input",
+          "voice.days": "Wed + Thu",
+          "check.day_count": 2
+        }
+      },
+      {
+        "name": "Compare the other day",
+        "start_ms": 527.0059,
+        "end_ms": 527.0181,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.compare",
+          "gate.scenario": "1 Revised",
+          "check.sequence": 872408,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "check.session": 0,
+          "check.next": 1,
+          "check.confirmed": 1,
+          "check.calls": 3,
+          "check.saved": 1
+        }
+      }
+    ]
+  },
+  {
+    "sequence": 872409,
+    "spans": [
+      {
+        "name": "Which day reached the next turn?",
+        "start_ms": 0.0,
+        "end_ms": 2534.339,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.session",
+          "gate.scenario": "1 Revised",
+          "check.sequence": 872409,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted"
+        }
+      },
+      {
+        "name": "1 Tentative: Thu",
+        "start_ms": 1.0021,
+        "end_ms": 1.0111,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "1 Revised",
+          "check.sequence": 872409,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "1 Tentative",
+          "voice.days": "Thu",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "2 Confirmed: Wed",
+        "start_ms": 2.0001,
+        "end_ms": 2.0051,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "1 Revised",
+          "check.sequence": 872409,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "2 Confirmed",
+          "voice.days": "Wed",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "Scripted input: Thu",
+        "start_ms": 4.0021,
+        "end_ms": 4.0131,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.model",
+          "gate.scenario": "1 Revised",
+          "check.sequence": 872409,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.days": "Thu"
+        }
+      },
+      {
+        "name": "Scripted input: Thu + Wed",
+        "start_ms": 522.0571,
+        "end_ms": 522.074,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.model",
+          "gate.scenario": "1 Revised",
+          "check.sequence": 872409,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.days": "Thu + Wed"
+        }
+      },
+      {
+        "name": "3 Session: Wed",
+        "start_ms": 523.0541,
+        "end_ms": 523.0651,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "1 Revised",
+          "check.sequence": 872409,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "3 Session",
+          "voice.days": "Wed",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "4 Checkpoint: Thu + Wed",
+        "start_ms": 524.055,
+        "end_ms": 524.0622,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "1 Revised",
+          "check.sequence": 872409,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "4 Checkpoint",
+          "voice.days": "Thu + Wed",
+          "check.day_count": 2
+        }
+      },
+      {
+        "name": "5 Next model input: Thu + Wed",
+        "start_ms": 525.0549,
+        "end_ms": 525.0661,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "1 Revised",
+          "check.sequence": 872409,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "5 Next model input",
+          "voice.days": "Thu + Wed",
+          "check.day_count": 2
+        }
+      },
+      {
+        "name": "Compare the other day",
+        "start_ms": 527.0541,
+        "end_ms": 527.0631,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.compare",
+          "gate.scenario": "1 Revised",
+          "check.sequence": 872409,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "check.session": 0,
+          "check.next": 1,
+          "check.confirmed": 1,
+          "check.calls": 3,
+          "check.saved": 1
+        }
+      }
+    ]
+  },
+  {
+    "sequence": 872410,
+    "spans": [
+      {
+        "name": "Which day reached the next turn?",
+        "start_ms": 0.0,
+        "end_ms": 2531.0049,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.session",
+          "gate.scenario": "2 No preview",
+          "check.sequence": 872410,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted"
+        }
+      },
+      {
+        "name": "1 Tentative: Thu",
+        "start_ms": 2.003,
+        "end_ms": 2.012,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "2 No preview",
+          "check.sequence": 872410,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "1 Tentative",
+          "voice.days": "Thu",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "2 Confirmed: Wed",
+        "start_ms": 2.003,
+        "end_ms": 2.008,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "2 No preview",
+          "check.sequence": 872410,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "2 Confirmed",
+          "voice.days": "Wed",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "Scripted input: Wed",
+        "start_ms": 517.271,
+        "end_ms": 517.2939,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.model",
+          "gate.scenario": "2 No preview",
+          "check.sequence": 872410,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.days": "Wed"
+        }
+      },
+      {
+        "name": "3 Session: Wed",
+        "start_ms": 518.2729,
+        "end_ms": 518.2889,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "2 No preview",
+          "check.sequence": 872410,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "3 Session",
+          "voice.days": "Wed",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "4 Checkpoint: Wed",
+        "start_ms": 518.2729,
+        "end_ms": 518.281,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "2 No preview",
+          "check.sequence": 872410,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "4 Checkpoint",
+          "voice.days": "Wed",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "5 Next model input: Wed",
+        "start_ms": 521.5781,
+        "end_ms": 521.5909,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "2 No preview",
+          "check.sequence": 872410,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "5 Next model input",
+          "voice.days": "Wed",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "Compare the other day",
+        "start_ms": 522.912,
+        "end_ms": 522.923,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.compare",
+          "gate.scenario": "2 No preview",
+          "check.sequence": 872410,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "check.session": 0,
+          "check.next": 0,
+          "check.confirmed": 1,
+          "check.calls": 2,
+          "check.saved": 0
+        }
+      }
+    ]
+  },
+  {
+    "sequence": 872411,
+    "spans": [
+      {
+        "name": "Which day reached the next turn?",
+        "start_ms": 0.0,
+        "end_ms": 2537.0059,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.session",
+          "gate.scenario": "3 Unchanged",
+          "check.sequence": 872411,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted"
+        }
+      },
+      {
+        "name": "1 Tentative: Wed",
+        "start_ms": 1.6329,
+        "end_ms": 1.6429,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "3 Unchanged",
+          "check.sequence": 872411,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "1 Tentative",
+          "voice.days": "Wed",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "2 Confirmed: Wed",
+        "start_ms": 1.6329,
+        "end_ms": 1.6379,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "3 Unchanged",
+          "check.sequence": 872411,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "2 Confirmed",
+          "voice.days": "Wed",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "Scripted input: Wed",
+        "start_ms": 2.9628,
+        "end_ms": 2.974,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.model",
+          "gate.scenario": "3 Unchanged",
+          "check.sequence": 872411,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.days": "Wed"
+        }
+      },
+      {
+        "name": "3 Session: Wed",
+        "start_ms": 517.1139,
+        "end_ms": 517.1309,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "3 Unchanged",
+          "check.sequence": 872411,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "3 Session",
+          "voice.days": "Wed",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "4 Checkpoint: Wed",
+        "start_ms": 517.643,
+        "end_ms": 517.6499,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "3 Unchanged",
+          "check.sequence": 872411,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "4 Checkpoint",
+          "voice.days": "Wed",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "5 Next model input: Wed",
+        "start_ms": 518.671,
+        "end_ms": 518.682,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "3 Unchanged",
+          "check.sequence": 872411,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "5 Next model input",
+          "voice.days": "Wed",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "Compare the other day",
+        "start_ms": 521.2259,
+        "end_ms": 521.2359,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.compare",
+          "gate.scenario": "3 Unchanged",
+          "check.sequence": 872411,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "check.session": 0,
+          "check.next": 0,
+          "check.confirmed": 1,
+          "check.calls": 2,
+          "check.saved": 0
+        }
+      }
+    ]
+  },
+  {
+    "sequence": 872412,
+    "spans": [
+      {
+        "name": "Which day reached the next turn?",
+        "start_ms": 0.0,
+        "end_ms": 2514.401,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.session",
+          "gate.scenario": "4 No memory",
+          "check.sequence": 872412,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted"
+        }
+      },
+      {
+        "name": "1 Tentative: Thu",
+        "start_ms": 1.785,
+        "end_ms": 1.7941,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "4 No memory",
+          "check.sequence": 872412,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "1 Tentative",
+          "voice.days": "Thu",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "2 Confirmed: Wed",
+        "start_ms": 1.785,
+        "end_ms": 1.79,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "4 No memory",
+          "check.sequence": 872412,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "2 Confirmed",
+          "voice.days": "Wed",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "Scripted input: Thu",
+        "start_ms": 4.9109,
+        "end_ms": 4.9369,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.model",
+          "gate.scenario": "4 No memory",
+          "check.sequence": 872412,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.days": "Thu"
+        }
+      },
+      {
+        "name": "Scripted input: Wed",
+        "start_ms": 506.0771,
+        "end_ms": 506.0949,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.model",
+          "gate.scenario": "4 No memory",
+          "check.sequence": 872412,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.days": "Wed"
+        }
+      },
+      {
+        "name": "3 Session: Wed",
+        "start_ms": 508.05,
+        "end_ms": 508.059,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "4 No memory",
+          "check.sequence": 872412,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "3 Session",
+          "voice.days": "Wed",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "5 Next model input: Wed",
+        "start_ms": 509.0539,
+        "end_ms": 509.0661,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "4 No memory",
+          "check.sequence": 872412,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "5 Next model input",
+          "voice.days": "Wed",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "Compare the other day",
+        "start_ms": 510.967,
+        "end_ms": 510.9749,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.compare",
+          "gate.scenario": "4 No memory",
+          "check.sequence": 872412,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "check.session": 0,
+          "check.next": 0,
+          "check.confirmed": 1,
+          "check.calls": 3
+        }
+      }
+    ]
+  },
+  {
+    "sequence": 872413,
+    "spans": [
+      {
+        "name": "Which day reached the next turn?",
+        "start_ms": 0.0,
+        "end_ms": 2524.4908,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.session",
+          "gate.scenario": "4 No memory",
+          "check.sequence": 872413,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted"
+        }
+      },
+      {
+        "name": "1 Tentative: Thu",
+        "start_ms": 1.5869,
+        "end_ms": 1.5969,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "4 No memory",
+          "check.sequence": 872413,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "1 Tentative",
+          "voice.days": "Thu",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "2 Confirmed: Wed",
+        "start_ms": 1.5869,
+        "end_ms": 1.5969,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "4 No memory",
+          "check.sequence": 872413,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "2 Confirmed",
+          "voice.days": "Wed",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "Scripted input: Thu",
+        "start_ms": 4.1618,
+        "end_ms": 4.1878,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.model",
+          "gate.scenario": "4 No memory",
+          "check.sequence": 872413,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.days": "Thu"
+        }
+      },
+      {
+        "name": "Scripted input: Wed",
+        "start_ms": 504.0789,
+        "end_ms": 504.1008,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.model",
+          "gate.scenario": "4 No memory",
+          "check.sequence": 872413,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.days": "Wed"
+        }
+      },
+      {
+        "name": "3 Session: Wed",
+        "start_ms": 505.6429,
+        "end_ms": 505.6529,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "4 No memory",
+          "check.sequence": 872413,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "3 Session",
+          "voice.days": "Wed",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "5 Next model input: Wed",
+        "start_ms": 507.2539,
+        "end_ms": 507.2649,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "4 No memory",
+          "check.sequence": 872413,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "5 Next model input",
+          "voice.days": "Wed",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "Compare the other day",
+        "start_ms": 508.2929,
+        "end_ms": 508.302,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.compare",
+          "gate.scenario": "4 No memory",
+          "check.sequence": 872413,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "check.session": 0,
+          "check.next": 0,
+          "check.confirmed": 1,
+          "check.calls": 3
+        }
+      }
+    ]
+  },
+  {
+    "sequence": 872414,
+    "spans": [
+      {
+        "name": "Which day reached the next turn?",
+        "start_ms": 0.0,
+        "end_ms": 2512.6729,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.session",
+          "gate.scenario": "3 Unchanged",
+          "check.sequence": 872414,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted"
+        }
+      },
+      {
+        "name": "1 Tentative: Wed",
+        "start_ms": 1.591,
+        "end_ms": 1.601,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "3 Unchanged",
+          "check.sequence": 872414,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "1 Tentative",
+          "voice.days": "Wed",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "2 Confirmed: Wed",
+        "start_ms": 1.591,
+        "end_ms": 1.596,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "3 Unchanged",
+          "check.sequence": 872414,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "2 Confirmed",
+          "voice.days": "Wed",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "Scripted input: Wed",
+        "start_ms": 3.597,
+        "end_ms": 3.6111,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.model",
+          "gate.scenario": "3 Unchanged",
+          "check.sequence": 872414,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.days": "Wed"
+        }
+      },
+      {
+        "name": "3 Session: Wed",
+        "start_ms": 504.446,
+        "end_ms": 504.4639,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "3 Unchanged",
+          "check.sequence": 872414,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "3 Session",
+          "voice.days": "Wed",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "4 Checkpoint: Wed",
+        "start_ms": 505.4481,
+        "end_ms": 505.455,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "3 Unchanged",
+          "check.sequence": 872414,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "4 Checkpoint",
+          "voice.days": "Wed",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "5 Next model input: Wed",
+        "start_ms": 507.056,
+        "end_ms": 507.0691,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "3 Unchanged",
+          "check.sequence": 872414,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "5 Next model input",
+          "voice.days": "Wed",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "Compare the other day",
+        "start_ms": 508.9979,
+        "end_ms": 509.0079,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.compare",
+          "gate.scenario": "3 Unchanged",
+          "check.sequence": 872414,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "check.session": 0,
+          "check.next": 0,
+          "check.confirmed": 1,
+          "check.calls": 2,
+          "check.saved": 0
+        }
+      }
+    ]
+  },
+  {
+    "sequence": 872415,
+    "spans": [
+      {
+        "name": "Which day reached the next turn?",
+        "start_ms": 0.0,
+        "end_ms": 2533.6242,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.session",
+          "gate.scenario": "2 No preview",
+          "check.sequence": 872415,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted"
+        }
+      },
+      {
+        "name": "1 Tentative: Thu",
+        "start_ms": 2.002,
+        "end_ms": 2.0132,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "2 No preview",
+          "check.sequence": 872415,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "1 Tentative",
+          "voice.days": "Thu",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "2 Confirmed: Wed",
+        "start_ms": 2.002,
+        "end_ms": 2.0082,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "2 No preview",
+          "check.sequence": 872415,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "2 Confirmed",
+          "voice.days": "Wed",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "Scripted input: Wed",
+        "start_ms": 516.4921,
+        "end_ms": 516.51,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.model",
+          "gate.scenario": "2 No preview",
+          "check.sequence": 872415,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.days": "Wed"
+        }
+      },
+      {
+        "name": "3 Session: Wed",
+        "start_ms": 518.4932,
+        "end_ms": 518.5032,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "2 No preview",
+          "check.sequence": 872415,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "3 Session",
+          "voice.days": "Wed",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "4 Checkpoint: Wed",
+        "start_ms": 518.9972,
+        "end_ms": 519.0051,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "2 No preview",
+          "check.sequence": 872415,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "4 Checkpoint",
+          "voice.days": "Wed",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "5 Next model input: Wed",
+        "start_ms": 520.0012,
+        "end_ms": 520.0121,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "2 No preview",
+          "check.sequence": 872415,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "5 Next model input",
+          "voice.days": "Wed",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "Compare the other day",
+        "start_ms": 522.002,
+        "end_ms": 522.012,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.compare",
+          "gate.scenario": "2 No preview",
+          "check.sequence": 872415,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "check.session": 0,
+          "check.next": 0,
+          "check.confirmed": 1,
+          "check.calls": 2,
+          "check.saved": 0
+        }
+      }
+    ]
+  },
+  {
+    "sequence": 872416,
+    "spans": [
+      {
+        "name": "Which day reached the next turn?",
+        "start_ms": 0.0,
+        "end_ms": 2535.9812,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.session",
+          "gate.scenario": "1 Revised",
+          "check.sequence": 872416,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted"
+        }
+      },
+      {
+        "name": "1 Tentative: Thu",
+        "start_ms": 1.003,
+        "end_ms": 1.0121,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "1 Revised",
+          "check.sequence": 872416,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "1 Tentative",
+          "voice.days": "Thu",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "2 Confirmed: Wed",
+        "start_ms": 1.003,
+        "end_ms": 1.008,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "1 Revised",
+          "check.sequence": 872416,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "2 Confirmed",
+          "voice.days": "Wed",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "Scripted input: Thu",
+        "start_ms": 2.593,
+        "end_ms": 2.604,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.model",
+          "gate.scenario": "1 Revised",
+          "check.sequence": 872416,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.days": "Thu"
+        }
+      },
+      {
+        "name": "Scripted input: Thu + Wed",
+        "start_ms": 517.205,
+        "end_ms": 517.2231,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.model",
+          "gate.scenario": "1 Revised",
+          "check.sequence": 872416,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.days": "Thu + Wed"
+        }
+      },
+      {
+        "name": "3 Session: Wed",
+        "start_ms": 520.4551,
+        "end_ms": 520.467,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "1 Revised",
+          "check.sequence": 872416,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "3 Session",
+          "voice.days": "Wed",
+          "check.day_count": 1
+        }
+      },
+      {
+        "name": "4 Checkpoint: Thu + Wed",
+        "start_ms": 520.4551,
+        "end_ms": 520.4642,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "1 Revised",
+          "check.sequence": 872416,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "4 Checkpoint",
+          "voice.days": "Thu + Wed",
+          "check.day_count": 2
+        }
+      },
+      {
+        "name": "5 Next model input: Thu + Wed",
+        "start_ms": 522.377,
+        "end_ms": 522.3892,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.observe",
+          "gate.scenario": "1 Revised",
+          "check.sequence": 872416,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "voice.step": "5 Next model input",
+          "voice.days": "Thu + Wed",
+          "check.day_count": 2
+        }
+      },
+      {
+        "name": "Compare the other day",
+        "start_ms": 523.38,
+        "end_ms": 523.391,
+        "fields": {
+          "sentry.origin": "manual",
+          "sentry.op": "voice.compare",
+          "gate.scenario": "1 Revised",
+          "check.sequence": 872416,
+          "voice.run": "weekday-28",
+          "voice.mode": "scripted",
+          "check.session": 0,
+          "check.next": 1,
+          "check.confirmed": 1,
+          "check.calls": 3,
+          "check.saved": 1
+        }
+      }
+    ]
+  }
+]
